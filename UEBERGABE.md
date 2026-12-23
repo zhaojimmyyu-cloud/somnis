@@ -1,0 +1,88 @@
+# Somnis (früher Forgebound) – Übergabe (Stand 23.12.2026, Version 78)
+
+Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spielstand-Schlüssel: `forgebound_save_v6`.
+
+
+
+## Version 78 (Gebäude, Streifen, Waffenwechsel)
+- Streifen auf Handys: Tiefentextur wurde mit halber Genauigkeit gelesen. `uniform highp sampler2D tD` in render.js (nie entfernen). Nachstellen: Tiefe auf 1/2048 runden.
+- Schwarze Dächer/schwarzer Bildschirm: in render.js wurde `a.b/a.g` bei a.g = 0 geteilt (NaN auf Handy-GPUs, ab Grafikstufe 3 im ganzen Bild). Jetzt `max(a.g, 0.002)` und `fogK`. Dazu Behandlung von `webglcontextlost`.
+- `src/bauten.js`: Baukasten `bauer(seed)` (Kästen, Zylinder, Dach, Fenster, Wand mit Bruch, Efeu; je Material ein Mesh). `bauRathaus`, `bauGilde`, `bauHuette`, `bauSchmuck(kind, hs)` für besondere Häuser, `bauWrack`. `done(..., cutY)` sortiert Dreiecke, damit `setCut` das Oberteil ausblenden kann (`hs.deko`).
+- `ruins.js`: alle 5 Ruinenarten neu, gebaut erst in der Nähe. Truhe hat feste Plätze.
+- Waffen: `G.altW` bleibt beim Anlegen erhalten, `G.noAlt` = bewusst keine Zweitwaffe. Zweitwaffe sichtbar am Rücken (`holster`). Knopf ⇄ zeigt das Bild der anderen Waffe.
+- Option „Bildrate anzeigen“ (`settings.fps`), Rathausuhr zeigt die Spielzeit (`TOWN_CLOCKS`).
+
+## Version 77 (Natur, Pferd, Dorfbewohner, Licht)
+- `src/fels.js` (vor game2.js): `NRN`, `nn3`, `rockGeo(seed, det)` = Fels mit Noise Displacement.
+- `src/natur.js`: Bäume per Space Colonization (`growTree`, `leafGeo`), `plantTrees`/`plantRocks` geben je Baum/Fels `[[Mesh, Index], …]` zurück (`c.treeRef`, `c.rockRef`, benutzt in gather.js). `cullWorld(camera)` zeichnet nur Sichtbares: Landschaftsstücke, Ortsteile (`cellGroup`, 96 m), Bäume in 40-m-Kacheln, zwei Detailstufen (`userData.lod`). `coarse(fn)` schaltet für Schatten und Spiegelbild auf die einfachen Formen.
+- `town.js`: `houseGrammar` (Sockel, Pfosten, Fensterrahmen, Läden, Vordächer, Rinne, einzelne Dachbahnen, Solar). Schlüssel in `H`/`houseMeshes` sind jetzt `art@zelle`.
+- `src/leben.js`: `makeHorse` (mit `gait(ph, a, gal, dt)`), Leute (`FOLK`, `FOLK_SPEC`, `makeFolk`, `tickFolk`): `person()` meldet nur an, die Figur entsteht erst in der Nähe aus 27 Vorlagen. `AIR` (Blätter, Blüten, Pollen, Staub, Schnee, Sporen), `DUST` (Hufe), `FISCH`, `rushV`.
+- `render.js`: Bewegungsunschärfe (`smear`, Option `settings.mblur`), Farbstimmung `GRADE`, stärkeres Sonnenlicht im Wald, Schatten auf dem Handy jedes zweite Bild.
+- `gfx.js`: Materialzweige über `material.defines`: STEIN, HOLZ, METALL, GLATT. Wasser mit Brechung und Grund.
+
+## Neu in v76: Körper, getragene Ausrüstung, Stoffphysik, Item-Fenster
+- Körper (`makeCharacter`): etwa 7 Köpfe hoch, schmalere Schultern, größere Füße, Beine leicht ausgestellt. Kopfgröße über `hs`.
+- `src/wear.js` (nach `figure.js`): `Cloth` (Stoffgitter mit Trägheit, Kollision mit Beinen, Armen, Rumpf, Pferd und inneren Stofflagen), `clothTick` hängt `parts.tick(dt, seitlich, vorwärts, Drehung, reitend)` und `parts.settle()` an jede Figur. `panel(...)` und `cape(...)` erzeugen Stoff; `o` ist der Abstand zum Körper und zugleich die Reihenfolge der Lagen.
+- Ausrüstung je Schlüssel: `WEAR_HEAD, WEAR_CHEST, WEAR_LEGS, WEAR_FEET, WEAR_BELT, WEAR_BACK, WEAR_AMU`; Waffen `weaponModel(t, seltenheit)` entlang −z, Griff bei 0. Zwillingsdolche: `weaponL` in der linken Hand. Neue Ausrüstung braucht dort einen Eintrag.
+- Inventar: `popHtml()` zeigt das Item-Fenster (`.ipop`), Texte in `GEAR_D`. Schneller Doppelklick legt weiter direkt an.
+
+## Neu in v75: gemalte Item-Bilder
+- `icons/items.webp` ist EIN Sammelbild (Kacheln 128 px, 16 je Reihe), Verzeichnis in `src/pics.js` (`PIC_KEYS`). Beides erzeugt `tools/schnitt.py` aus den ChatGPT-Bögen; Schlüssel = Dateinamen aus `Somnis-Item-Liste.md`. `pics.js` nie von Hand ändern.
+- `pic(key)` liefert das Bild oder leer; `itemIcon`/`gearIcon` fallen dann auf das alte SVG zurück. `data-pic="ui_…"` füllt sich nach dem Laden selbst.
+- Die Datei `icons/items.webp` muss beim Ausliefern mit (neben `music/`).
+- Vorhanden 186 von 229. Es fehlen Kristalle (Bogen 15), 8 von 12 Essen/Fisch (Bogen 07), Fähigkeiten, Orte und Wirkstoffe (Bogen 24 bis 26).
+
+## Inhalt
+- `index.html` – fertig gebautes Spiel (im Browser öffnen)
+- `music/` – Soundtrack (14 MP3), muss neben `index.html` liegen; über `file://` lädt der Browser sie nicht, dafür einen kleinen Webserver nutzen
+- `VERSION` – Versionsnummer für Startbildschirm und Menü
+- `src/` – Quelldateien (`head.html` + JS-Dateien)
+- `build.sh` – baut `index.html` aus `src/` und prüft die Syntax (braucht Node.js)
+- `tests/` – Playwright-Tests: `bot.py hud|world|play|all`, `migr.py` (alter Spielstand), `world.py` (neues Spiel). Die Pfade darin zeigen noch auf die alte Arbeitsumgebung (`/home/claude/...`) und müssen angepasst werden.
+
+## Regeln
+1. Spielstand nie löschen, Schlüssel nie ändern; alte Spielstände müssen laden (Migration in `game4.js`).
+2. Realismus: keine Bäume auf Straßen/in Häusern, keine Seen in Städten, nichts Festes im Wasser; Straßen enden am Fluss mit Sperre oder Brücke.
+3. Dezent dekorieren (kein Strom, wenig Licht; z. B. 3 Briefkästen pro Stadt).
+4. Kamera nur drehen, kein Zoom, kein Kippen. Maus: rechts ziehen. Handy: tippen = Angriff, doppelt tippen und ziehen = drehen.
+5. `build.sh` hängt die Dateien in fester Reihenfolge in einen Block – Konstanten erst ab ihrer Zeile nutzbar.
+6. Vor jeder Version alle Bot-Teile und `migr.py`; nur bei 0 Problemen veröffentlichen.
+7. Kommunikation: Deutsch, kurz, mit Bild, direkte Empfehlungen.
+
+## Offene Punkte
+- 4 offene Fragen im Storyline-Dokument beantworten, dann Opening, Story-System mit Filmarchiv und Akt 1 bauen
+- Innenräume im alten Holzstil; alte Begriffe („Met“, „Kutsche“)
+- Höhlen zu U-Bahn/Bunker/Labor; Schlafhalle in Grünau; kleine Lager in Ruinenstädten
+- Ausdauer beim Schwimmen; Gegner meiden Flüsse noch nicht
+- Ungenutzten Götter-Code in `cutscene.js`/`gods.js` entfernen
+- Vorschlag: Bushaltestellen, Telefonzellen
+
+## Neu in Version 74
+- Charaktererstellung als Vollbildmenü (`look.js`: `renderLook`, `lookCam`, Kulisse `buildStudio`), Outfits (`OUTFITS`, eigene in `G.outfits`), Beschreibungen in `CLO`
+- Jacke ist eine eigene Schicht (`L.jacket`, `L.jackC`, `L.jack2`); `fixLook` teilt alte Spielstände auf
+- Figur rund 6,3 Köpfe hoch, eigene Gesichter für Männer und Frauen, Stoffbahnen (`parts.tails`) schwingen mit
+- `gfx.js` ändert die Material-Bausteine von three.js (Relief, Rauheit, Haut- und Laubdurchlicht, Lichtkante, weiche Schatten, Wasser); `render.js` ist die Bildstufe (Umgebungsschatten, Nebel, Spiegelung, Leuchten, ACES)
+- Grafikstufen unter Optionen; „Automatisch“ nimmt am Handy „Mittel“ und schaltet bei Rucklern stufenweise zurück. Lambert-Materialien bekommen von three.js kein `cameraPosition`!
+- Tests laufen über einen eigenen kleinen Webserver; Grafikstufe per Umgebungsvariable `GFX`
+- `Somnis-Item-Liste.md`: alle Items für das Design, Dateinamen = Schlüssel im Spiel
+
+## Neu in Version 73
+- Name Somnis; Klassenreste entfernt; Version steht im Startbildschirm und im Menü
+- `figure.js`: Figur im Anime-Stil. `FigBag` sammelt Formen je Körpergruppe in ein Mesh, Kontur = aufgeblasene Rückseite, Gesicht = Canvas-Bild (`drawFace`), Haare aus Strähnen (`buildHair`). Positive x-Drehung = nach vorn
+- `look.js`: Editor mit Bildkacheln (`tile`/`shoot`) und 10 × 10 Farbpaletten (`palHtml`, `COLS`)
+- `audio.js`: Soundtrack statt erzeugter Musik (`TRACKS`, `pickTrack`: Ort, Tageszeit, Gegner), Jingles für Level, Sieg, Seele, Tod
+- Straßennetz als Graph (`oldworld.js`), Belag je Straße (`p.sf`, `p.sw`), Bodenflecken (`groundPatches`, Typen 20–32 im Shader `gPatch`), Kleinteile (`groundClutter`)
+
+## Neu in Version 72
+- `cars.js`: Auto-Generator (9 Typen + Busse), `attacks.js`: 14 Angriffsmuster (ab Monster-Level freigeschaltet)
+- Städte: krummes Straßennetz mit Einfallstraßen, Ring, Haupt-/Nebenstraßen, Gassen (`oldworld.js`, Abschnitt „Städte“)
+- Boden als Flächen statt Bild (`groundDecals` in `game2.js`)
+- Charakter-Editor: 10 Gesichter, Feinschliff, Kleidung, Herkunft
+- Magie, Stäbe und Verzauberungen sind aus (`ENCH_ON = false`); Bücher und Splitter bleiben im Spielstand
+- Farben: Hintergrund #20282B, Panels #263D35, Grün #526B52/#87977B, Beige #D8D0B9, Violett #9B8AB8 nur für die Krankheit, Warnung #A65F50
+- Rote Zone heißt im Spiel jetzt Schlafzone und ist violett (Story-Dokument noch nicht angepasst)
+
+## v75: Straßen und Schärfe
+- Übergang Autobahn/Einfallstraße (`trans` in `oldworld.js`) wird schichtweise mit den anderen Straßen gemalt, nicht mehr zuletzt. Knoten zuerst, gerade Stücke danach.
+- Belag kleiner Straßen gilt je Viertel (190-m-Raster), nicht je Straßenstück. Flecken, die quer über eine Einmündung ragen, werden verworfen.
+- Automatik in `render.js`: erst Spiegelung, dann AO und Nebel, zuletzt Auflösung (nie unter 80 %). Kantenglättung `smo` im letzten Schritt.

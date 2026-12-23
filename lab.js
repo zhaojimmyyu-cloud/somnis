@@ -1,0 +1,138 @@
+// ============================================================ Labor: Proben untersuchen, Experimente mit Wartezeit, Forscher, Weg zum Heilmittel
+// Die Uhren laufen in echter Zeit weiter, auch wenn das Spiel geschlossen ist (wie bei Clash of Clans).
+const WIRK = {wach:['Wach', '#e8c56e'], klar:['Klar', '#78b4e0'], stark:['Stark', '#d85a6e'], schutz:['Schutz', '#8ac07a']};
+const WIRK_GRP = {alch:'klar', licht:'wach', essen:'stark', knochen:'stark', panzer:'schutz', leder:'schutz', faser:'schutz', kristall:'klar', tinte:'wach', kat:'wach'};
+const WIRK_OVR = {glimmgelee:{wach:2}, sonnenkern:{wach:3, klar:1}, lichtknospe:{wach:1, klar:1}, lichtblase:{wach:2, klar:1}, sporen:{klar:1, wach:1}, pilzbaby:{klar:2, wach:1}, kraut:{klar:1}, wolle:{klar:2}, brecherhorn:{stark:2}, panzerbrocken:{schutz:2}, stachel:{stark:2}, schleimgel:{schutz:1, klar:1}};
+const SECOND = ['wach', 'klar', 'stark', 'schutz'];
+function sampleProps(k){   // Wirkstoffe einer Probe (oder null, wenn keine Probe)
+  const it = ITEMS[k]; if (!it) return null;
+  if (WIRK_OVR[k]) return WIRK_OVR[k]; if (!it.grp || it.wert) return null; const w = WIRK_GRP[it.grp]; if (!w) return null;
+  const t = it.t || 1, r = it.rar || 1, o = {[w]:t + (r - 1)};
+  if (r >= 2){ let h = 0; for (const ch of k) h = (h*31 + ch.charCodeAt(0)) >>> 0; const s = SECOND[h % 4]; if (s !== w) o[s] = Math.ceil(t/2); }
+  return o;
+}
+const MEDS = [   // Weg zum Heilmittel
+  {id:'linderung', n:'Linderung', d:'Beruhigt Schläfer – verkauft sich gut in jedem Dorf.', need:{wach:3, klar:2, stark:2}, gold:80, lvl:1, dur:600, p:60},
+  {id:'weckmittel', n:'Weckmittel', d:'Weckt einen Schläfer. Er wird zu deinem Forscher.', need:{wach:8, klar:5, stark:4}, gold:250, lvl:2, dur:3600, p:400},
+  {id:'schutzmittel', n:'Schutzmittel', d:'Schützt ein Dorf vor der Krankheit – dort werden wieder Kinder geboren.', need:{schutz:10, klar:6, wach:5}, gold:800, lvl:3, dur:4*3600, p:1500},
+  {id:'heilmittel', n:'Heilmittel', d:'Heilt die Schlafkrankheit.', need:{wach:14, klar:12, stark:10, schutz:12}, gold:3000, lvl:5, dur:12*3600, p:5000},
+];
+for (const m of MEDS) ITEMS[m.id] = {n:m.n, d:m.d, c:['#b8d8a8', '#e8c56e', '#8ac07a', '#f4e08a'][MEDS.indexOf(m)], p:m.p, grp:'ausr', med:true};
+if (typeof ITEM_ICON !== 'undefined') for (const m of MEDS) ITEM_ICON[m.id] = 'potion';
+const LAB_UP = [null, null,   // Kosten für Ausbau auf Stufe 2..5
+  {gold:300, items:{'@knochen1':3}, dur:20*60}, {gold:600, items:{'@panzer2':4, '@licht1':3}, dur:2*3600},
+  {gold:1500, items:{'@kristall3':4, '@alch3':6}, dur:6*3600}, {gold:4000, items:{'@kristall4':4, '@panzer4':4}, dur:12*3600}];
+const RS_NAMES = ['Mira', 'Bruno', 'Lio', 'Tessa', 'Jaro', 'Nele', 'Oskar', 'Wenke', 'Ilja', 'Runa', 'Fiete', 'Alma'];
+const RS_SKILL = {analyse:['Analyse', 'untersucht schneller'], brauen:['Brauen', 'höhere Erfolgschance'], garten:['Garten', 'zieht Pflanzenproben']};
+const RS_COL = ['#e8b86a', '#b88ae0', '#8ac07a', '#78b4e0', '#e8707a', '#f4e08a'];
+function lab(){
+  const L = G.lab = G.lab || {};
+  if (!L.lvl){ Object.assign(L, {lvl:1, slots:[], known:{}, done:{}, fails:{}, sparks:3, sleepers:3, gardenT:Date.now(),
+    staff:[{name:'Mira', skill:'analyse', st:2, job:'labor', col:0}]}); }
+  L.slots = L.slots || []; L.known = L.known || {}; L.done = L.done || {}; L.fails = L.fails || {}; L.staff = L.staff || [];
+  return L;
+}
+const labSlots = () => { const l = lab().lvl; return 1 + (l >= 2) + (l >= 3) + (l >= 5); };
+const labCap = () => lab().lvl*2;
+const staffAt = job => lab().staff.filter(s => s.job === job);
+const starsOf = (job, skill) => staffAt(job).filter(s => s.skill === skill).reduce((a, s) => a + s.st, 0);
+function expTimeFactor(){ return Math.max(0.4, 1 - 0.15*staffAt('labor').length); }
+function scanTime(k){ return Math.round(60*((ITEMS[k] && ITEMS[k].t) || 1)*Math.max(0.3, 1 - 0.15*starsOf('labor', 'analyse'))); }
+function medChance(m){ const L = lab(); if (L.done[m.id]) return 95; return Math.min(95, 65 + 8*starsOf('labor', 'brauen') + 10*(L.fails[m.id] || 0)); }
+function medTime(m){ return Math.round(m.dur*(lab().done[m.id] ? 0.5 : 1)*expTimeFactor()); }
+const fmtT = s => { s = Math.max(0, Math.ceil(s)); const h = Math.floor(s/3600), m = Math.floor(s % 3600/60), x = s % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; };
+const fmtDur = s => s >= 3600 ? `${+(s/3600).toFixed(1)} Std` : `${Math.max(1, Math.round(s/60))} Min`;
+const nowS = () => Date.now()/1000;
+function upgrading(){ return lab().slots.find(s => s.kind === 'up'); }
+// ---------- Auswahl für ein neues Experiment
+let labPick = {}, labTarget = null, labTimer = null;
+function pickSum(){ const o = {wach:0, klar:0, stark:0, schutz:0}; for (const [k, n] of Object.entries(labPick)){ const p = sampleProps(k) || {}; for (const w in p) o[w] += p[w]*n; } return o; }
+function nextMed(){ const L = lab(); return MEDS.find(m => !L.done[m.id]); }
+function medsAvail(){ const L = lab(); return MEDS.filter(m => L.done[m.id] || m === nextMed()); }
+function labFinish(s){
+  const L = lab();
+  if (s.kind === 'scan'){ L.known[s.item] = true; sys(`Labor: ${ITEMS[s.item].n} untersucht – ${Object.entries(sampleProps(s.item) || {}).map(([w, n]) => WIRK[w][0] + ' ' + n).join(', ')}.`); }
+  if (s.kind === 'up'){ L.lvl = s.to; sys(`Labor auf Stufe ${s.to} ausgebaut!`); sfx('level'); }
+  if (s.kind === 'exp'){ const m = MEDS.find(x => x.id === s.med);
+    if (s.ok){ addItem(m.id, 1, true); if (!L.done[m.id]){ L.done[m.id] = true; sys(`Durchbruch! Du hast ${m.n} erforscht.`); sfx('level'); } else sys(`Labor: ${m.n} hergestellt.`); }
+    else { L.fails[m.id] = (L.fails[m.id] || 0) + 1; sys(`Labor: Der Versuch für ${m.n} ist gescheitert. Ihr habt daraus gelernt (+10 % beim nächsten Mal).`, '#ffb08a'); } }
+}
+let labTickT = 0;
+function labTick(dt){
+  labTickT -= dt; if (labTickT > 0 || !G) return; labTickT = 1;
+  const L = lab(), t = nowS(); let changed = false;
+  for (let i=L.slots.length-1;i>=0;i--){ const s = L.slots[i]; if (t >= s.end){ L.slots.splice(i, 1); labFinish(s); changed = true; } }
+  // Garten: Forscher im Garten ziehen Pflanzenproben (eine pro Stunde und Stern)
+  const gs = starsOf('garten', 'garten') + staffAt('garten').filter(s => s.skill !== 'garten').length*0.5;
+  if (gs > 0){ const per = 3600/gs; while (Date.now() - L.gardenT >= per*1000){ L.gardenT += per*1000; const k = ['kraut', 'lichtknospe', 'moosbueschel', 'sporen'][Math.floor(Math.random()*4)]; if (ITEMS[k]){ addItem(k, 1, false); changed = true; } } }
+  else L.gardenT = Date.now();
+  if (changed){ if (typeof saveGame === 'function') try { saveGame(false); } catch (e){} if (overlay === 'craft' && craftEl.dataset.mode === 'lab') openLab(); }
+}
+// ---------- Fenster
+function openLab(){
+  const keepScroll = overlay === 'craft' && craftEl.dataset.mode === 'lab' ? craftEl.scrollTop : 0;
+  const L = lab(), t = nowS(), free = labSlots() - L.slots.filter(s => s.kind !== 'up').length, up = upgrading();
+  const samples = Object.keys(G.items).filter(k => G.items[k] > 0 && sampleProps(k)).sort((a, b) => (ITEMS[a].t || 1) - (ITEMS[b].t || 1));
+  const known = samples.filter(k => L.known[k]), unknown = samples.filter(k => !L.known[k]);
+  for (const k in labPick) if (!L.known[k] || (G.items[k] || 0) < labPick[k]) delete labPick[k];
+  const avail = medsAvail(); if (!labTarget || !avail.find(m => m.id === labTarget)) labTarget = (avail.find(m => !L.done[m.id]) || avail[0] || MEDS[0]).id;
+  const M = MEDS.find(m => m.id === labTarget), sum = pickSum(), meets = Object.entries(M.need).every(([w, n]) => sum[w] >= n), lvlOk = L.lvl >= M.lvl;
+  const chip = (w, n) => `<span class="l-e ${w}">${WIRK[w][0]} ${n}</span>`;
+  const props = k => L.known[k] ? Object.entries(sampleProps(k)).map(([w, n]) => chip(w, n)).join('') : '<span class="l-e unk">neu</span>';
+  const slotCard = s => { const tot = s.end - s.start, left = s.end - t, pct = Math.min(100, 100*(1 - left/tot)), cost = Math.ceil(left/1800);
+    const title = s.kind === 'scan' ? `Probe untersuchen · ${ITEMS[s.item].n}` : s.kind === 'up' ? `Ausbau auf Stufe ${s.to}` : `${MEDS.find(m => m.id === s.med).n}${L.done[s.med] ? ' herstellen' : ' · Versuch'}`;
+    return `<div class="l-slot"><div class="t"><span>${title}</span><span class="l-time" data-end="${s.end}">${fmtT(left)}</span></div><div class="l-bar"><i data-bar="${s.start},${s.end}" style="width:${pct}%"></i></div>
+      ${s.kind === 'exp' ? `<div class="s">Erfolgschance <b>${s.ch} %</b></div>` : ''}<div class="s" style="text-align:right"><button class="btn small" data-rush="${s.id}" ${L.sparks < cost ? 'disabled' : ''}>✨ ${cost} Funken: sofort</button></div></div>`; };
+  const locked = []; for (let i = labSlots(); i < 4; i++) locked.push(`<div class="l-slot lock">🔒 ${['', '', 'Zweiter', 'Dritter', 'Vierter'][i + 1]} Platz ab Labor-Stufe ${[1, 2, 3, 5][i]}</div>`);
+  const nextUp = LAB_UP[L.lvl + 1];
+  const upBox = up ? `<div class="l-up">🔨 Ausbau auf <b>Stufe ${up.to}</b> läuft …</div>` : nextUp ? `<div class="l-up">🔨 Ausbau auf <b>Stufe ${L.lvl + 1}</b>: ${['', '', 'zweiter Experiment-Platz, Weckmittel', 'dritter Platz, Schutzmittel', 'mehr Forscher, stärkere Proben', 'vierter Platz, Heilmittel'][L.lvl + 1]} · Kosten <b>${nextUp.gold} Gold · ${Object.entries(nextUp.items).map(([k, n]) => `${n} ${needName(k)}`).join(' · ')}</b> · Dauer <b>${fmtDur(nextUp.dur)}</b><button class="btn small" data-up ${G.gold >= nextUp.gold && canPay(nextUp.items) ? '' : 'disabled'}>Ausbauen</button></div>` : `<div class="l-up">Das Labor ist voll ausgebaut.</div>`;
+  const person = (s, i) => `<div class="l-person"><div class="l-av" style="background:${RS_COL[s.col % RS_COL.length]}">${s.name[0]}</div><div><div class="n">${esc(s.name)}</div><div class="r">${RS_SKILL[s.skill][0]} ${'★'.repeat(s.st)} · ${RS_SKILL[s.skill][1]}</div></div><button class="l-job" data-job="${i}">${{labor:'Labor', garten:'Garten', frei:'frei'}[s.job]}</button></div>`;
+  const pick = Object.entries(labPick).map(([k, n]) => `<div class="l-pk"><div class="l-ic">${itemIcon(k)}</div><div><div class="l-nm">${esc(ITEMS[k].n)} ×${n}</div><div class="l-eff">${Object.entries(sampleProps(k)).map(([w, v]) => chip(w, v*n)).join('')}</div></div><button class="btn small" data-unpick="${k}">−</button></div>`).join('') || '<div class="dim">Tippe unten auf Proben, um sie hinzuzufügen.</div>';
+  const needRows = Object.entries(M.need).map(([w, n]) => `<span class="l-e ${w}">${WIRK[w][0]}</span><div class="l-nb"><i style="width:${Math.min(100, 100*sum[w]/n)}%;background:${WIRK[w][1]}"></i></div><span class="${sum[w] >= n ? 'l-ok' : 'l-no'}">${sum[w]} / ${n}</span>`).join('');
+  const missing = Object.entries(M.need).filter(([w, n]) => sum[w] < n).map(([w]) => WIRK[w][0]);
+  const why = !lvlOk ? `Braucht Labor-Stufe ${M.lvl}.` : free <= 0 ? 'Alle Plätze sind belegt.' : missing.length ? `Fehlt noch: ${missing.join(', ')}.` : G.gold < M.gold ? 'Zu wenig Gold.' : '';
+  const path = MEDS.map((m, i) => `${i ? '<span class="l-arr">→</span>' : ''}<div class="l-step ${L.done[m.id] ? 'done' : m === nextMed() ? 'cur' : 'off'}"><span class="l-dot">${L.done[m.id] ? '✓' : i + 1}</span><div><b>${m.n}</b><div class="d">${L.done[m.id] ? 'erforscht' : 'Labor-Stufe ' + m.lvl}</div></div></div>`).join('');
+  const wake = (G.items.weckmittel || 0) > 0 && L.sleepers > 0 && L.staff.length < labCap();
+  civDialog(`⚗️ Labor <span class="dim" style="font-size:15px">Stufe ${L.lvl}</span>`, `<div class="lab">
+    <div class="l-res"><span class="l-chip">✨ <b>${L.sparks}</b> Funken</span><span class="l-chip">🧪 <b>${samples.reduce((a, k) => a + G.items[k], 0)}</b> Proben</span><span class="l-chip">😴 <b>${L.sleepers}</b> Schläfer in Morgenrot</span></div>
+    ${upBox}
+    <div class="l-cols">
+      <div class="l-box"><h4>Laufend · ${L.slots.filter(s => s.kind !== 'up').length} von ${labSlots()} Plätzen</h4>${L.slots.map(slotCard).join('')}${free > 0 ? '<div class="l-slot lock">Freier Platz</div>' : ''}${locked.join('')}</div>
+      <div class="l-box"><h4>Neues Experiment</h4>
+        <div class="l-tg">${avail.map(m => `<button class="btn small${m.id === labTarget ? ' on' : ''}" data-tg="${m.id}">${L.done[m.id] ? m.n + ' herstellen' : '🔬 ' + m.n + ' erforschen'}</button>`).join('')}</div>
+        <div class="dim">${esc(M.d)}</div>
+        <div class="l-pick">${pick}</div>
+        <div class="l-need">${needRows}</div>
+        <div class="l-cost">Kosten <b>${M.gold} Gold</b> · Dauer <b>${fmtDur(medTime(M))}</b> · Erfolg <b>${medChance(M)} %</b></div>
+        ${why ? `<div class="l-no">${why}</div>` : ''}<div><button class="btn go" data-start ${why ? 'disabled' : ''}>Starten</button> <button class="btn small" data-clear>Leeren</button></div>
+        <h4>Deine Proben</h4><div class="l-samples">${known.map(k => `<button class="l-smp" data-pick="${k}"><div class="l-ic">${itemIcon(k)}</div><div><div class="l-nm">${esc(ITEMS[k].n)} <span class="dim">×${G.items[k] - (labPick[k] || 0)}</span></div><div class="l-eff">${props(k)}</div></div></button>`).join('') || '<div class="dim">Noch keine untersuchten Proben.</div>'}</div>
+        ${unknown.length ? `<h4>Noch nicht untersucht</h4><div class="l-samples">${unknown.map(k => `<div class="l-smp"><div class="l-ic">${itemIcon(k)}</div><div><div class="l-nm">${esc(ITEMS[k].n)}</div><div class="l-eff">${props(k)} <span class="dim">${fmtDur(scanTime(k))}</span></div></div><button class="btn small" data-scan="${k}" ${free > 0 && !L.slots.find(s => s.item === k) ? '' : 'disabled'}>Untersuchen</button></div>`).join('')}</div>` : ''}
+      </div>
+      <div class="l-box"><h4>Forscher · ${L.staff.length} von ${labCap()}</h4>${L.staff.map(person).join('')}
+        <div class="l-sleep">😴 <span><b>${L.sleepers} Schläfer</b> liegen in der Halle von Morgenrot. Ein Weckmittel holt einen zurück.</span></div>
+        ${L.sleepers > 0 ? `<button class="btn${wake ? ' go' : ''}" data-wake ${wake ? '' : 'disabled'}>Schläfer wecken (1 Weckmittel)</button>` : ''}
+        <div class="dim">Tippe auf die Aufgabe, um einen Forscher umzusetzen: Labor (jeder −15 % Zeit) · Garten (Pflanzenproben) · frei.</div></div>
+    </div>
+    <div class="l-path"><b>Weg zum Heilmittel</b>${path}</div></div>`, {
+    '[data-tg]':b => { labTarget = b.dataset.tg; openLab(); },
+    '[data-pick]':b => { const k = b.dataset.pick; if ((labPick[k] || 0) < G.items[k]) labPick[k] = (labPick[k] || 0) + 1; openLab(); },
+    '[data-unpick]':b => { const k = b.dataset.unpick; if (--labPick[k] <= 0) delete labPick[k]; openLab(); },
+    '[data-clear]':() => { labPick = {}; openLab(); },
+    '[data-scan]':b => { const k = b.dataset.scan, d = scanTime(k), s = nowS(); L.slots.push({id:Date.now(), kind:'scan', item:k, start:s, end:s + d}); sfx('click'); openLab(); },
+    '[data-start]':() => { if (why) return; const s = nowS(), d = medTime(M), ch = medChance(M); G.gold -= M.gold; takeItems(Object.assign({}, labPick));
+      L.slots.push({id:Date.now(), kind:'exp', med:M.id, start:s, end:s + d, ch, ok:Math.random()*100 < ch}); labPick = {}; sfx('buy'); saveGame(false); openLab(); },
+    '[data-rush]':b => { const sl = L.slots.find(x => x.id === +b.dataset.rush); if (!sl) return; const c = Math.ceil((sl.end - nowS())/1800); if (L.sparks < c) return; L.sparks -= c; sl.end = nowS(); labTickT = 0; labTick(0); openLab(); },
+    '[data-up]':() => { const u = LAB_UP[L.lvl + 1]; if (!u || up || G.gold < u.gold || !canPay(u.items)) return; G.gold -= u.gold; takeItems(Object.assign({}, u.items)); const s = nowS(); L.slots.push({id:Date.now(), kind:'up', to:L.lvl + 1, start:s, end:s + u.dur}); sfx('buy'); saveGame(false); openLab(); },
+    '[data-job]':b => { const s = L.staff[+b.dataset.job], o = ['labor', 'garten', 'frei']; s.job = o[(o.indexOf(s.job) + 1) % 3]; if (s.job === 'garten') L.gardenT = Math.min(L.gardenT, Date.now()); openLab(); },
+    '[data-wake]':() => { if (!wake) return; takeItems({weckmittel:1}); L.sleepers--; const used = L.staff.map(s => s.name), name = RS_NAMES.find(n => !used.includes(n)) || 'Ada', sk = Object.keys(RS_SKILL)[Math.floor(Math.random()*3)];
+      L.staff.push({name, skill:sk, st:1 + (Math.random() < 0.3), job:'frei', col:L.staff.length}); sys(`${name} ist aufgewacht und hilft dir jetzt (${RS_SKILL[sk][0]}).`); sfx('level'); saveGame(false); openLab(); },
+  });
+  craftEl.dataset.mode = 'lab'; craftEl.scrollTop = keepScroll;
+  clearInterval(labTimer); labTimer = setInterval(() => { if (overlay !== 'craft' || craftEl.dataset.mode !== 'lab'){ clearInterval(labTimer); return; } const n = nowS();
+    craftEl.querySelectorAll('[data-end]').forEach(e => e.textContent = fmtT(+e.dataset.end - n));
+    craftEl.querySelectorAll('[data-bar]').forEach(e => { const [a, z] = e.dataset.bar.split(',').map(Number); e.style.width = Math.min(100, 100*(n - a)/(z - a)) + '%'; }); }, 1000);
+}
+// ---------- Knopf und Taste L
+$('bLab').onclick = () => { if (overlay === 'craft' && craftEl.dataset.mode === 'lab') closeOverlay(); else if (!CUT.on && mode !== 'start') openLab(); };
+addEventListener('keydown', e => { if (e.code !== 'KeyL' || e.repeat || CUT.on || (document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName))) return;
+  if (overlay === 'craft' && craftEl.dataset.mode === 'lab') closeOverlay(); else if (!overlay && G) openLab(); });
