@@ -137,6 +137,26 @@ addEventListener('keydown', e => ctlUsed(CTL_KEYS[e.code]), true);
 for (const [id, k] of [['stickzone', 'move'], ['tI', 'act'], ['tD', 'roll'], ['tW', 'swap']]) $(id).addEventListener('pointerdown', () => ctlUsed(k), true);   // Touch: Knöpfe statt Tasten
 $('ctlX').onclick = () => { ctlT = 0; };
 
+// Spätere Tipps, jeder nur einmal je Spielstand (G.tips; fehlt in alten Spielständen)
+let tipT = 0, tipCalm = 0;
+function updateTips(dt){
+  tipT -= dt; if (tipT > 0) return; tipT = 1;
+  const T = G.tips || {};
+  tipCalm = started && !overlay && !CUT.on && !player.dead && !riding && combatLvl < 0.1 && !tutEndPending ? tipCalm + 1 : 0;
+  // Gold: im Ort, einige Sekunden nach der ersten Belohnung. Wer schon weiter ist, braucht es nicht mehr
+  if (!T.gold && tipCalm >= 8 && player.safe && Object.keys(G.done).length){ G.tips = {...T, gold:1}; if (G.level < 6) goldTip(); saveGame(false); }
+}
+function goldTip(){
+  openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc;
+  talkEl.innerHTML = `<div class="who">Tipp: Gold und Handel <span class="dim">· Du hast ${G.gold} Gold</span></div>
+    <p><b>Wofür?</b> Mit Gold bezahlst du Heiltränke, bessere Waffen und Rüstung, Reisen mit der Kutsche und später ein eigenes Pferd.</p>
+    <p><b>Woher?</b> Belohnungen für Aufträge, besiegte Gegner und Truhen. Außerdem lässt sich fast alles verkaufen, was du sammelst: Beute, Holz, Erz.</p>
+    <p><b>So handelst du:</b> Geh in einem Ort zum <b>Händler</b> und sprich ihn an (${settings.touch ? 'Knopf „Aktion“' : 'Taste F'}). Oben kaufst du, unten bei „Verkaufen“ machst du deine Sachen zu Gold. Händler zahlen den halben Wert. Sammlerstücke bringen in Städten den vollen Preis, heb sie dafür auf.</p>
+    <p class="dim">Verkaufe nicht alles: Schmied und Alchemist brauchen Material, wenn sie dir etwas herstellen sollen.</p>
+    <div class="menu row"><button class="btn" id="tipMap">Karte öffnen</button><button class="btn" data-bye>Verstanden</button></div>`;
+  $('tipMap').onclick = () => { closeOverlay(); openOverlay('map'); };
+}
+
 // Abschlussfenster: wie es weitergeht
 function tutEndWindow(){
   openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc;
