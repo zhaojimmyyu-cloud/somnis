@@ -50,7 +50,7 @@ function rollRarity(bonus=0){
   for (let i=0;i<th.length;i++) if (r < th[i] - luck*(i+1)) return i;
   return th.length;
 }
-function sys(t){ message('[System] '+t, '#8cc8ff'); sfx('sys'); }
+function sys(t){ message(t, '#f2f8ff', true); sfx('sys'); }
 function addXp(n){
   G.xp += n; G.ep = (G.ep || 0) + Math.round(n);
   while (G.xp >= xpNext()){

@@ -6,6 +6,7 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 ## Version 79 (Steuerungshinweise, Nachrichten)
 - `#ctl` (`showControls`/`updateControls` in tutorial.js): Tastenhinweise bei jedem Spielstart, benutzte Tasten werden abgehakt. Im Touch-Modus stehen dort die Knöpfe (`kbd.t`).
+- `message(text, farbe, isSys)`: `sys()` erzeugt große blaue Kästen (`.msg.sys`, 9 s). `#msgs` liegt jetzt unter dem Tutorial-Banner; höchstens 4 Nachrichten, bei Touch 2.
 
 ## Version 78 (Gebäude, Streifen, Waffenwechsel)
 - Streifen auf Handys: Tiefentextur wurde mit halber Genauigkeit gelesen. `uniform highp sampler2D tD` in render.js (nie entfernen). Nachstellen: Tiefe auf 1/2048 runden.

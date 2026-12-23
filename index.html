@@ -636,7 +636,16 @@ body.title #gear,body.cutting #gear{visibility:hidden!important}
 #bGear{color:var(--ma)!important;border-color:var(--ms2)!important;background:rgba(35,50,47,.93)!important}
 #clock,#clock.night{border:1.5px solid var(--ms2);background:rgba(35,50,47,.92)}#clock.bloodm{border-color:var(--dream)}
 .msg{border-left-color:var(--ms2);background:rgba(35,50,47,.9)}#tut{border:1.5px solid var(--ma);background:rgba(35,50,47,.96)}
-/* ============ v79: Steuerungshinweise beim Spielstart ============ */
+/* ============ v79: große Nachrichten links (unter dem Tutorial-Banner) und Tastenhinweise beim Spielstart ============ */
+#msgs{top:136px;width:min(430px,42vw);gap:8px}
+.msg{padding:9px 14px;font-size:17px;font-weight:600;border-left-width:5px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.4);animation:msgIn .3s ease-out}
+.msg.sys{padding:11px 16px 12px;font-size:19px;border:2px solid #6db8f2;border-left-width:8px;background:rgba(16,36,56,.95);animation:msgIn .35s ease-out,msgGlow .8s ease-in-out .35s 3}
+.msg.sys b{display:block;margin-bottom:3px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8cd0ff}
+@keyframes msgIn{from{opacity:0;transform:translateX(-40px)}}
+@keyframes msgGlow{50%{box-shadow:0 0 26px 5px rgba(109,184,242,.75)}}
+.tc #msgs{top:166px;width:min(300px,30vw)}@media(max-width:900px){#msgs{top:150px}}
+.tc .msg{font-size:14px;padding:6px 10px}.tc .msg.sys{font-size:15px;padding:7px 11px 8px}.tc .msg.sys b{font-size:11px;margin-bottom:1px}
+@media(max-width:700px){.tc #msgs{top:256px;width:min(230px,56vw)}}
 #ctl{position:fixed;left:50%;bottom:158px;transform:translateX(-50%);z-index:4;display:none;align-items:center;gap:8px 22px;width:max-content;max-width:94vw;padding:12px 16px 12px 20px;border-radius:14px;border:2px solid var(--ma);background:rgba(35,50,47,.95);color:var(--mt);font:700 16px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.45)}
 #ctl .ck{display:flex;align-items:center;gap:4px;white-space:nowrap;transition:opacity .3s}#ctl .ck span{margin-left:5px}
 #ctl kbd{min-width:32px;padding:5px 9px;border-radius:7px;border:1px solid var(--ma);border-bottom-width:4px;background:var(--mt);color:#20282b;font:800 15px Inter,sans-serif;text-align:center}
@@ -1946,7 +1955,7 @@ function rollRarity(bonus=0){
   for (let i=0;i<th.length;i++) if (r < th[i] - luck*(i+1)) return i;
   return th.length;
 }
-function sys(t){ message('[System] '+t, '#8cc8ff'); sfx('sys'); }
+function sys(t){ message(t, '#f2f8ff', true); sfx('sys'); }
 function addXp(n){
   G.xp += n; G.ep = (G.ep || 0) + Math.round(n);
   while (G.xp >= xpNext()){
@@ -4718,11 +4727,14 @@ function updatePops(dt){
     if (p.t > 0.8){ p.el.remove(); pops.splice(i,1); }
   }
 }
-function message(text, color){
+function message(text, color, isSys){   // isSys: Systemnachricht, größer, mit Kopfzeile und länger sichtbar
   const boxEl = $('msgs'), el = document.createElement('div');
-  el.className = 'msg out'; el.textContent = text; el.style.color = color; boxEl.appendChild(el);
-  while (boxEl.children.length > (settings.touch ? 3 : 5)) boxEl.firstChild.remove();
-  setTimeout(() => { el.style.opacity = 0; setTimeout(() => el.remove(), 700); }, 5000);
+  el.className = 'msg out'; el.textContent = text; el.style.color = color;
+  if (isSys){ el.classList.add('sys'); const tag = document.createElement('b'); tag.textContent = 'System'; el.prepend(tag); }
+  boxEl.appendChild(el);
+  const ct = $('ctl').getBoundingClientRect(), low = Math.min(innerHeight - (settings.touch ? 90 : 230), ct.height ? ct.top - 6 : 1e9);
+  while (boxEl.children.length > (settings.touch ? 2 : 4) || boxEl.children.length > 1 && boxEl.getBoundingClientRect().bottom > low) boxEl.firstChild.remove();   // nie über die Leisten unten
+  setTimeout(() => { el.style.opacity = 0; setTimeout(() => el.remove(), 700); }, isSys ? 9000 : 6000);
 }
 function fanGeo(radius, deg){
   const half = deg*Math.PI/360, seg = 16, v = [];
