@@ -138,13 +138,24 @@ for (const [id, k] of [['stickzone', 'move'], ['tI', 'act'], ['tD', 'roll'], ['t
 $('ctlX').onclick = () => { ctlT = 0; };
 
 // Spätere Tipps, jeder nur einmal je Spielstand (G.tips; fehlt in alten Spielständen)
-let tipT = 0, tipCalm = 0;
+let tipT = 0, tipCalm = 0, tipFar = 0;
 function updateTips(dt){
   tipT -= dt; if (tipT > 0) return; tipT = 1;
   const T = G.tips || {};
   tipCalm = started && !overlay && !CUT.on && !player.dead && !riding && combatLvl < 0.1 && !tutEndPending ? tipCalm + 1 : 0;
   // Gold: im Ort, einige Sekunden nach der ersten Belohnung. Wer schon weiter ist, braucht es nicht mehr
-  if (!T.gold && tipCalm >= 8 && player.safe && Object.keys(G.done).length){ G.tips = {...T, gold:1}; if (G.level < 6) goldTip(); saveGame(false); }
+  if (!T.gold && tipCalm >= 8 && player.safe && Object.keys(G.done).length){ G.tips = {...T, gold:1}; if (G.level < 6) goldTip(); saveGame(false); return; }
+  // Pferd: wer nach dem Tutorial zu Fuß die Welt erkundet; noch einmal, sobald das Gold reicht
+  if (G.horse || (G.tut !== undefined && G.tut < 99) || mode !== 'over' || !tipCalm) return;
+  const p = player.pos, roam = !player.safe && TOWNS.every(t => Math.hypot(t.x - p.x, t.z - p.z) > t.r + 25) && Math.hypot(HOME.x - p.x, HOME.z - p.z) > 40;
+  if (roam) tipFar++;
+  if (!T.horse && tipFar >= 25){ G.tips = {...T, horse:1}; sys(`Tipp: Du willst die Welt erkunden? Hol dir ein Pferd! Damit reist du fast doppelt so schnell. ${stableHint()}`); saveGame(false); }
+  else if (T.horse && !T.horse2 && tipFar >= 60 && G.gold >= 450){ G.tips = {...T, horse2:1}; sys(`Dein Gold reicht jetzt für ein eigenes Pferd. ${stableHint()}`); saveGame(false); }
+}
+// Nächster Stall in einem Ort, den man schon kennt (sonst irgendein Ort)
+function stableHint(){
+  const S = interact.filter(n => n.civ === 'stable'), known = S.filter(n => discovered.towns[n.t.id]), n = (known.length ? known : S).sort((a, b) => Math.hypot(a.x - player.pos.x, a.z - player.pos.z) - Math.hypot(b.x - player.pos.x, b.z - player.pos.z))[0];
+  return n ? `Der nächste Stall steht in ${n.t.name}, ein Pferd kostet dort ${n.t.city ? 450 : 380} Gold.` : 'Pferde gibt es im Stall, in vielen Dörfern und Städten.';
 }
 function goldTip(){
   openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc;
