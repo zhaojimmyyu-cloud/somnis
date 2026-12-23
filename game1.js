@@ -230,6 +230,8 @@ for (let i=0; i+2<roadSegs.length; i+=3){
   let lx = x1, lz = z1;
   for (let k=1;k<=n;k++){ const f = k/n, o = k === n ? 0 : (vnoise(f*L/260 + i*17.3, i*9.1, 1) - 0.5)*2*amp*Math.sin(Math.PI*f), x = x1 + (x2 - x1)*f + px*o, z = z1 + (z2 - z1)*f + pz*o; roadPath.push([lx, lz, x, z]); lx = x; lz = z; }
 }
+// Gemalter Verlauf des Waldwegs, von der Hütte bis zum Tor (die letzte Dreiergruppe ist der Waldweg)
+{ const k = roadPath.findIndex(s => s[0] === HOME.path[0][0] && s[1] === HOME.path[0][1]), door = HOME.path[2], L = [HOME.path[0].slice()]; for (let i = k; i < roadPath.length; i++) L.push([roadPath[i][2], roadPath[i][3]]); L.push(door.slice()); HOME.road = L.reverse(); }
 const nearRoad = (x,z,d) => roadPath.some(s => segDist(x,z,s) < d);
 const inTown = (x,z,pad=0) => TOWNS.find(t => Math.hypot(x-t.x,z-t.z) < t.r+pad);
 // Höhengelände: große, begehbare Bergmassive

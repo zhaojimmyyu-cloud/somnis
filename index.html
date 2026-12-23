@@ -2135,6 +2135,8 @@ for (let i=0; i+2<roadSegs.length; i+=3){
   let lx = x1, lz = z1;
   for (let k=1;k<=n;k++){ const f = k/n, o = k === n ? 0 : (vnoise(f*L/260 + i*17.3, i*9.1, 1) - 0.5)*2*amp*Math.sin(Math.PI*f), x = x1 + (x2 - x1)*f + px*o, z = z1 + (z2 - z1)*f + pz*o; roadPath.push([lx, lz, x, z]); lx = x; lz = z; }
 }
+// Gemalter Verlauf des Waldwegs, von der Hütte bis zum Tor (die letzte Dreiergruppe ist der Waldweg)
+{ const k = roadPath.findIndex(s => s[0] === HOME.path[0][0] && s[1] === HOME.path[0][1]), door = HOME.path[2], L = [HOME.path[0].slice()]; for (let i = k; i < roadPath.length; i++) L.push([roadPath[i][2], roadPath[i][3]]); L.push(door.slice()); HOME.road = L.reverse(); }
 const nearRoad = (x,z,d) => roadPath.some(s => segDist(x,z,s) < d);
 const inTown = (x,z,pad=0) => TOWNS.find(t => Math.hypot(x-t.x,z-t.z) < t.r+pad);
 // Höhengelände: große, begehbare Bergmassive
@@ -8154,17 +8156,35 @@ function streetRoute(t, a, b){
   const thin = []; for (const p of out) if (!thin.length || Math.hypot(p[0]-thin[thin.length-1][0], p[1]-thin[thin.length-1][1]) > 2.5) thin.push(p);
   if (routeCache.size > 200) routeCache.clear(); routeCache.set(key, thin); return thin;
 }
-// Weg zum Ziel: durch das Stadttor statt quer durch Zaun oder Mauer (bei der Übungswiese über den Feldweg)
+// Vom Standort aus einem Weg folgen: nächste Stelle suchen, ein Stück voraus einsteigen, den Rest des Wegs behalten
+function followLine(L, px, pz){
+  let bi = 0, bf = 0, bd = 1e9;
+  for (let i=0;i<L.length-1;i++){ const [ax, az] = L[i], dx = L[i+1][0] - ax, dz = L[i+1][1] - az, f = Math.max(0, Math.min(1, ((px-ax)*dx + (pz-az)*dz)/(dx*dx + dz*dz || 1))), d = Math.hypot(ax + dx*f - px, az + dz*f - pz); if (d < bd){ bd = d; bi = i; bf = f; } }
+  let ahead = 2.5 + Math.min(10, bd*0.6);
+  for (; bi < L.length - 1; bi++, bf = 0){ const [ax, az] = L[bi], [bx, bz] = L[bi+1], len = Math.hypot(bx-ax, bz-az), rest = len*(1 - bf); if (ahead < rest){ const f = bf + ahead/len; return [[px, pz], [ax + (bx-ax)*f, az + (bz-az)*f], ...L.slice(bi + 1)]; } ahead -= rest; }
+  return [[px, pz], L[L.length-1]];
+}
+const lineDist = (L, x, z) => { let d = 1e9; for (let i=0;i<L.length-1;i++) d = Math.min(d, segDist(x, z, [...L[i], ...L[i+1]])); return d; };
+// Weg zum Ziel: auf dem gemalten Weg bis zum Tor und im Ort über die Straßen, nie quer durch Wald, Zaun oder Mauer
 function tutRoute(px, pz, tx, tz){
   if (mode !== 'over') return [[px, pz], [tx, tz]];
-  const tIn = TOWNS.find(t => Math.hypot(t.x-px, t.z-pz) < t.r), tTg = TOWNS.find(t => Math.hypot(t.x-tx, t.z-tz) < t.r);
-  if (tIn === tTg) return [[px, pz], [tx, tz]];
-  const pts = [[px, pz]];
-  const viaGate = (t, from, to, out) => { let best = null, bd = 1e9; for (const g of t.gates){ const ix = t.x + Math.cos(g)*(t.r - 5), iz = t.z + Math.sin(g)*(t.r - 5), ox = t.x + Math.cos(g)*(t.r + 5), oz = t.z + Math.sin(g)*(t.r + 5); const d = out ? Math.hypot(ix-from[0], iz-from[1]) + Math.hypot(ox-to[0], oz-to[1]) : Math.hypot(ox-from[0], oz-from[1]) + Math.hypot(ix-to[0], iz-to[1]); if (d < bd){ bd = d; best = out ? [[ix, iz], [ox, oz]] : [[ox, oz], [ix, iz]]; } } return best; };
-  if (tIn){ const gw = viaGate(tIn, [px, pz], [tx, tz], true); pts.push(...streetRoute(tIn, [px, pz], gw[0]), ...gw); }
-  if (TUT_CAMP && TUT_CAMP.path && Math.hypot(tx - TUT_CAMP.x, tz - TUT_CAMP.z) < 30 && !tTg){ const last = pts[pts.length-1]; let j0 = 0, bd = 1e9; TUT_CAMP.path.forEach((p, j) => { const dd = Math.hypot(p[0]-last[0], p[1]-last[1]); if (dd < bd){ bd = dd; j0 = j; } }); for (let j=j0+1;j<TUT_CAMP.path.length - 1;j++) pts.push(TUT_CAMP.path[j]); }
-  if (tTg){ const gw = viaGate(tTg, pts[pts.length-1], [tx, tz], false); pts.push(...gw, ...streetRoute(tTg, gw[1], [tx, tz])); }
-  pts.push([tx, tz]); return pts;
+  const tIn = TOWNS.find(t => Math.hypot(t.x-px, t.z-pz) < t.r), tTg = TOWNS.find(t => Math.hypot(t.x-tx, t.z-tz) < t.r), T = [tx, tz];
+  if (tIn && tIn === tTg) return Math.hypot(tx-px, tz-pz) < 9 ? [[px, pz], T] : followLine([...streetRoute(tIn, [px, pz], T), T], px, pz);
+  if (!tIn && !tTg) return [[px, pz], T];
+  const gatePts = (t, g) => [[t.x + Math.cos(g)*(t.r + 5), t.z + Math.sin(g)*(t.r + 5)], [t.x + Math.cos(g)*(t.r - 5), t.z + Math.sin(g)*(t.r - 5)]];   // außen, innen
+  const bestGate = (t, a, b) => t.gates.map(g => gatePts(t, g)).reduce((m, q) => { const d = Math.hypot(q[0][0]-a[0], q[0][1]-a[1]) + Math.hypot(q[1][0]-b[0], q[1][1]-b[1]); return !m || d < m.d ? {q, d} : m; }, null).q;
+  const camp = TUT_CAMP && TUT_CAMP.path, L = [];
+  if (tIn){   // hinaus, zur Übungswiese über den Feldweg
+    const toCamp = camp && tIn === TOWNS[0] && Math.hypot(tx - TUT_CAMP.x, tz - TUT_CAMP.z) < 30, q = toCamp ? gatePts(tIn, TUT_CAMP.gate) : bestGate(tIn, T, [px, pz]);
+    L.push(...streetRoute(tIn, [px, pz], q[1]), q[1]); if (toCamp) L.push(...TUT_CAMP.path.slice(0, -1)); else L.push(q[0]);
+  }
+  if (tTg){   // hinein: auf dem Waldweg oder Feldweg, wenn einer in der Nähe ist
+    const ways = tTg === TOWNS[0] && !tIn ? [HOME.road, camp && camp.slice().reverse()].filter(Boolean).map(w => [lineDist(w, px, pz), w]).sort((a, b) => a[0] - b[0]) : [], way = ways.length && ways[0][0] < 90 ? ways[0][1] : null;
+    const q = way ? gatePts(tTg, Math.atan2(way[way.length-1][1] - tTg.z, way[way.length-1][0] - tTg.x)) : bestGate(tTg, L[L.length-1] || [px, pz], T);
+    if (way) L.push(...way); else { if (!L.length) L.push([px, pz]); L.push(q[0]); }
+    L.push(q[1], ...streetRoute(tTg, q[1], T));
+  }
+  L.push(T); return followLine(L, px, pz);
 }
 // Aktueller Schritt: {x, z, text} oder null
 function tutStep(){
