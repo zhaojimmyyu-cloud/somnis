@@ -497,9 +497,10 @@ function begin2(fresh){
   $('start').style.display = 'none'; $('confirm').style.display = 'none'; document.body.classList.remove('title'); overlay = null; started = true; camSnap = true; last = performance.now();
   musicMode = null; playMusic('over');
   if (fresh){ lookFirst = true; openOverlay('look'); }
-  else { sys(`Willkommen zurück${G.look.name ? ', ' + G.look.name : ''}.`); if (G._respec){ delete G._respec; setTimeout(() => sys(`Neu: Es gibt keine Klassen mehr. Alle Werte stehen bei 1, du hast ${G.pts} Punkte zum Verteilen (Status).`), 1200); } }
+  else { showControls(); sys(`Willkommen zurück${G.look.name ? ', ' + G.look.name : ''}.`); if (G._respec){ delete G._respec; setTimeout(() => sys(`Neu: Es gibt keine Klassen mehr. Alle Werte stehen bei 1, du hast ${G.pts} Punkte zum Verteilen (Status).`), 1200); } }
 }
 function welcome(){
+  showControls();
   if (!G.hutWoke && G.level === 1 && !G.xp && mode === 'over'){ G.hutWoke = true; wakeInHut(); setTimeout(() => sys('Du erwachst in deiner kleinen Holzhütte im Wald.'), 400); setTimeout(() => sys(`Willkommen, ${G.look.name || 'Abenteurer'}. Das System wurde aktiviert.`), 1600); setTimeout(() => sys('Quest-Hinweis: Folge dem Waldweg nach Morgenrot – Dorfälteste Mira wartet am Brunnen.'), 2900); saveGame(false); return; }
   setTimeout(() => sys(`Willkommen, ${G.look.name || 'Abenteurer'}. Das System wurde aktiviert.`), 300);
   setTimeout(() => sys('Quest-Hinweis: Sprich mit Dorfälteste Mira am Brunnen (gelbes !).'), 1700);

@@ -104,6 +104,21 @@ function updateTutorial(dt){
 }
 $('tutX').onclick = () => { G.tut = 99; $('tut').style.display = 'none'; tutArrows.visible = tutBeam.visible = false; message('Tutorial ausgeblendet.', '#ffe0a0'); };
 
+// Steuerungshinweise beim Spielstart (Tasten, im Touch-Modus die Knöpfe): jede benutzte Taste wird abgehakt; weg, wenn alle benutzt sind oder nach 40 s Spielzeit
+const CTL_KEYS = {KeyW:'move', KeyA:'move', KeyS:'move', KeyD:'move', ArrowUp:'move', ArrowDown:'move', ArrowLeft:'move', ArrowRight:'move', KeyF:'act', Space:'roll', KeyX:'swap'};
+let ctlT = 0;
+const ctlOpen = () => ctlT > 0 && started && !overlay && !CUT.on && !player.dead;
+function showControls(){ ctlT = 40; for (const c of $('ctl').querySelectorAll('.ck')) c.classList.remove('ok'); }
+function updateControls(dt){ const on = ctlOpen(); if (on) ctlT -= dt; $('ctl').style.display = on ? 'flex' : 'none'; }
+function ctlUsed(k){
+  if (!k || !ctlOpen()) return;
+  $('ctl').querySelector(`[data-c="${k}"]`).classList.add('ok');
+  if (!$('ctl').querySelector('.ck:not(.ok)')) ctlT = Math.min(ctlT, 1.5);
+}
+addEventListener('keydown', e => ctlUsed(CTL_KEYS[e.code]), true);
+for (const [id, k] of [['stickzone', 'move'], ['tI', 'act'], ['tD', 'roll'], ['tW', 'swap']]) $(id).addEventListener('pointerdown', () => ctlUsed(k), true);   // Touch: Knöpfe statt Tasten
+$('ctlX').onclick = () => { ctlT = 0; };
+
 // Abschlussfenster: wie es weitergeht
 function tutEndWindow(){
   openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Somnis Prototyp v78</title>
+<title>Somnis Prototyp v79</title>
 <meta name="claude:search" content="Somnis (früher Forgebound) ist ein deutsches Low-Poly-Abenteuer-RPG im Browser. Man erkundet eine offene 3D-Welt mit Dörfern, verlassenen Städten, Autobahnen und Höhlen, kämpft, sammelt, stellt Ausrüstung her und forscht im Labor. Action-Rollenspiel, Open World, 3D-Spiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -169,6 +169,7 @@ body.cutting #hud,body.cutting #side,body.cutting #touch,body.cutting #clock,bod
 #tI{width:auto;min-width:110px;height:46px;border-radius:12px;padding:0 14px;left:50%;transform:translateX(-50%);bottom:250px;border-color:#ffd84a;background:rgba(60,40,10,.8);display:none}
 </style>
 <div id="tut"><span class="ar">➜</span><span id="tutT"></span><button id="tutX" title="Tutorial ausblenden">✕</button></div>
+<div id="ctl"><div class="ck" data-c="move"><kbd class="t">Links ziehen</kbd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Laufen</span></div><div class="ck" data-c="act"><kbd class="t">Aktion</kbd><kbd>F</kbd><span>Aktion</span></div><div class="ck" data-c="roll"><kbd class="t">Rolle</kbd><kbd>Leertaste</kbd><span>Rollen</span></div><div class="ck" data-c="swap"><kbd class="t">⇄</kbd><kbd>X</kbd><span>Waffe wechseln</span></div><button id="ctlX" title="Hinweise ausblenden" aria-label="Hinweise ausblenden">✕</button></div>
 <div id="touch">
   <div id="stickzone"><div id="stick"><div id="knob"></div></div></div>
   <div id="tbtns">
@@ -370,7 +371,7 @@ svg{display:block;width:100%;height:100%}
 </div></div>
 <div class="ov" id="menu"><div class="card" style="text-align:center">
   <h2>Menü</h2>
-  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">78</b></div>
+  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">79</b></div>
   <div class="menu">
     <button class="btn" id="mResume">Weiterspielen</button>
     <button class="btn" id="mSave">Spiel speichern</button>
@@ -635,6 +636,16 @@ body.title #gear,body.cutting #gear{visibility:hidden!important}
 #bGear{color:var(--ma)!important;border-color:var(--ms2)!important;background:rgba(35,50,47,.93)!important}
 #clock,#clock.night{border:1.5px solid var(--ms2);background:rgba(35,50,47,.92)}#clock.bloodm{border-color:var(--dream)}
 .msg{border-left-color:var(--ms2);background:rgba(35,50,47,.9)}#tut{border:1.5px solid var(--ma);background:rgba(35,50,47,.96)}
+/* ============ v79: Steuerungshinweise beim Spielstart ============ */
+#ctl{position:fixed;left:50%;bottom:158px;transform:translateX(-50%);z-index:4;display:none;align-items:center;gap:8px 22px;width:max-content;max-width:94vw;padding:12px 16px 12px 20px;border-radius:14px;border:2px solid var(--ma);background:rgba(35,50,47,.95);color:var(--mt);font:700 16px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#ctl .ck{display:flex;align-items:center;gap:4px;white-space:nowrap;transition:opacity .3s}#ctl .ck span{margin-left:5px}
+#ctl kbd{min-width:32px;padding:5px 9px;border-radius:7px;border:1px solid var(--ma);border-bottom-width:4px;background:var(--mt);color:#20282b;font:800 15px Inter,sans-serif;text-align:center}
+#ctl .ck.ok{opacity:.5}#ctl .ck.ok span::after{content:' ✓'}
+#ctl .t,.tc #ctl kbd{display:none}.tc #ctl .t{display:block}
+.tc #ctl{bottom:310px;flex-wrap:wrap;justify-content:center;pointer-events:none}.tc #ctl button{pointer-events:auto}@media(min-width:901px) and (min-height:501px){.tc #ctl{bottom:120px;max-width:calc(100vw - 460px)}}@media(max-width:700px){.tc #ctl{bottom:390px;padding-right:34px}.tc #ctl button{position:absolute;right:2px;top:2px}}@media(max-height:500px){.tc #ctl{bottom:auto;top:150px;max-width:290px}}
+#ctl button{background:none;border:0;color:var(--md);font-size:17px;cursor:pointer;padding:6px}
+body.title #ctl,body.cutting #ctl{display:none!important}
+@media(max-width:820px){#ctl{bottom:210px;gap:8px 12px;padding:10px 12px;font-size:14px}#ctl kbd{min-width:26px;padding:4px 7px;font-size:13px}}
 .tb{border-color:var(--ms2)!important;background:rgba(27,34,36,.72);color:var(--mt)}.tb.on{background:rgba(82,107,82,.8)}#tA{border-color:var(--ma)!important}#tP{border-color:#9ab67a!important}#tI{background:var(--deep);border-color:var(--ma)!important}
 #stick{border-color:rgba(183,185,154,.5);background:rgba(27,34,36,.3)}#knob{background:rgba(183,185,154,.6)}
 .fpic{border-color:rgba(135,151,123,.45);background:radial-gradient(circle at 50% 35%,rgba(164,181,160,.34),rgba(18,24,25,.6))}.fpic.on{border-color:var(--mt);box-shadow:0 0 0 2px rgba(216,208,185,.4)}.lsl input{accent-color:var(--ma)}
@@ -683,7 +694,7 @@ body.title #gear,body.cutting #gear{visibility:hidden!important}
   <div class="menu" id="startMenu"></div>
   <div class="sopt" id="startOpt" style="display:none"></div>
   <div class="foot" id="loading">Lade 3D-Engine …</div>
-  <div class="ver">Prototyp · Version <b class="vnum">78</b></div>
+  <div class="ver">Prototyp · Version <b class="vnum">79</b></div>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
@@ -8211,6 +8222,21 @@ function updateTutorial(dt){
 }
 $('tutX').onclick = () => { G.tut = 99; $('tut').style.display = 'none'; tutArrows.visible = tutBeam.visible = false; message('Tutorial ausgeblendet.', '#ffe0a0'); };
 
+// Steuerungshinweise beim Spielstart (Tasten, im Touch-Modus die Knöpfe): jede benutzte Taste wird abgehakt; weg, wenn alle benutzt sind oder nach 40 s Spielzeit
+const CTL_KEYS = {KeyW:'move', KeyA:'move', KeyS:'move', KeyD:'move', ArrowUp:'move', ArrowDown:'move', ArrowLeft:'move', ArrowRight:'move', KeyF:'act', Space:'roll', KeyX:'swap'};
+let ctlT = 0;
+const ctlOpen = () => ctlT > 0 && started && !overlay && !CUT.on && !player.dead;
+function showControls(){ ctlT = 40; for (const c of $('ctl').querySelectorAll('.ck')) c.classList.remove('ok'); }
+function updateControls(dt){ const on = ctlOpen(); if (on) ctlT -= dt; $('ctl').style.display = on ? 'flex' : 'none'; }
+function ctlUsed(k){
+  if (!k || !ctlOpen()) return;
+  $('ctl').querySelector(`[data-c="${k}"]`).classList.add('ok');
+  if (!$('ctl').querySelector('.ck:not(.ok)')) ctlT = Math.min(ctlT, 1.5);
+}
+addEventListener('keydown', e => ctlUsed(CTL_KEYS[e.code]), true);
+for (const [id, k] of [['stickzone', 'move'], ['tI', 'act'], ['tD', 'roll'], ['tW', 'swap']]) $(id).addEventListener('pointerdown', () => ctlUsed(k), true);   // Touch: Knöpfe statt Tasten
+$('ctlX').onclick = () => { ctlT = 0; };
+
 // Abschlussfenster: wie es weitergeht
 function tutEndWindow(){
   openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc;
@@ -9582,6 +9608,7 @@ const TR_EN = {
   'Welt wird geladen …':'Loading world …','Lade 3D-Engine …':'Loading 3D engine …','Dein Spielstand wird in diesem Browser gespeichert.':'Your progress is saved in this browser.','☁ Dein Spielstand wird im Browser und in deinem Claude-Konto gespeichert.':'☁ Your progress is saved in this browser and your Claude account.',
   '🎬 Szenen-Galerie':'🎬 Scene gallery','Tippen oder Leertaste: überspringen':'Tap or Space: skip',
   // Hilfe
+  'Laufen':'Move','Links ziehen':'Drag left side','Aktion':'Action','Rollen':'Roll','Waffe wechseln':'Switch weapon','System':'System','Hinweise ausblenden':'Hide hints',
   'Tastatur & Maus':'Keyboard & mouse','Laufen (auch Pfeiltasten)':'Move (arrow keys too)','Linksklick':'Left click','Rechtsklick':'Right click','Leertaste':'Space','Maus':'Mouse','Zielen':'Aim','Tipps':'Tips','Diese Hilfe':'This help','Menü / Fenster schließen':'Menu / close window','Schwerer Schlag':'Heavy strike','Wirbelschlag (rundherum)':'Whirlwind (all around)','Schildstoß (betäubt)':'Shield bash (stuns)','Ausweichrolle':'Dodge roll','Heiltrank trinken':'Drink healing potion','Waffe wechseln (z. B. Bogen ↔ Schwert)':'Switch weapon (e.g. bow ↔ sword)','Aufs Pferd / absteigen':'Mount / dismount','Kombo-Angriff (halten = weiter schlagen)':'Combo attack (hold to keep striking)','Laufen (linke Bildschirmhälfte)':'Move (left half of screen)','Kombo, zielt automatisch':'Combo, auto-aims','Schwer, Wirbel, Schild':'Heavy, whirl, shield','Ausweichen':'Dodge','Heil-, Ausdauer-, Krafttrank':'Healing, stamina, strength potion','Antippen öffnet die Karte':'Tap to open the map','Blendet Joystick & Knöpfe aus/ein':'Shows/hides joystick & buttons','Skills':'Skills','Aktion':'Action','Die Welt von Aldmoor':'The world of Aldmoor',
   // Leiste
   'Schwert':'Sword','Schwer':'Heavy','Wirbel':'Whirl','Schild':'Shield','Rolle':'Roll','Heilung':'Heal','Wechseln':'Switch','Bogen':'Bow','Stab':'Staff','Sterne':'Stars','Dolche':'Daggers','Sporen':'Spur','Trank':'Potion','Angriff':'Attack','Pferd':'Horse','Axt':'Axe','Hammer':'Hammer','Speer':'Spear',
@@ -10122,9 +10149,10 @@ function begin2(fresh){
   $('start').style.display = 'none'; $('confirm').style.display = 'none'; document.body.classList.remove('title'); overlay = null; started = true; camSnap = true; last = performance.now();
   musicMode = null; playMusic('over');
   if (fresh){ lookFirst = true; openOverlay('look'); }
-  else { sys(`Willkommen zurück${G.look.name ? ', ' + G.look.name : ''}.`); if (G._respec){ delete G._respec; setTimeout(() => sys(`Neu: Es gibt keine Klassen mehr. Alle Werte stehen bei 1, du hast ${G.pts} Punkte zum Verteilen (Status).`), 1200); } }
+  else { showControls(); sys(`Willkommen zurück${G.look.name ? ', ' + G.look.name : ''}.`); if (G._respec){ delete G._respec; setTimeout(() => sys(`Neu: Es gibt keine Klassen mehr. Alle Werte stehen bei 1, du hast ${G.pts} Punkte zum Verteilen (Status).`), 1200); } }
 }
 function welcome(){
+  showControls();
   if (!G.hutWoke && G.level === 1 && !G.xp && mode === 'over'){ G.hutWoke = true; wakeInHut(); setTimeout(() => sys('Du erwachst in deiner kleinen Holzhütte im Wald.'), 400); setTimeout(() => sys(`Willkommen, ${G.look.name || 'Abenteurer'}. Das System wurde aktiviert.`), 1600); setTimeout(() => sys('Quest-Hinweis: Folge dem Waldweg nach Morgenrot – Dorfälteste Mira wartet am Brunnen.'), 2900); saveGame(false); return; }
   setTimeout(() => sys(`Willkommen, ${G.look.name || 'Abenteurer'}. Das System wurde aktiviert.`), 300);
   setTimeout(() => sys('Quest-Hinweis: Sprich mit Dorfälteste Mira am Brunnen (gelbes !).'), 1700);
@@ -10299,7 +10327,7 @@ function frame(now){
   if (CUT.on && CUT.scene && CUT.scene.sky){ sun.intensity = Math.min(sun.intensity, 0.42); hemiL.intensity = Math.min(hemiL.intensity, 0.42); }   // Szenen bringen ihr Licht mit, egal wie spät es im Spiel ist
   lookStudio(zoom); if (zoom) studioFrame();
   drawFrame();
-  updatePops(isPaused() ? 0 : dt); updateGather(isPaused() ? 0 : dt); updateTutorial(dt); updateBolts(dt);
+  updatePops(isPaused() ? 0 : dt); updateGather(isPaused() ? 0 : dt); updateTutorial(dt); updateControls(dt); updateBolts(dt);
     if (!isPaused()){ updateMount(dt); updateFishing(dt); if (G.cls === 'priester' && !player.dead && player.hp < maxHp()) player.hp = Math.min(maxHp(), player.hp + dt*(1 + maxHp()*0.004)); } updateBubbles(isPaused() ? 0 : dt); if (!isPaused()) updateGuildVisitors(dt); if (!isPaused()) updateDayNight(dt); else if (mode === 'over') applySky(); { const inside = mode === 'over' && inHoch(player.pos.x, player.pos.z, -12), tgt = inside ? 0.3 : 1; canopyMat.opacity += (tgt - canopyMat.opacity)*Math.min(1, dt*3); canopyMat.depthWrite = canopyMat.opacity > 0.97; } if (mode === 'over'){ updateWorkshops(dt); updateSmoke(dt); } updateAmbient(isPaused() ? 0 : dt); if (!isPaused()) updateWildlife(dt); if (overlay === "inv") updatePreview(dt);
   for (const e of enemies) e.updateUi();
   updateHud();

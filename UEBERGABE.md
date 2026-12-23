@@ -1,8 +1,11 @@
-# Somnis (früher Forgebound) – Übergabe (Stand 23.12.2026, Version 78)
+# Somnis (früher Forgebound) – Übergabe (Stand 23.12.2026, Version 79)
 
 Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spielstand-Schlüssel: `forgebound_save_v6`.
 
 
+
+## Version 79 (Steuerungshinweise, Nachrichten)
+- `#ctl` (`showControls`/`updateControls` in tutorial.js): Tastenhinweise bei jedem Spielstart, benutzte Tasten werden abgehakt. Im Touch-Modus stehen dort die Knöpfe (`kbd.t`).
 
 ## Version 78 (Gebäude, Streifen, Waffenwechsel)
 - Streifen auf Handys: Tiefentextur wurde mit halber Genauigkeit gelesen. `uniform highp sampler2D tD` in render.js (nie entfernen). Nachstellen: Tiefe auf 1/2048 runden.

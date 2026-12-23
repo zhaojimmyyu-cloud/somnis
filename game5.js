@@ -93,7 +93,7 @@ function frame(now){
   if (CUT.on && CUT.scene && CUT.scene.sky){ sun.intensity = Math.min(sun.intensity, 0.42); hemiL.intensity = Math.min(hemiL.intensity, 0.42); }   // Szenen bringen ihr Licht mit, egal wie spät es im Spiel ist
   lookStudio(zoom); if (zoom) studioFrame();
   drawFrame();
-  updatePops(isPaused() ? 0 : dt); updateGather(isPaused() ? 0 : dt); updateTutorial(dt); updateBolts(dt);
+  updatePops(isPaused() ? 0 : dt); updateGather(isPaused() ? 0 : dt); updateTutorial(dt); updateControls(dt); updateBolts(dt);
     if (!isPaused()){ updateMount(dt); updateFishing(dt); if (G.cls === 'priester' && !player.dead && player.hp < maxHp()) player.hp = Math.min(maxHp(), player.hp + dt*(1 + maxHp()*0.004)); } updateBubbles(isPaused() ? 0 : dt); if (!isPaused()) updateGuildVisitors(dt); if (!isPaused()) updateDayNight(dt); else if (mode === 'over') applySky(); { const inside = mode === 'over' && inHoch(player.pos.x, player.pos.z, -12), tgt = inside ? 0.3 : 1; canopyMat.opacity += (tgt - canopyMat.opacity)*Math.min(1, dt*3); canopyMat.depthWrite = canopyMat.opacity > 0.97; } if (mode === 'over'){ updateWorkshops(dt); updateSmoke(dt); } updateAmbient(isPaused() ? 0 : dt); if (!isPaused()) updateWildlife(dt); if (overlay === "inv") updatePreview(dt);
   for (const e of enemies) e.updateUi();
   updateHud();
