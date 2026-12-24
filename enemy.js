@@ -33,7 +33,7 @@ function dressEnemy(en, tier){
   }
   const small = d => { if (!d.geometry.boundingSphere) d.geometry.computeBoundingSphere(); return d.geometry.boundingSphere.radius*Math.max(d.scale.x, d.scale.y, d.scale.z) < 0.16; };
   if (T.eyes) for (const d of kids) if (d.material !== en.mat && d.material.color && d.material.color.getHex() <= 0x222222 && small(d)){ d.material = new THREE.MeshBasicMaterial({color:T.eyes}); }
-  if (T.aura){ const ring = new THREE.Mesh(new THREE.RingGeometry(en.r*1.1, en.r*1.6, 24), new THREE.MeshBasicMaterial({color:T.aura, transparent:true, opacity:0.45, side:THREE.DoubleSide, depthWrite:false})); ring.rotation.x = -Math.PI/2; ring.position.y = 0.06 - (en.fly ? 0 : 0); en.g.add(ring); en.aura = ring; }
+  if (T.aura){ const ring = new THREE.Mesh(new THREE.RingGeometry(en.r*1.1, en.r*1.6, 24), new THREE.MeshBasicMaterial({color:T.aura, transparent:true, opacity:0.45, side:THREE.DoubleSide, forceSinglePass:true, depthWrite:false})); ring.rotation.x = -Math.PI/2; ring.position.y = 0.06 - (en.fly ? 0 : 0); en.g.add(ring); en.aura = ring; }
 }
 // Eigene Angriffsmuster je Kreatur: t = Wurf (Körperteil/Fels), j = Sprung, r = Regen aus mehreren Einschlägen, w = Wirbel, f = Kegel (Feuer/Gift), n = Helfer rufen
 // Herbeigerufene Gegner: nie mehr als 6 gleichzeitig, und sie selbst rufen niemanden

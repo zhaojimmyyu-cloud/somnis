@@ -55,7 +55,7 @@ function updateWorld(dt){
 }
 
 // ============================================================ Hauptschleife
-let last = performance.now();
+let last = performance.now(), pauseN = 0;
 function frame(now){
   requestAnimationFrame(frame);
   const dt = Math.min(0.05, (now-last)/1000); last = now;
@@ -92,9 +92,9 @@ function frame(now){
   if (CUT.on){ const big = CUT.scene && CUT.scene.sky; const fg = CUT.scene && CUT.scene.fog; scene.fog.near = big ? (fg ? fg[0] : 2500) : 160; scene.fog.far = big ? (fg ? fg[1] : 12000) : 950; if (big){ scene.background.copy(CUT.scene.sky); scene.fog.color.copy(CUT.scene.sky); } }   // Zwischensequenz: Weitsicht
   if (CUT.on && CUT.scene && CUT.scene.sky){ sun.intensity = Math.min(sun.intensity, 0.42); hemiL.intensity = Math.min(hemiL.intensity, 0.42); }   // Szenen bringen ihr Licht mit, egal wie spät es im Spiel ist
   lookStudio(zoom); if (zoom) studioFrame();
-  drawFrame();
+  if (isPaused() && started && !zoom && !CUT.on && !riding){ if (pauseN++ % 4 === 0){ const h = POST && POST.hold; if (POST) POST.hold = true; drawFrame(); if (POST) POST.hold = h; } } else { pauseN = 0; drawFrame(); }   // hinter Menüs steht die Welt still: seltener zeichnen, dann reagieren Knöpfe sofort
   updatePops(isPaused() ? 0 : dt); updateGather(isPaused() ? 0 : dt); updateTutorial(dt); updateControls(dt); updateTips(dt); updateBolts(dt);
-    if (!isPaused()){ updateMount(dt); updateFishing(dt); if (G.cls === 'priester' && !player.dead && player.hp < maxHp()) player.hp = Math.min(maxHp(), player.hp + dt*(1 + maxHp()*0.004)); } updateBubbles(isPaused() ? 0 : dt); if (!isPaused()) updateGuildVisitors(dt); if (!isPaused()) updateDayNight(dt); else if (mode === 'over') applySky(); { const inside = mode === 'over' && inHoch(player.pos.x, player.pos.z, -12), tgt = inside ? 0.3 : 1; canopyMat.opacity += (tgt - canopyMat.opacity)*Math.min(1, dt*3); canopyMat.depthWrite = canopyMat.opacity > 0.97; } if (mode === 'over'){ updateWorkshops(dt); updateSmoke(dt); } updateAmbient(isPaused() ? 0 : dt); if (!isPaused()) updateWildlife(dt); if (overlay === "inv") updatePreview(dt);
+    if (!isPaused()){ updateMount(dt); updateFishing(dt); if (G.cls === 'priester' && !player.dead && player.hp < maxHp()) player.hp = Math.min(maxHp(), player.hp + dt*(1 + maxHp()*0.004)); } updateBubbles(isPaused() ? 0 : dt); if (!isPaused()) updateGuildVisitors(dt); if (!isPaused()) updateDayNight(dt); else if (mode === 'over') applySky(); { const inside = mode === 'over' && inHoch(player.pos.x, player.pos.z, -12), tgt = inside ? 0.13 : 1; canopyMat.opacity += (tgt - canopyMat.opacity)*Math.min(1, dt*3); canopyMat.depthWrite = canopyMat.opacity > 0.97; const tr = canopyMat.opacity < 0.985; if (canopyMat.transparent !== tr){ canopyMat.transparent = tr; canopyMat.needsUpdate = true; } } if (mode === 'over'){ updateWorkshops(dt); updateSmoke(dt); } updateAmbient(isPaused() ? 0 : dt); if (!isPaused()) updateWildlife(dt); if (overlay === "inv") updatePreview(dt);
   for (const e of enemies) e.updateUi();
   updateHud();
   mmT -= dt; if (mmT <= 0){ mmT = 0.1; drawMinimap(); }

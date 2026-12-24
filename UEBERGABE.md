@@ -1,8 +1,19 @@
-# Somnis (früher Forgebound) – Übergabe (Stand 23.12.2026, Version 79)
+# Somnis (früher Forgebound) – Übergabe (Stand 24.12.2026, Version 80)
 
 Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spielstand-Schlüssel: `forgebound_save_v6`.
 
 
+
+## Version 80 (Standbild, Ruckler, Tempo)
+- Standbild bei Irrlichtern: `look.js` und `game3.js` hatten beide eine Funktion `shoot`. Alle Dateien landen in einem gemeinsamen Block, die spätere gewinnt ohne Warnung. Dadurch brach jeder Schuss (Gegner, Bogen, Stab) mit einem Fehler ab. Die im Editor heißt jetzt `shootPic`. Vor neuen Funktionsnamen auf oberster Ebene immer nachsehen, ob es den Namen schon gibt.
+- `updateHazards`: Liste kann sich beim Durchlaufen leeren, daher `if (!h) continue`.
+- Boden: `hideCovered` in game2.js schneidet heraus, was unter einer deckenden Fläche liegt (vorher bis zu 15 Schichten in Altstädten). Neue Beläge mit Durchsicht dürfen nicht als deckend gelten (siehe `cover`).
+- Ruckler: `warmUp` in render.js übersetzt alle Materialien schon im Startbildschirm; neue Dinge jenseits von 75 m kommen über eine Warteschlange (`loadTex`, `NEARW`) nach und nach dazu.
+- Durchsichtige beidseitige Materialien immer mit `forceSinglePass:true`, sonst zeichnet three.js sie doppelt. Blätterdach ist über der Figur durchsichtiger (0.13).
+- Feuerschein in Städten ist eine leuchtende Scheibe (`fireGlow`) statt Punktlicht: jedes Punktlicht kostet in jedem Bildpunkt der Welt.
+- Offene Fenster und Gespräche: Welt wird nur jedes vierte Mal gezeichnet, damit Knöpfe schneller reagieren.
+- Schreibmaschinentext läuft über die Klasse `.da`, auch bei „Bewegung reduzieren“.
+- Musik liegt in `music/`, das Sammelbild in `icons/`. Beim Hochladen die Ordner behalten.
 
 ## Version 79 (Steuerungshinweise, Nachrichten, Tempo)
 - `#ctl` (`showControls`/`updateControls` in tutorial.js): Tastenhinweise bei jedem Spielstart, benutzte Tasten werden abgehakt. Im Touch-Modus stehen dort die Knöpfe (`kbd.t`).

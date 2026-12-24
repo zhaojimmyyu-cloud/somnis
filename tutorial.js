@@ -5,7 +5,7 @@ const tutArrows = new THREE.Group(); scene.add(tutArrows);
   const geo = new THREE.ShapeGeometry(shp); geo.rotateX(-Math.PI/2);
   for (let i=0;i<7;i++){ const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({color:0xffd24a, transparent:true, opacity:0.9, depthWrite:false})); m.renderOrder = 5; tutArrows.add(m); }
 }
-const tutBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 30, 10, 1, true), new THREE.MeshBasicMaterial({color:0xffd24a, transparent:true, opacity:0.22, depthWrite:false, side:THREE.DoubleSide}));
+const tutBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 30, 10, 1, true), new THREE.MeshBasicMaterial({color:0xffd24a, transparent:true, opacity:0.22, depthWrite:false, side:THREE.DoubleSide, forceSinglePass:true}));
 scene.add(tutBeam); tutArrows.visible = tutBeam.visible = false;
 let tutT = 0, tutLast = '', tutPhase = 0, tutEndPending = false;
 function tutMira(){ return interact.find(n => n.type === 'npc' && n.name && n.name.indexOf('Mira') >= 0); }

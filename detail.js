@@ -12,7 +12,7 @@ const ambient = [];
   for (let i=0;i<2;i++){
     const g = new THREE.Group(), bd = new THREE.Mesh(sph(0.07,6,4), mat(0xf0c020)); bd.scale.set(1,1,1.4); g.add(bd);
     g.add(new THREE.Mesh(box(0.145,0.03,0.04), mat(0x1a1208)));
-    const w = new THREE.Mesh(new THREE.PlaneGeometry(0.16,0.07), new THREE.MeshBasicMaterial({color:0xe8f4ff, transparent:true, opacity:0.6, side:THREE.DoubleSide})); w.rotation.x = -Math.PI/2; w.position.y = 0.06; g.add(w);
+    const w = new THREE.Mesh(new THREE.PlaneGeometry(0.16,0.07), new THREE.MeshBasicMaterial({color:0xe8f4ff, transparent:true, opacity:0.6, side:THREE.DoubleSide, forceSinglePass:true})); w.rotation.x = -Math.PI/2; w.position.y = 0.06; g.add(w);
     g.visible = false; world.add(g); ambient.push({kind:'bee', g, w, ph:Math.random()*6, live:false});
   }
   for (let i=0;i<8;i++){

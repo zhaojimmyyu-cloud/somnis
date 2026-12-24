@@ -412,7 +412,7 @@ const bakeM = (() => { const cv = document.createElement('canvas'); cv.width = 6
 const fenceM = (() => { const cv = document.createElement('canvas'); cv.width = 64; cv.height = 64; const g = cv.getContext('2d');   // Blendschutzgitter: Streckmetall
   g.strokeStyle = '#7a8088'; g.lineWidth = 3; for (let k = -64; k < 128; k += 10){ g.beginPath(); g.moveTo(k, 0); g.lineTo(k + 40, 64); g.stroke(); g.beginPath(); g.moveTo(k + 40, 0); g.lineTo(k, 64); g.stroke(); }
   g.fillStyle = '#8a9098'; g.fillRect(0, 0, 64, 4); g.fillRect(0, 60, 64, 4);
-  const t = new THREE.CanvasTexture(cv); t.wrapS = THREE.RepeatWrapping; t.repeat.set(12, 1); return new THREE.MeshLambertMaterial({map:t, transparent:true, alphaTest:0.4, side:THREE.DoubleSide}); })();
+  const t = new THREE.CanvasTexture(cv); t.wrapS = THREE.RepeatWrapping; t.repeat.set(12, 1); return new THREE.MeshLambertMaterial({map:t, transparent:true, alphaTest:0.4, side:THREE.DoubleSide, forceSinglePass:true}); })();
 const OLD_FLICK = [];
 setInterval(() => { for (const m of OLD_FLICK) m.color.setScalar(Math.random() < 0.15 ? 0.25 : 1); }, 180);
 function oldChunk(c, x0, z0){

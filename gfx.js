@@ -7,9 +7,16 @@ function noiseTab(){ const N = 256, h = new Uint8Array(N*N), d = new Uint8Array(
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++){ const o = (y*N + x)*4, x1 = (x + 1) & 255, y1 = (y + 1) & 255; d[o] = h[y*N + x]; d[o + 1] = h[y*N + x1]; d[o + 2] = h[y1*N + x]; d[o + 3] = h[y1*N + x1]; }
   const t = new THREE.DataTexture(d, N, N); t.magFilter = t.minFilter = THREE.NearestFilter; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.needsUpdate = true; return t; }
 const RU = {uT:{value:0}, uRefl:{value:null}, uTM:{value:new THREE.Matrix4()}, uRO:{value:0}, uSky:{value:new THREE.Color(0xb4cbd0)}, uNz:{value:noiseTab()}};   // Zeit, Spiegelbild, Spiegel-Matrix, Spiegel an, Himmel
-const NOISE_GLSL = `
+// 3D-Rauschen aus derselben Tabelle: zwei Zugriffe statt acht Rechnungen (Rost, Stein, Holz und Nebel brauchen es mehrfach je Bildpunkt)
+const NZ_GLSL = '\n#ifndef MIT_UNZ\n#define MIT_UNZ\nuniform highp sampler2D uNz;\n#endif\n';
+RU.uNz.value.clone = function(){ return this; }; for (const k of ['lambert', 'phong', 'standard', 'physical', 'toon', 'shadow']) if (THREE.ShaderLib[k]) THREE.ShaderLib[k].uniforms.uNz = RU.uNz;
+const NOISE_GLSL = NZ_GLSL + `
+#if __VERSION__ >= 300
+  float rN(vec3 p){ vec3 i = floor(p), f = p - i; f = f*f*(3.0 - 2.0*f); int z = int(i.z); ivec2 a = ivec2(i.xy) + ivec2(z*37, z*59); vec4 h = mix(texelFetch(uNz, a & 255, 0), texelFetch(uNz, (a + ivec2(37, 59)) & 255, 0), f.z); return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y); }
+#else   // sehr alte Geräte (WebGL 1) kennen texelFetch nicht: dort rechnen wie früher
   float rH(vec3 p){ p = fract(p*0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y)*p.z); }
-  float rN(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.0 - 2.0*f); return mix(mix(mix(rH(i), rH(i + vec3(1, 0, 0)), f.x), mix(rH(i + vec3(0, 1, 0)), rH(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(rH(i + vec3(0, 0, 1)), rH(i + vec3(1, 0, 1)), f.x), mix(rH(i + vec3(0, 1, 1)), rH(i + vec3(1, 1, 1)), f.x), f.y), f.z); }`;
+  float rN(vec3 p){ vec3 i = floor(p), f = p - i; f = f*f*(3.0 - 2.0*f); vec2 e = vec2(0.0, 1.0); return mix(mix(mix(rH(i), rH(i + e.yxx), f.x), mix(rH(i + e.xyx), rH(i + e.yyx), f.x), f.y), mix(mix(rH(i + e.xxy), rH(i + e.yxy), f.x), mix(rH(i + e.xyy), rH(i + 1.0), f.x), f.y), f.z); }
+#endif`;
 if (GFX >= 2){ const C = THREE.ShaderChunk, taps = GFX > 2 ? 14 : 7, bt = GFX > 2 ? 7 : 4;
   // Rauheit und Prägung sind pro Bildpunkt; der Boden setzt sie je nach Belag selbst
   C.lights_pars_begin = `float mRough = 0.78, mBump = 0.0, mMetal = 0.0;\n${NOISE_GLSL}\n` + C.lights_pars_begin;
@@ -75,7 +82,7 @@ if (GFX >= 2){ const C = THREE.ShaderChunk, taps = GFX > 2 ? 14 : 7, bt = GFX > 
   if (i0 > 0) C.shadowmap_pars_fragment = sp.slice(0, i0) + `#if 1
       vec2 ts = 1.0/shadowMapSize; float sz = shadowMapSize.x/2048.0, rA = 6.28318*fract(52.9829189*fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))), bl = 0.0, bn = 0.0;
       for (int i = 0; i < ${bt}; i++){ float f = float(i) + 0.5, r = sqrt(f/${bt}.0)*11.0*sz, a = f*2.39996 + rA; float d = unpackRGBAToDepth(texture2D(shadowMap, shadowCoord.xy + vec2(cos(a), sin(a))*r*ts)); if (d < shadowCoord.z - 0.0004){ bl += d; bn += 1.0; } }
-      if (bn > 0.5){ float pen = clamp((shadowCoord.z - bl/bn)*210.0, 1.0, 10.0)*sz, z2 = shadowCoord.z - pen*0.00009/sz; shadow = 0.0; for (int i = 0; i < ${taps}; i++){ float f = float(i) + 0.5, r = sqrt(f/${taps}.0)*pen, a = f*2.39996 + rA; shadow += texture2DCompare(shadowMap, shadowCoord.xy + vec2(cos(a), sin(a))*r*ts, z2); } shadow /= ${taps}.0; }
+      if (bn > ${bt}.0 - 0.5) shadow = 0.0; else if (bn > 0.5){ float pen = clamp((shadowCoord.z - bl/bn)*210.0, 1.0, 10.0)*sz, z2 = shadowCoord.z - pen*0.00009/sz; shadow = 0.0; for (int i = 0; i < ${taps}; i++){ float f = float(i) + 0.5, r = sqrt(f/${taps}.0)*pen, a = f*2.39996 + rA; shadow += texture2DCompare(shadowMap, shadowCoord.xy + vec2(cos(a), sin(a))*r*ts, z2); } shadow /= ${taps}.0; }
     #elif defined( SHADOWMAP_TYPE_PCF )` + sp.slice(i0 + k0.length);
 }
 // Wasser: Wellen, Kaustik am Grund, Spiegelung mit Fresnel, Sonnenfunkeln. depth 0 = Ufer, 1 = tief

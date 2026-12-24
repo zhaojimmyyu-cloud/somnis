@@ -495,7 +495,7 @@ function begin(fresh){
   setTimeout(() => { beginning = false; $('startMenu').style.opacity = ''; $('startMenu').style.pointerEvents = ''; begin2(fresh); }, 40);
 }
 function begin2(fresh){
-  streamChunks(49);
+  streamChunks(49); warmUp(2500);
   $('start').style.display = 'none'; $('confirm').style.display = 'none'; document.body.classList.remove('title'); overlay = null; started = true; camSnap = true; last = performance.now();
   musicMode = null; playMusic('over');
   if (fresh){ lookFirst = true; openOverlay('look'); }
@@ -510,4 +510,4 @@ function welcome(){
 buildBody(); buildWeapon(); buildGearLook(); updateMarks(); buildStart();
 // Welt schon im Hintergrund vorladen, während der Startbildschirm offen ist
 { const s0 = readSave(); if (s0 && s0.pos && !s0.dun && (s0.wv || 1) >= WORLD_V) player.pos.set(s0.pos[0], 0, s0.pos[1]); else player.pos.set(START.x, 0, START.z);
-  const pre = setInterval(() => { if (started){ clearInterval(pre); return; } streamChunks(1); if (chunks.size >= 25) clearInterval(pre); }, 60); }
+  const pre = setInterval(() => { if (started){ clearInterval(pre); return; } streamChunks(1); if (chunks.size >= 25 && warmUp(12)) clearInterval(pre); }, 60); }
