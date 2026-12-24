@@ -58,7 +58,7 @@ const LOOT_DEF = [
 // neue Grundstoffe
 const BASE_DEF = [
  ['quarz','kristall',1,'Klarer Quarz aus Felsen.','crystal','#eef4fa'], ['amethyst','kristall',2,'Violetter Kristall aus Erzadern.','crystal','#9a5ad8'], ['saphir','kristall',3,'Blauer Edelstein aus dem Hochgebirge.','gem','#3a6ae0'],
- ['sternsplitter','kristall',4,'Splitter eines Sterns. Tiefe Dungeons.','crystal','#d8e8ff'], ['goettertraene','kristall',5,'Eine erstarrte Träne der Götter. Nur bei Wächtern.','drop','#fff0b0'],
+ ['sternsplitter','kristall',4,'Splitter eines Sterns. Tiefe Dungeons.','crystal','#d8e8ff'], ['goettertraene','kristall',5,'Ein erstarrter Tropfen Blütensaft, klar wie Glas. Nur bei Wächtern.','drop','#fff0b0'],
  ['mithrilerz','erz',3,'Silberblaues Erz aus der Tiefe. In der Schmiede zu Mithril.','ore','#b8d0e8'], ['mithril','metall',3,'Leicht und hart. Metall ★3.','ingot','#d4e4f4'],
  ['sternerz','erz',4,'Funkelndes Erz von den Gipfeln, nur nachts. Für Sternenstahl.','ore','#3a4a8a'], ['sternenstahl','metall',4,'Nachtblaues Metall mit Funkeln. Metall ★4.','ingot','#2a3a6a'],
  ['drachenschuppe','metall',5,'Rot-goldene Schuppe. Metall und Panzer ★5. Nur bei Wächtern.','scale','#c83a2a'],
@@ -74,7 +74,7 @@ const GEAR_ICON_OF = {};
     ITEMS[k] = Object.assign({}, old || {}, {c:['', '#e6def0', '#b8d8a8', '#e8c56e'][r], n, d, grp:g, t, rar:r, p:old && ['harz','mondkristall','fleisch'].includes(k) ? old.p : rp(g, t, r)}, x || {});
     if (g === 'wert') ITEMS[k].wert = true; if (g === 'kat') ITEMS[k].kat = true;
   }
-  for (const [k, g, t, d, ic, c] of BASE_DEF){ ITEMS[k] = {n:{quarz:'Quarz', amethyst:'Amethyst', saphir:'Saphir', sternsplitter:'Sternsplitter', goettertraene:'Götterträne', mithrilerz:'Mithrilerz', mithril:'Mithrilbarren', sternerz:'Sternerz', sternenstahl:'Sternenstahl', drachenschuppe:'Drachenschuppe', esche:'Eschenholz', eibe:'Eibenholz', mondholz:'Mondholz', weltenast:'Weltenbaum-Ast', goetterhaut:'Götterhaut', sternengarn:'Sternengarn', drachenzahn:'Drachenzahn'}[k], c, d, grp:g, t, p:Math.round((GRP_BASE[g] || 10)*TIER_F[t])}; ITEM_ICON[k] = ic; }
+  for (const [k, g, t, d, ic, c] of BASE_DEF){ ITEMS[k] = {n:{quarz:'Quarz', amethyst:'Amethyst', saphir:'Saphir', sternsplitter:'Sternsplitter', goettertraene:'Somnisträne', mithrilerz:'Mithrilerz', mithril:'Mithrilbarren', sternerz:'Sternerz', sternenstahl:'Sternenstahl', drachenschuppe:'Drachenschuppe', esche:'Eschenholz', eibe:'Eibenholz', mondholz:'Mondholz', weltenast:'Weltenbaum-Ast', goetterhaut:'Götterhaut', sternengarn:'Sternengarn', drachenzahn:'Drachenzahn'}[k], c, d, grp:g, t, p:Math.round((GRP_BASE[g] || 10)*TIER_F[t])}; ITEM_ICON[k] = ic; }
   ITEMS.drachenschuppe.grp2 = 'panzer';
   // bekannte Grundstoffe einsortieren
   Object.assign(ITEMS.eisen, {grp:'metall', t:1}); Object.assign(ITEMS.stahl, {grp:'metall', t:2});

@@ -49,6 +49,7 @@ function drawFace(L, F){ const cv = document.createElement('canvas'); cv.width =
   // Wangenröte
   for (const s of [-1, 1]){ const g = c.createRadialGradient(s*0.083, ey - 0.054, 0, s*0.083, ey - 0.054, 0.034); g.addColorStop(0, `rgba(226,92,84,${w ? 0.17 : 0.04})`); g.addColorStop(1, 'rgba(226,92,84,0)'); c.fillStyle = g; c.fillRect(s*0.083 - 0.04, ey - 0.095, 0.08, 0.08); }
   for (const s of [-1, 1]){ c.save(); c.translate(s*ex, ey); c.scale(s, 1); c.rotate(tilt*0.75); // innen = −x, außen = +x
+    if (L.zu){ c.strokeStyle = ink; c.lineWidth = 0.007; c.beginPath(); c.moveTo(-W, -H*0.1); c.quadraticCurveTo(0, -H*0.62, W, -H*0.06); c.stroke(); c.restore(); continue; }   // schlafend: Augen zu
     const up = {rund:[-0.1, 1.04, 0.1], sanft:[-0.06, 1, -0.02], scharf:[-0.16, 0.92, 0.34], muede:[0.1, 0.72, 0.06], katze:[-0.14, 1.0, 0.36]}[shp] || [0, 1, 0], lo = shp === 'scharf' ? 0.72 : shp === 'katze' ? 0.8 : 0.92, IN = [-W, H*(-0.12 + up[0])], OUT = [W, H*(0.1 + up[2]*0.7)];
     const lid = () => { c.moveTo(...IN); c.bezierCurveTo(-W*0.72, H*up[1]*1.22, W*0.5, H*up[1]*1.24, ...OUT); }, eye = () => { c.beginPath(); lid(); c.bezierCurveTo(W*0.86, -H*lo*0.95, -W*0.6, -H*lo*1.22, ...IN); c.closePath(); };
     eye(); c.fillStyle = '#fbf8f6'; c.fill(); c.save(); eye(); c.clip(); c.fillStyle = 'rgba(120,108,140,0.42)'; c.fillRect(-W*1.2, H*(up[1]*0.42), W*2.4, H);   // Schatten des Lids

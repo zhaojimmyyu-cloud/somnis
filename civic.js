@@ -109,10 +109,14 @@ function openBank(T){
 }
 // ---------- Bibliothek: Monster-Lexikon, Geschichte, Zauber
 const LORE = [
-  ['Die Welt von Aldmoor', 'Aldmoor ist ein Land zwischen hohen Gebirgen und uralten Wäldern. Seit das „System“ erwacht ist, sehen Abenteurer Stufen, Werte und Seltenheiten – niemand weiß, wer es erschaffen hat.'],
-  ['Die Gebirge', 'Die Rabenzinnen, die Frostzähne und der Nordostkamm sind die ältesten Berge. In ihren Höhlen schlafen Golems, die einst die Schätze der Zwerge bewachten.'],
-  ['Der Blutmond', 'Jeder zweite Vollmond färbt sich rot. In diesen Nächten verlieren die Monster ihre Scheu, und selbst die Toten wandeln als Wiedergänger umher.'],
-  ['Die Titanenwälder', 'Man sagt, die Moostitanen seien keine Tiere, sondern Wächter aus einer Zeit vor den Menschen. Ihre Kerne pulsieren noch immer im Takt einer vergessenen Magie.'],
+  ['Somnis', 'Es tut nicht weh, sagen die Alten. Man wird müde, legt sich hin und wacht nicht mehr auf. Im Frühling 2050 brauchte die Krankheit 78 Tage für die ganze Welt.'],
+  ['Warum niemand gewarnt wurde', 'Wer etwas bemerkte, schlief ein, bevor er es weitersagen konnte. Selbst die Nachrichten brachen mitten im Satz ab.'],
+  ['Die Schläfer', 'Sie essen nicht, sie trinken nicht. Sie leben nur, solange jemand an ihrem Bett sitzt. Damals war niemand mehr da.'],
+  ['Die Ärzte', 'Auch sie schliefen ein. Ihr Wissen liegt noch in den Bunkern, Laboren und Krankenhäusern der alten Städte.'],
+  ['Die Roten', 'Achte auf den Rand der Augen. Der rote Schimmer heißt: Dieser Mensch schläft nie ein. Fehlt er, weiß niemand, wie viel Zeit bleibt.'],
+  ['Die Schlafzonen', 'Wo der Staub violett in der Luft hängt, bleib nicht zu lange. Tiere und Pflanzen haben sich dort über 80 Jahre verändert.'],
+  ['Die alten Städte', 'Astravia hatte eine Million Lichter. Heute zählt man dort die Sterne.'],
+  ['Der Blutmond', 'Jeder zweite Vollmond färbt sich rot. In diesen Nächten verlieren die veränderten Tiere ihre Scheu.'],
 ];
 function openLibrary(T, tab){
   const tabs = `<div class="tabs"><button class="tab${tab === 'lex' ? ' on' : ''}" data-lt="lex">Monster-Lexikon</button><button class="tab${tab === 'lore' ? ' on' : ''}" data-lt="lore">Geschichte</button></div>`;

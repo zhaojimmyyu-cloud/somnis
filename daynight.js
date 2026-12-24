@@ -31,7 +31,7 @@ const lampPool = (() => { const n = LAMPS.length, g = new THREE.CircleGeometry(1
 const hemiL = scene.children.find(o => o.isHemisphereLight);
 const C_RZ = new THREE.Color(0x857aa0);   // Schlafzone: violetter Dunst
 function applySky(){
-  const c = G.clock, k = dayK(c), dk = duskK(c), blood = isBlood();
+  const c = CUT.clock ?? G.clock, k = dayK(c), dk = duskK(c), blood = CUT.clock === undefined && isBlood();
   tmpC.copy(blood ? C_BLOOD : C_NIGHT).lerp(C_DAY, k).lerp(C_DUSK, Math.min(1, dk)*0.55);
   { const rz = typeof redZone === 'function' ? redZone(player.pos.x, player.pos.z) : 0; if (rz > 0) tmpC.lerp(C_RZ, Math.min(0.55, rz*0.9));   // rote Zone: Staub in der Luft
     scene.fog.near = 46 - rz*26; scene.fog.far = 96 - rz*38; }

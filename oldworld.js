@@ -1,7 +1,7 @@
 // ============================================================ Die alte Welt: verlassene Städte wie in Deutschland, 80 Jahre nach Somnis
 // Große Städte (wie Berlin): gläserner Kern aus der Zukunft, Altbau-Blöcke mit Innenhöfen, Plattenbauten, Einfamilienhäuser am Rand.
 // Kleinere Städte (wie Leipzig): Altbau-Mitte mit Kirche. Flüsse mit Brücken, Alleebäume, Parks mit Wegen.
-// Dazwischen leere Autobahnen mit stehengebliebenen Autos und blauen Schildern. Überall Schläfer.
+// Dazwischen leere Autobahnen mit stehengebliebenen Autos und blauen Schildern. Überall Zurückgelassenes.
 const OLDC = [], ABSEG = [], ABPATH = [];
 const OLDB = new Map();   // alles je Stück (CH x CH)
 const oldKey = (x, z) => Math.floor((x + HALF)/CH)*1000 + Math.floor((z + HALF)/CH);
@@ -397,7 +397,7 @@ const PROP_PARTS = {
 };
 const PROP_OB = {blume:0, glashaus:[4.7, 3.2], zapf:0, tor:0, stand:[1.6, 0.75], stop:[2.1, 0.8], phone:[0.55, 0.55], col:0.75, skip:[1.25, 0.75], tonne:[1.3, 0.35], kasten:[0.6, 0.25], kuebel:0.75, schutt:0, kegel:0, bike:0, rack:[1.2, 0.45], bin:0.3, post:0.4, tl:0.2, fount:2.7, sand:0, bench:[0.95, 0.3]};
 const OLDV = {pole:new THREE.CylinderGeometry(0.08, 0.12, 6, 6), bar:new THREE.BoxGeometry(2.2, 0.14, 0.3),
-  body:new THREE.BoxGeometry(0.55, 0.28, 1.5), head:new THREE.SphereGeometry(0.17, 8, 6), vein:new THREE.BoxGeometry(0.05, 0.05, 1.1), cube:new THREE.BoxGeometry(1, 1, 1), leaf:new THREE.IcosahedronGeometry(1, 0),
+  cube:new THREE.BoxGeometry(1, 1, 1), leaf:new THREE.IcosahedronGeometry(1, 0),
   pyl:new THREE.BoxGeometry(1.6, 10, 1.6), beam:new THREE.BoxGeometry(26, 1.2, 3.6), rail:new THREE.BoxGeometry(26, 0.3, 0.5), sign:new THREE.BoxGeometry(7, 4, 0.3), screen:new THREE.BoxGeometry(6.4, 3.4, 0.34),
   board:new THREE.PlaneGeometry(6, 3), sphere:new THREE.SphereGeometry(1, 16, 12), fence:new THREE.PlaneGeometry(1, 1.3)};
 const veinM = new THREE.MeshBasicMaterial({color:0xa98fd8}), lightM = new THREE.MeshLambertMaterial({color:0xd8dcd4, emissive:0x2a2a20});   // kein Strom: Leuchte nur leicht hell
@@ -507,9 +507,12 @@ function oldChunk(c, x0, z0){
   if (l.car.length) group.add(carMesh(l.car));
   inst(OLDV.pole, VEG.white, l.lamp, (im, a, i) => { q.setFromEuler(new THREE.Euler(a.lean, a.rot, 0, 'YXZ')); mx.compose(V3(a.x, 3, a.z), q, V3(1, 1, 1)); im.setMatrixAt(i, mx); im.setColorAt(i, cc.setHex(0x5a5e66)); }, true);
   inst(OLDV.bar, lightM, l.lamp, (im, a, i) => { q.setFromEuler(new THREE.Euler(a.lean, a.rot, 0, 'YXZ')); const o = V3(0.9, 3, 0).applyQuaternion(q); mx.compose(V3(a.x + o.x, 3 + o.y, a.z + o.z), q, V3(1, 1, 1)); im.setMatrixAt(i, mx); });
-  inst(OLDV.body, VEG.white, l.sl, (im, a, i) => { q.setFromAxisAngle(up, a.rot); mx.compose(V3(a.x, 0.16, a.z), q, V3(1, 1, 1)); im.setMatrixAt(i, mx); im.setColorAt(i, cc.setHex([0x5a6a8a, 0x7a5a4a, 0x4a5a4a, 0x8a7a6a, 0x6a4a5a][i % 5])); });
-  inst(OLDV.head, VEG.white, l.sl, (im, a, i) => { const o = V3(0, 0, 0.9).applyAxisAngle(up, a.rot); mx.makeTranslation(a.x + o.x, 0.18, a.z + o.z); im.setMatrixAt(i, mx); im.setColorAt(i, cc.setHex([0xe6b896, 0xc89268, 0xf2c79e, 0xa87048][i % 4])); });
-  inst(OLDV.vein, veinM, l.sl, (im, a, i) => { q.setFromAxisAngle(up, a.rot); mx.compose(V3(a.x + 0.12*Math.cos(a.rot), 0.31, a.z - 0.12*Math.sin(a.rot)), q, V3(1, 1, 1)); im.setMatrixAt(i, mx); });
+  // Zurückgelassenes: Koffer, Schuhe und violette Blüten (nach 80 Jahren liegt hier niemand mehr)
+  { const at = (a, x, y, z) => { const p = V3(x, y, z).applyAxisAngle(up, a.rot); return p.set(p.x + a.x, p.y, p.z + a.z); };
+    inst(OLDV.cube, VEG.white, l.sl.flatMap((a, i) => [[a, 0, 0.2, 0, 0.62, 0.4, 0.22, [0x6a4a34, 0x4a5a5a, 0x7a3f34, 0x5a5a44, 0x8a7352][i % 5], 0], [a, 0, 0.43, 0, 0.2, 0.05, 0.05, 0x2e2a26, 0], [a, 0.55, 0.06, 0.32, 0.1, 0.11, 0.27, 0x4a3a30, 0.3], [a, 0.74, 0.06, 0.24, 0.1, 0.11, 0.27, 0x4a3a30, 0.05]]), (im, [a, x, y, z, w, h, d, c, r], i) => { q.setFromAxisAngle(up, a.rot + r); mx.compose(at(a, x, y, z), q, V3(w, h, d)); im.setMatrixAt(i, mx); im.setColorAt(i, cc.setHex(c)); }, true);
+    const fl = l.sl.flatMap((a, i) => Array.from({length:7}, (_, k) => [a, Math.sin(k*2.4 + i)*0.62, 0.2 + ((k*37 + i*11) % 10)*0.016, Math.cos(k*2.4 + i)*0.55, k]));
+    inst(OLDV.leaf, veinM, fl, (im, [a, x, y, z, k], i) => { q.setFromAxisAngle(up, k); mx.compose(at(a, x, y, z), q, V3(0.055, 0.03, 0.055)); im.setMatrixAt(i, mx); });
+    inst(OLDV.cube, VEG.white, fl, (im, [a, x, y, z], i) => { mx.compose(at(a, x, y/2, z), q.identity(), V3(0.018, y, 0.018)); im.setMatrixAt(i, mx); im.setColorAt(i, cc.setHex(0x4d6e42)); }); }
   plantTrees(c, l.tree.map(a => [a.x, a.z, a.s*1.12, 's', 0]));
   { const hd = l.hedge.flatMap((a, i) => { const n = Math.max(1, Math.round(a.w/0.85)); return Array.from({length:n}, (_, k) => { const u = ((k + 0.5)/n - 0.5)*a.w; return [a.x + u*Math.cos(a.rot), a.z - u*Math.sin(a.rot), i*3 + k]; }); }), im = inst(NAT.bush[0], NAT.leaf, hd, (im, [x, z, k], i) => { q.setFromAxisAngle(up, k*1.9); mx.compose(V3(x, 0.55, z), q, V3(0.72, 0.8 + (k % 3)*0.07, 0.66)); im.setMatrixAt(i, mx); im.setColorAt(i, cc.setHex([0x4a7440, 0x537f47, 0x42693b][k % 3])); }, true); if (im) im.userData.lod = NAT.bush; }
   if (l.pp.length){ const cubes = [], cyls = [], E = new THREE.Euler(), qq = new THREE.Quaternion();

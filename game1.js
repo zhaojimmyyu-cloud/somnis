@@ -173,7 +173,7 @@ const TITAN = [];
 // Hochwälder: uralte, sehr hohe Laubwälder (Kronen werden durchsichtig, wenn man darunter läuft)
 const HOCH = [];
 {
-  const names = ['Eichenhochwald','Silberbuchenwald','Bärenforst','Altwald von Aldmoor','Dämmerforst'];
+  const names = ['Eichenhochwald','Silberbuchenwald','Bärenforst','Altwald von Morgenrot','Dämmerforst'];
   let hs = 424242; const hr = (a,b) => a + (b-a)*((hs = (hs*16807) % 2147483647)/2147483647);
   for (let k=0, tries=0; k<names.length && tries<400; tries++){
     const x = hr(-HALF+300, HALF-300), z = hr(-HALF+300, HALF-300), r = hr(190, 260);
