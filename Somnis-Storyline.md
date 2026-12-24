@@ -1,0 +1,181 @@
+# Somnis – Storyline (Entwurf 2, passend zu Version 80)
+
+Ersetzt „Forgebound v80 – Storyline und neues Opening“. Alles mit **[NEU]** ist ein Vorschlag und noch nicht beschlossen.
+
+## 1. Was am alten Dokument veraltet war
+
+| Altes Dokument | Heute im Spiel | Gilt ab jetzt |
+|---|---|---|
+| Forgebound, auch als Filmtitel | Somnis | **Somnis** |
+| Startdorf Grünau | Morgenrot (intern weiter `gruenau`) | **Morgenrot** |
+| Rote Zone, roter Staub | Schlafzone, violetter Blütenstaub | **Schlafzone, violett** |
+| Halvern (Hauptstadt) | Astravia | **Astravia** |
+| Kronstadt | Kronfall | **Kronfall** |
+| Port Ellis | Port Vesper | **Port Vesper** |
+| Sankt Ammer, Neuweiler, Ostbrück, Lunaris, Varrow | Sankt Lethe, Hohenstille, Dämmerbrück, Lunavelle, Grauwerder | **neue Namen** |
+| Grundlage Version 70, Ziel v80 | Version 80 ist schon erschienen | **Ziel: Version 81** |
+| Film endet, Tutorial beginnt in der Hütte | Aufwachen in der Hütte, Waldweg und Mira sind schon da | **bleibt, Film davor** |
+| Filmarchiv neu bauen | „Szenen-Galerie“ im Menü, zeigt noch Götter-Szenen | **umbauen statt neu** |
+| `G.story.seen` als `{}` | `G.story.seen` gibt es schon als Liste der alten Erinnerungen | **neues Feld `G.film`** |
+
+**Passt im Spiel noch nicht zur Geschichte und muss mit weg:**
+- Das Weltwissen erzählt von „Aldmoor“, Zwergen und vergessener Magie.
+- Götter-Szenen, „Ein Turm erhebt sich“ und die „Götterträne“.
+- „Das System wurde aktiviert“ beim Aufwachen.
+- Höhlennamen wie „Drachenhort“ und Bosse wie „Minotaurenfürst Askar“.
+- „Försterin Ilka“ in Glimmermoor heißt wie Dr. Ilka Brandt. Das wird unten genutzt.
+
+## 2. Die Geschichte in drei Sätzen
+
+Vor 80 Jahren schlief die Welt ein. Nur wenige blieben wach, und ihre Nachkommen leben heute in kleinen Dörfern zwischen leeren Städten. Als auch dein jüngeres Geschwister einschläft, suchst du ein Heilmittel und weckst dabei Stück für Stück die alte Welt.
+
+## 3. Die Welt und ihre Regeln
+
+- **Somnis:** Die Schlafkrankheit brach vor 80 Jahren im Land **Soltara** aus. Ganz Somnis spielt in Soltara.
+- **Schläfer:** Sie altern nicht und brauchen keine Nahrung. **[NEU]** Nur so kann jemand nach 80 Jahren erwachen und sich erinnern.
+- **Die Roten:** Ihre Vorfahren waren immun. Erkennungszeichen ist ein feiner roter Schimmer am Rand der Iris, unabhängig von der gewählten Augenfarbe.
+- **Farben:** Violett heißt Schlaf, warmes Rot heißt wach. Deshalb passt auch der Dorfname Morgenrot.
+- **Die Immunität lässt nach. [NEU]** Manche Jüngere schlafen wieder ein. Deshalb eilt es, und deshalb braucht es am Ende ein Schutzmittel.
+- **Schlafzonen:** Rund um die alten Städte treibt violetter Blütenstaub. Tiere und Pflanzen sind dort verändert, in ihrem Gewebe stecken Gegenstoffe.
+- **Strom:** Gibt es nicht mehr, nur einzelne alte Solarplatten. Licht bleibt dezent.
+- **Ton:** ruhig, geheimnisvoll, hoffnungsvoll. Niemand wird grausam gezeigt.
+
+### Die vier Mittel
+| Mittel | Wirkung in der Geschichte |
+|---|---|
+| Linderung | Beruhigt den Schlaf, weckt aber nicht |
+| Weckmittel | Weckt Schläfer von damals. Gegen die neue Form hilft es nicht **[NEU]** |
+| Schutzmittel | Wer es nimmt, schläft nicht mehr ein |
+| Heilmittel | Weckt alle, auch die neuen Schläfer |
+
+### Das Rätsel bleibt
+Woher Somnis kam, wird **nie** aufgelöst. Es gibt nur drei Andeutungen **[NEU]**:
+1. Im Notizbuch steht ein Krankheitsfall, der drei Tage **vor** dem ersten offiziellen liegt.
+2. Alle Geweckten erzählen vom selben Traum: ein Feld violetter Blüten.
+3. Der letzte Funkspruch bricht ab, bevor die Herkunft genannt wird.
+
+## 4. Figuren
+
+| Figur | Rolle |
+|---|---|
+| **Du** | Eine oder einer der Roten. Die Herkunft aus dem Editor bleibt (Förster, Sanitäter, Schrauber, Bote) |
+| **Jona [NEU]** | Dein jüngeres Geschwister, 19. Vor drei Wochen eingeschlafen, liegt in der Schlafhalle. Dein Grund loszugehen |
+| **Dorfälteste Mira** | Leitet Morgenrot und das Labor. Glaubt an das Heilmittel, als alle anderen aufgegeben haben |
+| **Försterin Ilka** | Lebt in Glimmermoor. **[NEU]** Enkelin und Namensträgerin von Dr. Brandt, hütet deren Notizbuch, ohne es zu verstehen |
+| **Dr. Ilka Brandt** | Forschte vor 80 Jahren an Somnis. **[NEU]** Schläft selbst, seit sie das Mittel an sich getestet hat |
+| **Der Funker** | Der erste Geweckte. Seinen Namen hat er vergessen, eine Frequenz nicht |
+
+## 5. Ablauf
+
+| Teil | Hauptorte (Luftlinie ab Morgenrot) | Level | Ergebnis | Danach offen |
+|---|---|---|---|---|
+| Prolog | Hütte, Waldweg | 1–2 | Ankunft in Morgenrot | Karte |
+| Akt 1: Morgenrot | Windherz (0,9 km), Glimmermoor (1,7 km) | 1–8 | Linderung | Labor, Nachbardörfer |
+| Akt 2: Die Schlafzone | Lunavelle (0,8 km), Kronfall (1,3 km) | 8–16 | Weckmittel | Geweckte als Forscher |
+| Akt 3: Die Stimme | Astravia (3,5 km) | 16–26 | Schutzmittel | Port Vesper |
+| Akt 4: Das Heilmittel | Port Vesper (2,4 km) | 26–34 | Heilmittel | Finale, freies Spiel |
+
+Die Welt bleibt offen. Man darf überall früher hin, nur die Geschichte geht der Reihe nach.
+
+### Prolog
+Du erwachst in deiner Hütte. Auf dem Tisch liegt Jonas Schal. Der Waldweg führt nach Morgenrot, wo Mira am Brunnen wartet.
+
+### Akt 1: Morgenrot
+1. **Erste Schritte** (gibt es schon): 3 Schleimlinge besiegen.
+2. **Die Schlafhalle:** Mira führt dich zu Jona. *Film 3*
+3. **Was in ihnen steckt:** Proben von Tieren und Pflanzen sammeln und im Labor untersuchen.
+4. **Der erste Atemzug:** Linderung herstellen. Jona schläft ruhiger, wacht aber nicht auf. *Film 4*
+5. **Windherz:** Linderung zu Müller Gerd bringen. Auch dort ist gerade jemand Junges eingeschlafen. Jetzt ist klar: Es beginnt von vorn.
+6. **Das Notizbuch:** Försterin Ilka in Glimmermoor gibt dir das Buch ihrer Großmutter. Die letzte Seite nennt einen Bunker in Kronfall.
+
+### Akt 2: Die Schlafzone
+1. **Am gelben Schild:** Lunavelle, die nächste und kleinste alte Stadt, zum Üben. *Film 5*
+2. **Lager in den Ruinen:** Ein kleines Lager einrichten, damit man in der Nähe rasten kann.
+3. **Der Bunker von Kronfall:** Brandts Aufzeichnungen finden, am Ende wartet ein Boss.
+4. **Das Weckmittel:** Im Labor herstellen.
+5. **Das erste Erwachen:** Du gibst es Jona. Nichts geschieht. Dann schlägt im Bett daneben ein Fremder die Augen auf. *Film 6*
+
+### Akt 3: Die Stimme
+1. **Erinnerung des Funkers:** Er kennt noch eine Frequenz, auf der immer jemand sendete. *Film 7*
+2. **Teile für das Funkgerät:** In alten Städten und Autos suchen.
+3. **Astravia:** Durch die größte Schlafzone zum Fernsehturm und hinauf.
+4. **Der Funkspruch:** Eine Solaranlage sendet seit 80 Jahren Brandts Stimme: „Falls jemand wach ist … kommt nach Port Vesper.“ *Film 8*
+5. **Das Schutzmittel:** Der Funkspruch enthält die Formel. Du entscheidest, ob Morgenrot oder Windherz die erste Dosis bekommt. Das andere Dorf folgt später, niemand wird bestraft. **[NEU]**
+
+### Akt 4: Das Heilmittel
+1. **Port Vesper:** Das Institutsschiff liegt auf dem Trockendock. **[NEU]** Ein Meer gibt es im Spiel nicht.
+2. **Dr. Brandt:** Du findest sie schlafend. Neben ihr liegt die fast fertige Formel, es fehlt eine Zutat.
+3. **Die erste Blüte:** Sie wächst im Bauch des Schiffs, bewacht vom letzten Boss.
+4. **Das Heilmittel:** Im Labor herstellen.
+5. **Die Welt wacht auf:** In der Schlafhalle öffnet Jona die Augen. *Film 9*
+
+### Nach dem Finale
+Das Spiel geht frei weiter: Dr. Brandt wecken, weitere Dörfer schützen, Schläfer in den Städten heilen.
+
+## 6. Opening „Somnis“ (Film 1, etwa 60 Sekunden)
+
+Startet nach der Charaktererstellung, danach geht es wie bisher in der Hütte weiter. Gekürzt von 75 auf 60 Sekunden, weil vor dem ersten Spielen niemand lange warten will.
+
+| Zeit | Bild | Untertitel | Ton |
+|---|---|---|---|
+| 0–10 s | Eine Stadt am Abend von oben, warme Lichter, Autos fahren | „Vor 80 Jahren.“ | leises Stadtrauschen |
+| 10–20 s | Eine Straße. Eine violette Blüte in einem Riss im Asphalt gibt Staub ab. Ein Mensch setzt sich auf die Bank und schläft ein | „Zuerst dachten alle, sie seien nur müde.“ | das Rauschen wird dünner |
+| 20–34 s | Die Erdkugel bei Nacht. Von Soltara laufen violette Adern los, die Lichter gehen nacheinander aus | „Es begann in Soltara.“ · „Sie nannten es Somnis.“ | Puls, dann Stille |
+| 34–42 s | Dieselbe Straße, dunkel und leer | „Wer einschlief, wachte nicht mehr auf.“ | nur Wind |
+| 42–54 s | Überblende: dieselbe Straße überwachsen. Flug über den Wald nach Morgenrot, Rauch über den Dächern | „Einige blieben wach. Man nennt sie die Roten.“ | warmer Akkord, Vögel |
+| 54–60 s | Die Schlafhalle, Jonas Hand auf der Decke. Dann der Titel **SOMNIS** | „Und nun schlafen auch sie ein.“ | ein Atemzug |
+
+**Warum anders als vorher:** Der Film beginnt bei einem Menschen statt beim Globus und endet mit deinem Grund loszugehen.
+
+**Regeln:** Esc oder „Überspringen“ beendet alles sofort. HUD aus. Untertitel weiß mit dunklem Schatten. Läuft nur einmal von selbst. Auf dem Tablet reicht für die Straße eine kleine Kulisse mit wenigen Häusern, keine ganze Stadt.
+
+## 7. Alle Filme
+
+| Nr | Name | Auslöser | Länge |
+|---|---|---|---|
+| 1 | Somnis | Charaktererstellung fertig | 60 s |
+| 2 | Ankunft in Morgenrot | Morgenrot zum ersten Mal betreten | 10 s |
+| 3 | Die Schlafhalle | Akt 1, Aufgabe 2 | 20 s |
+| 4 | Der erste Atemzug | Linderung abgeholt | 15 s |
+| 5 | Die Schlafzone | erste alte Stadt betreten | 12 s |
+| 6 | Das erste Erwachen | Weckmittel in der Schlafhalle benutzt | 25 s |
+| 7 | Erinnerung des Funkers | Gespräch mit dem Funker | 20 s |
+| 8 | Der Funkspruch | Funkgerät auf dem Fernsehturm repariert | 15 s |
+| 9 | Die Welt wacht auf | Heilmittel in der Schlafhalle benutzt | 60 s |
+
+Im Film ist man unverwundbar, Gegner stehen still. Kein Film startet im Kampf (Gegner im Umkreis von 25 m) oder bei offenem Fenster.
+
+## 8. Technik
+
+- **Spielstand:** Schlüssel `forgebound_save_v6` und die interne Kennung `gruenau` nie ändern. `G.story` nicht umbauen, dort liegen alte Daten.
+- **Neue Felder:** `G.film = {}` (gesehene Filme) und `G.akt = {n, schritt, wahl}`. Fehlen sie, beim Laden anlegen.
+- **Alte Spielstände:** Level 1–7 → Akt 1, 8–15 → Akt 2, ab 16 → Akt 2 „Der Bunker von Kronfall“. Schon erforschte Mittel aus `G.lab.done` zählen als geschafft und überspringen ihre Aufgabe. Das Opening gilt als gesehen und liegt im Filmarchiv, eine Meldung weist darauf hin.
+- **Wächter:** prüft alle 0,5 s die Auslöser. `storyTick` in `cutscene.js` ist eine Vorlage, wird zurzeit aber nirgends aufgerufen.
+- **Filmarchiv:** `openSceneGallery()` umbauen, nur gesehene Filme zeigen.
+- **Schlafhalle:** Bisher nur ein Gebäude von außen. Für die Filme 3, 4, 6 und 9 braucht sie einen Innenraum mit Betten.
+- **Labor-Wartezeiten:** Heute dauert das Weckmittel 1 Stunde, das Schutzmittel 4 und das Heilmittel 12, dazu kann ein Versuch scheitern. Das bremst die Geschichte. **[NEU]** Der erste Versuch je Mittel gelingt immer und dauert höchstens 5, 15, 30 und 60 Minuten. Danach gelten die normalen Zeiten. Auch die Ausbaustufen des Labors müssen dazu passen.
+- **Götter-Code:** Szenen in `cutscene.js` und `gods.js` entfernen, Kamera, Untertitel und Klänge behalten.
+
+## 9. Neues Weltwissen (ersetzt „Aldmoor“)
+
+- **Somnis:** „Eine Krankheit, die nicht tötet. Sie lässt nur niemanden mehr aufwachen. Seit 80 Jahren.“
+- **Die Schläfer:** „Sie altern nicht. Mein Großvater ist jünger als ich, sagt Mira.“
+- **Die Roten:** „Achte auf den Rand der Augen. Der rote Schimmer heißt: Diese Familie blieb wach.“
+- **Die Schlafzonen:** „Wo der Staub violett in der Luft hängt, bleib nicht zu lange.“
+- **Die alten Städte:** „Astravia hatte eine Million Lichter. Heute zählt man dort die Sterne.“
+
+## 10. Reihenfolge beim Bauen
+
+1. **Version 81:** Opening, Filmarchiv, Story-Wächter, Jona, neues Weltwissen, Götter raus
+2. **Version 82:** Schlafhalle innen und Akt 1 komplett
+3. **Version 83:** Akt 2 mit Bunker und Lagern
+4. **Version 84:** Akt 3 mit Fernsehturm
+5. **Version 85:** Akt 4, Finale und freies Spiel
+
+### Version 81 ist fertig, wenn …
+- [ ] Neues Spiel → Charaktererstellung → Opening → Hütte → Tutorial ohne Bruch läuft
+- [ ] „Überspringen“ auf Tablet und PC sofort wirkt
+- [ ] das Filmarchiv nur gesehene Filme zeigt
+- [ ] ein alter Spielstand (Level 23) ohne Opening und mit allem Fortschritt lädt
+- [ ] nirgends mehr „Forgebound“, „Aldmoor“ oder Götter zu lesen sind
+- [ ] keine Fehler auftreten und der Film auf dem Tablet flüssig läuft
