@@ -252,7 +252,7 @@ function questPoint(q, from){
   }
   return p;
 }
-function questTargets(){ const from = mode === 'int' ? {x:inside.door.x, z:inside.door.z} : player.pos, out = []; for (const q of Object.values(G.quests)){ const p = questPoint(q, from); if (p) out.push({x:p.x, z:p.z, q}); } { const a = aktPunkt(from); if (a) out.push(a); } return out; }
+function questTargets(){ const from = mode === 'int' ? {x:inside.door.x, z:inside.door.z} : player.pos, out = []; for (const q of Object.values(G.quests)){ const p = questPoint(q, from); if (p) out.push({x:p.x, z:p.z, q}); } { const a = aktPunkt(); if (a) out.push(a); } return out; }
 function questTarget(){
   let best = null, bd = 1e9;
   for (const p of questTargets()){ const d = Math.hypot(p.x-player.pos.x, p.z-player.pos.z); if (d < bd){ bd = d; best = p; } }

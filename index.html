@@ -4251,7 +4251,8 @@ function villageLayout(t, ti){
   { const findSpot = (a0, hw, hd, R) => { for (let s=0; s<42; s++){ const a = a0 + s*0.15; for (const r of R){ const x = t.x + Math.cos(a)*r, z = t.z + Math.sin(a)*r, rot = -a + Math.PI/2; if (inside(x, z, Math.max(hw, hd)) && rectClear(x, z, rot, hw + 0.6, hd + 0.6, marks) && fpFree(t, x, z, rot, hw, hd, 1) && free(x, z, 1)) return [x, z, rot, a]; } } return null; };
     const B = findSpot(ti*2.1 + 0.7, 4.5, 3.5, [26, 31, 21]);
     if (B){ const x = B[0], z = B[1], halle = t.id === 'gruenau', rot = B[2] + (halle ? Math.PI : 0); addHouse(x, z, rot, 9, 7, 4.5, 0x9a3a2a, 0x5a3a2a, {noEnter:true}); placed.push([x, z, 6]);
-      if (halle) schlafHalle(t, x, z, rot, 9, 7);   // Morgenrot: Die Scheune ist heute die Schlafhalle, die Tür zeigt zum Dorfplatz FOOTS.push([t, x, z, rot, 4.5, 3.5, 'Scheune']);
+      FOOTS.push([t, x, z, rot, 4.5, 3.5, 'Scheune']);
+      if (halle) schlafHalle(t, x, z, rot, 9, 7);   // Morgenrot: Die Scheune ist heute die Schlafhalle, die Tür zeigt zum Dorfplatz
       for (let i=0;i<4;i++){ const [hx, hz] = rotP(x, z, rot, -3 + i*2, -5.2); if (rectClear(hx, hz, 0, 0.7, 0.7, marks)) deco('hay', hx, 0.5, hz, 1.2, 1.0, 1.2, 0xd8b850, i); } }
     const Pn = findSpot(ti*2.1 + 1.4, 4.5, 3.5, [24, 30, 19]);
     if (Pn){ const [px, pz, prot] = Pn; pen(px, pz, prot, ['sonnensau','sonnensau','huhn','ziege','huhn']); placed.push([px, pz, 5.5]); FOOTS.push([t, px, pz, prot, 4.5, 3.5, 'Gehege']); } }
@@ -6124,7 +6125,7 @@ let invTab = 'inv', sel = null, invCat = 'all';
 // Inventar-Kategorien
 const INV_CATS = [['all','Alle'],['waffe','Waffen'],['ruest','Rüstung'],['kleid','Kleidung'],['werk','Werkzeug'],['essen','Essen & Tränke'],['mat','Material']];
 function gearCat(g){ const T = GEAR[g.t]; if (!T) return 'mat'; if (T.slot === 'weapon') return 'waffe'; if (T.st === 'smith' && T.slot !== 'ring' && T.slot !== 'amulet') return 'ruest'; return 'kleid'; }
-function itemCat(k){ const it = ITEMS[k]; if (!it) return 'mat'; if (k.startsWith('zb_') || k === 'notizbuch') return 'buch'; if (it.tool || k === 'wetzstein' || k === 'pfeil' || k === 'schatzkarte' || it.use === 'gear' || it.use === 'map' || it.grp === 'ausr') return 'werk'; if (it.use) return 'essen'; return 'mat'; }
+function itemCat(k){ const it = ITEMS[k]; if (!it) return 'mat'; if (k.startsWith('zb_')) return 'buch'; if (it.tool || k === 'wetzstein' || k === 'pfeil' || k === 'schatzkarte' || k === 'notizbuch' || it.use === 'gear' || it.use === 'map' || it.grp === 'ausr') return 'werk'; if (it.use) return 'essen'; return 'mat'; }
 const invEl = $('invc');
 function refreshInv(){ if (overlay === 'inv') renderInv(); }
 const FIGURE = `<svg viewBox="0 0 60 110" class="fig" aria-hidden="true"><circle cx="30" cy="16" r="10" fill="#2a3550"/><path d="M16 30h28l4 34h-8l-2-22-2 62h-8l-2-36-2 36h-8l-2-62-2 22h-8z" fill="#2a3550"/></svg>`;
@@ -8770,7 +8771,7 @@ function aktSchritt(){   // {n:Name, text, ziel:{x,z}} des laufenden Schritts od
   if (s === 4) return A.gerd ? {n:N, text:'Rede mit <b>Nele</b> am Brunnen von Windherz.', ziel:npc('birkenfeld', 'nele')} : have('linderung') ? {n:N, text:'Bring die zweite Dosis zu <b>Müller Gerd</b> nach Windherz.', ziel:npc('birkenfeld')} : {n:N, text:'Müller Gerd in Windherz braucht <b>Linderung</b>. Stelle im Labor noch eine Dosis her.'};
   return {n:N, text:'Besuche <b>Försterin Ilka</b> in Glimmermoor und frage nach dem Buch.', ziel:npc('moorhain')};
 }
-function aktPunkt(from){ const s = aktSchritt(); return s && s.ziel && G.akt.schritt > 0 ? {x:s.ziel.x, z:s.ziel.z, q:{title:s.n}} : null; }
+function aktPunkt(){ const s = aktSchritt(); return s && s.ziel && G.akt.schritt > 0 ? {x:s.ziel.x, z:s.ziel.z, q:{title:s.n}} : null; }
 // nurDanach: erst nach dem Tutorial zeigen. Pfeile am Boden nur in der Nähe des Ziels, sonst zeigt die kleine Karte die Richtung
 function aktZiel(nurDanach){
   const A = G.akt; if (!A || A.n !== 1 || A.schritt === 0 || mode === 'dun' || nurDanach && (G.tut < 99 || A.zu === A.schritt || tutEndPending || riding)) return null;
@@ -9160,7 +9161,7 @@ function questPoint(q, from){
   }
   return p;
 }
-function questTargets(){ const from = mode === 'int' ? {x:inside.door.x, z:inside.door.z} : player.pos, out = []; for (const q of Object.values(G.quests)){ const p = questPoint(q, from); if (p) out.push({x:p.x, z:p.z, q}); } { const a = aktPunkt(from); if (a) out.push(a); } return out; }
+function questTargets(){ const from = mode === 'int' ? {x:inside.door.x, z:inside.door.z} : player.pos, out = []; for (const q of Object.values(G.quests)){ const p = questPoint(q, from); if (p) out.push({x:p.x, z:p.z, q}); } { const a = aktPunkt(); if (a) out.push(a); } return out; }
 function questTarget(){
   let best = null, bd = 1e9;
   for (const p of questTargets()){ const d = Math.hypot(p.x-player.pos.x, p.z-player.pos.z); if (d < bd){ bd = d; best = p; } }

@@ -592,7 +592,8 @@ function villageLayout(t, ti){
   { const findSpot = (a0, hw, hd, R) => { for (let s=0; s<42; s++){ const a = a0 + s*0.15; for (const r of R){ const x = t.x + Math.cos(a)*r, z = t.z + Math.sin(a)*r, rot = -a + Math.PI/2; if (inside(x, z, Math.max(hw, hd)) && rectClear(x, z, rot, hw + 0.6, hd + 0.6, marks) && fpFree(t, x, z, rot, hw, hd, 1) && free(x, z, 1)) return [x, z, rot, a]; } } return null; };
     const B = findSpot(ti*2.1 + 0.7, 4.5, 3.5, [26, 31, 21]);
     if (B){ const x = B[0], z = B[1], halle = t.id === 'gruenau', rot = B[2] + (halle ? Math.PI : 0); addHouse(x, z, rot, 9, 7, 4.5, 0x9a3a2a, 0x5a3a2a, {noEnter:true}); placed.push([x, z, 6]);
-      if (halle) schlafHalle(t, x, z, rot, 9, 7);   // Morgenrot: Die Scheune ist heute die Schlafhalle, die Tür zeigt zum Dorfplatz FOOTS.push([t, x, z, rot, 4.5, 3.5, 'Scheune']);
+      FOOTS.push([t, x, z, rot, 4.5, 3.5, 'Scheune']);
+      if (halle) schlafHalle(t, x, z, rot, 9, 7);   // Morgenrot: Die Scheune ist heute die Schlafhalle, die Tür zeigt zum Dorfplatz
       for (let i=0;i<4;i++){ const [hx, hz] = rotP(x, z, rot, -3 + i*2, -5.2); if (rectClear(hx, hz, 0, 0.7, 0.7, marks)) deco('hay', hx, 0.5, hz, 1.2, 1.0, 1.2, 0xd8b850, i); } }
     const Pn = findSpot(ti*2.1 + 1.4, 4.5, 3.5, [24, 30, 19]);
     if (Pn){ const [px, pz, prot] = Pn; pen(px, pz, prot, ['sonnensau','sonnensau','huhn','ziege','huhn']); placed.push([px, pz, 5.5]); FOOTS.push([t, px, pz, prot, 4.5, 3.5, 'Gehege']); } }

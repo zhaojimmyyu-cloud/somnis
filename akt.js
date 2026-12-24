@@ -75,7 +75,7 @@ function aktSchritt(){   // {n:Name, text, ziel:{x,z}} des laufenden Schritts od
   if (s === 4) return A.gerd ? {n:N, text:'Rede mit <b>Nele</b> am Brunnen von Windherz.', ziel:npc('birkenfeld', 'nele')} : have('linderung') ? {n:N, text:'Bring die zweite Dosis zu <b>Müller Gerd</b> nach Windherz.', ziel:npc('birkenfeld')} : {n:N, text:'Müller Gerd in Windherz braucht <b>Linderung</b>. Stelle im Labor noch eine Dosis her.'};
   return {n:N, text:'Besuche <b>Försterin Ilka</b> in Glimmermoor und frage nach dem Buch.', ziel:npc('moorhain')};
 }
-function aktPunkt(from){ const s = aktSchritt(); return s && s.ziel && G.akt.schritt > 0 ? {x:s.ziel.x, z:s.ziel.z, q:{title:s.n}} : null; }
+function aktPunkt(){ const s = aktSchritt(); return s && s.ziel && G.akt.schritt > 0 ? {x:s.ziel.x, z:s.ziel.z, q:{title:s.n}} : null; }
 // nurDanach: erst nach dem Tutorial zeigen. Pfeile am Boden nur in der Nähe des Ziels, sonst zeigt die kleine Karte die Richtung
 function aktZiel(nurDanach){
   const A = G.akt; if (!A || A.n !== 1 || A.schritt === 0 || mode === 'dun' || nurDanach && (G.tut < 99 || A.zu === A.schritt || tutEndPending || riding)) return null;
