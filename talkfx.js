@@ -21,8 +21,8 @@ function twAnimate(){
   const who = talkEl.querySelector('.who'), whoTxt = who ? who.textContent : '';
   const targets = [...talkEl.querySelectorAll(':scope > p, :scope > div:not(.who):not(.btns):not(.menu)')].filter(el => !el.querySelector('button, input, select, canvas'));
   const txt = targets.map(t => t.textContent).join('|');
-  if (!txt.trim() || txt === TW.last || matchMedia('(prefers-reduced-motion: reduce)').matches){ TW.last = txt; twFinish(); return; }
-  TW.last = txt; TW.base = 260 + (twHash(whoTxt.split('·')[0]) % 360);
+  if (!txt.trim() || txt === TW.last){ TW.last = txt; twFinish(); return; }
+  TW.t0 = performance.now(); TW.last = txt; TW.base = 260 + (twHash(whoTxt.split('·')[0]) % 360);
   if (TW.timer) clearInterval(TW.timer);
   talkEl.classList.remove('twdone'); talkEl.classList.add('typing');
   let idx = 0; const chars = [];
@@ -36,22 +36,24 @@ function twAnimate(){
         if (!part) continue;
         if (/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(part)); idx++; chars.push(' '); continue; }
         const w = document.createElement('span'); w.className = 'tw-w';
-        for (const ch of part){ const c = document.createElement('span'); c.className = 'tw-c'; c.textContent = ch; c.style.animationDelay = (idx*TW_STEP) + 'ms'; w.appendChild(c); idx++; chars.push(ch); }
+        for (const ch of part){ const c = document.createElement('span'); c.className = 'tw-c'; c.textContent = ch; w.appendChild(c); idx++; chars.push(ch); }
         frag.appendChild(w);
       }
       node.parentNode.replaceChild(frag, node);
     }
   }
+  const els = talkEl.querySelectorAll('.tw-c'); let shown = 0;
   TW.chars = chars; TW.i = 0;
   clearTimeout(TW.safety); TW.safety = setTimeout(twFinish, chars.length*TW_STEP + 600);   // Sicherheitsnetz: Text wird immer sichtbar
   const t0 = performance.now();
   TW.timer = setInterval(() => {
     const k = Math.floor((performance.now() - t0)/TW_STEP);
-    while (TW.i < Math.min(k, chars.length)){ const ch = chars[TW.i++]; if (TW.i % 2 === 0 && /[\p{L}\p{N}]/u.test(ch)) twBlip(ch); }
+    while (TW.i < Math.min(k, chars.length)){ const ch = chars[TW.i++]; if (ch !== ' ' && els[shown]) els[shown++].classList.add('da'); if (TW.i % 2 === 0 && /[\p{L}\p{N}]/u.test(ch)) twBlip(ch); }
     if (TW.i >= chars.length) twFinish();
   }, 30);
 }
 new MutationObserver(() => { if (overlay === 'talk' || $('talk').style.display !== 'none') twAnimate(); }).observe(talkEl, {childList:true});
 // Tippen während des Schreibens: alles sofort zeigen (Knöpfe erst danach anklickbar)
-talkEl.addEventListener('click', e => { if (talkEl.classList.contains('typing')){ e.stopPropagation(); e.preventDefault(); twFinish(); } }, true);
+// Auf dem Tablet öffnet schon das Berühren den Dialog; das Loslassen desselben Fingers zählt nicht als Tippen
+talkEl.addEventListener('click', e => { if (talkEl.classList.contains('typing')){ e.stopPropagation(); e.preventDefault(); if (performance.now() - TW.t0 > 450) twFinish(); } }, true);
 document.addEventListener('keydown', e => { if (talkEl.classList.contains('typing') && (e.code === 'Space' || e.code === 'KeyF' || e.code === 'Enter')){ e.preventDefault(); e.stopPropagation(); twFinish(); } }, true);
