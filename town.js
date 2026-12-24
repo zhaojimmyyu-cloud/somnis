@@ -502,6 +502,14 @@ function cityLayout(t, ti){
   t.npcSpots = Array.from({length:6}, (_,i) => land(i*1.05 + 0.3, 17));
   return streets.slice(0, t.gates.length).map(S => [S.pts[0][0], S.pts[0][1], S.pts[1][0], S.pts[1][1]]).concat([[t.x - 16, t.z + 16, t.x + 16, t.z - 16]]);
 }
+// Schlafhalle von Morgenrot: Tür, Laternen, Bank und Schild an der alten Scheune
+function schlafHalle(t, x, z, rot, w, d){
+  const [ex, ez] = rotP(x, z, rot, 0, d/2 + 1.3); interact.push({type:'enter', kind:'schlaf', t, x:ex, z:ez, rot});
+  const B = bauer(82), F = d/2, wd = 0x4a3324; for (const s of [-1, 1]){ B.box('holz', s*1.15, 2.2, F + 0.35, 0.09, 0.09, 0.6, wd); B.box('blech', s*1.15, 1.95, F + 0.6, 0.24, 0.05, 0.24, 0x34373a); B.ball('licht', s*1.15, 1.75, F + 0.6, 0.11, 0.15, 0.11, 0xffc070); B.box('blech', s*1.15, 1.55, F + 0.6, 0.24, 0.05, 0.24, 0x34373a); }
+  B.box('holz', 0, 2.95, F + 0.16, 2.5, 0.62, 0.1, 0x5a4430); B.box('stoff', -0.35, 2.92, F + 0.23, 1.0, 0.16, 0.03, 0xd8d0b9); B.box('holz', -0.82, 2.96, F + 0.23, 0.08, 0.4, 0.04, wd); B.box('stoff', -0.62, 3.05, F + 0.24, 0.3, 0.12, 0.03, 0xf0ead8); B.box('holz', 0.18, 2.9, F + 0.23, 0.08, 0.26, 0.04, wd);   // Schild: ein Bett
+  B.frame(-3.0, 0, F + 0.55); B.box('holz', 0, 0.45, 0, 1.7, 0.08, 0.42, 0x7a5638); for (const s of [-1, 1]) B.box('holz', s*0.65, 0.22, 0, 0.1, 0.44, 0.36, wd); B.end(); B.fass(2.6, 0, F + 0.5); for (let i = 0; i < 5; i++) B.leaf(3.3 + (i % 3)*0.22, 0.12 + (i % 2)*0.12, F + 0.45, 0.2, [0x6b8a4a, 0xd8d0b9, 0x87977b][i % 3]);
+  B.done(x, z, rot); bauOb(x, z, rot, -3.0, F + 0.55, 0.7); bauOb(x, z, rot, 2.6, F + 0.5, 0.4); label('Schlafhalle', '#d8d0b9', x, 9.6, z, 4);
+}
 // ---------- Dorf: geschwungene Hauptstraße mit Häusern zu beiden Seiten, Dorfplatz, Gärten
 function villageLayout(t, ti){
   opCircle(t.x, t.z, t.r - 1, '#8fae5c');
@@ -583,7 +591,9 @@ function villageLayout(t, ti){
   // Scheune und Tiergehege: nur dort, wo wirklich Platz ist (sonst weglassen)
   { const findSpot = (a0, hw, hd, R) => { for (let s=0; s<42; s++){ const a = a0 + s*0.15; for (const r of R){ const x = t.x + Math.cos(a)*r, z = t.z + Math.sin(a)*r, rot = -a + Math.PI/2; if (inside(x, z, Math.max(hw, hd)) && rectClear(x, z, rot, hw + 0.6, hd + 0.6, marks) && fpFree(t, x, z, rot, hw, hd, 1) && free(x, z, 1)) return [x, z, rot, a]; } } return null; };
     const B = findSpot(ti*2.1 + 0.7, 4.5, 3.5, [26, 31, 21]);
-    if (B){ const [x, z, rot] = B; addHouse(x, z, rot, 9, 7, 4.5, 0x9a3a2a, 0x5a3a2a, {noEnter:true}); placed.push([x, z, 6]); FOOTS.push([t, x, z, rot, 4.5, 3.5, 'Scheune']);
+    if (B){ const x = B[0], z = B[1], halle = t.id === 'gruenau', rot = B[2] + (halle ? Math.PI : 0); addHouse(x, z, rot, 9, 7, 4.5, 0x9a3a2a, 0x5a3a2a, {noEnter:true}); placed.push([x, z, 6]);
+      FOOTS.push([t, x, z, rot, 4.5, 3.5, 'Scheune']);
+      if (halle) schlafHalle(t, x, z, rot, 9, 7);   // Morgenrot: Die Scheune ist heute die Schlafhalle, die Tür zeigt zum Dorfplatz
       for (let i=0;i<4;i++){ const [hx, hz] = rotP(x, z, rot, -3 + i*2, -5.2); if (rectClear(hx, hz, 0, 0.7, 0.7, marks)) deco('hay', hx, 0.5, hz, 1.2, 1.0, 1.2, 0xd8b850, i); } }
     const Pn = findSpot(ti*2.1 + 1.4, 4.5, 3.5, [24, 30, 19]);
     if (Pn){ const [px, pz, prot] = Pn; pen(px, pz, prot, ['sonnensau','sonnensau','huhn','ziege','huhn']); placed.push([px, pz, 5.5]); FOOTS.push([t, px, pz, prot, 4.5, 3.5, 'Gehege']); } }
@@ -614,6 +624,7 @@ const QUEST_NPCS = {
 };
 const VILLAGE_STATIONS = {gruenau:['smith','alch','shop','cook'], kleeheim:['tailor','shop','cook'], birkenfeld:['bowyer','shop'], fuchsau:['tailor','alch','cook'], steinbach:['smith','shop'], moorhain:['alch','shop','cook'], seewinkel:['bowyer','alch','cook'], dornhag:['smith','tailor'], eichtal:['shop','bowyer','cook'], rabenstein:['smith','mage']};
 const VILLAGER_NAMES = ['Bauer Tomas','Jägerin Lysa','Fischer Ewald','Holzfäller Bren','Hirtin Maren','Müller Gerd','Wirtin Hanne','Schäfer Odo','Försterin Ilka','Bote Jannik'];
+const STORY_SPEC = {'Dorfälteste Mira':'mira', 'Müller Gerd':'gerd', 'Försterin Ilka':'ilka'};
 function questMark(x, z){
   const mc = document.createElement('canvas'); mc.width = mc.height = 128; const c = mc.getContext('2d');
   c.fillStyle = '#ffd84a'; c.strokeStyle = '#3a2a00'; c.lineWidth = 8; c.beginPath(); c.arc(64,64,52,0,Math.PI*2); c.fill(); c.stroke();
@@ -627,7 +638,7 @@ function questMark(x, z){
     const qn = QUEST_NPCS[t.id] || [[VILLAGER_NAMES[ti % VILLAGER_NAMES.length], 0x6a5a3a]];
     qn.forEach(([name, c], i) => {
       const [x, z] = t.npcSpots[(i + ti) % t.npcSpots.length];
-      const g = person(x, z, c, null, 'quest');
+      const g = person(x, z, c, null, STORY_SPEC[name] || 'quest');
       g.rotation.y = Math.atan2(t.x-x, t.z-z) + Math.PI;
       interact.push({type:'npc', id:`${t.id}_${i}`, name, x, z, t, mark:questMark(x, z)});
     });

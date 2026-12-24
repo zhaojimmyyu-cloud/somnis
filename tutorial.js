@@ -78,6 +78,7 @@ function tutStep(){
     }
     return {x:mira.x, z:mira.z, text:`Geschafft! Geh zurück zu <b>Mira</b> und hol dir deine Belohnung.`};
   }
+  if (G.akt && G.akt.n === 1 && G.akt.schritt === 1) return aktZiel();   // zuerst zu Jona, dann in die Gilde
   const door = tutGuildDoor(); if (!door) return null;
   const inGuild = mode === 'int' && inside && inside.kind === 'guild';
   const spot = lbl => inGuild && inside.spots.find(s => s.label.indexOf(lbl) === 0);
@@ -98,11 +99,11 @@ function updateTutorial(dt){
   tutT -= dt; tutPhase += dt;
   const el = $('tut');
   if (!started || player.dead){ el.style.display = 'none'; tutArrows.visible = tutBeam.visible = false; return; }
-  if (tutT <= 0){ tutT = 0.25; const s = tutStep(); updateTutorial.s = s;
+  if (tutT <= 0){ tutT = 0.25; const s = tutStep() || aktZiel(true); updateTutorial.s = s;
     if (s){ if (s.text !== tutLast){ $('tutT').innerHTML = s.text; tutLast = s.text; } el.style.display = 'flex'; } else el.style.display = 'none'; }
   if (tutEndPending && !overlay){ tutEndPending = false; tutEndWindow(); }
   const s = updateTutorial.s;
-  if (!s || overlay){ tutArrows.visible = tutBeam.visible = false; return; }
+  if (!s || overlay || s.fern || s.x === undefined){ tutArrows.visible = tutBeam.visible = false; return; }
   const pts = tutRoute(player.pos.x, player.pos.z, s.x, s.z);
   let total = 0; const segs = []; for (let i=0;i<pts.length-1;i++){ const L = Math.hypot(pts[i+1][0]-pts[i][0], pts[i+1][1]-pts[i][1]); segs.push(L); total += L; }
   const at = k => { let i = 0; while (i < segs.length - 1 && k > segs[i]){ k -= segs[i]; i++; } const L = segs[i] || 1, f = Math.min(1, k/L), a = pts[i], b = pts[i+1] || a; return [a[0] + (b[0]-a[0])*f, a[1] + (b[1]-a[1])*f, Math.atan2(b[0]-a[0], b[1]-a[1])]; };
@@ -120,7 +121,7 @@ function updateTutorial(dt){
   tutBeam.visible = d > 7 && mode === 'over';
   if (tutBeam.visible){ tutBeam.position.set(s.x, terrH(s.x, s.z) + 15, s.z); tutBeam.material.opacity = 0.16 + Math.sin(tutPhase*3)*0.06; }
 }
-$('tutX').onclick = () => { G.tut = 99; $('tut').style.display = 'none'; tutArrows.visible = tutBeam.visible = false; message('Tutorial ausgeblendet.', '#ffe0a0'); };
+$('tutX').onclick = () => { if (G.tut >= 99){ G.akt.zu = G.akt.schritt; tutT = 0; message('Du findest die Geschichte im Questbuch (Status → Quests).', '#ffe0a0'); return; } G.tut = 99; $('tut').style.display = 'none'; tutArrows.visible = tutBeam.visible = false; message('Tutorial ausgeblendet.', '#ffe0a0'); };
 
 // Steuerungshinweise beim Spielstart (Tasten, im Touch-Modus die Knöpfe): jede benutzte Taste wird abgehakt; weg, wenn alle benutzt sind oder nach 40 s Spielzeit
 const CTL_KEYS = {KeyW:'move', KeyA:'move', KeyS:'move', KeyD:'move', ArrowUp:'move', ArrowDown:'move', ArrowLeft:'move', ArrowRight:'move', KeyF:'act', Space:'roll', KeyX:'swap'};

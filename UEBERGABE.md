@@ -1,8 +1,17 @@
-# Somnis (früher Forgebound) – Übergabe (Stand 24.12.2026, Version 80)
+# Somnis (früher Forgebound) – Übergabe (Stand 24.12.2026, Version 82)
 
 Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spielstand-Schlüssel: `forgebound_save_v6`.
 
 
+
+## Neu in v82: Schlafhalle, Jona und Akt 1
+- `akt.js` (nach `film.js`): die ganze Geschichte. Stand in `G.akt = {n, schritt, wahl}`, `G.story` bleibt unangetastet. Schritte in `AKT1`, Belohnungen in `AKT1_LOHN`, Gespräche `aktRede` (mehrere Seiten), Wegweiser `aktZiel`, Karte im Quest-Reiter `aktKarte`, Wächter `aktTick`.
+- Alte Spielstände (`aktLaden`): unter Level 8 beginnen sie bei Akt 1, ab Level 8 bei Akt 2 (`akt.alt`). Akt 1 lässt sich dort im Quest-Reiter nachholen.
+- Schlafhalle: die Scheune von Morgenrot (`schlafHalle` in town.js), innen `buildSchlaf` (Gebäudeart `schlaf`). In der Hütte steht Jonas leeres Bett (`jonasBett`).
+- Filme 2 bis 4 in `FILME_AKT1`: `ankunft` (echte Welt, sucht sich einen Blickwinkel ohne Dächer), `schlafhalle`, `atemzug`. `innen:1` = darf in Gebäuden starten. Film 4 läuft, wenn man Jona die Linderung am Bett gibt, nicht schon beim Abholen. `S.hoch` = Bildwinkel im Hochformat.
+- Labor: der erste Versuch je Mittel gelingt immer und dauert höchstens 5, 15, 30 und 60 Minuten (`MED_ERST`). Danach halbe frühere Zeit und 95 % plus Sterne. Laufende Versuche alter Spielstände werden beim Laden gekürzt. Die erste Linderung ergibt 2 Stück.
+- Die Forscherin „Nele“ heißt jetzt „Nora“, weil Nele eine Figur der Geschichte ist. Item `notizbuch` ist fest: nicht verkäuflich, über das Inventar lesbar.
+- `build.sh`: `akt.js` steht direkt nach `film.js`.
 
 ## Neu in v81: Opening und Filmarchiv
 - `film.js` ersetzt `cutscene.js` und `gods.js`. Liste `FILME`; `when` startet einen Film von selbst (Wächter `filmTick`), nie im Kampf, beim Reiten oder in einem Fenster. `playFilm(id, danach)`, Archiv `openFilmarchiv`.
@@ -76,7 +85,7 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 7. Kommunikation: Deutsch, kurz, mit Bild, direkte Empfehlungen.
 
 ## Offene Punkte
-- Version 82 nach `Somnis-Storyline.md`: Schlafhalle innen, Jona, Akt 1
+- Version 83 nach `Somnis-Storyline.md`: Akt 2 mit Bunker unter Kronfall und Lagern
 - Innenräume im alten Holzstil; alte Begriffe („Met“, „Kutsche“)
 - Höhlen zu U-Bahn/Bunker/Labor; kleine Lager in Ruinenstädten
 - Ausdauer beim Schwimmen; Gegner meiden Flüsse noch nicht

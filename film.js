@@ -124,18 +124,31 @@ function buildStudioNews(){
 }
 function newsText(t){ const el = $('fNews'), n = Math.floor(cseg(t, 0.4, 3.9)*NEWS_TXT.length); el.style.opacity = t > 0 && t < 7 ? csm(cseg(t, 0.2, 0.7)) - csm(cseg(t, 6.1, 6.7)) : 0; if (el.dataset.n !== String(n)){ el.dataset.n = n; el.children[1].textContent = NEWS_TXT.slice(0, n) + (n === NEWS_TXT.length ? ' …' : ''); } }
 
-// ---------- Schlafhalle: Jona im Bett, eine Kerze, Morgenlicht
-function buildHalle(){
+// ---------- Bett mit Decke und eine schlafende Figur (für die Filme und die begehbare Schlafhalle)
+function schlafBett(par, x, z, bl){ const L = c => new THREE.MeshLambertMaterial({color:c}), wood = L(0x6a4a30), dark = L(0x4a3626), box = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; par.add(o); };
+  box(1.04, 0.12, 2.1, wood, x, 0.36, z); for (const a of [-0.46, 0.46]) for (const b of [-0.98, 0.98]) box(0.08, b < 0 ? 0.95 : 0.6, 0.08, dark, x + a, b < 0 ? 0.47 : 0.3, z + b); box(1.0, 0.42, 0.05, wood, x, 0.68, z - 1.0); box(0.94, 0.14, 1.98, L(0xd8d0b9), x, 0.48, z); box(0.62, 0.12, 0.36, L(0xe6dfcc), x, 0.59, z - 0.74);
+  const g = new THREE.CylinderGeometry(0.5, 0.5, 1.32, 18, 6, true, -Math.PI/2, Math.PI), p = g.attributes.position, r = filmRng(Math.floor(Math.abs(x*17 + z*31)) + 5); for (let i = 0; i < p.count; i++){ p.setX(i, p.getX(i) + r(-0.012, 0.012)); p.setZ(i, p.getZ(i)*0.52 + r(-0.01, 0.01)); } g.computeVertexNormals(); const m = new THREE.Mesh(g, bl.clone()); m.material.side = THREE.DoubleSide; m.rotation.x = -Math.PI/2; m.position.set(x, 0.55, z + 0.32); par.add(m); return m; }
+// Jonas roter Schal, über das Fußende gelegt
+function schalLegen(par, x, z){ const g = new THREE.Group(), m = new THREE.MeshLambertMaterial({color:0x9a3a2e, side:THREE.DoubleSide}), r = filmRng(19), teil = (len, a0, b, rz) => { const c = new THREE.CylinderGeometry(0.525, 0.525, b, 20, 3, true, a0, len), p = c.attributes.position; for (let i = 0; i < p.count; i++){ p.setY(i, p.getY(i) + r(-0.012, 0.012)); p.setZ(i, p.getZ(i)*0.53 + r(-0.004, 0.012)); } c.computeVertexNormals(); const o = new THREE.Mesh(c, m); o.rotation.set(-Math.PI/2, 0, 0); o.rotation.z = rz; o.castShadow = true; g.add(o); }; teil(Math.PI*0.96, -Math.PI/2, 0.2, 0.05); teil(Math.PI*0.42, 0.12, 0.17, -0.3); g.position.set(x, 0.562, z); par.add(g); return g; }
+function schlafLieg(par, figs, x, z, o, kopf){ const p = filmFigur(Object.assign({zu:1}, o), {figs}), g = new THREE.Group(); p.root.rotation.y = Math.PI; g.add(p.root); g.rotation.x = -Math.PI/2; const s = p.root.scale.y; g.position.set(x, 0.66, z - 0.72 + 1.55*s); par.add(g); filmNicken(p, -0.1, kopf); p.legs.forEach(l => l.visible = false); p.arms.forEach((a, i) => { a.rotation.set(-0.12, 0, i ? 0.03 : -0.03); p.elbows[i].rotation.x = 0; }); return p; }
+// Jona wird von Akt zu Akt blasser und schmaler
+const jonaLook = n => ({sex:'m', top:'#d8d0b9', bottom:'#6a6256', hair:'wild', hairC:'#6a4226', skin:['#e8c6a8', '#e4c8b0', '#dfc8b6', '#dac8ba'][Math.min(4, n) - 1], size:'klein', bw:[1, 0.96, 0.92, 0.88][Math.min(4, n) - 1]});
+const SCHLAEFER = [{sex:'w', top:'#c8c0aa', bottom:'#6a6256', hair:'lang', hairC:'#a89a88', skin:'#d8b090'}, {sex:'m', top:'#b8b49c', bottom:'#6a6256', hair:'kurz', hairC:'#3a2a20', skin:'#b98560', beard:'voll'}, {sex:'w', top:'#d8d0b9', bottom:'#6a6256', hair:'zopf', hairC:'#7a4a2a', skin:'#f0ccb0'}, {sex:'m', top:'#c8c0aa', bottom:'#6a6256', hair:'zurueck', hairC:'#8f8a84', skin:'#e2bc98', beard:'schnauz'}, {sex:'w', top:'#c8c0aa', bottom:'#6a6256', hair:'bob', hairC:'#2a2320', skin:'#8a5a3c'}];
+// Figur auf einem Hocker, Blick nach rot; hy = Sitzhöhe
+const filmSitz = (p, x, z, rot, hy = 0.5) => { p.root.rotation.y = rot; p.root.position.set(x, hy + 0.1 - p.hipY*p.root.scale.y, z); p.legs.forEach(l => { l.rotation.x = Math.PI/2 - 0.08; }); p.knees.forEach(k => k.rotation.x = -Math.PI/2 + 0.08); };
+
+// ---------- Schlafhalle: Jona im Bett, eine Kerze, Morgenlicht. o.besuch: Pflegerin, Mira und du sind am Bett
+function buildHalle(o = {}){
   const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, innerWidth/innerHeight, 0.05, 60), S = {figs:[]}, L = c => new THREE.MeshLambertMaterial({color:c}), box = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); sc.add(o); return o; };
   sc.background = new THREE.Color(0x0f1312); sc.fog = new THREE.Fog(0x0f1312, 5, 17); sc.add(new THREE.HemisphereLight(0x9fb0b4, 0x2a221a, 0.5)); const d = new THREE.DirectionalLight(0xffc890, 0.5); d.position.set(4, 4, 1.5); sc.add(d); const cl = new THREE.PointLight(0xffa64a, 0.9, 5); cl.position.set(1.0, 1.25, -0.75); sc.add(cl);
   const wood = L(0x6a4a30), dark = L(0x4a3626), linen = L(0xd8d0b9), wool = L(0x526b52), wool2 = L(0x6d6256); for (let i = 0; i < 16; i++) box(0.62, 0.06, 18, L([0x4c3a2a, 0x54402e, 0x46352a][i % 3]), -5 + i*0.64, -0.03, -4); box(12, 4, 0.2, L(0x6f6a5c), 0, 2, -11); box(0.2, 4, 18, L(0x6a6557), 4.9, 2, -4);
   const win = new THREE.MeshBasicMaterial({color:0xe8c08a}); for (let i = 0; i < 4; i++){ box(0.06, 1.3, 0.9, win, 4.78, 2.1, 0.4 - i*2.9); box(0.08, 1.3, 0.05, dark, 4.74, 2.1, 0.4 - i*2.9); box(0.08, 0.05, 0.9, dark, 4.74, 2.15, 0.4 - i*2.9); }
-  const bett = (x, z, bl) => { box(1.04, 0.12, 2.1, wood, x, 0.36, z); for (const a of [-0.46, 0.46]) for (const b of [-0.98, 0.98]) box(0.08, b < 0 ? 0.95 : 0.6, 0.08, dark, x + a, b < 0 ? 0.47 : 0.3, z + b); box(1.0, 0.42, 0.05, wood, x, 0.68, z - 1.0); box(0.94, 0.14, 1.98, linen, x, 0.48, z); box(0.62, 0.12, 0.36, L(0xe6dfcc), x, 0.59, z - 0.74);
-    const g = new THREE.CylinderGeometry(0.5, 0.5, 1.32, 18, 6, true, -Math.PI/2, Math.PI), p = g.attributes.position, r = filmRng(Math.abs(x*17 + z*31) + 5); for (let i = 0; i < p.count; i++){ p.setX(i, p.getX(i) + r(-0.012, 0.012)); p.setZ(i, p.getZ(i)*0.52 + r(-0.01, 0.01)); } g.computeVertexNormals(); const m = new THREE.Mesh(g, bl.clone()); m.material.side = THREE.DoubleSide; m.rotation.x = -Math.PI/2; m.position.set(x, 0.55, z + 0.32); sc.add(m); return m; };
-  const lieg = (x, z, o) => { const p = filmFigur(Object.assign({zu:1}, o), S), g = new THREE.Group(); p.root.rotation.y = Math.PI; g.add(p.root); g.rotation.x = -Math.PI/2; const s = p.root.scale.y; g.position.set(x, 0.66, z - 0.72 + 1.55*s); sc.add(g); filmNicken(p, -0.1, x ? -0.1 : 0.28); p.legs.forEach(l => l.visible = false); p.arms.forEach((a, i) => { a.rotation.set(-0.12, 0, i ? 0.03 : -0.03); p.elbows[i].rotation.x = 0; }); return p; };
-  S.decke = bett(0, 0, wool); S.jona = lieg(0, 0, {sex:'m', top:'#d8d0b9', bottom:'#6a6256', hair:'wild', hairC:'#6a4226', skin:'#e8c6a8', size:'klein'});
-  bett(-2.1, -0.4, wool2); lieg(-2.1, -0.4, {sex:'w', top:'#c8c0aa', bottom:'#6a6256', hair:'lang', hairC:'#a89a88', skin:'#d8b090'}); bett(0, -4, wool2); bett(-2.1, -4.4, wool); bett(2.6, -4.2, wool); bett(0, -7.4, wool);
-  box(0.42, 0.62, 0.42, wood, 1.0, 0.31, -0.75); const wax = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.04, 0.16, 10), L(0xefe4c4)); wax.position.set(1.0, 0.7, -0.75); sc.add(wax); const fl = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 8), new THREE.MeshBasicMaterial({color:0xffd27a})); fl.scale.y = 1.9; fl.position.set(1.0, 0.83, -0.75); sc.add(fl); box(0.5, 0.05, 0.16, L(0x9a3a2e), 0.05, 0.66, 0.95);   // Kerze und Jonas roter Schal am Fußende
+  const bett = (x, z, bl) => schlafBett(sc, x, z, bl), lieg = (x, z, o) => schlafLieg(sc, S.figs, x, z, o, x ? -0.1 : 0.28);
+  S.decke = bett(0, 0, wool); S.jona = lieg(0, 0, jonaLook(1));
+  bett(-2.1, -0.4, wool2); lieg(-2.1, -0.4, SCHLAEFER[0]); bett(0, -4, wool2); if (o.besuch){ lieg(0, -4, SCHLAEFER[1]); lieg(-2.1, -4.4, SCHLAEFER[2]); } bett(-2.1, -4.4, wool); bett(2.6, -4.2, wool); bett(0, -7.4, wool);
+  box(0.42, 0.62, 0.42, wood, 1.0, 0.31, -0.75); const wax = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.04, 0.16, 10), new THREE.MeshLambertMaterial({color:0xefe4c4, emissive:0x6a5230})); wax.position.set(1.0, 0.7, -0.75); sc.add(wax); const fl = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 8), new THREE.MeshBasicMaterial({color:0xffd27a})); fl.scale.y = 1.9; fl.position.set(1.0, 0.83, -0.75); sc.add(fl); S.schal = schalLegen(sc, 0, 0.7); S.schal.visible = false;   // Kerze; Jonas roter Schal kommt erst mit dir
+  const licht = t => { const f = 1 + Math.sin(t*9)*0.05 + Math.sin(t*23)*0.03; cl.intensity = 0.9*f; fl.scale.set(1, 1.9*f, 1); };
+  if (o.besuch) halleBesuch(S, sc, L, box, licht);
   S.scene = sc; S.cam = cam; S.set = t => { const f = 1 + Math.sin(t*9)*0.05 + Math.sin(t*23)*0.03; cl.intensity = 0.9*f; fl.scale.set(1, 1.9*f, 1); S.decke.scale.z = 1 + Math.sin(t*1.5)*0.028; const k = csm(cseg(t, 0, 8)); cam.position.set(1.75 - k*0.55, 1.75 + k*0.1, 1.7 - k*1.15); cam.lookAt(0.05, 0.62, -0.4 - k*0.25); };
   return S;
 }
@@ -164,7 +177,7 @@ const OPEN_TXT = [[1, 4.6, 'März 2050. Ein ganz normaler Abend.'], [5.2, 10.3, 
 const FILM_D0 = 11.8, FILM_D1 = 37;   // so lange läuft das Datum
 function buildOpening(){
   const S = {len:74.5}, parts = {}, get = (k, f) => parts[k] || (parts[k] = f());
-  get('str', buildStrasse); const T = TOWNS[0], cuts = [11, 20, 27.2, 49.4, 57.3, 65.2]; S.parts = parts; S.warm = [[4, 'glo', buildGlobus], [10.9, 'new', buildStudioNews], [49.3, 'hal', buildHalle]];
+  get('str', buildStrasse); const T = TOWNS[0], cuts = [11, 20, 27.2, 49.4, 57.3, 65.2]; S.parts = parts; S.warm = [[4, 'glo', buildGlobus], [10.9, 'new', buildStudioNews], [49.3, 'hal', () => buildHalle()]];
   S.at = {x:T.x, z:T.z}; S.clock = DAYLEN*0.12; S.score = openingMusik;
   S.update = (t, dt) => { csText(t, OPEN_TXT); let st = null; const glob = t >= 11 && t < 49.4;
     if (glob) openingZahlen(t); else { $('fDate').style.opacity = 0; $('fNum').style.opacity = 0; } newsText(t - 20);
@@ -173,7 +186,7 @@ function buildOpening(){
     else if (glob){ const q = get('glo', buildGlobus); q.set((t < 20 ? t : t - 5) - 11, Math.pow(cseg(t, FILM_D0, FILM_D1), 1.3), csm(cseg(t, 37, 40))); st = q; }
     else if (t < 57.3){ const q = parts.str; q.spaeter(t - 49.4); st = q; }
     else if (t < 65.2){ const u = t - 57, k = csm(u/9), a = 2.2 + u*0.045, R = 66 - k*20, y = terrH(T.x, T.z); camera.position.set(T.x + Math.cos(a)*R, y + 30 - k*13, T.z + Math.sin(a)*R); camera.lookAt(T.x, y + 2, T.z); }
-    else { const q = get('hal', buildHalle); q.set(t - 65.2); st = q; }
+    else { const q = get('hal', () => buildHalle()); q.set(t - 65.2); st = q; }
     const tl = $('csTitle'); if (!S.tt){ S.tt = true; tl.textContent = 'SOMNIS'; } tl.style.opacity = csm(cseg(t, 70.2, 71.6)) - csm(cseg(t, 73.3, 74.2));
     let f = Math.max(1 - csm(cseg(t, 0, 1.2)), csm(cseg(t, 73, 74.3)), csm(cseg(t, 69.8, 71.2))*0.45); for (const c of cuts) f = Math.max(f, 1 - csm(Math.abs(t - c)/0.7)); $('csFade').style.opacity = f; return st; };
   return S;
@@ -187,14 +200,58 @@ function openingZahlen(t){
 function buildSchlafzone(){ const a0 = Math.atan2(camera.position.z - player.pos.z, camera.position.x - player.pos.x), P = player.pos; return {len:12, score(){ const M = filmTon(); if (!M) return null; M.voice('sawtooth', 33, 0, 9, 0.05, 2, 170, 2); M.noise(0, 11.5, 0.06, 600, 380); [[69, 1], [72, 3.4], [68, 6], [64, 8.4]].forEach(([m, a]) => M.bell(m, a, 0.045)); return M; },
   update(t){ csText(t, [[0.8, 5.4, 'Niemand hat hier aufgeräumt. Es war niemand mehr da.'], [6, 11, 'Der Blütenstaub ist hier am dichtesten. Bleib nicht zu lange.']]); const k = csm(cseg(t, 0, 11)), a = a0 + k*0.8, R = 9 + k*13, y = terrH(P.x, P.z); camera.position.set(P.x + Math.cos(a)*R, y + 5 + k*17, P.z + Math.sin(a)*R); camera.lookAt(P.x, y + 1.5 + k*2, P.z); $('csFade').style.opacity = Math.max(1 - csm(cseg(t, 0, 0.8)), csm(cseg(t, 11.2, 12))); return null; }}; }
 
-// Alle Filme in der Reihenfolge der Geschichte. when = startet von selbst, sobald es zutrifft (einmal)
+// ---------- Filme 3 und 4: Pflegerin, Mira und du am Bett von Jona
+function halleBesuch(S, sc, L, box, licht){
+  const pf = filmFigur({sex:'w', top:'#87977b', bottom:'#6a6256', hair:'knoten', hairC:'#4a3426'}, S), mi = filmFigur({sex:'w', style:'tunika', top:'#7a4a6a', jacket:'mantel', jackC:'#5a4a5e', pstyle:'rock', bottom:'#4a3e4a', hair:'knoten', hairC:'#b8b2aa', skin:'#e2bc98'}, S), du = makeCharacter(Object.assign({}, G.look), {}); du.settle && du.settle(20); S.figs.push(du.root);
+  for (const p of [pf, mi, du]) sc.add(p.root); const hock = (x, z) => { const T = [], b0 = box; { const box = (...a) => { const o = b0(...a); T.push(o); return o; }; box(0.42, 0.06, 0.42, L(0x7a5638), x, 0.47, z); for (const a of [-0.15, 0.15]) for (const b of [-0.15, 0.15]) box(0.05, 0.45, 0.05, L(0x4a3626), x + a, 0.23, z + b); } return T; };
+  hock(-1.02, -0.3); const hd2 = hock(1.05, 0.28); filmSitz(pf, -1.02, -0.3, -Math.PI/2 + 0.16); filmSitz(du, 1.05, 0.28, Math.PI/2 + 0.35); mi.root.rotation.y = Math.PI - 0.2; mi.root.position.set(0.5, 0, -1.6); filmNicken(mi, -0.28); mi.arms.forEach((a, i) => { a.rotation.set(0.45, 0, i ? -0.3 : 0.3); mi.elbows[i].rotation.x = 1.25; });
+  const cy = (R, r2, h, c) => new THREE.Mesh(new THREE.CylinderGeometry(R, r2, h, 14), L(c)), bowl = cy(0.105, 0.06, 0.08, 0x8a5a33), sup = cy(0.092, 0.092, 0.012, 0xc89a4a), spoon = new THREE.Group(), st = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.2, 6), L(0xb9a888)), hd = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), L(0xb9a888)); hd.scale.set(1.3, 0.45, 1); hd.position.x = 0.115; st.rotation.z = Math.PI/2; spoon.add(st, hd); sc.add(bowl, sup, spoon);
+  const fla = new THREE.Group(), glas = cy(0.034, 0.038, 0.1, 0xb8d8a8), kork = cy(0.016, 0.016, 0.03, 0x7a5638); glas.material.emissive.setHex(0x2a3a20); kork.position.y = 0.065; fla.add(glas, kork); fla.scale.setScalar(0.72); sc.add(fla);
+  const hand = (p, i, v) => p.elbows[i].localToWorld(v.set(0, -0.3, -0.02)), v = new THREE.Vector3();
+  // Arme der Pflegerin: links die Schale, rechts der Löffel; k = 0 über der Schale, 1 am Mund
+  S.fuettern = k => { pf.arms[0].rotation.set(0.62, 0, 0.05); pf.elbows[0].rotation.x = 1.0; pf.arms[1].rotation.set(0.72 + k*0.26, 0, -0.1 + k*0.1); pf.elbows[1].rotation.x = 1.05 - k*0.55; filmNicken(pf, -0.32 - k*0.1); pf.root.updateWorldMatrix(true, true); hand(pf, 0, v); bowl.position.copy(v); bowl.position.y += 0.03; sup.position.copy(bowl.position); sup.position.y += 0.036; hand(pf, 1, v); spoon.position.set(v.x + 0.1, v.y + 0.01, v.z); spoon.rotation.set(0, 0.25, -0.12 + k*0.1); };
+  S.du = k => { du.arms[0].rotation.set(0.8 + k*0.25, 0, -0.05); du.elbows[0].rotation.x = 0.55 - k*0.42; du.arms[1].rotation.set(0.55, 0, -0.05); du.elbows[1].rotation.x = 0.9; filmNicken(du, -0.3 - k*0.12); };
+  S.atem = (t, tief) => { S.decke.scale.z = 1 + (tief ? Math.sin(t*1.25)*0.05 : Math.sin(t*3.6)*0.014 + Math.sin(t*5.3)*0.006); S.jona.root.position.y = 0; };
+  S.setzen = (x, z, rot) => { for (const o of hd2){ o.position.x += x - 1.05; o.position.z += z - 0.28; } filmSitz(du, x, z, rot); };
+  S.licht = licht; S.flasche = (an, k = 0) => { fla.visible = an; du.root.updateWorldMatrix(true, true); hand(du, 0, v); fla.position.copy(v); fla.position.y += 0.05; fla.rotation.z = k*1.75; };
+  S.hoch = 1.8; S.sicht = (a, b, k) => { const L3 = i => a[i] + (b[i] - a[i])*k; S.cam.position.set(L3(0), L3(1), L3(2)); S.cam.lookAt(L3(3), L3(4), L3(5)); };
+  S.schale = an => { bowl.visible = sup.visible = spoon.visible = an; }; S.pf = pf; S.mi = mi; S.duF = du; S.flasche(false); S.fuettern(0); S.du(0);
+}
+const filmFade = (t, len, cuts) => { let f = Math.max(1 - csm(cseg(t, 0, 0.8)), csm(cseg(t, len - 0.9, len - 0.1))); for (const c of cuts) f = Math.max(f, 1 - csm(Math.abs(t - c)/0.55)); $('csFade').style.opacity = f; };
+const leiseMusik = (toene, len) => () => { const M = filmTon(); if (!M) return null; M.noise(0, len - 0.5, 0.03, 480, 320); for (const m of [45, 57]) M.voice('triangle', m, 0.2, len - 3, 0.026, 2.5, 900, 2); toene.forEach(([m, a]) => M.bell(m, a, 0.042)); return M; };
+// ---------- Film 2: Ankunft in Morgenrot (echte Welt)
+function buildAnkunft(){ const T = TOWNS[0], P = T.plaza, p0 = Math.atan2(player.pos.z - P[1], player.pos.x - P[0]), weg = (a0, u) => { const k = csm(u), a = a0 + 0.25 - k*0.5, R = 54 - k*33; return [P[0] + Math.cos(a)*R, 30 - k*17, P[1] + Math.sin(a)*R]; };
+  // Blickrichtung ohne Dach im Bild: Sichtlinie zum Brunnen gegen alle Hausgrundrisse prüfen
+  const F = FOOTS.filter(f => f[0] === T), zu = a0 => { let n = 0; for (const u of [0.35, 0.55, 0.75, 1]) for (let q = 0; q < 14; q++){ const c = weg(a0, u), v = q/14, x = c[0] + (P[0] - c[0])*v, y = c[1]*(1 - v) + 1.5*v, z = c[2] + (P[1] - c[2])*v; for (const [, fx, fz, rot, hw, hd, art] of F){ const dx = x - fx, dz = z - fz, lx = dx*Math.cos(rot) - dz*Math.sin(rot), lz = dx*Math.sin(rot) + dz*Math.cos(rot); if (Math.abs(lx) < hw + 1.2 && Math.abs(lz) < hd + 1.2 && y < (art === 'Haus' || art === 'Werkstatt' ? 9 : 15)) n += q ? 1 : 4; } } return n; };
+  let a0 = p0, best = 1e9; for (let i = 0; i < 24; i++){ const a = p0 + (i % 2 ? 1 : -1)*Math.ceil(i/2)*Math.PI/12, n = zu(a) + i*0.04; if (n < best){ best = n; a0 = a; } }
+  return {len:10, at:{x:T.x, z:T.z}, clock:DAYLEN*0.12, score:leiseMusik([[69, 1], [72, 2.2], [76, 3.4], [74, 5], [72, 6.2], [76, 7.6]], 10),
+  update(t){ csText(t, [[0.8, 5, 'Morgenrot. Dreißig Häuser, ein Brunnen und Menschen, die neu anfangen.'], [5.5, 9.2, 'Dorfälteste Mira wartet am Brunnen.']]); const y = terrH(P[0], P[1]), c = weg(a0, cseg(t, 0, 9.5)); camera.position.set(c[0], y + c[1], c[2]); camera.lookAt(P[0], y + 1.6, P[1]); filmFade(t, 10, []); return null; }}; }
+// ---------- Film 3: die Schlafhalle
+function buildFilmHalle(){ const h = buildHalle({besuch:1}); return {len:20, parts:{h}, score:leiseMusik([[69, 1.2], [64, 3.4], [67, 6], [65, 8.8], [64, 11.4], [69, 14], [72, 15.4], [71, 17]], 20),
+  update(t){ csText(t, [[0.8, 5.8, 'Die Schlafhalle von Morgenrot. Wer hier liegt, wacht nicht mehr auf.'], [6.6, 11.8, 'Löffelweise Brühe, Tag und Nacht. Für eine Weile reicht das.'], [12.8, 15.8, 'Jona. Neunzehn Jahre alt. Seit drei Wochen.'], [16.1, 19.2, 'Ihr wusstet beide, dass es passieren kann. Nur nicht, wann.']]);
+    h.licht(t); h.atem(t, false); h.schal.visible = t > 12.2; h.duF.root.visible = h.mi.root.visible = t > 12.2; h.flasche(false); const w = (t*0.42) % 1, k = csm(cseg(w, 0.12, 0.42)) - csm(cseg(w, 0.62, 0.9)); h.fuettern(k); h.du(csm(cseg(t, 13, 15)));
+    if (t < 6.2) h.sicht([3.9, 2.5, 3.6, -0.9, 0.7, -2.6], [2.6, 1.9, 2.6, -0.6, 0.65, -1.2], csm(cseg(t, 0, 6.6))); else if (t < 12.2) h.sicht([1.0, 1.7, 1.5, -0.5, 0.98, -0.4], [0.75, 1.55, 1.15, -0.42, 0.95, -0.44], csm(cseg(t, 5.8, 12.4))); else h.sicht([-1.75, 1.95, 3.1, 0.25, 0.98, -0.3], [-1.4, 1.75, 2.45, 0.22, 0.98, -0.4], csm(cseg(t, 12, 20)));
+    filmFade(t, 20, [6.2, 12.2]); return h; }}; }
+// ---------- Film 4: der erste ruhige Atemzug
+function buildFilmAtem(){ const h = buildHalle({besuch:1}); h.schal.visible = true; h.setzen(0.8, -0.1, 1.2); h.schale(false); h.mi.root.visible = false; return {len:15, parts:{h}, score:leiseMusik([[64, 0.8], [65, 2.4], [64, 4.2], [69, 7.4], [72, 8.6], [76, 9.8], [77, 11.2], [76, 12.4]], 15),
+  update(t){ csText(t, [[0.8, 4.4, 'Drei Tropfen Linderung.'], [6.6, 10, 'Zum ersten Mal seit Wochen atmet Jona ruhig.'], [10.5, 14.2, 'Es ist kein Erwachen. Aber es ist Zeit.']]);
+    h.licht(t); h.atem(t, t > 6); h.fuettern(0); const k = csm(cseg(t, 1.2, 2.6)) - csm(cseg(t, 4.4, 5.4)); h.du(k); h.flasche(t < 5.9, k); filmNicken(h.jona, -0.1, 0.28 - csm(cseg(t, 7, 9.5))*0.16);
+    if (t < 5.6) h.sicht([-0.75, 1.5, 0.85, 0.3, 0.98, -0.35], [-0.6, 1.4, 0.6, 0.24, 0.96, -0.4], csm(cseg(t, 0, 5.8))); else h.sicht([1.15, 1.62, 1.0, 0, 0.66, -0.35], [0.8, 1.85, 0.75, 0, 0.62, -0.42], csm(cseg(t, 5.4, 15)));
+    h.duF.root.visible = h.pf.root.visible = t < 5.6; filmFade(t, 15, [5.6]); return h; }}; }
+const FILME_AKT1 = [
+  {id:'ankunft', n:'Ankunft in Morgenrot', d:'Das erste Dorf', build:buildAnkunft, when:() => Math.hypot(player.pos.x - TOWNS[0].x, player.pos.z - TOWNS[0].z) < TOWNS[0].r - 3},
+  {id:'schlafhalle', n:'Die Schlafhalle', d:'Bei Jona am Bett', build:buildFilmHalle, innen:1},
+  {id:'atemzug', n:'Der erste Atemzug', d:'Die Linderung wirkt', build:buildFilmAtem, innen:1},
+];
+// Alle Filme in der Reihenfolge der Geschichte. innen = eigene Bühne, läuft auch in Gebäuden. when = startet von selbst, sobald es zutrifft (einmal)
 const FILME = [
   {id:'somnis', n:'Somnis', d:'Wie die Welt einschlief', build:buildOpening},
+  ...FILME_AKT1,
   {id:'schlafzone', n:'Die Schlafzone', d:'Die erste alte Stadt', build:buildSchlafzone, when:() => redZone(player.pos.x, player.pos.z) > 0.3},
 ];
 const filmSeen = id => !!(G.film && G.film[id]);
 function playFilm(id, after){
-  const F = FILME.find(f => f.id === id); if (!F || CUT.on || mode !== 'over'){ if (after) after(); return; }
+  const F = FILME.find(f => f.id === id); if (!F || CUT.on || !(mode === 'over' || F.innen && mode === 'int')){ if (after) after(); return; }
   closeOverlay(); audioInit(); csEl(); CUT.saved = {music:musicMode, pos:camera.position.clone()};
   let S; try { S = F.build(); } catch (e){ console.error(e); if (after) after(); return; }   // lieber ohne Film weiterspielen als hängen bleiben
   S.id = id; S.after = after; CUT.scene = S; CUT.t = 0; CUT.last = performance.now(); CUT.at = S.at || null; CUT.clock = S.clock; CUT.on = true; overlay = 'cut'; attackHeld = false;
@@ -206,14 +263,14 @@ function updateCutscene(){   // echte Zeit statt Spielzeit, damit Bild und Musik
   if (S.warm && S.warm.length && CUT.t > S.warm[0][0]){ const [, k, f] = S.warm.shift(); if (!S.parts[k]){ S.parts[k] = f(); renderer.compile(S.parts[k].scene, S.parts[k].cam); } CUT.last = performance.now(); }   // nächste Bühne vorbereiten, ohne dass die Zeit weiterläuft
   try { CUT.stage = S.update(CUT.t, dt); } catch (e){ console.error(e); csEnd(); return; }
   if (CUT.t >= S.len) csEnd(); }
-function drawFilm(){ const q = CUT.stage; if (!q) return false; const a = innerWidth/innerHeight; if (q.cam.aspect !== a){ q.cam.aspect = a; q.cam.fov = q.fov = (q.fov0 = q.fov0 || q.cam.fov)*(a < 1 ? 1.3 : 1); } q.cam.updateProjectionMatrix(); renderer.setRenderTarget(null); renderer.render(q.scene, q.cam); return true; }
+function drawFilm(){ const q = CUT.stage; if (!q) return false; const a = innerWidth/innerHeight; if (q.asp !== a){ q.asp = q.cam.aspect = a; q.cam.fov = q.fov = (q.fov0 = q.fov0 || q.cam.fov)*(a < 1 ? q.hoch || 1.3 : 1); } q.cam.updateProjectionMatrix(); renderer.setRenderTarget(null); renderer.render(q.scene, q.cam); return true; }
 function csSkip(){ if (CUT.on && CUT.t > 0.4) csEnd(); }
 function csEnd(){
   const S = CUT.scene; CUT.on = false; CUT.stage = null; CUT.at = null; CUT.clock = undefined; CUT.scene = null;
   for (const k in S.parts || {}){ const q = S.parts[k], own = new Set([OLDV.leaf, ...NAT.T.flatMap(t => [...t.wood, ...t.leaf])]), keep = new Set([VEG.white, NAT.wood, NAT.leaf, NAT.leafB, CAR_M]); for (const f of q.figs || []){ f.parent && f.parent.remove(f); freeFig(f); }
     q.scene.traverse(o => { if (o.geometry && !own.has(o.geometry)) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); for (const m of [].concat(o.material || [])) if (!keep.has(m)){ for (const u of ['map', 'emissiveMap']) if (m[u] && m[u] !== RDUST.material.map) m[u].dispose(); if (m.uniforms) for (const u in m.uniforms) if (m.uniforms[u].value && m.uniforms[u].value.isTexture) m.uniforms[u].value.dispose(); m.dispose(); } }); }
   if (CUT.score){ const sc = CUT.score; CUT.score = null; sc.bus.gain.cancelScheduledValues(AC.currentTime); sc.bus.gain.setTargetAtTime(0.0001, AC.currentTime, 0.25); setTimeout(() => { for (const n of sc.nodes) try { n.stop(); } catch (e){} sc.bus.disconnect(); }, 1500); }
-  if (musBus && AC){ const back = musicHoldMode || CUT.saved.music || 'over'; musicHold = false; theme = null; musicMode = null; setVolumes(); setTimeout(() => { if (!CUT.on) playMusic(mode === 'over' ? back : musicMode || 'over'); }, 900); }
+  if (musBus && AC){ const back = musicHoldMode || CUT.saved.music || 'over'; musicHold = false; theme = null; musicMode = null; setVolumes(); setTimeout(() => { if (!CUT.on) playMusic(mode === 'over' || mode === 'int' ? back : musicMode || 'over'); }, 900); }
   $('cut').style.display = 'none'; document.body.classList.remove('cutting'); overlay = null; camSnap = true; if (S.at) streamChunks(99);
   const neu = !filmSeen(S.id); G.film = G.film || {}; G.film[S.id] = 1; if (S.after) S.after(); else if (neu) message('Neu im Filmarchiv (Menü)', '#d8d0b9'); saveGame(false);
 }
@@ -226,4 +283,4 @@ function filmTick(dt){ filmT -= dt; if (filmT > 0) return; filmT = 0.5; if (!sta
   filmRuhe += 0.5; if (filmRuhe >= 1.5){ filmRuhe = 0; playFilm(F.id); } }
 function openFilmarchiv(){ openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc; const L = FILME.filter(f => filmSeen(f.id));
   talkEl.innerHTML = `<div class="who">🎬 Filmarchiv</div><p>${L.length ? 'Hier kannst du gesehene Szenen noch einmal ansehen.' : 'Noch keine Szenen gesehen.'} Weitere kommen mit der Geschichte dazu.</p><div class="menu row" style="flex-wrap:wrap">${L.map(f => `<button class="btn" data-film="${f.id}">${f.n}<br><small>${f.d}</small></button>`).join('')}<button class="btn ghost" data-bye>Schließen</button></div>`;
-  talkEl.querySelectorAll('[data-film]').forEach(b => b.onclick = e => { e.stopPropagation(); if (mode !== 'over' || riding || player.inCoach) return message('Filme kannst du nur draußen und zu Fuß ansehen.', '#ffd84d'); playFilm(b.dataset.film); }); }
+  talkEl.querySelectorAll('[data-film]').forEach(b => b.onclick = e => { e.stopPropagation(); const F = FILME.find(f => f.id === b.dataset.film); if (!(mode === 'over' || F.innen && mode === 'int') || riding || player.inCoach) return message('Diesen Film kannst du nur draußen und zu Fuß ansehen.', '#ffd84d'); playFilm(F.id); }); }
