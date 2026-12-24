@@ -94,7 +94,7 @@ function openLab(){
   const missing = Object.entries(M.need).filter(([w, n]) => sum[w] < n).map(([w]) => WIRK[w][0]);
   const why = !lvlOk ? `Braucht Labor-Stufe ${M.lvl}.` : free <= 0 ? 'Alle Plätze sind belegt.' : missing.length ? `Fehlt noch: ${missing.join(', ')}.` : G.gold < M.gold ? 'Zu wenig Gold.' : '';
   const path = MEDS.map((m, i) => `${i ? '<span class="l-arr">→</span>' : ''}<div class="l-step ${L.done[m.id] ? 'done' : m === nextMed() ? 'cur' : 'off'}"><span class="l-dot">${L.done[m.id] ? '✓' : i + 1}</span><div><b>${m.n}</b><div class="d">${L.done[m.id] ? 'erforscht' : 'Labor-Stufe ' + m.lvl}</div></div></div>`).join('');
-  const wake = (G.items.weckmittel || 0) > 0 && L.sleepers > 0 && L.staff.length < labCap();
+  const wake = (G.items.weckmittel || 0) > 0 && L.sleepers > 0 && L.staff.length < labCap() && !aktBrauchtWeck();
   civDialog(`⚗️ Labor <span class="dim" style="font-size:15px">Stufe ${L.lvl}</span>`, `<div class="lab">
     <div class="l-res"><span class="l-chip">✨ <b>${L.sparks}</b> Funken</span><span class="l-chip">🧪 <b>${samples.reduce((a, k) => a + G.items[k], 0)}</b> Proben</span><span class="l-chip">😴 <b>${L.sleepers}</b> Schläfer in Morgenrot</span></div>
     ${upBox}
@@ -111,7 +111,7 @@ function openLab(){
         ${unknown.length ? `<h4>Noch nicht untersucht</h4><div class="l-samples">${unknown.map(k => `<div class="l-smp"><div class="l-ic">${itemIcon(k)}</div><div><div class="l-nm">${esc(ITEMS[k].n)}</div><div class="l-eff">${props(k)} <span class="dim">${fmtDur(scanTime(k))}</span></div></div><button class="btn small" data-scan="${k}" ${free > 0 && !L.slots.find(s => s.item === k) ? '' : 'disabled'}>Untersuchen</button></div>`).join('')}</div>` : ''}
       </div>
       <div class="l-box"><h4>Forscher · ${L.staff.length} von ${labCap()}</h4>${L.staff.map(person).join('')}
-        <div class="l-sleep">😴 <span><b>${L.sleepers} Schläfer</b> liegen in der Halle von Morgenrot. Ein Weckmittel holt einen zurück.</span></div>
+        <div class="l-sleep">😴 <span><b>${L.sleepers} Schläfer</b> liegen in der Halle von Morgenrot. ${aktBrauchtWeck() ? 'Diese Dosis ist für Jona bestimmt.' : 'Ein Weckmittel holt einen zurück.'}</span></div>
         ${L.sleepers > 0 ? `<button class="btn${wake ? ' go' : ''}" data-wake ${wake ? '' : 'disabled'}>Schläfer wecken (1 Weckmittel)</button>` : ''}
         <div class="dim">Tippe auf die Aufgabe, um einen Forscher umzusetzen: Labor (jeder −15 % Zeit) · Garten (Pflanzenproben) · frei.</div></div>
     </div>

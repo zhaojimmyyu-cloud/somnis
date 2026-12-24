@@ -72,9 +72,9 @@ function buildDungeon(){
   // Treppe nach oben (Ausgang): Tageslicht fällt durch den Schacht
   for (let k = 0; k < 6; k++) B.box('stein', ex0, 0.12 + k*0.17, ez0 - 0.1 - k*0.32, 2.5, 0.24 + k*0.34, 0.34, 0x9a968a); for (const a of [-1, 1]){ B.cyl('blech', ex0 + a*1.32, 1.35, ez0 - 0.9, 0.035, 2.2, 0x6a7a70, -1.08, 0, 0, 6); B.cyl('blech', ex0 + a*1.32, 0.5, ez0 + 0.05, 0.035, 1.0, 0x6a7a70, 0, 0, 0, 6); } ob(ex0, ez0 - 1.0, 1.35, 1.0);
   // Treppe nach unten: Schacht mit Geländer. Solange der Wächter lebt, liegt eine Stahlplatte darauf
-  const X = dun.stairs.x, Z = dun.stairs.z; for (let k = 0; k < 6; k++) B.box('stein', X, 0.05 - k*0.004, Z + 1.0 - k*0.4, 2.0, 0.02, 0.38, bauTon(0x8d897e, 1 - k*0.18)); for (const [a, b, sx, sz] of [[-1.15, 0, 0.06, 2.6], [1.15, 0, 0.06, 2.6], [0, -1.3, 2.36, 0.06]]) for (const y of [0.55, 1.0]) B.box('blech', X + a, y, Z + b, sx, 0.06, sz, 0xa8924e); for (const [a, b] of [[-1.15, 1.3], [1.15, 1.3], [-1.15, -1.3], [1.15, -1.3]]) B.box('blech', X + a, 0.5, Z + b, 0.08, 1.05, 0.08, 0xa8924e);
+  const X = dun.stairs.x, Z = dun.stairs.z, ende = cave.tief === dun.floor; if (ende) tiefArchiv(B, X, Z, ob); else { for (let k = 0; k < 6; k++) B.box('stein', X, 0.05 - k*0.004, Z + 1.0 - k*0.4, 2.0, 0.02, 0.38, bauTon(0x8d897e, 1 - k*0.18)); for (const [a, b, sx, sz] of [[-1.15, 0, 0.06, 2.6], [1.15, 0, 0.06, 2.6], [0, -1.3, 2.36, 0.06]]) for (const y of [0.55, 1.0]) B.box('blech', X + a, y, Z + b, sx, 0.06, sz, 0xa8924e); for (const [a, b] of [[-1.15, 1.3], [1.15, 1.3], [-1.15, -1.3], [1.15, -1.3]]) B.box('blech', X + a, 0.5, Z + b, 0.08, 1.05, 0.08, 0xa8924e); }
   const G = B.done(0, 0, 0, 0, dunGroup); G.traverse(o => { if (o.isMesh && !o.isInstancedMesh) o.userData.weg = 1; });
-  if (dun.boss){ dun.deckel = add(new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.12, 2.5), tiefM('deckel', () => new THREE.MeshLambertMaterial({color:0x4a5054})))); dun.deckel.position.set(X, 0.13, Z); }
+  if (dun.boss && !ende){ dun.deckel = add(new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.12, 2.5), tiefM('deckel', () => new THREE.MeshLambertMaterial({color:0x4a5054})))); dun.deckel.position.set(X, 0.13, Z); }
   const glasM = tiefM('glas', () => new THREE.MeshBasicMaterial({color:0xffc070})); lampen.forEach(([x, y, z, di, dj], k) => { const f = add(new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.28, 0.13), glasM)); f.position.set(x, y, z); if (k % 3 === 0 && k < 9){ const l = new THREE.PointLight(0xffa860, 1.1, 14, 1.6); l.position.set(x - di*0.6, 2.3, z - dj*0.6); dunGroup.add(l); } });
   for (let n = Math.ceil(Math.min(lampen.length, 9)/3); n < 3; n++) dunGroup.add(new THREE.PointLight(0xffa860, 0, 1));   // immer gleich viele Lichter, sonst baut jede Ebene die Shader neu
   const tag = new THREE.PointLight(0xdce8ea, 1.3, 9, 1.4); tag.position.set(ex0, 2.6, ez0 - 0.6); dunGroup.add(tag); { const p = add(new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.9), tiefM('tag', () => new THREE.MeshBasicMaterial({color:0xcfd9d6})))); p.position.set(ex0, 2.3, ez0 - 1.97); }
@@ -87,7 +87,7 @@ function buildDungeon(){
   dun.seen = new Uint8Array(DW*DW);
 }
 // ---------- Eingänge in der Welt: Betonportal im Hang (Hügel und Hindernisse stehen in game2.js)
-for (const cv of CAVES){
+function tiefPortal(cv){
   const B = bauer(cv.lvl*7 + 3), a = cv.art, bet = a === 'labor' ? 0xb4b6ac : 0x9a968a;
   B.box('stein', 0, 3.45, 1.7, 6.6, 1.0, 1.5, bet); for (const s of [-1, 1]){ B.box('stein', s*2.75, 1.5, 1.7, 1.1, 3.0, 1.5, bauTon(bet, 0.94)); B.box('stein', s*4.0, 0.75, 2.5, 1.7, 1.5, 0.45, bauTon(bet, 0.86), 0, -s*0.5); } B.ivy(-3.3, 2.5, -1.4, 2.5, 3.6, 9); B.ivy(2.2, 2.5, 3.4, 2.5, 2.6, 8);
   for (let k = 0; k < 5; k++) B.box('stein', 0, 0.1 - k*0.02, 3.4 - k*0.42, 4.2, 0.16, 0.4, bauTon(0x8d897e, 1 - k*0.13));
@@ -97,3 +97,4 @@ for (const cv of CAVES){
   const g = B.done(cv.x, cv.z, 0, terrH(cv.x, cv.z) - 0.05), loch = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 3.0), new THREE.MeshBasicMaterial({color:0x0b0c0c})); loch.position.set(0, 1.5, 1.4); g.add(loch);
   const sch = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 0.81), new THREE.MeshLambertMaterial({map:tiefSchild(a, cv.name, TIEF_N[a])})); sch.position.set(0, 3.45, 2.48); g.add(sch);
 }
+for (const cv of CAVES) tiefPortal(cv);
