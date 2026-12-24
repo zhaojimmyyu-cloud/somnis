@@ -1,6 +1,6 @@
-# Somnis – Storyline (Entwurf 3, passend zu Version 80)
+# Somnis – Storyline (Entwurf 4, passend zu Version 80)
 
-Ersetzt „Forgebound v80 – Storyline und neues Opening“. Alles mit **[NEU]** ist ein Vorschlag und noch nicht beschlossen.
+Ersetzt „Forgebound v80 – Storyline und neues Opening“. Abgestimmt am 24.12.2026. **[NEU]** markiert Einzelheiten, die Claude ergänzt hat und die sich noch leicht ändern lassen.
 
 ## 1. Was am alten Dokument veraltet war
 
@@ -23,32 +23,43 @@ Ersetzt „Forgebound v80 – Storyline und neues Opening“. Alles mit **[NEU]*
 - Götter-Szenen, „Ein Turm erhebt sich“ und die „Götterträne“.
 - „Das System wurde aktiviert“ beim Aufwachen.
 - Höhlennamen wie „Drachenhort“ und Bosse wie „Minotaurenfürst Askar“.
+- In den alten Städten liegen noch Schläfer. Nach 80 Jahren ohne Pflege kann dort niemand mehr leben.
 - „Försterin Ilka“ in Glimmermoor heißt wie Dr. Ilka Brandt. Das wird unten genutzt.
 
 ## 2. Die Geschichte in drei Sätzen
 
-Vor 80 Jahren schlief die Welt ein. Nur wer ein seltenes Gen trug, blieb wach, und die Nachkommen leben heute in kleinen Dörfern zwischen leeren Städten. Als auch dein jüngeres Geschwister einschläft, suchst du ein Heilmittel und weckst dabei Stück für Stück die alte Welt.
+Vor 80 Jahren ließ die Schlafkrankheit Somnis fast alle Menschen einschlafen, und wer nicht gepflegt wurde, starb. Nur wer ein seltenes Gen trug, blieb wach, und die Nachkommen leben heute in kleinen Dörfern zwischen leeren Städten. Als dein jüngeres Geschwister Jona einschläft und immer schwächer wird, suchst du das Heilmittel, das auch die Menschheit retten kann.
 
 ## 3. Die Welt und ihre Regeln
 
-- **Somnis:** Die Schlafkrankheit brach vor 80 Jahren im Land **Soltara** aus. Ganz Somnis spielt in Soltara.
-- **Schläfer:** Sie altern nicht und brauchen keine Nahrung. **[NEU]** Nur so kann jemand nach 80 Jahren erwachen und sich erinnern.
+- **Somnis:** Die Schlafkrankheit brach vor 80 Jahren im Land **Soltara** aus. Das ganze Spiel spielt in Soltara.
 - **Überall:** Der Blütenstaub hat die ganze Welt erreicht. Es gibt keinen sicheren Ort, auch die Dörfer nicht.
-- **Die Roten:** Sie tragen ein Gen, das immun macht, und zwar ein Leben lang. Erkennungszeichen ist ein feiner roter Schimmer am Rand der Iris, unabhängig von der gewählten Augenfarbe.
-- **Farben:** Violett heißt Schlaf, warmes Rot heißt wach. Deshalb passt auch der Dorfname Morgenrot.
-- **Nicht jeder erbt das Gen. [NEU]** Auch zwei Rote können ein Kind ohne Schutz bekommen. Dieses Kind hat keinen roten Schimmer und schläft irgendwann ein. Niemand weiß, wann.
+- **Schläfer altern ganz normal.** Sie können nicht selbst essen und trinken. Ohne Pflege sterben sie nach wenigen Tagen.
+- **Mit Pflege** überleben sie länger, werden aber Woche für Woche schwächer. Dafür gibt es die Schlafhalle in Morgenrot.
+- **Damals** schliefen so viele so schnell ein, dass niemand mehr da war, der sie pflegen konnte. Fast die ganze Menschheit starb.
+- **Die Ärzte und Forscher** schliefen mit ein. Ihr Wissen liegt noch in den Bunkern, Laboren und Krankenhäusern. In den Dörfern gibt es nur Hausmittel und Kräuter.
+- **Die Roten:** Sie tragen ein Gen, das ein Leben lang immun macht. Erkennungszeichen ist ein feiner roter Schimmer am Rand der Iris, unabhängig von der gewählten Augenfarbe.
+- **Nicht jeder erbt das Gen.** Auch zwei Rote können ein Kind ohne Schutz bekommen. Dieses Kind hat keinen roten Schimmer und schläft irgendwann ein. Niemand weiß, wann. Viele Familien trauen sich deshalb keine Kinder mehr zu.
 - **Warum nicht sofort? [NEU]** Beim Ausbruch war der Staub so dicht, dass alle ohne das Gen in wenigen Wochen einschliefen. Heute ist er außerhalb der Schlafzonen dünn und sammelt sich über Jahre im Körper.
-- **Schlafzonen:** Rund um die alten Städte treibt violetter Blütenstaub. Tiere und Pflanzen sind dort verändert, in ihrem Gewebe stecken Gegenstoffe.
+- **Schlafzonen:** Rund um die alten Städte ist der Staub am dichtesten. Tiere und Pflanzen haben sich dort über 80 Jahre verändert, in ihrem Gewebe stecken Gegenstoffe.
+- **Farben:** Violett heißt Schlaf, warmes Rot heißt wach. Deshalb passt auch der Dorfname Morgenrot.
 - **Strom:** Gibt es nicht mehr, nur einzelne alte Solarplatten. Licht bleibt dezent.
-- **Ton:** ruhig, geheimnisvoll, hoffnungsvoll. Niemand wird grausam gezeigt.
+- **Ton:** ruhig, geheimnisvoll, hoffnungsvoll. Tod wird nur angedeutet. In den Städten sieht man keine Leichen, sondern zurückgelassene Dinge, zwischen denen violette Blüten wachsen.
+
+**Worum es geht:** nicht darum, die alte Welt zurückzuholen, sondern die Menschheit vor dem Aussterben zu bewahren.
 
 ### Die vier Mittel
 | Mittel | Wirkung in der Geschichte |
 |---|---|
-| Linderung | Beruhigt den Schlaf, weckt aber nicht |
-| Weckmittel | Weckt Schläfer von damals. Ihr Körper hat in 80 Jahren eigene Abwehrstoffe gebildet, das Mittel gibt nur den letzten Anstoß. Wer erst kurz schläft, hat diese Abwehr noch nicht **[NEU]** |
-| Schutzmittel | Schützt Menschen ohne das Gen. Familien trauen sich wieder, Kinder zu bekommen |
-| Heilmittel | Weckt alle, auch wer erst kurz schläft |
+| Linderung | Beruhigt den Schlaf. Schläfer halten länger durch, wachen aber nicht auf |
+| Weckmittel | Weckt nur, wer erst wenige Tage schläft |
+| Schutzmittel | Schützt Menschen ohne das Gen vor dem Einschlafen |
+| Heilmittel | Weckt alle, auch nach langer Zeit |
+
+**Warum gelingt das Heilmittel erst jetzt?** Dr. Brandt fehlte eine Zutat, die es damals noch nicht gab. Sie ist erst in 80 Jahren in den veränderten Pflanzen entstanden.
+
+### Gewöhnliche Krankheiten
+Ohne Ärzte sind auch Fieber oder eine entzündete Wunde gefährlich. Das ist keine zweite Seuche, sondern Alltag und Stoff für Nebenaufgaben: Medizin brauen, Kräuter bringen, alte Arztbücher in den Städten finden.
 
 ### Das Rätsel bleibt
 Woher Somnis kam, wird **nie** aufgelöst. Es gibt nur drei Andeutungen **[NEU]**:
@@ -61,11 +72,12 @@ Woher Somnis kam, wird **nie** aufgelöst. Es gibt nur drei Andeutungen **[NEU]*
 | Figur | Rolle |
 |---|---|
 | **Du** | Trägst das Gen und kannst nie einschlafen. Die Herkunft aus dem Editor bleibt (Förster, Sanitäter, Schrauber, Bote) |
-| **Jona [NEU]** | Dein jüngeres Geschwister, 19. Hat das Gen nicht geerbt. Ihr wusstet beide, dass es passieren kann, nur nicht wann. Vor drei Wochen eingeschlafen, liegt in der Schlafhalle. Dein Grund loszugehen |
-| **Dorfälteste Mira** | Leitet Morgenrot und das Labor. Glaubt an das Heilmittel, als alle anderen aufgegeben haben |
-| **Försterin Ilka** | Lebt in Glimmermoor. **[NEU]** Enkelin und Namensträgerin von Dr. Brandt, hütet deren Notizbuch, ohne es zu verstehen |
-| **Dr. Ilka Brandt** | Forschte vor 80 Jahren an Somnis. **[NEU]** Schläft selbst, seit sie das Mittel an sich getestet hat |
-| **Der Funker** | Der erste Geweckte. Seinen Namen hat er vergessen, eine Frequenz nicht |
+| **Jona** | Dein jüngeres Geschwister, 19, ohne das Gen. Ihr wusstet beide, dass es passieren kann, nur nicht wann. Schläft seit drei Wochen in der Schlafhalle und wird schwächer |
+| **Dorfälteste Mira** | Leitet Morgenrot, die Schlafhalle und das Labor. Glaubt an das Heilmittel, als alle anderen aufgegeben haben |
+| **Nele [NEU]** | Junge Frau aus Windherz ohne das Gen. Schläft in Akt 2 ein und wird als Erste geweckt. Danach hilft sie im Labor |
+| **Der Funker** | Neles Urgroßvater, 97, ein Roter und der letzte Zeuge. Beim Ausbruch war er 17 und saß am Funkgerät |
+| **Dr. Ilka Brandt** | Ärztin, trug das Gen. Forschte allein weiter, als alle Kollegen schliefen, und starb vor vielen Jahren. Ihre Formel ist fast fertig |
+| **Försterin Ilka** | Lebt in Glimmermoor. Enkelin und Namensträgerin von Dr. Brandt, hütet deren Notizbuch, ohne es zu verstehen |
 
 ## 5. Ablauf
 
@@ -74,45 +86,47 @@ Woher Somnis kam, wird **nie** aufgelöst. Es gibt nur drei Andeutungen **[NEU]*
 | Prolog | Hütte, Waldweg | 1–2 | Ankunft in Morgenrot | Karte |
 | Akt 1: Morgenrot | Windherz (0,9 km), Glimmermoor (1,7 km) | 1–8 | Linderung | Labor, Nachbardörfer |
 | Akt 2: Die Schlafzone | Lunavelle (0,8 km), Kronfall (1,3 km) | 8–16 | Weckmittel | Geweckte als Forscher |
-| Akt 3: Die Stimme | Astravia (3,5 km) | 16–26 | Schutzmittel | Port Vesper |
+| Akt 3: Die Stimme | Stillwasser (1,9 km), Astravia (3,5 km) | 16–26 | Schutzmittel | Port Vesper |
 | Akt 4: Das Heilmittel | Port Vesper (2,4 km) | 26–34 | Heilmittel | Finale, freies Spiel |
 
 Die Welt bleibt offen. Man darf überall früher hin, nur die Geschichte geht der Reihe nach.
 
+**Keine echte Uhr:** Jona wird in den Szenen sichtbar schwächer, stirbt aber nie, weil man sich Zeit lässt. Der Druck kommt aus der Geschichte, nicht aus einem Zähler.
+
 ### Prolog
-Du erwachst in deiner Hütte. Auf dem Tisch liegt Jonas Schal. Der Waldweg führt nach Morgenrot, wo Mira am Brunnen wartet.
+Du erwachst in deiner Hütte. Das zweite Bett ist leer, darauf liegt Jonas Schal. Der Waldweg führt nach Morgenrot, wo Mira am Brunnen wartet.
 
 ### Akt 1: Morgenrot
 1. **Erste Schritte** (gibt es schon): 3 Schleimlinge besiegen.
-2. **Die Schlafhalle:** Mira führt dich zu Jona. *Film 3*
+2. **Die Schlafhalle:** Mira führt dich zu Jona. Die Pfleger geben den Schläfern löffelweise Brühe, doch das reicht nicht für immer. *Film 3*
 3. **Was in ihnen steckt:** Proben von Tieren und Pflanzen sammeln und im Labor untersuchen.
-4. **Der erste Atemzug:** Linderung herstellen. Jona schläft ruhiger, wacht aber nicht auf. *Film 4*
-5. **Windherz:** Linderung zu Müller Gerd bringen. Auch dort ist gerade jemand ohne das Gen eingeschlafen, und eine Familie wartet voller Angst auf ihr erstes Kind. Jetzt ist klar: Linderung reicht nicht.
+4. **Der erste Atemzug:** Linderung herstellen. Jona atmet ruhiger und gewinnt Zeit. *Film 4*
+5. **Windherz:** Linderung zu Müller Gerd bringen. Dort lernst du Nele kennen, die keinen roten Schimmer hat und trotzdem lacht.
 6. **Das Notizbuch:** Försterin Ilka in Glimmermoor gibt dir das Buch ihrer Großmutter. Die letzte Seite nennt einen Bunker in Kronfall.
 
 ### Akt 2: Die Schlafzone
 1. **Am gelben Schild:** Lunavelle, die nächste und kleinste alte Stadt, zum Üben. *Film 5*
 2. **Lager in den Ruinen:** Ein kleines Lager einrichten, damit man in der Nähe rasten kann.
-3. **Der Bunker von Kronfall:** Brandts Aufzeichnungen finden, am Ende wartet ein Boss.
-4. **Das Weckmittel:** Im Labor herstellen.
-5. **Das erste Erwachen:** Du gibst es Jona. Nichts geschieht, denn Jona schläft erst zu kurz. Dann schlägt im Bett daneben ein Fremder die Augen auf. *Film 6*
+3. **Der Bunker von Kronfall:** Brandts erste Aufzeichnungen finden, am Ende wartet ein Boss.
+4. **Das Weckmittel:** Im Labor herstellen. In dieser Zeit wird Nele in die Schlafhalle gebracht, sie ist gestern eingeschlafen.
+5. **Das erste Erwachen:** Du gibst es Jona. Nichts geschieht, Jona schläft schon zu lange. Mit dem letzten Rest versuchst du es bei Nele, und sie öffnet die Augen. *Film 6*
 
 ### Akt 3: Die Stimme
-1. **Erinnerung des Funkers:** Er kennt noch eine Frequenz, auf der immer jemand sendete. *Film 7*
+1. **Der Funker:** Nele schickt dich zu ihrem Urgroßvater nach Stillwasser. Er erzählt vom Ausbruch und von einer Ärztin, die noch jahrelang sendete. *Film 7*
 2. **Teile für das Funkgerät:** In alten Städten und Autos suchen.
 3. **Astravia:** Durch die größte Schlafzone zum Fernsehturm und hinauf.
-4. **Der Funkspruch:** Eine Solaranlage sendet seit 80 Jahren Brandts Stimme: „Falls jemand wach ist … kommt nach Port Vesper.“ *Film 8*
+4. **Der Funkspruch:** Eine Solaranlage sendet noch immer Brandts Aufnahme: „Falls jemand wach ist … kommt nach Port Vesper.“ *Film 8*
 5. **Das Schutzmittel:** Der Funkspruch enthält die Formel. Du entscheidest, ob Morgenrot oder Windherz die erste Dosis bekommt. Das andere Dorf folgt später, niemand wird bestraft. **[NEU]**
 
 ### Akt 4: Das Heilmittel
 1. **Port Vesper:** Das Institutsschiff liegt auf dem Trockendock. **[NEU]** Ein Meer gibt es im Spiel nicht.
-2. **Dr. Brandt:** Du findest sie schlafend. Neben ihr liegt die fast fertige Formel, es fehlt eine Zutat.
-3. **Die erste Blüte:** Sie wächst im Bauch des Schiffs, bewacht vom letzten Boss.
-4. **Das Heilmittel:** Im Labor herstellen.
-5. **Die Welt wacht auf:** In der Schlafhalle öffnet Jona die Augen. *Film 9*
+2. **Brandts Kabine:** Du findest ihren leeren Schreibtisch, ein Foto ihrer Familie und die fast fertige Formel. Die letzte Zeile: „Die Pflanzen verändern sich. Vielleicht in hundert Jahren.“
+3. **Die erste Blüte:** Die fehlende Zutat wächst heute im Bauch des Schiffs, bewacht vom letzten Boss.
+4. **Das Heilmittel:** Im Labor herstellen. Jona ist sehr schwach, Nele wacht am Bett.
+5. **Der Morgen:** In der Schlafhalle öffnet Jona die Augen. *Film 9*
 
 ### Nach dem Finale
-Das Spiel geht frei weiter: Dr. Brandt wecken, weitere Dörfer schützen, Schläfer in den Städten heilen.
+Das Spiel geht frei weiter: Heilmittel und Schutzmittel in alle Dörfer bringen, erste Kinder werden geboren, eine alte Stadt wird Stück für Stück wieder bewohnt.
 
 ## 6. Opening „Somnis“ (Film 1, etwa 60 Sekunden)
 
@@ -123,7 +137,7 @@ Startet nach der Charaktererstellung, danach geht es wie bisher in der Hütte we
 | 0–10 s | Eine Stadt am Abend von oben, warme Lichter, Autos fahren | „Vor 80 Jahren.“ | leises Stadtrauschen |
 | 10–20 s | Eine Straße. Eine violette Blüte in einem Riss im Asphalt gibt Staub ab. Ein Mensch setzt sich auf die Bank und schläft ein | „Zuerst dachten alle, sie seien nur müde.“ | das Rauschen wird dünner |
 | 20–34 s | Die Erdkugel bei Nacht. Von Soltara laufen violette Adern los, die Lichter gehen nacheinander aus | „Es begann in Soltara.“ · „Sie nannten es Somnis.“ | Puls, dann Stille |
-| 34–42 s | Dieselbe Straße, dunkel und leer | „Wer einschlief, wachte nicht mehr auf.“ | nur Wind |
+| 34–42 s | Dieselbe Straße, dunkel und leer | „Auch die Ärzte schliefen ein. Niemand blieb, um zu helfen.“ | nur Wind |
 | 42–54 s | Überblende: dieselbe Straße überwachsen. Flug über den Wald nach Morgenrot, Rauch über den Dächern | „Einige blieben wach. Man nennt sie die Roten.“ | warmer Akkord, Vögel |
 | 54–60 s | Die Schlafhalle, Jonas Hand auf der Decke. Dann der Titel **SOMNIS** | „Doch nicht jedes ihrer Kinder bleibt wach.“ | ein Atemzug |
 
@@ -143,7 +157,7 @@ Startet nach der Charaktererstellung, danach geht es wie bisher in der Hütte we
 | 6 | Das erste Erwachen | Weckmittel in der Schlafhalle benutzt | 25 s |
 | 7 | Erinnerung des Funkers | Gespräch mit dem Funker | 20 s |
 | 8 | Der Funkspruch | Funkgerät auf dem Fernsehturm repariert | 15 s |
-| 9 | Die Welt wacht auf | Heilmittel in der Schlafhalle benutzt | 60 s |
+| 9 | Der Morgen | Heilmittel in der Schlafhalle benutzt | 60 s |
 
 Im Film ist man unverwundbar, Gegner stehen still. Kein Film startet im Kampf (Gegner im Umkreis von 25 m) oder bei offenem Fenster.
 
@@ -154,22 +168,25 @@ Im Film ist man unverwundbar, Gegner stehen still. Kein Film startet im Kampf (G
 - **Alte Spielstände:** Level 1–7 → Akt 1, 8–15 → Akt 2, ab 16 → Akt 2 „Der Bunker von Kronfall“. Schon erforschte Mittel aus `G.lab.done` zählen als geschafft und überspringen ihre Aufgabe. Das Opening gilt als gesehen und liegt im Filmarchiv, eine Meldung weist darauf hin.
 - **Wächter:** prüft alle 0,5 s die Auslöser. `storyTick` in `cutscene.js` ist eine Vorlage, wird zurzeit aber nirgends aufgerufen.
 - **Filmarchiv:** `openSceneGallery()` umbauen, nur gesehene Filme zeigen.
-- **Schlafhalle:** Bisher nur ein Gebäude von außen. Für die Filme 3, 4, 6 und 9 braucht sie einen Innenraum mit Betten.
+- **Schlafhalle:** Bisher nur ein Gebäude von außen. Für die Filme 3, 4, 6 und 9 braucht sie einen Innenraum mit Betten. Jonas Aussehen ändert sich je Akt leicht (blasser, schmaler).
 - **Labor-Wartezeiten:** Heute dauert das Weckmittel 1 Stunde, das Schutzmittel 4 und das Heilmittel 12, dazu kann ein Versuch scheitern. Das bremst die Geschichte. **[NEU]** Der erste Versuch je Mittel gelingt immer und dauert höchstens 5, 15, 30 und 60 Minuten. Danach gelten die normalen Zeiten. Auch die Ausbaustufen des Labors müssen dazu passen.
+- **Schläfer in den Städten:** Die liegenden Figuren (`oldPut`, Art `sl` in `oldworld.js`) durch zurückgelassene Dinge und violette Blüten ersetzen.
+- **Weckmittel im Labor:** Nach Nele bringen Dörfer ab und zu frisch Eingeschlafene, die man wecken kann. Der Zähler der 3 Schläfer (`L.sleepers`) bleibt in alten Spielständen gültig.
 - **Götter-Code:** Szenen in `cutscene.js` und `gods.js` entfernen, Kamera, Untertitel und Klänge behalten.
 
 ## 9. Neues Weltwissen (ersetzt „Aldmoor“)
 
-- **Somnis:** „Eine Krankheit, die nicht tötet. Sie lässt nur niemanden mehr aufwachen. Seit 80 Jahren.“
-- **Die Schläfer:** „Sie altern nicht. Mein Großvater ist jünger als ich, sagt Mira.“
+- **Somnis:** „Es tut nicht weh, sagen die Alten. Man wird müde, legt sich hin und wacht nicht mehr auf.“
+- **Die Schläfer:** „Sie essen nicht, sie trinken nicht. Sie leben nur, solange jemand an ihrem Bett sitzt.“
+- **Die Ärzte:** „Sie schliefen als Erste ein, sagt man. Sie waren ja bei den Kranken.“
 - **Die Roten:** „Achte auf den Rand der Augen. Der rote Schimmer heißt: Dieser Mensch schläft nie ein. Fehlt er, weiß niemand, wie viel Zeit bleibt.“
 - **Die Schlafzonen:** „Wo der Staub violett in der Luft hängt, bleib nicht zu lange.“
 - **Die alten Städte:** „Astravia hatte eine Million Lichter. Heute zählt man dort die Sterne.“
 
 ## 10. Reihenfolge beim Bauen
 
-1. **Version 81:** Opening, Filmarchiv, Story-Wächter, Jona, neues Weltwissen, Götter raus
-2. **Version 82:** Schlafhalle innen und Akt 1 komplett
+1. **Version 81:** Opening, Filmarchiv, Story-Wächter, neues Weltwissen, Götter raus, Städte ohne liegende Schläfer
+2. **Version 82:** Schlafhalle innen, Jona und Akt 1 komplett
 3. **Version 83:** Akt 2 mit Bunker und Lagern
 4. **Version 84:** Akt 3 mit Fernsehturm
 5. **Version 85:** Akt 4, Finale und freies Spiel
@@ -180,4 +197,5 @@ Im Film ist man unverwundbar, Gegner stehen still. Kein Film startet im Kampf (G
 - [ ] das Filmarchiv nur gesehene Filme zeigt
 - [ ] ein alter Spielstand (Level 23) ohne Opening und mit allem Fortschritt lädt
 - [ ] nirgends mehr „Forgebound“, „Aldmoor“ oder Götter zu lesen sind
+- [ ] in den alten Städten niemand mehr liegt
 - [ ] keine Fehler auftreten und der Film auf dem Tablet flüssig läuft
