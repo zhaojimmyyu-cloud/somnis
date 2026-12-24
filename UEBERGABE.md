@@ -1,8 +1,12 @@
-# Somnis (früher Forgebound) – Übergabe (Stand 24.12.2026, Version 83)
+# Somnis (früher Forgebound) – Übergabe (Stand 24.12.2026, Version 84)
 
 Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spielstand-Schlüssel: `forgebound_save_v6`.
 
 
+
+## Neu in v84: Opening erklärt, wer überlebt hat
+- Neue Szene `buildAuge` in `film.js`: drei Augen mit verschiedenen Farben, in allen der rote Rand. Sie liegt bei `FILM_AUGE` und dauert `FILM_AUGL` Sekunden. Alles danach läuft mit `t = z - FILM_AUGL`. Texte in `OPEN_TXT` und Schnitte in `cuts` stehen in echter Filmzeit.
+- Neue Sätze: warum die Schläfer starben, wer überlebte (das Gen), woran man die Roten erkennt.
 
 ## Neu in v83: U-Bahn, Bunker, Labor und alte Innenräume
 - `unten.js` (nach `dungeon.js`): Aussehen unter der Erde. `cave.art` = `ubahn`, `bunker` oder `labor` (Liste `NAMES` in game1.js). Die Kennungen `cave0` bis `cave10` und die Level bleiben gleich, sie stehen in Spielständen. Möbel in `TIEF_MOEBEL` (Rückgabe = Hindernis), Wagen `tiefWagen`, Portale in der Welt ganz unten in der Datei.
@@ -94,7 +98,7 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 7. Kommunikation: Deutsch, kurz, mit Bild, direkte Empfehlungen.
 
 ## Offene Punkte
-- Version 84 nach `Somnis-Storyline.md`: Akt 2 mit Bunker unter Kronfall und Lagern
+- Version 85 nach `Somnis-Storyline.md`: Akt 2 mit Bunker unter Kronfall und Lagern
 - Kleine Lager in Ruinenstädten
 - Vorschlag: Bushaltestellen, Telefonzellen
 

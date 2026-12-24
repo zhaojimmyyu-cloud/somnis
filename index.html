@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Somnis Prototyp v83</title>
+<title>Somnis Prototyp v84</title>
 <meta name="claude:search" content="Somnis ist ein deutsches Low-Poly-Abenteuer-RPG im Browser. Man erkundet eine offene 3D-Welt mit Dörfern, verlassenen Städten, Autobahnen und Höhlen, kämpft, sammelt, stellt Ausrüstung her und forscht im Labor. Action-Rollenspiel, Open World, 3D-Spiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -374,7 +374,7 @@ svg{display:block;width:100%;height:100%}
 </div></div>
 <div class="ov" id="menu"><div class="card" style="text-align:center">
   <h2>Menü</h2>
-  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">83</b></div>
+  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">84</b></div>
   <div class="menu">
     <button class="btn" id="mResume">Weiterspielen</button>
     <button class="btn" id="mSave">Spiel speichern</button>
@@ -706,7 +706,7 @@ body.title #ctl,body.cutting #ctl{display:none!important}
   <div class="menu" id="startMenu"></div>
   <div class="sopt" id="startOpt" style="display:none"></div>
   <div class="foot" id="loading">Lade 3D-Engine …</div>
-  <div class="ver">Prototyp · Version <b class="vnum">83</b></div>
+  <div class="ver">Prototyp · Version <b class="vnum">84</b></div>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
@@ -8672,7 +8672,8 @@ function filmTon(){ if (!AC) return null; const bus = AC.createGain(); bus.gain.
   const drum = (at, v) => { const o = AC.createOscillator(), g = AC.createGain(), T = t0 + at; o.frequency.setValueAtTime(92, T); o.frequency.exponentialRampToValueAtTime(38, T + 0.22); g.gain.setValueAtTime(0.0001, T); g.gain.linearRampToValueAtTime(v, T + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, T + 0.5); o.connect(g); g.connect(bus); o.start(T); o.stop(T + 0.6); N.push(o); };
   const noise = (at, dur, vol, f0, f1) => { const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(), T = t0 + at; s.buffer = noiseBuf; s.loop = true; f.type = 'bandpass'; f.Q.value = 0.7; f.frequency.setValueAtTime(f0, T); f.frequency.linearRampToValueAtTime(f1, T + dur); g.gain.setValueAtTime(0.0001, T); g.gain.linearRampToValueAtTime(vol, T + dur*0.45); g.gain.linearRampToValueAtTime(0.0001, T + dur); s.connect(f); f.connect(g); g.connect(bus); s.start(T); s.stop(T + dur + 0.1); N.push(s); };
   return {bus, nodes:N, voice, bell, drum, noise}; }
-function openingMusik(){ const M = filmTon(); if (!M) return null; const {voice, bell, drum, noise} = M;
+function openingMusik(){ const M = filmTon(); if (!M) return null; const nach = at => at >= 48 ? at + FILM_AUGL : at, voice = (y, m, at, ...a) => M.voice(y, m, nach(at), ...a), bell = (m, at, v) => M.bell(m, nach(at), v), drum = M.drum, noise = (at, ...a) => M.noise(nach(at), ...a);
+  for (const [m, a] of [[45, 47.9], [57, 48.8], [64, 50.4], [69, 52.4]]) M.voice('triangle', m, a, 58.6 - a, 0.03, 2, 900, 1.6); [[64, 50.6], [69, 51.8], [72, 53.2], [71, 55.2], [76, 56.6], [72, 58]].forEach(([m, a]) => M.bell(m, a, 0.045));   // Augen-Szene
   noise(0, 11, 0.05, 420, 260); for (const [m, a] of [[57, 0], [60, 0.4], [64, 0.8]]) voice('triangle', m, a, 9, 0.028, 2); [[76, 1], [72, 3], [69, 5], [64, 7.6]].forEach(([m, a]) => bell(m, a, 0.05));
   voice('sawtooth', 33, 10.5, 28, 0.06, 3, 170, 2); voice('sine', 45, 12, 26, 0.05, 4);
   for (let at = 12, iv = 1.5; at < 37.6; at += iv, iv = Math.max(0.42, iv*0.965)){ drum(at, 0.2 + (at - 12)*0.009); drum(at + 0.17, 0.1 + (at - 12)*0.006); }
@@ -8682,25 +8683,51 @@ function openingMusik(){ const M = filmTon(); if (!M) return null; const {voice,
   for (const [ms, a, d] of [[[45, 57, 64, 69], 56.5, 3.6], [[41, 53, 60, 69], 60.4, 3.8], [[48, 55, 64, 67], 64.6, 4], [[43, 55, 62, 71], 68.8, 1.8], [[45, 57, 61, 64, 69], 70.8, 2.2]]) for (const m of ms){ voice('triangle', m, a, d, 0.032, 1.1, 1500, 1.2); voice('sawtooth', m, a, d, 0.007, 1.4, 700, 1.2); }
   [[69, 57.5], [72, 58.6], [76, 59.7], [77, 61], [76, 62.4], [72, 65], [74, 66.6], [76, 68], [81, 71]].forEach(([m, a]) => bell(m, a, 0.045)); return M; }
 
+// ---------- Die Überlebenden: drei Augen, drei Farben, in allen derselbe rote Rand
+function buildAuge(){
+  const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, innerWidth/innerHeight, 0.05, 20); cam.position.z = 3; sc.background = new THREE.Color(0x0c0a09);
+  const m = new THREE.ShaderMaterial({uniforms:{uT:{value:0}, uA:{value:0}, uR:{value:0}, uI:{value:new THREE.Color()}, uH:{value:new THREE.Color()}}, vertexShader:'varying vec2 vU; void main(){ vU = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.0); }',
+    fragmentShader:`varying vec2 vU; uniform float uT, uA, uR; uniform vec3 uI, uH;
+    float h1(float n){ return fract(sin(n*91.7)*4375.5); } float n1(float x){ float i = floor(x), f = fract(x); return mix(h1(i), h1(i + 1.0), f*f*(3.0 - 2.0*f)); }
+    void main(){ vec2 p = vU; float x = p.x/1.12, b = max(0.0, 1.0 - x*x), up = 0.37*uA*pow(b, 0.66) - 0.06*(1.0 - uA)*b, lo = -0.27*uA*pow(b, 0.9) - 0.06*(1.0 - uA)*b;
+      float d = min(up - p.y, p.y - lo), in1 = smoothstep(-0.004, 0.01, d)*step(abs(x), 1.0)*smoothstep(0.0, 0.03, uA);
+      vec3 skin = uH*(0.62 + 0.3*smoothstep(-1.3, 0.9, p.y) - 0.16*smoothstep(0.5, 1.6, abs(p.x)));
+      skin *= 1.0 - 0.42*exp(-pow((p.y - up - 0.16)*13.0, 2.0))*b - 0.25*exp(-pow((p.y - lo + 0.1)*11.0, 2.0))*b;
+      float ln = p.y - up; skin = mix(skin, vec3(0.05, 0.035, 0.03), smoothstep(0.045, 0.01, abs(ln - 0.012))*step(abs(x), 1.0)*smoothstep(1.0, 0.86, abs(x))*0.95);
+      float by = 0.92 - 0.22*p.x*p.x, br = smoothstep(0.1, 0.03, abs(p.y - by)*(1.0 + abs(p.x)*0.5))*smoothstep(1.25, 0.95, abs(p.x)); skin = mix(skin, vec3(0.09, 0.065, 0.05), br*(0.6 + 0.4*n1(p.x*46.0 + p.y*30.0)));
+      vec2 q = p - vec2(sin(uT*0.7)*0.02, 0.04); float r = length(q), a = atan(q.y, q.x), R = 0.36;
+      vec3 e = vec3(0.86, 0.82, 0.76)*(1.0 - 0.45*pow(abs(x), 3.0));
+      float fib = 0.62 + 0.5*n1(a*22.0 + 70.0)*n1(a*9.0 + r*14.0 + 40.0) + 0.25*smoothstep(0.3, 0.12, r); vec3 ir = uI*fib*(1.0 - 0.55*smoothstep(0.27, R, r));
+      float ring = exp(-pow((r - 0.325)*29.0, 2.0)); ir = mix(ir, vec3(0.74, 0.2, 0.13)*(0.75 + 0.35*n1(a*26.0 + 60.0)), ring*uR*0.8);
+      e = mix(e, ir, smoothstep(R + 0.008, R - 0.012, r)); e += vec3(0.75, 0.14, 0.06)*uR*0.08*exp(-pow((r - 0.35)*9.0, 2.0));
+      float pu = 0.135 + 0.008*sin(uT*2.1); e = mix(e, vec3(0.015), smoothstep(pu + 0.012, pu - 0.008, r));
+      e += vec3(1.0, 0.86, 0.66)*(smoothstep(0.052, 0.036, length(q - vec2(-0.12, 0.13))) + 0.35*smoothstep(0.03, 0.016, length(q - vec2(0.12, -0.12))));
+      e *= 0.55 + 0.45*smoothstep(0.0, 0.17, up - p.y); vec3 c = mix(skin, e, in1); c *= 1.0 - 0.55*smoothstep(0.7, 2.3, length(p*vec2(0.8, 1.1))); gl_FragColor = vec4(c, 1.0); }`});
+  sc.add(new THREE.Mesh(new THREE.PlaneGeometry(14, 9), m)); const W = [[0x7a4a24, 0xc08a64], [0x55794a, 0x7c4e34], [0x4f7f9c, 0xe0b090]], S = {scene:sc, cam};
+  S.set = t => { const i = t < 3.7 ? 0 : t < 7.4 ? 1 : 2, u = t - i*3.7, U = m.uniforms; U.uT.value = t; U.uI.value.setHex(W[i][0]); U.uH.value.setHex(W[i][1]); U.uA.value = i ? csm(cseg(u, 0.02, 0.35)) : csm(cseg(t, 0.6, 1.8)); if (i < 2) U.uA.value *= 1 - csm(cseg(u, 3.4, 3.68)); U.uR.value = i ? 1 : csm(cseg(t, 2.0, 3.2)); cam.position.z = 3.1 - t*0.05; };
+  S.set(0); return S;
+}
+
 // ---------- Film 1: Opening. Zahlen: UN-Prognose für 2050 (World Population Prospects 2024), rund 9,66 Milliarden Menschen
 // FILM_TAGE = Tage nach dem ersten: Tag 1 ist der 14. März, Tag 78 der 30. Mai
 const FILM_START = [2050, 2, 14], FILM_TAGE = 77, FILM_MENSCH = 9660e6, FILM_TOT = 0.8, FILM_MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-const OPEN_TXT = [[1, 4.6, 'März 2050. Ein ganz normaler Abend.'], [5.2, 10.3, 'Zuerst dachten alle, sie seien nur müde.'], [12, 15.2, 'Es begann in Soltara.'], [15.6, 19.6, 'Sie nannten es Somnis. Wer einschlief, wachte nicht mehr auf.'], [23.4, 27, 'Wer es bemerkte, schlief ein, bevor er andere warnen konnte.'], [27.8, 31.2, 'Dann schwiegen auch die Nachrichten.'], [31.8, 36.4, 'Und die Ärzte. Niemand blieb, um zu helfen.'], [46.4, 49.2, 'Nur jeder Fünfte blieb wach.'], [50.2, 52.6, '80 Jahre später.'], [53.2, 57, 'Die Nachkommen der Überlebenden nennt man die Roten.'], [58, 64, 'In kleinen Dörfern fangen sie neu an.'], [65.8, 70, 'Doch nicht jedes ihrer Kinder bleibt wach.']];
-const FILM_D0 = 11.8, FILM_D1 = 37;   // so lange läuft das Datum
+const OPEN_TXT = [[1, 4.6, 'März 2050. Ein ganz normaler Abend.'], [5.2, 10.3, 'Zuerst dachten alle, sie seien nur müde.'], [12, 15.2, 'Es begann in Soltara.'], [15.6, 19.6, 'Sie nannten es Somnis. Wer einschlief, wachte nicht mehr auf.'], [23.4, 27, 'Wer es bemerkte, schlief ein, bevor er andere warnen konnte.'], [27.8, 31.2, 'Dann schwiegen auch die Nachrichten.'], [31.8, 36.4, 'Und die Ärzte. Niemand blieb, um zu helfen.'], [40.4, 45.6, 'Wer schlief, konnte nicht essen und nicht trinken. Milliarden starben.'], [46.4, 49.2, 'Nur jeder Fünfte überlebte.'], [50.2, 54.8, 'Die Überlebenden trugen ein seltenes Gen. Es hielt sie wach.'], [55.4, 60, 'Man erkennt sie am roten Schimmer in den Augen.'], [61.2, 63.6, '80 Jahre später.'], [64.2, 68, 'Ihre Nachkommen nennt man die Roten.'], [69, 75, 'In kleinen Dörfern fangen sie neu an.'], [76.8, 81, 'Doch nicht jedes ihrer Kinder erbt das Gen.']];
+const FILM_D0 = 11.8, FILM_D1 = 37, FILM_AUGE = 49.4, FILM_AUGL = 11;   // so lange läuft das Datum
 function buildOpening(){
-  const S = {len:74.5}, parts = {}, get = (k, f) => parts[k] || (parts[k] = f());
-  get('str', buildStrasse); const T = TOWNS[0], cuts = [11, 20, 27.2, 49.4, 57.3, 65.2]; S.parts = parts; S.warm = [[4, 'glo', buildGlobus], [10.9, 'new', buildStudioNews], [49.3, 'hal', () => buildHalle()]];
+  const S = {len:74.5 + FILM_AUGL}, parts = {}, get = (k, f) => parts[k] || (parts[k] = f());
+  get('str', buildStrasse); const T = TOWNS[0], cuts = [11, 20, 27.2, 49.4, 60.4, 68.3, 76.2]; S.parts = parts; S.warm = [[4, 'glo', buildGlobus], [10.9, 'new', buildStudioNews], [40, 'aug', buildAuge], [60.3, 'hal', () => buildHalle()]];
   S.at = {x:T.x, z:T.z}; S.clock = DAYLEN*0.12; S.score = openingMusik;
-  S.update = (t, dt) => { csText(t, OPEN_TXT); let st = null; const glob = t >= 11 && t < 49.4;
+  S.update = (z, dt) => { csText(z, OPEN_TXT); const auge = z >= FILM_AUGE && z < FILM_AUGE + FILM_AUGL, t = z < FILM_AUGE ? z : Math.max(FILM_AUGE, z - FILM_AUGL); let st = null; const glob = t >= 11 && t < 49.4;
     if (glob) openingZahlen(t); else { $('fDate').style.opacity = 0; $('fNum').style.opacity = 0; } newsText(t - 20);
-    if (t < 11){ const q = parts.str; q.abend(t, dt); st = q; }
+    if (auge){ const q = get('aug', buildAuge); q.set(z - FILM_AUGE); st = q; }
+    else if (t < 11){ const q = parts.str; q.abend(t, dt); st = q; }
     else if (t >= 20 && t < 27.2){ const q = get('new', buildStudioNews); q.set(t - 20); st = q; }
     else if (glob){ const q = get('glo', buildGlobus); q.set((t < 20 ? t : t - 5) - 11, Math.pow(cseg(t, FILM_D0, FILM_D1), 1.3), csm(cseg(t, 37, 40))); st = q; }
     else if (t < 57.3){ const q = parts.str; q.spaeter(t - 49.4); st = q; }
     else if (t < 65.2){ const u = t - 57, k = csm(u/9), a = 2.2 + u*0.045, R = 66 - k*20, y = terrH(T.x, T.z); camera.position.set(T.x + Math.cos(a)*R, y + 30 - k*13, T.z + Math.sin(a)*R); camera.lookAt(T.x, y + 2, T.z); }
     else { const q = get('hal', () => buildHalle()); q.set(t - 65.2); st = q; }
     const tl = $('csTitle'); if (!S.tt){ S.tt = true; tl.textContent = 'SOMNIS'; } tl.style.opacity = csm(cseg(t, 70.2, 71.6)) - csm(cseg(t, 73.3, 74.2));
-    let f = Math.max(1 - csm(cseg(t, 0, 1.2)), csm(cseg(t, 73, 74.3)), csm(cseg(t, 69.8, 71.2))*0.45); for (const c of cuts) f = Math.max(f, 1 - csm(Math.abs(t - c)/0.7)); $('csFade').style.opacity = f; return st; };
+    let f = Math.max(1 - csm(cseg(t, 0, 1.2)), csm(cseg(t, 73, 74.3)), csm(cseg(t, 69.8, 71.2))*0.45); for (const c of cuts) f = Math.max(f, 1 - csm(Math.abs(z - c)/0.7)); $('csFade').style.opacity = f; return st; };
   return S;
 }
 function openingZahlen(t){
