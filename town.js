@@ -8,7 +8,7 @@ function label(text, color, x, y, z, w=4){
   ctx.font = '700 44px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 10; ctx.strokeStyle = 'rgba(0,0,0,.85)';
   text.split('\n').forEach((l,i,a) => { const yy = 64 + (i-(a.length-1)/2)*48; ctx.strokeText(l,256,yy); ctx.fillStyle = color; ctx.fillText(l,256,yy); });
   const s = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), depthTest:false}));
-  s.scale.set(w, w/4, 1); s.position.set(x,y,z); s.renderOrder = 5; world.add(s); return s;
+  s.scale.set(w, w/4, 1); s.position.set(x,y,z); s.renderOrder = 5; s.layers.set(SCHILD); world.add(s); return s;
 }
 let personN = 0; const FOLK = [];
 function person(x, z, bodyC, headC, spec){ const g = new THREE.Group(); g.userData.folk = {k:personN++, c:bodyC, spec:typeof spec === 'string' ? spec : null, ph:Math.random()*6}; g.position.set(x, 0, z); world.add(g); FOLK.push(g); return g; }   // Die Figur dazu entsteht in leben.js, sobald man in der Nähe ist
@@ -103,7 +103,7 @@ function doorIcon(x, y, z, text){
   g.fillStyle = 'rgba(20,14,8,.82)'; g.strokeStyle = '#ffd84a'; g.lineWidth = 6; g.beginPath(); g.roundRect ? g.roundRect(6,6,244,116,20) : g.rect(6,6,244,116); g.fill(); g.stroke();
   g.fillStyle = '#ffd84a'; g.fillRect(28, 30, 40, 68); g.fillStyle = '#6a4426'; g.fillRect(34, 36, 28, 62); g.fillStyle = '#ffd84a'; g.beginPath(); g.arc(56, 70, 3.5, 0, 7); g.fill();
   g.font = '800 34px Inter, sans-serif'; g.fillStyle = '#fff3d6'; g.textBaseline = 'middle'; g.fillText(text, 84, 66);
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), depthTest:false})); s.scale.set(3.2, 1.6, 1); s.position.set(x, y, z); s.renderOrder = 6; world.add(s);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), depthTest:false})); s.scale.set(3.2, 1.6, 1); s.position.set(x, y, z); s.renderOrder = 6; s.layers.set(SCHILD); world.add(s);
   doorIcons.push({s, y}); return s;
 }
 function entrance(x, z, rot, faceD, wallH, text){
@@ -629,7 +629,7 @@ function questMark(x, z){
   const mc = document.createElement('canvas'); mc.width = mc.height = 128; const c = mc.getContext('2d');
   c.fillStyle = '#ffd84a'; c.strokeStyle = '#3a2a00'; c.lineWidth = 8; c.beginPath(); c.arc(64,64,52,0,Math.PI*2); c.fill(); c.stroke();
   c.fillStyle = '#3a2a00'; c.font = '900 84px Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('!', 64, 68);
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(mc), depthTest:false})); s.scale.set(0.9,0.9,1); s.position.set(x, 2.3, z); s.renderOrder = 6; world.add(s); return s;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(mc), depthTest:false})); s.scale.set(0.9,0.9,1); s.position.set(x, 2.3, z); s.renderOrder = 6; s.layers.set(SCHILD); world.add(s); return s;
 }
 {
   TOWNS.forEach((t, ti) => {

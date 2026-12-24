@@ -82,7 +82,7 @@ const pixelR = () => Math.min(devicePixelRatio, isTouch ? Math.max(1, Math.min(1
 renderer.setPixelRatio(pixelR());
 renderer.shadowMap.enabled = true; try { const st = JSON.parse(localStorage.getItem('forgebound_settings') || '{}'); if (st.noShadow) renderer.shadowMap.enabled = false; } catch(e){} renderer.shadowMap.type = GFX > 1 ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 $('game').appendChild(renderer.domElement);
-const camera = new THREE.PerspectiveCamera(50, 1, 0.5, 220);
+const camera = new THREE.PerspectiveCamera(50, 1, 0.5, 220), SCHILD = 2; camera.layers.enable(SCHILD);   // SCHILD = Bildebene der Namen, Türschilder und Ausrufezeichen, in Filmen aus
 const CAM = new THREE.Vector3(0, 15.5, 10);
 function resize(){
   const w = innerWidth, h = innerHeight; renderer.setPixelRatio(pixelR()); renderer.setSize(w,h); camera.aspect = w/h;

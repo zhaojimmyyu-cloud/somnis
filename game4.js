@@ -171,34 +171,34 @@ function reveal(x, z, rad){
 }
 function redrawFog(){ fogCtx.clearRect(0,0,RV,RV); fogCtx.fillStyle = FOG; fogCtx.fillRect(0,0,RV,RV); for (let k=0;k<RV*RV;k++) if (revealed[k]) fogCtx.clearRect(k%RV, Math.floor(k/RV), 1, 1); }
 function drawIcons(c, toX, toY, big){
-  if (G.ruinMark != null && RUINS[G.ruinMark]){ const R = RUINS[G.ruinMark]; if (!ruinChestReady(R)) G.ruinMark = null; else { const x = toX(R.x), y = toY(R.z), s = big ? 9 : 6; c.lineWidth = 3; c.strokeStyle = '#e8c56e'; c.beginPath(); c.moveTo(x - s, y - s); c.lineTo(x + s, y + s); c.moveTo(x + s, y - s); c.lineTo(x - s, y + s); c.stroke(); } }
+  if (G.ruinMark != null && RUINS[G.ruinMark]){ const R = RUINS[G.ruinMark]; if (!ruinChestReady(R)) G.ruinMark = null; else { const x = toX(R.x, R.z), y = toY(R.z, R.x), s = big ? 9 : 6; c.lineWidth = 3; c.strokeStyle = '#e8c56e'; c.beginPath(); c.moveTo(x - s, y - s); c.lineTo(x + s, y + s); c.moveTo(x + s, y - s); c.lineTo(x - s, y + s); c.stroke(); } }
   // Gebirge immer als Umriss
   c.strokeStyle = 'rgba(220,215,200,.55)'; c.fillStyle = 'rgba(160,150,130,.28)'; c.lineWidth = 1.5;
-  if (big) for (const T of [...TITAN, ...HOCH]){ const x = toX(T.x), y = toY(T.z); c.font = '700 italic 12px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.6)'; c.strokeText(T.name, x, y); c.fillStyle = '#c8f0b0'; c.fillText(T.name, x, y); }
-  if (big) for (const R of RANGES){ const x = toX(R.x), y = toY(R.z); c.font = '700 italic 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.6)'; c.strokeText(R.name, x, y); c.fillStyle = '#f2eee4'; c.fillText(R.name, x, y); }
-  if (false) for (const m of MOUNTAINS){ const x = toX(m.x), y = toY(m.z), s = m.r*(big ? 0.55 : 1)*Math.abs(toX(1)-toX(0)); if (s < 1) continue; c.beginPath(); c.moveTo(x-s, y+s*0.5); c.lineTo(x, y-s*0.7); c.lineTo(x+s, y+s*0.5); c.closePath(); c.fill(); c.stroke(); }
-  if (big && typeof OLDC !== 'undefined') for (const C of OLDC){ const x = toX(C.x), y = toY(C.z); c.font = '700 italic 15px Georgia, serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.7)'; const n = C.name; c.strokeText(n, x, y); c.fillStyle = '#c3b4dc'; c.fillText(n, x, y); }   // Ruinenstädte: Violett = Krankheit
+  if (big) for (const T of [...TITAN, ...HOCH]){ const x = toX(T.x, T.z), y = toY(T.z, T.x); c.font = '700 italic 12px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.6)'; c.strokeText(T.name, x, y); c.fillStyle = '#c8f0b0'; c.fillText(T.name, x, y); }
+  if (big) for (const R of RANGES){ const x = toX(R.x, R.z), y = toY(R.z, R.x); c.font = '700 italic 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.6)'; c.strokeText(R.name, x, y); c.fillStyle = '#f2eee4'; c.fillText(R.name, x, y); }
+  if (false) for (const m of MOUNTAINS){ const x = toX(m.x, m.z), y = toY(m.z, m.x), s = m.r*(big ? 0.55 : 1)*Math.abs(toX(1)-toX(0)); if (s < 1) continue; c.beginPath(); c.moveTo(x-s, y+s*0.5); c.lineTo(x, y-s*0.7); c.lineTo(x+s, y+s*0.5); c.closePath(); c.fill(); c.stroke(); }
+  if (big && typeof OLDC !== 'undefined') for (const C of OLDC){ const x = toX(C.x, C.z), y = toY(C.z, C.x); c.font = '700 italic 15px Georgia, serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.7)'; const n = C.name; c.strokeText(n, x, y); c.fillStyle = '#c3b4dc'; c.fillText(n, x, y); }   // Ruinenstädte: Violett = Krankheit
   for (const t of TOWNS){
     const known = discovered.towns[t.id]; if (!known && !big) continue;
-    const x = toX(t.x), y = toY(t.z);
+    const x = toX(t.x, t.z), y = toY(t.z, t.x);
     c.fillStyle = known ? (t.city ? '#d8d0b9' : '#b7b99a') : 'rgba(183,185,154,.45)'; c.strokeStyle = '#20282b'; c.lineWidth = 2;
     c.beginPath(); c.arc(x, y, (t.city ? 7 : 5)*(big ? 1.3 : 1), 0, Math.PI*2); c.fill(); c.stroke();
     if (big){ c.font = `700 ${t.city ? 16 : 13}px Inter, sans-serif`; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; const n = known ? t.name : '?'; c.strokeText(n, x, y-13); c.fillStyle = '#ece4cd'; c.fillText(n, x, y-13); }
   }
-  { const x = toX(HOME.x), y = toY(HOME.z), s = big ? 7 : 5;   // eigene Hütte
+  { const x = toX(HOME.x, HOME.z), y = toY(HOME.z, HOME.x), s = big ? 7 : 5;   // eigene Hütte
     c.fillStyle = '#b08a5c'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - s, y + s*0.8); c.lineTo(x - s, y - s*0.1); c.lineTo(x, y - s); c.lineTo(x + s, y - s*0.1); c.lineTo(x + s, y + s*0.8); c.closePath(); c.fill(); c.stroke();
     if (big){ c.font = '700 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; c.strokeText('Deine Hütte', x, y - 12); c.fillStyle = '#ffe0b0'; c.fillText('Deine Hütte', x, y - 12); } }
   for (const cv of CAVES){
     const known = discovered.caves[cv.id];
     if (!known && !big) continue;
-    const x = toX(cv.x), y = toY(cv.z);
+    const x = toX(cv.x, cv.z), y = toY(cv.z, cv.x);
     if (!known){ c.globalAlpha = 0.55; c.fillStyle = '#87977b'; c.beginPath(); c.moveTo(x, y-6); c.lineTo(x+6, y+5); c.lineTo(x-6, y+5); c.closePath(); c.fill(); c.font = '700 12px Inter, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#cdd4b8'; c.fillText('Eingang?', x, y-10); c.globalAlpha = 1; continue; }
     c.fillStyle = '#87977b'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y-7); c.lineTo(x+7, y+6); c.lineTo(x-7, y+6); c.closePath(); c.fill(); c.stroke();
     if (big){ c.font = '700 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; const n = `${cv.name} (Lv ${cv.lvl})`; c.strokeText(n, x, y-12); c.fillStyle = '#cdd4b8'; c.fillText(n, x, y-12); }
   }
   // Besuchte Gebäude
   for (const b of Object.values(discovered.bld)){
-    const x = toX(b.x), y = toY(b.z), sz = big ? 18 : 22, im = bldImg[b.k];
+    const x = toX(b.x, b.z), y = toY(b.z, b.x), sz = big ? 18 : 22, im = bldImg[b.k];
     if (x < -20 || y < -20 || x > c.canvas.width + 20 || y > c.canvas.height + 20) continue;
     c.fillStyle = 'rgba(32,40,43,.88)'; c.strokeStyle = '#b7b99a'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, sz*0.62, 0, Math.PI*2); c.fill(); c.stroke();
     if (im.complete) c.drawImage(im, x - sz/2, y - sz/2, sz, sz);
@@ -206,38 +206,39 @@ function drawIcons(c, toX, toY, big){
   // Quest-Ziele
   const pulse = 0.5 + 0.5*Math.sin(performance.now()/260);
   for (const p of questTargets()){
-    const x = toX(p.x), y = toY(p.z), r = big ? 8 : 6;
+    const x = toX(p.x, p.z), y = toY(p.z, p.x), r = big ? 8 : 6;
     c.strokeStyle = 'rgba(255,216,74,' + (0.35 + pulse*0.5) + ')'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r + 5 + pulse*4, 0, Math.PI*2); c.stroke();
     c.fillStyle = '#ffd84a'; c.strokeStyle = '#3a2a08'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); c.fill(); c.stroke();
     if (big){ c.font = '700 13px Inter'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(20,12,4,.85)'; c.strokeText(p.q.title, x, y - r - 12); c.fillStyle = '#ffe9a8'; c.fillText(p.q.title, x, y - r - 12); }
   }
 }
-function drawArrow(c, x, y, s){
-  const a = Math.atan2(player.face.x, -player.face.z);
+function drawArrow(c, x, y, s, dreh = 0){
+  const a = Math.atan2(player.face.x, -player.face.z) + dreh;
   c.save(); c.translate(x,y); c.rotate(a); c.fillStyle = '#ffffff'; c.strokeStyle = '#1a3a7a'; c.lineWidth = 2;
   c.beginPath(); c.moveTo(0,-s); c.lineTo(s*0.7, s*0.8); c.lineTo(0, s*0.35); c.lineTo(-s*0.7, s*0.8); c.closePath(); c.fill(); c.stroke(); c.restore();
 }
 const mmC = $('mm'), mm = mmC.getContext('2d');
+// Die kleine Karte dreht sich mit der Kamera: Oben auf der Karte ist immer vorn im Bild
 function drawMinimap(){
-  const W = mmC.width;
+  const W = mmC.width, D = camView.yaw, cD = Math.cos(D), sD = Math.sin(D), drehen = () => { mm.translate(W/2, W/2); mm.rotate(D); mm.translate(-W/2, -W/2); };
   mm.save(); mm.clearRect(0,0,W,W); mm.beginPath(); mm.arc(W/2,W/2,W/2,0,Math.PI*2); mm.clip();
-  if (mode === 'dun'){ drawDunMap(mm, W, true); drawArrow(mm, W/2, W/2, 13); mm.restore(); compass(); return; }
-  if (mode === 'int'){ mm.fillStyle = '#3a2614'; mm.fillRect(0,0,W,W); const b = inside.bounds, k2 = W/40; mm.fillStyle = '#8a5a33'; mm.fillRect(W/2 + (b[0]-player.pos.x)*k2, W/2 + (b[2]-player.pos.z)*k2, (b[1]-b[0])*k2, (b[3]-b[2])*k2); mm.fillStyle = '#ffd84a'; for (const sp of inside.spots){ mm.beginPath(); mm.arc(W/2 + (sp.x-player.pos.x)*k2, W/2 + (sp.z-player.pos.z)*k2, 5, 0, 7); mm.fill(); } drawArrow(mm, W/2, W/2, 13); mm.restore(); compass(); return; }
+  if (mode === 'dun'){ mm.save(); drehen(); drawDunMap(mm, W, true); mm.restore(); drawArrow(mm, W/2, W/2, 13, D); mm.restore(); compass(); return; }
+  if (mode === 'int'){ mm.fillStyle = '#3a2614'; mm.fillRect(0,0,W,W); mm.save(); drehen(); const b = inside.bounds, k2 = W/40; mm.fillStyle = '#8a5a33'; mm.fillRect(W/2 + (b[0]-player.pos.x)*k2, W/2 + (b[2]-player.pos.z)*k2, (b[1]-b[0])*k2, (b[3]-b[2])*k2); mm.fillStyle = '#ffd84a'; for (const sp of inside.spots){ mm.beginPath(); mm.arc(W/2 + (sp.x-player.pos.x)*k2, W/2 + (sp.z-player.pos.z)*k2, 5, 0, 7); mm.fill(); } mm.restore(); drawArrow(mm, W/2, W/2, 13, D); mm.restore(); compass(); return; }
   const view = 150, k = W/view, px = player.pos.x, pz = player.pos.z;
-  mm.fillStyle = '#eef3fa'; mm.fillRect(0,0,W,W);
+  mm.fillStyle = '#eef3fa'; mm.fillRect(0,0,W,W); mm.save(); drehen();
   mm.drawImage(mapCanvas, toPx(px - view/2), toPx(pz - view/2), view*PXM, view*PXM, 0, 0, W, W);
   mm.imageSmoothingEnabled = true;
   paintOps(mm, px - view/2, pz - view/2, view, W); mapGrade(mm, W, W);
-  mm.drawImage(fogCanvas, (px-view/2+HALF)/RCELL, (pz-view/2+HALF)/RCELL, view/RCELL, view/RCELL, 0, 0, W, W);
-  const toX = x => W/2 + (x-px)*k, toY = z => W/2 + (z-pz)*k;
+  mm.drawImage(fogCanvas, (px-view/2+HALF)/RCELL, (pz-view/2+HALF)/RCELL, view/RCELL, view/RCELL, 0, 0, W, W); mm.restore();
+  const toX = (x, z) => W/2 + ((x-px)*cD - (z-pz)*sD)*k, toY = (z, x) => W/2 + ((x-px)*sD + (z-pz)*cD)*k;   // Punkte drehen, Symbole bleiben aufrecht
   drawIcons(mm, toX, toY, false);
-  for (const n of interact) if (n.type === 'npc' && n.mark.visible && Math.hypot(n.x-px, n.z-pz) < view){ mm.fillStyle = '#ffd84a'; mm.font = '900 20px Inter'; mm.textAlign = 'center'; mm.fillText('!', toX(n.x), toY(n.z)+7); }
+  for (const n of interact) if (n.type === 'npc' && n.mark.visible && Math.hypot(n.x-px, n.z-pz) < view){ mm.fillStyle = '#ffd84a'; mm.font = '900 20px Inter'; mm.textAlign = 'center'; mm.fillText('!', toX(n.x, n.z), toY(n.z, n.x)+7); }
   mm.fillStyle = '#ff4a3a';
-  for (const e of enemies){ if (e.dead) continue; mm.fillStyle = e.neutralIdle ? '#ffe8c0' : '#ff4a3a'; mm.beginPath(); mm.arc(toX(e.pos.x), toY(e.pos.z), e.mass > 2 ? 6 : 4, 0, Math.PI*2); mm.fill(); }
-  drawArrow(mm, W/2, W/2, 13);
+  for (const e of enemies){ if (e.dead) continue; mm.fillStyle = e.neutralIdle ? '#ffe8c0' : '#ff4a3a'; mm.beginPath(); mm.arc(toX(e.pos.x, e.pos.z), toY(e.pos.z, e.pos.x), e.mass > 2 ? 6 : 4, 0, Math.PI*2); mm.fill(); }
+  drawArrow(mm, W/2, W/2, 13, D);
   // Pfeil am Rand zum nächsten Questziel
   const tg = questTarget();
-  if (tg){ const dx = tg.x-px, dz = tg.z-pz, d = Math.hypot(dx,dz); if (d > view/2){ const a = Math.atan2(dz, dx), r = W/2 - 16; mm.save(); mm.translate(W/2 + Math.cos(a)*r, W/2 + Math.sin(a)*r); mm.rotate(a); mm.fillStyle = '#ffd84a'; mm.strokeStyle = '#3a2a00'; mm.lineWidth = 2; mm.beginPath(); mm.moveTo(12,0); mm.lineTo(-8,-9); mm.lineTo(-8,9); mm.closePath(); mm.fill(); mm.stroke(); mm.restore(); } }
+  if (tg){ const dx = tg.x-px, dz = tg.z-pz, d = Math.hypot(dx,dz); if (d > view/2){ const a = Math.atan2(dz, dx) + D, r = W/2 - 16; mm.save(); mm.translate(W/2 + Math.cos(a)*r, W/2 + Math.sin(a)*r); mm.rotate(a); mm.fillStyle = '#ffd84a'; mm.strokeStyle = '#3a2a00'; mm.lineWidth = 2; mm.beginPath(); mm.moveTo(12,0); mm.lineTo(-8,-9); mm.lineTo(-8,9); mm.closePath(); mm.fill(); mm.stroke(); mm.restore(); } }
   mm.restore(); compass();
 }
 // Ziel eines Auftrags in der Welt (Jagd/Sammeln: nächstes passendes Monsterlager)
@@ -259,9 +260,9 @@ function questTarget(){
   return best;
 }
 function compass(){
-  const W = mmC.width;
+  const W = mmC.width, D = camView.yaw, R = W/2 - 16;
   mm.font = '800 22px Inter, sans-serif'; mm.textAlign = 'center'; mm.textBaseline = 'middle'; mm.lineWidth = 5; mm.strokeStyle = 'rgba(0,0,0,.85)';
-  for (const [t,x,y,c] of [['N',W/2,17,'#e9d9a8'],['O',W-15,W/2,'#fff'],['S',W/2,W-15,'#fff'],['W',15,W/2,'#fff']]){ mm.strokeText(t,x,y); mm.fillStyle = c; mm.fillText(t,x,y); }
+  for (const [t,q,c] of [['N',-1,'#e9d9a8'],['O',0,'#fff'],['S',1,'#fff'],['W',2,'#fff']]){ const x = W/2 + Math.cos(q*Math.PI/2 + D)*R, y = W/2 + Math.sin(q*Math.PI/2 + D)*R; mm.strokeText(t,x,y); mm.fillStyle = c; mm.fillText(t,x,y); }
   mm.textBaseline = 'alphabetic';
 }
 const bigC = $('mapc'), bc = bigC.getContext('2d');
@@ -445,6 +446,7 @@ function buildOptions(){
   o.innerHTML = `<h3 style="margin:0;color:#f0d49a">Optionen</h3>
     <label>Musik <input type="range" min="0" max="100" value="${settings.music === false ? 0 : pct(settings.mv)}" id="oMus"></label>
     <label>Effekte <input type="range" min="0" max="100" value="${settings.sfx === false ? 0 : pct(settings.sv)}" id="oSfx"></label>
+    ${STIMME.f ? `<label>Erzähler <input type="range" min="0" max="100" value="${pct(settings.ev)}" id="oErz"></label>` : ''}
     <label>Touch-Steuerung <button class="btn small" id="oTouch">${settings.touch ? 'an' : 'aus'}</button></label>
     <label>Grafik <button class="btn small" id="oGfx">${({niedrig:'Niedrig', mittel:'Mittel', hoch:'Hoch'})[settings.gfx] || 'Automatisch'}</button></label>
     <label>Bewegungsunschärfe zu Pferd <button class="btn small" id="oBlur">${settings.mblur === false ? 'aus' : 'an'}</button></label>
@@ -456,6 +458,7 @@ function buildOptions(){
     <button class="btn main" id="oBack" style="width:100%;margin-top:8px">Zurück</button>`;
   $('oMus').oninput = e => { const v = e.target.value/100; settings.music = v > 0; settings.mv = v || 0.0001; saveSettings(); setVolumes(); };
   $('oSfx').oninput = e => { const v = e.target.value/100; settings.sfx = v > 0; settings.sv = v || 0.0001; saveSettings(); setVolumes(); };
+  if ($('oErz')) $('oErz').oninput = e => { settings.ev = e.target.value/100; saveSettings(); };
   $('oTouch').onclick = () => { settings.touch = !settings.touch; saveSettings(); applyTouch(); buildOptions(); };
   $('oGfx').onclick = () => { const l = ['', 'niedrig', 'mittel', 'hoch']; settings.gfx = l[(l.indexOf(settings.gfx || '') + 1) % 4]; saveSettings(); buildOptions(); message('Die neue Grafikstufe gilt ab dem nächsten Laden des Spiels.', '#d8d0b9'); };
   $('oFps').onclick = () => { settings.fps = !settings.fps; saveSettings(); buildOptions(); };

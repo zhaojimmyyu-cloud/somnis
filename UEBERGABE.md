@@ -1,8 +1,15 @@
-# Somnis (früher Forgebound) – Übergabe (Stand 24.12.2026, Version 84)
+# Somnis (früher Forgebound) – Übergabe (Stand 24.12.2026, Version 85)
 
 Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spielstand-Schlüssel: `forgebound_save_v6`.
 
 
+
+## Neu in Version 85
+- **Erzähler im Opening (vorbereitet, noch ohne Aufnahme):** Die erste Aufnahme (Flash v2.5) klang eintönig und wurde verworfen. Für die neue `STIMME.f` (Datei in `music/`) und `STIMME.teile` (je Zeile von `OPEN_TXT` Anfang und Länge) in `film.js` eintragen, dann erscheint auch der Regler in den Optionen. Modell v4 mit Regieanweisungen verwenden.
+- **91 %:** `FILM_TOT`, es bleiben 869.400.000 Menschen, „Nur jeder Elfte überlebte“.
+- **Einschlafen:** `buildStrasse`, vier Köpfe mit immer schwereren Lidern (`lid`, `zu`), Oberkörper dreht an der Hüfte (`ober`).
+- **Schilder im Film aus:** Namen, Türschilder und Ausrufezeichen liegen auf Bildebene `SCHILD` (2). Ebene 1 gehört Boden und Wasser und wird von `render.js` immer eingeschaltet.
+- **Kleine Karte** dreht sich mit `camView.yaw`. In `drawIcons` bekommen `toX` und `toY` deshalb immer beide Koordinaten.
 
 ## Neu in v84: Opening erklärt, wer überlebt hat
 - Neue Szene `buildAuge` in `film.js`: drei Augen mit verschiedenen Farben, in allen der rote Rand. Sie liegt bei `FILM_AUGE` und dauert `FILM_AUGL` Sekunden. Alles danach läuft mit `t = z - FILM_AUGL`. Texte in `OPEN_TXT` und Schnitte in `cuts` stehen in echter Filmzeit.
@@ -98,7 +105,7 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 7. Kommunikation: Deutsch, kurz, mit Bild, direkte Empfehlungen.
 
 ## Offene Punkte
-- Version 85 nach `Somnis-Storyline.md`: Akt 2 mit Bunker unter Kronfall und Lagern
+- Version 86 nach `Somnis-Storyline.md`: Akt 2 mit Bunker unter Kronfall und Lagern
 - Kleine Lager in Ruinenstädten
 - Vorschlag: Bushaltestellen, Telefonzellen
 

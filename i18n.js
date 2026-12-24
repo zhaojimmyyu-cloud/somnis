@@ -5,7 +5,7 @@ const LANG = (settings.lang && LANGS[settings.lang]) ? settings.lang : 'de';
 const TR_EN = {
   // Start & Menüs
   'Weiterspielen':'Continue','Neues Abenteuer':'New Adventure','Optionen':'Options','Steuerung':'Controls','Zurück':'Back','Abbrechen':'Cancel','Ja, neu beginnen':'Yes, start over','Neues Abenteuer beginnen?':'Start a new adventure?','Neues Spiel?':'New game?',
-  'Musik':'Music','Effekte':'Effects','Schatten':'Shadows','Touch-Steuerung':'Touch controls','Spielstand':'Save game','löschen':'delete','wiederherstellen':'restore','Sprache':'Language',
+  'Musik':'Music','Effekte':'Effects','Erzähler':'Narrator','Schatten':'Shadows','Touch-Steuerung':'Touch controls','Spielstand':'Save game','löschen':'delete','wiederherstellen':'restore','Sprache':'Language',
   'Menü':'Menu','Karte':'Map','Status':'Stats','Inventar':'Inventory','Touch aus':'Touch off','Touch an':'Touch on','Touch':'Touch','Spiel speichern':'Save game','Zum Hauptmenü':'Main menu','Pausiert':'Paused','Du bist gefallen':'You have fallen','Weltkarte':'World map',
   'Welt wird geladen …':'Loading world …','Lade 3D-Engine …':'Loading 3D engine …','Dein Spielstand wird in diesem Browser gespeichert.':'Your progress is saved in this browser.','☁ Dein Spielstand wird im Browser und in deinem Claude-Konto gespeichert.':'☁ Your progress is saved in this browser and your Claude account.',
   '🎬 Filmarchiv':'🎬 Film archive','Tippen oder Leertaste: überspringen':'Tap or Space: skip',
