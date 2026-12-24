@@ -111,18 +111,20 @@ $('skills').innerHTML = SLOTS.map(([k,h,t]) => `<div class="slot out" data-k="${
 const slotEls = SLOTS.map(([k]) => [k, document.querySelector(`.slot[data-k="${k}"]`)]);
 const touchCd = [['heavy','tH'],['q','tQ'],['e','tE'],['dodge','tD']].map(([k,id]) => [k, $(id).querySelector('.sh')]);
 let hudT = 0;
+// Anzeige nur anfassen, wenn sich der Text ändert (sonst zeichnet der Browser sie jedes Bild neu)
+const hudText = (el, v) => { v = String(v); if (el.textContent !== v) el.textContent = v; };
 function updateHud(){
-  $('lvl').textContent = `Lv ${G.level}` + (G.pts > 0 ? `  (+${G.pts})` : '');
-  $('ttl').textContent = `${G.gold} Gold` + (G.title && !settings.touch ? ` · »${G.title}«` : '');
-  $('zone').textContent = mode === 'int' ? `${inside.kind === 'guild' ? 'Abenteurergilde' : inside.kind === 'hall' ? 'Rathaus' : inside.door.inn ? 'Gasthaus' : inside.door.hut ? 'Deine Hütte' : 'Wohnhaus'}${inside.door.hut ? '' : ' · ' + inside.t.name}${G.rank !== undefined ? ' · Rang ' + RANKS[G.rank] : ''}` : mode === 'dun' ? `${dun.cave.name} · Ebene ${dun.floor}` : player.safe ? `${player.safe.name} · sicherer Ort` : (powerT > 0 ? `Kraft ${Math.ceil(powerT)} s` : '');
+  hudText($('lvl'), `Lv ${G.level}` + (G.pts > 0 ? `  (+${G.pts})` : ''));
+  hudText($('ttl'), `${G.gold} Gold` + (G.title && !settings.touch ? ` · »${G.title}«` : ''));
+  hudText($('zone'), mode === 'int' ? `${inside.kind === 'guild' ? 'Abenteurergilde' : inside.kind === 'hall' ? 'Rathaus' : inside.door.inn ? 'Gasthaus' : inside.door.hut ? 'Deine Hütte' : 'Wohnhaus'}${inside.door.hut ? '' : ' · ' + inside.t.name}${G.rank !== undefined ? ' · Rang ' + RANKS[G.rank] : ''}` : mode === 'dun' ? `${dun.cave.name} · Ebene ${dun.floor}` : player.safe ? `${player.safe.name} · sicherer Ort` : (powerT > 0 ? `Kraft ${Math.ceil(powerT)} s` : ''));
   const mh = maxHp(), ms = maxSt();
-  $('hpb').firstElementChild.style.width = (player.hp/mh*100)+'%'; $('hpb').lastElementChild.textContent = `${Math.ceil(player.hp)} / ${mh}`;
-  $('stb').firstElementChild.style.width = (player.st/ms*100)+'%'; $('stb').lastElementChild.textContent = `Ausdauer ${Math.floor(player.st)}`;
+  $('hpb').firstElementChild.style.width = (player.hp/mh*100)+'%'; hudText($('hpb').lastElementChild, `${Math.ceil(player.hp)} / ${mh}`);
+  $('stb').firstElementChild.style.width = (player.st/ms*100)+'%'; hudText($('stb').lastElementChild, `Ausdauer ${Math.floor(player.st)}`);
   $('xpb').firstElementChild.style.width = (G.xp/xpNext()*100)+'%';
   $('dead').style.display = player.dead ? 'grid' : 'none';
-  for (const [k,el] of slotEls){ if (k === 'attack' || k === 'swap') continue; const left = player.cd[k], tot = CD[k]; el.querySelector('.sh').style.height = (Math.min(1,left/tot)*100)+'%'; el.querySelector('.cd').textContent = left <= 0.05 ? '' : left < 1 ? left.toFixed(1) : Math.ceil(left); }
+  for (const [k,el] of slotEls){ if (k === 'attack' || k === 'swap') continue; const left = player.cd[k], tot = CD[k]; el.querySelector('.sh').style.height = (Math.min(1,left/tot)*100)+'%'; hudText(el.querySelector('.cd'), left <= 0.05 ? '' : left < 1 ? left.toFixed(1) : Math.ceil(left)); }
   for (const [k,sh] of touchCd) sh.style.height = (Math.min(1, player.cd[k]/CD[k])*100)+'%';
-  $('potN').textContent = have('heiltrank'); $('tPn').textContent = have('heiltrank');
+  hudText($('potN'), have('heiltrank')); hudText($('tPn'), have('heiltrank'));
   hudT -= 1; if (hudT <= 0){ hudT = 20; const w = weaponType(); document.querySelector('.slot[data-k="attack"] .lb').textContent = w.n; document.querySelector('.slot[data-k="q"] .lb').textContent = w.ranged === 'magic' ? 'Sterne' : 'Wirbel'; document.querySelector('.slot[data-k="dodge"] .lb').textContent = player.mounted ? 'Sporen' : 'Rolle'; $('tD').querySelector('span').textContent = player.mounted ? 'Sporen' : 'Rolle'; const aw = altWeapon(); document.querySelector('.slot[data-k="swap"] .lb').textContent = aw ? WT[GEAR[aw.t].wt].n : 'Wechseln'; $('tW').style.display = aw && settings.touch ? '' : 'none'; const ik = aw ? aw.t : ''; if ($('tW').dataset.k !== ik){ $('tW').dataset.k = ik; $('tW').querySelector('span').innerHTML = aw ? `<i class="swi">${gearIcon(aw.t)}</i><b class="sws">⇄</b>` : '⇄'; } }
   // Interaktion
   let label = null;
@@ -508,4 +510,4 @@ function welcome(){
 buildBody(); buildWeapon(); buildGearLook(); updateMarks(); buildStart();
 // Welt schon im Hintergrund vorladen, während der Startbildschirm offen ist
 { const s0 = readSave(); if (s0 && s0.pos && !s0.dun && (s0.wv || 1) >= WORLD_V) player.pos.set(s0.pos[0], 0, s0.pos[1]); else player.pos.set(START.x, 0, START.z);
-  const pre = setInterval(() => { if (started){ clearInterval(pre); return; } streamChunks(1); if (chunks.size >= 49) clearInterval(pre); }, 60); }
+  const pre = setInterval(() => { if (started){ clearInterval(pre); return; } streamChunks(1); if (chunks.size >= 25) clearInterval(pre); }, 60); }

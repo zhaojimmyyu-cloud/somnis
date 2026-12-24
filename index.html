@@ -712,7 +712,11 @@ body.title #ctl,body.cutting #ctl{display:none!important}
 // Stufe 1 niedrig = wie früher · 2 mittel · 3 hoch
 const GFXSET = (() => { try { return JSON.parse(localStorage.getItem('forgebound_settings') || '{}'); } catch (e){ return {}; } })();
 const GFX = ({niedrig:1, mittel:2, hoch:3})[GFXSET.gfx] || (matchMedia('(pointer: coarse)').matches ? 2 : 3);
-const RU = {uT:{value:0}, uRefl:{value:null}, uTM:{value:new THREE.Matrix4()}, uRO:{value:0}, uSky:{value:new THREE.Color(0xb4cbd0)}};   // Zeit, Spiegelbild, Spiegel-Matrix, Spiegel an, Himmel
+// Zufallstabelle für den Boden: je Feld die vier Eckwerte, so braucht Rauschen nur einen Zugriff statt vier Rechnungen je Bildpunkt (spart auf dem Tablet am meisten)
+function noiseTab(){ const N = 256, h = new Uint8Array(N*N), d = new Uint8Array(N*N*4); let s = 987654321; for (let i = 0; i < N*N; i++){ s = (Math.imul(s, 1664525) + 1013904223) >>> 0; h[i] = (Math.imul(s ^ s >>> 15, 0x2c1b3c6d) >>> 24); }
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++){ const o = (y*N + x)*4, x1 = (x + 1) & 255, y1 = (y + 1) & 255; d[o] = h[y*N + x]; d[o + 1] = h[y*N + x1]; d[o + 2] = h[y1*N + x]; d[o + 3] = h[y1*N + x1]; }
+  const t = new THREE.DataTexture(d, N, N); t.magFilter = t.minFilter = THREE.NearestFilter; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.needsUpdate = true; return t; }
+const RU = {uT:{value:0}, uRefl:{value:null}, uTM:{value:new THREE.Matrix4()}, uRO:{value:0}, uSky:{value:new THREE.Color(0xb4cbd0)}, uNz:{value:noiseTab()}};   // Zeit, Spiegelbild, Spiegel-Matrix, Spiegel an, Himmel
 const NOISE_GLSL = `
   float rH(vec3 p){ p = fract(p*0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y)*p.z); }
   float rN(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.0 - 2.0*f); return mix(mix(mix(rH(i), rH(i + vec3(1, 0, 0)), f.x), mix(rH(i + vec3(0, 1, 0)), rH(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(rH(i + vec3(0, 0, 1)), rH(i + vec3(1, 0, 1)), f.x), mix(rH(i + vec3(0, 1, 1)), rH(i + vec3(1, 1, 1)), f.x), f.y), f.z); }`;
@@ -742,7 +746,7 @@ if (GFX >= 2){ const C = THREE.ShaderChunk, taps = GFX > 2 ? 14 : 7, bt = GFX > 
         mMetal = 0.6*(1.0 - ru); mRough = mix(0.34, 0.86, ru); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.02, 0.72, 0.55), ru*0.55);
       #endif
       }
-    #else
+    #elif !defined(OHNEKORN)
       float fd = clamp(1.0 - px*9.0, 0.0, 1.0); if (fd > 0.0){ vec3 q = wpos*7.0; float n0 = rN(q); dH = vec2(rN(q + sx*mat3(viewMatrix)*7.0) - n0, rN(q + sy*mat3(viewMatrix)*7.0) - n0)*0.022*fd; mRough = 0.62 + 0.3*n0; diffuseColor.rgb *= 1.0 + 0.1*fd*(rN(wpos*2.3) - 0.5); }
     #endif
     }
@@ -1983,13 +1987,14 @@ const SKY = 0xb4cbd0;
 scene.background = new THREE.Color(SKY);
 scene.fog = new THREE.Fog(SKY, 46, 96);
 const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio, isTouch ? 1.5 : 2));
+const pixelR = () => Math.min(devicePixelRatio, isTouch ? Math.max(1, Math.min(1.5, Math.sqrt(2.2e6/(innerWidth*innerHeight)))) : 2);   // große Tablets: höchstens 2,2 Millionen Bildpunkte
+renderer.setPixelRatio(pixelR());
 renderer.shadowMap.enabled = true; try { const st = JSON.parse(localStorage.getItem('forgebound_settings') || '{}'); if (st.noShadow) renderer.shadowMap.enabled = false; } catch(e){} renderer.shadowMap.type = GFX > 1 ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 $('game').appendChild(renderer.domElement);
 const camera = new THREE.PerspectiveCamera(50, 1, 0.5, 220);
 const CAM = new THREE.Vector3(0, 15.5, 10);
 function resize(){
-  const w = innerWidth, h = innerHeight; renderer.setSize(w,h); camera.aspect = w/h;
+  const w = innerWidth, h = innerHeight; renderer.setPixelRatio(pixelR()); renderer.setSize(w,h); camera.aspect = w/h;
   CAM.set(0, h > w ? 21 : 15.5, h > w ? 13 : 10); camera.updateProjectionMatrix();
 }
 addEventListener('resize', resize); resize();
@@ -2301,7 +2306,12 @@ const clipRect = (P, x0, z0, x1, z1) => { for (const [ax, lim, sg] of [[0, x0, 1
 // ---------- Boden-Materialien (rechnet die Grafikkarte, daher aus jeder Nähe scharf): 1 Asphalt, 2 Gehwegplatten, 3 Bordstein, 4 Kies/Erde, 5 Gras, 6 Farbe auf der Straße, 7 Kopfsteinpflaster
 const GND_GLSL = `
   float gH(vec2 p){ vec3 q = fract(vec3(p.xyx)*0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y)*q.z); }
+#if __VERSION__ >= 300
+  uniform highp sampler2D uNz;
+  float gN(vec2 p){ vec2 i = floor(p), f = p - i; f = f*f*(3.0 - 2.0*f); vec4 h = texelFetch(uNz, ivec2(i) & 255, 0); return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y); }
+#else
   float gN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0 - 2.0*f); return mix(mix(gH(i), gH(i + vec2(1.0, 0.0)), f.x), mix(gH(i + vec2(0.0, 1.0)), gH(i + vec2(1.0, 1.0)), f.x), f.y); }
+#endif
   float gF(vec2 p){ mat2 m = mat2(0.8, 0.6, -0.6, 0.8); vec2 a = m*p, b = m*a*2.1 + 7.3; return gN(a + 0.35*vec2(gN(p*1.7 + 4.0), gN(p*1.7 + 13.0)))*0.52 + gN(b)*0.31 + gN(m*b*2.05 + 1.7)*0.17; }
   vec2 gV(vec2 p){ vec2 i = floor(p), f = fract(p); float a = 9.0, b = 9.0; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++){ vec2 g = vec2(float(x), float(y)), o = vec2(gH(i + g), gH(i + g + 19.7)); float d = length(g + o*0.86 + 0.07 - f); if (d < a){ b = a; a = d; } else if (d < b) b = d; } return vec2(a, b - a); }
   vec3 gGrass(vec3 c, vec2 w, float px){
@@ -2309,7 +2319,7 @@ const GND_GLSL = `
     float zo = gF(w*0.028 + 50.0); c = mix(c, c*vec3(1.13, 1.04, 0.8), smoothstep(0.52, 0.66, zo)*0.75); c = mix(c, c*vec3(0.74, 0.96, 0.86), smoothstep(0.48, 0.34, zo)*0.8); c *= 0.72 + 0.54*big; c = mix(c, c*vec3(1.2, 1.08, 0.74), smoothstep(0.54, 0.72, mid)*0.7); c = mix(c, c*vec3(0.68, 0.86, 0.78), smoothstep(0.52, 0.3, mid)*0.55);
     vec2 q = w + vec2(gN(w*1.7), gN(w*1.7 + 9.0))*0.2; float blades = gN(vec2(q.x*17.0 + q.y*5.0, q.y*4.5 - q.x*1.5)), bl2 = gN(vec2(q.x*4.0 - q.y*15.0, q.x*13.0 + q.y*4.0)); c *= 1.0 + fine*(0.42*(blades - 0.5) + 0.3*(bl2 - 0.5));
     float dirt = smoothstep(0.7, 0.82, gF(w*0.2 + 40.0)); c = mix(c, vec3(0.36, 0.29, 0.2)*(0.8 + 0.4*gN(w*9.0)), dirt*0.62);
-    vec2 v = gV(w*1.35 + 11.0); float dot1 = step(v.x, 0.075)*step(0.72, gH(floor(w*0.7)))*fine; c = mix(c, mix(vec3(0.86, 0.82, 0.68), vec3(0.8, 0.68, 0.35), step(0.5, gH(floor(w*1.35 + 11.0) + 3.0))), dot1*0.85); return c; }
+    if (fine > 0.0 && gH(floor(w*0.7)) > 0.72){ vec2 v = gV(w*1.35 + 11.0); float dot1 = step(v.x, 0.075)*fine; c = mix(c, mix(vec3(0.86, 0.82, 0.68), vec3(0.8, 0.68, 0.35), step(0.5, gH(floor(w*1.35 + 11.0) + 3.0))), dot1*0.85); } return c; }
   vec3 gCob(vec3 c, vec2 r, vec2 w, float midF, float fine){ vec2 q = r*5.2; q.x += 0.5*mod(floor(q.y), 2.0) + 0.16*gN(w*3.0); vec2 id = floor(q), f = fract(q) - 0.5; float d = max(abs(f.x), abs(f.y)*1.05), h = gH(id); vec3 st = mix(vec3(1.05, 0.98, 0.9), vec3(0.9, 0.98, 1.08), gH(id + 4.4)); c *= mix(vec3(1.0), st*(0.66 + 0.6*h), midF)*(0.84 + 0.3*gF(w*0.22)); c = mix(c, mix(vec3(0.2, 0.19, 0.17), vec3(0.28, 0.36, 0.18), smoothstep(0.42, 0.6, gF(w*0.3 + 4.0))), smoothstep(0.36, 0.48, d)*0.8*midF); return c*(1.0 + fine*0.3*(0.35 - length(f - vec2(-0.08, -0.08)))); }
   vec3 gLeaf(vec2 w){ vec2 v = gV(w*7.5); float h = gH(floor(w*7.5 + gN(w*7.5))); vec3 a = mix(vec3(0.42, 0.32, 0.19), vec3(0.58, 0.46, 0.27), h); a = mix(a, vec3(0.4, 0.25, 0.16), step(0.72, gN(w*3.7 + 5.0))); a = mix(a, vec3(0.42, 0.44, 0.18), step(0.74, gN(w*2.9 + 15.0))); return a*(0.72 + 0.36*smoothstep(0.0, 0.2, v.y)); }
   // weiche Flecken: l = Ort im Fleck (-1..1), dadurch unregelmäßiger, weicher Rand
@@ -2351,8 +2361,8 @@ const DECAL_M = new THREE.MeshLambertMaterial({color:0xb4b4b4, vertexColors:true
 DECAL_M.onBeforeCompile = sh => { Object.assign(sh.uniforms, RU); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aT; attribute vec2 aL; varying vec2 vL; varying vec2 vT; varying vec2 vG;').replace('#include <project_vertex>', '#include <project_vertex>\nvG = (modelMatrix*vec4(transformed, 1.0)).xz; vT = aT; vL = aL;');
   sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vL; varying vec2 vT; varying vec2 vG; uniform float uT, uRO; uniform sampler2D uRefl; uniform mat4 uTM; uniform vec3 uSky; float gWet = 0.0;' + GND_GLSL).replace('#include <color_fragment>', '#include <color_fragment>\n{ float gt = floor(vT.x + 0.5); if (gt > 19.5) diffuseColor = gPatch(diffuseColor, gt, vG, vT.y, vL, max(fwidth(vG.x), fwidth(vG.y))); else diffuseColor = gGround(diffuseColor, gt, vG, vT.y); }' + (GFX < 2 ? '' : `
 { float gt = floor(vT.x + 0.5); mBump = 0.05; mRough = gt < 0.5 ? 0.9 : gt < 1.5 ? 0.62 + 0.3*gN(vG*3.0) : gt < 2.5 ? 0.66 : gt < 4.5 ? 0.85 : gt < 5.5 ? 0.92 : gt < 6.5 ? 0.6 : gt < 7.5 ? 0.46 + 0.3*gN(vG*2.0) : gt < 11.5 ? 0.62 : gt > 21.5 && gt < 22.5 ? 0.12 : gt > 28.5 && gt < 30.5 ? 0.35 : 0.9; if (gt > 6.5 && gt < 7.5) mBump = 0.085; if (gt > 21.5 && gt < 22.5){ mBump = 0.004; float e = 1.0 - length(vL) + (gF(vG*0.9 + 3.0) - 0.5)*0.85; gWet = smoothstep(0.12, 0.34, e); vec2 rp = vec2(gN(vG*2.2 + uT*0.5), gN(vG*2.2 + 9.0 - uT*0.4)) - 0.5; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.13, 0.14, 0.13), gWet); vec4 q = uTM*vec4(vG.x, 0.06, vG.y, 1.0); gRef = mix(uSky*0.8, texture2D(uRefl, clamp(q.xy/q.w + rp*0.02, 0.002, 0.998)).rgb, uRO); gRef = gRef/(1.0 + 1.5*max(gRef.r, max(gRef.g, gRef.b)));  } }`)).replace('#include <output_fragment>', GFX < 2 ? '#include <output_fragment>' : 'outgoingLight = mix(outgoingLight, gRef + outgoingLight*0.35, gWet*0.55);\n#include <output_fragment>').replace('float gWet = 0.0;', 'float gWet = 0.0; vec3 gRef = vec3(0.0);'); };
-const grassShade = m => { m.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vG;').replace('#include <project_vertex>', '#include <project_vertex>\nvG = (modelMatrix*vec4(transformed, 1.0)).xz;');
-  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vG;' + GND_GLSL).replace('#include <map_fragment>', '#include <map_fragment>\n{ float gr = smoothstep(0.02, 0.1, diffuseColor.g - max(diffuseColor.r, diffuseColor.b)*0.94); vec3 gg = gGrass(diffuseColor.rgb, vG, max(fwidth(vG.x), fwidth(vG.y))); float rk = 0.82 + 0.36*gF(vG*0.7); diffuseColor.rgb = mix(diffuseColor.rgb*rk, gg, gr); }' + (GFX < 2 ? '' : '\nmBump = 0.05; mRough = 0.92;')); }; m.customProgramCacheKey = () => 'gras'; return m; };
+const grassShade = m => { m.onBeforeCompile = sh => { sh.uniforms.uNz = RU.uNz; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vG;').replace('#include <project_vertex>', '#include <project_vertex>\nvG = (modelMatrix*vec4(transformed, 1.0)).xz;');
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vG;' + GND_GLSL).replace('#include <map_fragment>', '#include <map_fragment>\n{ float gr = smoothstep(0.02, 0.1, diffuseColor.g - max(diffuseColor.r, diffuseColor.b)*0.94); vec3 gg = gGrass(diffuseColor.rgb, vG, max(fwidth(vG.x), fwidth(vG.y))); float rk = gr < 1.0 ? 0.82 + 0.36*gF(vG*0.7) : 1.0; diffuseColor.rgb = mix(diffuseColor.rgb*rk, gg, gr); }' + (GFX < 2 ? '' : '\nmBump = 0.05; mRough = 0.92;')); }; m.customProgramCacheKey = () => 'gras'; return m; };
 const OP_T = {'#4e5054':1, '#5f5e59':1, '#7e766a':7, '#8c8a82':8, '#8a6656':9, '#987060':9, '#a39d90':10, '#a89c88':7, '#a0937e':10, '#d8cdb4':10, '#9aa478':5, '#8fae5c':5, '#b89a68':11, '#c4b28a':11, '#c8bc9a':11, '#b0a890':11, '#9a958a':8, '#a8c070':5, '#55565a':1, '#6a6a68':1, '#74767a':1, '#66656a':1, '#b4afa4':2, '#9a978c':2, '#8a887e':2, '#b8b0a0':7, '#a8a49a':2, '#d0ccc2':3, '#7aa05a':5, '#8a9a62':5, '#86907a':5, '#7a9a5a':5, '#6a7a5a':5, '#6f8a55':5, '#5f8f4a':5};
 const opType = o => o.c === '#8a877e' ? (o.k === 'p' ? 7 : 4) : OP_T[o.c] || (/^rgb/.test(o.c || '') ? (/^rgba\((96|30|90)/.test(o.c) ? 0 : 6) : 4);
 function groundDecals(x0, z0, size){ const x1 = x0 + size, z1 = z0 + size, P = [], C = [], N = [], U = [], Lc = [];
@@ -2440,7 +2450,7 @@ function buildChunk(ci, cj){
   if (hilly){ const pa = pg.attributes.position; for (let i=0;i<pa.count;i++) pa.setY(i, terrH(cx + pa.getX(i), cz + pa.getZ(i))); pg.computeVertexNormals(); }
   const gm = new THREE.Mesh(pg, grassShade(new THREE.MeshLambertMaterial({map:tex, color:0xb4b4b4})));
   if (typeof groundClutter === 'function') groundClutter(c, x0, z0);
-  gm.position.set(cx, 0, cz); if (!hilly) gm.layers.set(1); gm.receiveShadow = true; c.group.add(gm);
+  gm.position.set(cx, 0, cz); if (!hilly) gm.layers.set(1); gm.receiveShadow = true; gm.renderOrder = 1; c.group.add(gm);   // Boden zuletzt: was unter Bäumen und Häusern liegt, wird gar nicht erst berechnet
   // Lokale Listen für schnelle Prüfungen
   const near = (o, r) => Math.abs(o.x-cx) < CH/2 + r && Math.abs(o.z-cz) < CH/2 + r;
   const lt = TOWNS.filter(t => near(t, t.r + 14)), ll = LAKES.filter(l => near(l, l.r*1.4 + 6)), lm = [], lr = roadPath.filter(s => Math.min(s[0],s[2]) < x0+CH+6 && Math.max(s[0],s[2]) > x0-6 && Math.min(s[1],s[3]) < z0+CH+6 && Math.max(s[1],s[3]) > z0-6), lc = CAVES.filter(cv2 => near(cv2, 20));
@@ -2511,14 +2521,16 @@ function disposeChunk(c){
   c.group.traverse(o => { if (o.isMesh){ if (o.isInstancedMesh) o.dispose(); if (o.geometry && (o.geometry.type === 'PlaneGeometry' || o.geometry.userData.own)) o.geometry.dispose(); if (o.material && o.material.map){ o.material.map.dispose(); o.material.dispose(); } } });
   for (const k of c.keys) tgrid.delete(k);
 }
+let chunkT = 0;   // ferne Stücke mit Pause bauen, damit nicht mehrere Ruckler aufeinanderfolgen
 function streamChunks(budget){
   if (mode !== 'over') return;
-  const pci = Math.floor((player.pos.x + HALF)/CH), pcj = Math.floor((player.pos.z + HALF)/CH), R = 3;
+  // zwei Stücke in jede Richtung (mind. 160 m) reichen, der Nebel ist nach 96 m dicht. Nur Zwischensequenzen sehen weiter
+  const pci = Math.floor((player.pos.x + HALF)/CH), pcj = Math.floor((player.pos.z + HALF)/CH), R = CUT.on || window.__camOv || budget > 60 ? 3 : 2, now = performance.now();
   let built = 0;
   const want = [];
   for (let j=pcj-R;j<=pcj+R;j++) for (let i=pci-R;i<=pci+R;i++){ if (i < 0 || j < 0 || i >= NCH || j >= NCH) continue; const k = i*1000 + j; if (!chunks.has(k)) want.push([Math.hypot(i-pci, j-pcj), i, j, k]); }
   want.sort((a,b) => a[0]-b[0]);
-  for (const [, i, j, k] of want){ if (built >= budget) break; chunks.set(k, buildChunk(i, j)); built++; }
+  for (const [, i, j, k] of want){ if (built >= budget || budget === 1 && started && now < chunkT && Math.max(Math.abs(i - pci), Math.abs(j - pcj)) > 1) break; chunkT = now + 150; chunks.set(k, buildChunk(i, j)); built++; }
   for (const [k, c] of chunks) if (Math.abs(c.ci - pci) > R + 1 || Math.abs(c.cj - pcj) > R + 1){ disposeChunk(c); chunks.delete(k); }
 }
 
@@ -2607,7 +2619,7 @@ function leafGeo(N, {n = 420, size = 0.24, seed = 1, cy = 2.75, core = 0.23, clu
 function pineGeo(seed, far){ const r = NRN(seed + 3), P = [], C = [], O = [], L = far ? 5 : 8, H = 3.5; for (let l = 0; l < L; l++){ const t = l/(L - 1), y = 0.75 + t*(H - 0.95), R = 1.25*Math.pow(1 - t, 0.85) + 0.16, k = far ? 6 : Math.round(9 - t*3), a0 = r(0, 6.28); for (let i = 0; i < k; i++){ const a = a0 + i/k*6.283 + r(-0.12, 0.12), q = R*r(0.82, 1.12), w = (far ? 0.62 : 0.42)*q + 0.1, c = Math.cos(a), s = Math.sin(a), y1 = y + 0.36, y2 = y - q*0.3, ym = y + 0.1, m = q*0.5, b = (0.7 + 0.35*t)*r(0.86, 1.12), I = [0, y1, 0], T = [c*q, y2, s*q], X = [c*m - s*w, ym - q*0.16, s*m + c*w], Y = [c*m + s*w, ym - q*0.16, s*m - c*w], M = [c*m, ym + 0.1, s*m];
         for (const [v, z] of [[I, 0.6], [X, 1], [M, 0.95], [I, 0.6], [M, 0.95], [Y, 1], [M, 0.95], [X, 1], [T, 1.25], [M, 0.95], [T, 1.25], [Y, 1]]){ P.push(...v); C.push(b*z, b*z, b*z); O.push(c*0.75, 0.55, s*0.75); } } } return bufGeo(P, C, O); }
 // Stoff aus Blättern: Licht von beiden Seiten weich, dazu Wind aus der Grafikkarte
-const leafMat = (o = {}) => { const m = new THREE.MeshLambertMaterial(Object.assign({color:0xffffff, side:THREE.DoubleSide, vertexColors:true}, o)); m.onBeforeCompile = sh => { sh.uniforms.uT = RU.uT; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uT;').replace('#include <begin_vertex>', `#include <begin_vertex>
+const leafMat = (o = {}) => { const m = new THREE.MeshLambertMaterial(Object.assign({color:0xffffff, side:THREE.DoubleSide, vertexColors:true}, o)); m.defines = {OHNEKORN:1}; m.onBeforeCompile = sh => { sh.uniforms.uT = RU.uT; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uT;').replace('#include <begin_vertex>', `#include <begin_vertex>
     { vec3 wi = instanceMatrix[3].xyz; float hh = max(position.y - 0.6, 0.0), g = sin(uT*1.3 + wi.x*0.21 + wi.z*0.17)*0.6 + sin(uT*2.9 + wi.x*0.7 + position.y*1.7)*0.25; transformed.x += g*hh*0.022; transformed.z += cos(uT*1.1 + wi.z*0.3)*hh*0.014; transformed += vec3(sin(uT*5.1 + position.x*9.0 + wi.x), sin(uT*4.3 + position.z*8.0), cos(uT*4.7 + position.y*9.0))*0.012; }`); sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(vNormal);'); }; m.customProgramCacheKey = () => 'laub'; return m; };
 const NAT = (() => { const wood = new THREE.MeshLambertMaterial({color:0xffffff, vertexColors:true, flatShading:true}), rock = new THREE.MeshLambertMaterial({color:0xffffff, vertexColors:true, flatShading:true}), leaf = leafMat();
   wood.defines = {HOLZ:1}; rock.defines = {STEIN:1};
@@ -2619,7 +2631,7 @@ const NAT = (() => { const wood = new THREE.MeshLambertMaterial({color:0xffffff,
   const tip = Array.from({length:22}, (_, i) => { const a = i*2.4, y = 1 - (i + 0.5)/22*1.5, q = Math.sqrt(Math.max(0, 1 - y*y))*0.72; return {p:V3a(Math.cos(a)*q, y*0.72, Math.sin(a)*q), kids:0, r:0}; }), ball = (seed, n, size) => leafGeo(tip, {seed, n, size, cy:0, core:0.27, clump:n > 60 ? 6 : 5, cr:0.46, rx:0.95, ry:0.95});
   return {T, wood, leaf, rock, rocks:[0, 1, 2, 3].map(s => [rockGeo(s, 3), rockGeo(s, 1)]), pebble:rockGeo(9, 0).scale(0.15, 0.15, 0.15), puff:[ball(1, 200, 0.34), ball(1, 44, 0.7)], bush:[ball(2, 180, 0.28), ball(2, 36, 0.6)], leafB:leafMat({emissive:0x2a1622})}; })();
 const NAT_LEAF = {a:[0x5f8f4c, 0x6d9a52, 0x568545, 0x7aa058, 0x87a552], d:[0x34583f, 0x3d6547, 0x2f5039, 0x466c48], birch:[0x8fae52, 0xa0b45a, 0x9ab862], herbst:[0xb8853e, 0xa8683a, 0xc2a04a], bl:[0xe9bfd2, 0xdca8c6, 0xf1d3de, 0xc7a5dc]};
-canopyMat.dispose(); { const m = leafMat({transparent:true, opacity:1}); canopyMat.copy(m); canopyMat.onBeforeCompile = m.onBeforeCompile; canopyMat.customProgramCacheKey = () => 'laub'; }
+canopyMat.dispose(); { const m = leafMat({transparent:true, opacity:1}); canopyMat.copy(m); canopyMat.defines = m.defines; canopyMat.onBeforeCompile = m.onBeforeCompile; canopyMat.customProgramCacheKey = () => 'laub'; }
 VEG.crown = NAT.puff[0]; VEG.bush = NAT.bush[0]; VEG.pebble = NAT.pebble;
 // Ein Stück Landschaft bepflanzen: list = [x, z, Größe, Art, y] · Art: 0/1 hell, 2 Nadelwald, 'b' Birke, 's' Stadt. Gibt je Baum die Instanzen zurück (zum Fällen)
 function plantTrees(c, list){ const by = new Map(), ref = []; list.forEach(([x, z, s, f, y = 0], i) => { const h = hash(Math.round(x*10), Math.round(z*10)), h2 = hash(Math.round(z*7), Math.round(x*3)); let v, pal; if (f === 'b'){ v = 3; pal = NAT_LEAF.birch; } else if (f === 2){ v = 5 + (h2 < 0.5 ? 0 : 1); pal = NAT_LEAF.d; } else if (h < 0.075){ v = 4; pal = NAT_LEAF.bl; } else if (h > 0.93 && f !== 's'){ v = 5; pal = NAT_LEAF.d; } else { v = Math.floor(h2*3); pal = h > 0.86 ? NAT_LEAF.herbst : NAT_LEAF.a; }
@@ -3365,7 +3377,7 @@ const CLUT = (() => { const mk = (P, C) => { const g = new THREE.BufferGeometry(
   const [wp, wc] = [[], []]; for (let k = 0; k < 7; k++){ const a = k*0.9, L = 0.2 + (k % 2)*0.09, w = 0.07, c = Math.cos(a), s = Math.sin(a), mx = c*L*0.55, mz = s*L*0.55; wp.push(0, 0.02, 0, mx - s*w, 0.13, mz + c*w, c*L, 0.05, s*L, 0, 0.02, 0, c*L, 0.05, s*L, mx + s*w, 0.13, mz - c*w); wc.push(0.55, 0.6, 0.5, 1, 1, 0.9, 1.1, 1.1, 1, 0.55, 0.6, 0.5, 1.1, 1.1, 1, 0.85, 0.9, 0.8); }
   const leafG = new THREE.CircleGeometry(0.085, 5); leafG.rotateX(-Math.PI/2); leafG.scale(1.5, 1, 0.8); const wh = g => { const n = g.attributes.position.count; g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(n*3).fill(1), 3)); return g; };
   const brick = box(0.24, 0.1, 0.12); brick.translate(0, 0.04, 0); const twig = cyl(0.012, 0.022, 0.7, 4); twig.rotateZ(Math.PI/2); twig.translate(0, 0.02, 0);
-  const m = new THREE.MeshLambertMaterial({color:0xffffff, side:THREE.DoubleSide, vertexColors:true}), mf = m.clone(), lit = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(vNormal);'); }; m.onBeforeCompile = lit; m.customProgramCacheKey = () => 'halm'; mf.customProgramCacheKey = () => 'bluete'; mf.onBeforeCompile = sh => { lit(sh); sh.vertexShader = sh.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\nif (color.r < 5.0) vColor.rgb = vec3(0.36, 0.5, 0.25)*color; else vColor.rgb = instanceColor.rgb;'); };   // Stiele grün, Blüten farbig
+  const m = new THREE.MeshLambertMaterial({color:0xffffff, side:THREE.DoubleSide, vertexColors:true}); m.defines = {OHNEKORN:1}; const mf = m.clone(); mf.defines = m.defines; const lit = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(vNormal);'); }; m.onBeforeCompile = lit; m.customProgramCacheKey = () => 'halm'; mf.customProgramCacheKey = () => 'bluete'; mf.onBeforeCompile = sh => { lit(sh); sh.vertexShader = sh.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\nif (color.r < 5.0) vColor.rgb = vec3(0.36, 0.5, 0.25)*color; else vColor.rgb = instanceColor.rgb;'); };   // Stiele grün, Blüten farbig
   return {tuft:mk(...blades(9, 0.26, 0.022, 0.45)), tall:mk(...blades(11, 0.42, 0.017, 0.32)), flower:mk(fp, fc), weed:mk(wp, wc), leaf:wh(leafG), stone:wh(rockGeo(21, 0).scale(0.1, 0.1, 0.1)), brick:wh(brick), twig:wh(twig), m, mf}; })();
 function groundClutter(c, x0, z0){ const dens = isTouch ? 0.55 : 1, r = gndRng(x0, z0, 1), I = gndInfo(x0, z0), A = {tuft:[], tall:[], flower:[], weed:[], leaf:[], stone:[], brick:[], twig:[]}, push = (k, x, y, z, s) => A[k].push([x, y, z, s]);
   for (const [x, z, a, b, rot, t] of groundPatches(x0, z0, CH)){ const n = {20:3, 21:9, 23:3, 24:9, 25:16, 26:7, 27:11, 28:7, 32:8}[t]; if (!n) continue; const nn = Math.min(46, Math.round(n*Math.sqrt(a*b)*dens));   // Kleinteile passend zum Fleck
@@ -9826,18 +9838,20 @@ $('skills').innerHTML = SLOTS.map(([k,h,t]) => `<div class="slot out" data-k="${
 const slotEls = SLOTS.map(([k]) => [k, document.querySelector(`.slot[data-k="${k}"]`)]);
 const touchCd = [['heavy','tH'],['q','tQ'],['e','tE'],['dodge','tD']].map(([k,id]) => [k, $(id).querySelector('.sh')]);
 let hudT = 0;
+// Anzeige nur anfassen, wenn sich der Text ändert (sonst zeichnet der Browser sie jedes Bild neu)
+const hudText = (el, v) => { v = String(v); if (el.textContent !== v) el.textContent = v; };
 function updateHud(){
-  $('lvl').textContent = `Lv ${G.level}` + (G.pts > 0 ? `  (+${G.pts})` : '');
-  $('ttl').textContent = `${G.gold} Gold` + (G.title && !settings.touch ? ` · »${G.title}«` : '');
-  $('zone').textContent = mode === 'int' ? `${inside.kind === 'guild' ? 'Abenteurergilde' : inside.kind === 'hall' ? 'Rathaus' : inside.door.inn ? 'Gasthaus' : inside.door.hut ? 'Deine Hütte' : 'Wohnhaus'}${inside.door.hut ? '' : ' · ' + inside.t.name}${G.rank !== undefined ? ' · Rang ' + RANKS[G.rank] : ''}` : mode === 'dun' ? `${dun.cave.name} · Ebene ${dun.floor}` : player.safe ? `${player.safe.name} · sicherer Ort` : (powerT > 0 ? `Kraft ${Math.ceil(powerT)} s` : '');
+  hudText($('lvl'), `Lv ${G.level}` + (G.pts > 0 ? `  (+${G.pts})` : ''));
+  hudText($('ttl'), `${G.gold} Gold` + (G.title && !settings.touch ? ` · »${G.title}«` : ''));
+  hudText($('zone'), mode === 'int' ? `${inside.kind === 'guild' ? 'Abenteurergilde' : inside.kind === 'hall' ? 'Rathaus' : inside.door.inn ? 'Gasthaus' : inside.door.hut ? 'Deine Hütte' : 'Wohnhaus'}${inside.door.hut ? '' : ' · ' + inside.t.name}${G.rank !== undefined ? ' · Rang ' + RANKS[G.rank] : ''}` : mode === 'dun' ? `${dun.cave.name} · Ebene ${dun.floor}` : player.safe ? `${player.safe.name} · sicherer Ort` : (powerT > 0 ? `Kraft ${Math.ceil(powerT)} s` : ''));
   const mh = maxHp(), ms = maxSt();
-  $('hpb').firstElementChild.style.width = (player.hp/mh*100)+'%'; $('hpb').lastElementChild.textContent = `${Math.ceil(player.hp)} / ${mh}`;
-  $('stb').firstElementChild.style.width = (player.st/ms*100)+'%'; $('stb').lastElementChild.textContent = `Ausdauer ${Math.floor(player.st)}`;
+  $('hpb').firstElementChild.style.width = (player.hp/mh*100)+'%'; hudText($('hpb').lastElementChild, `${Math.ceil(player.hp)} / ${mh}`);
+  $('stb').firstElementChild.style.width = (player.st/ms*100)+'%'; hudText($('stb').lastElementChild, `Ausdauer ${Math.floor(player.st)}`);
   $('xpb').firstElementChild.style.width = (G.xp/xpNext()*100)+'%';
   $('dead').style.display = player.dead ? 'grid' : 'none';
-  for (const [k,el] of slotEls){ if (k === 'attack' || k === 'swap') continue; const left = player.cd[k], tot = CD[k]; el.querySelector('.sh').style.height = (Math.min(1,left/tot)*100)+'%'; el.querySelector('.cd').textContent = left <= 0.05 ? '' : left < 1 ? left.toFixed(1) : Math.ceil(left); }
+  for (const [k,el] of slotEls){ if (k === 'attack' || k === 'swap') continue; const left = player.cd[k], tot = CD[k]; el.querySelector('.sh').style.height = (Math.min(1,left/tot)*100)+'%'; hudText(el.querySelector('.cd'), left <= 0.05 ? '' : left < 1 ? left.toFixed(1) : Math.ceil(left)); }
   for (const [k,sh] of touchCd) sh.style.height = (Math.min(1, player.cd[k]/CD[k])*100)+'%';
-  $('potN').textContent = have('heiltrank'); $('tPn').textContent = have('heiltrank');
+  hudText($('potN'), have('heiltrank')); hudText($('tPn'), have('heiltrank'));
   hudT -= 1; if (hudT <= 0){ hudT = 20; const w = weaponType(); document.querySelector('.slot[data-k="attack"] .lb').textContent = w.n; document.querySelector('.slot[data-k="q"] .lb').textContent = w.ranged === 'magic' ? 'Sterne' : 'Wirbel'; document.querySelector('.slot[data-k="dodge"] .lb').textContent = player.mounted ? 'Sporen' : 'Rolle'; $('tD').querySelector('span').textContent = player.mounted ? 'Sporen' : 'Rolle'; const aw = altWeapon(); document.querySelector('.slot[data-k="swap"] .lb').textContent = aw ? WT[GEAR[aw.t].wt].n : 'Wechseln'; $('tW').style.display = aw && settings.touch ? '' : 'none'; const ik = aw ? aw.t : ''; if ($('tW').dataset.k !== ik){ $('tW').dataset.k = ik; $('tW').querySelector('span').innerHTML = aw ? `<i class="swi">${gearIcon(aw.t)}</i><b class="sws">⇄</b>` : '⇄'; } }
   // Interaktion
   let label = null;
@@ -10223,7 +10237,7 @@ function welcome(){
 buildBody(); buildWeapon(); buildGearLook(); updateMarks(); buildStart();
 // Welt schon im Hintergrund vorladen, während der Startbildschirm offen ist
 { const s0 = readSave(); if (s0 && s0.pos && !s0.dun && (s0.wv || 1) >= WORLD_V) player.pos.set(s0.pos[0], 0, s0.pos[1]); else player.pos.set(START.x, 0, START.z);
-  const pre = setInterval(() => { if (started){ clearInterval(pre); return; } streamChunks(1); if (chunks.size >= 49) clearInterval(pre); }, 60); }
+  const pre = setInterval(() => { if (started){ clearInterval(pre); return; } streamChunks(1); if (chunks.size >= 25) clearInterval(pre); }, 60); }
 // ============================================================ Grafik, Teil 2: Bildstufe. Szene → Umgebungsschatten + Nebel (halbe Auflösung) → Leuchten → ACES
 const POST = (() => {
   if (GFX < 2 || !renderer.capabilities.isWebGL2 || !renderer.extensions.has('EXT_color_buffer_float')) return null;
@@ -10270,7 +10284,7 @@ const POST = (() => {
   return { get info(){ return {W, H, scale, step, ema:+ema.toFixed(1), refl:RU.uRO.value, GFX}; }, set step(v){ step = v; }, hold:false,
     draw(scene, cam0){ const now = performance.now(), d = now - lastT; lastT = now; frameN++; RU.uT.value = (now/1000) % 3600;
       // zu langsam? dann schrittweise: Spiegelung, Umgebungsschatten und Nebel, erst zuletzt ein wenig Auflösung (sonst wird die Figur pixelig); nach 25 s flüssigem Lauf wieder eine Stufe hoch
-      if (!this.hold && !settings.gfx && d < 150){ ema += (d - ema)*0.05; if (ema > 32){ slowT += d; fastT = 0; } else { slowT = Math.max(0, slowT - d*2); fastT = ema < 18.5 ? fastT + d : 0; } if (slowT > 4000 && step < 4){ step++; slowT = fastT = 0; ema = 20; } else if (fastT > 25000 && step > 0 && ups < 2){ step--; ups++; fastT = 0; } }
+      if (!this.hold && !settings.gfx && d < 150){ ema += (d - ema)*0.05; if (ema > 27){ slowT += d; fastT = 0; } else { slowT = Math.max(0, slowT - d*2); fastT = ema < 18.5 ? fastT + d : 0; } if (slowT > 3000 && step < 4){ step++; slowT = fastT = 0; ema = 20; } else if (fastT > 25000 && step > 0 && ups < 2){ step--; ups++; fastT = 0; } }
       scale = step >= 4 ? 0.8 : step >= 3 ? 0.9 : 1; size(); const over = mode === 'over' || mode === 'town', cut = CUT.on, studio = overlay === 'look';
       cam0.layers.enable(1); RU.uSky.value.copy(scene.background && scene.background.isColor ? scene.background : blk);
       if (now > reflT){ reflT = now + 500; reflNear = mode === 'over' && !cut && !studio && step < 1 && waterNear() ? 1 : 0; }
@@ -10294,7 +10308,16 @@ const POST = (() => {
 // Grafikspeicher verloren (Handy zu voll, App im Hintergrund): speichern, neu aufbauen lassen, sonst Knopf zum Neuladen
 { const cv = renderer.domElement; let box = null; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); try { if (started) saveGame(false); } catch (x){} setTimeout(() => { if (box || !renderer.getContext().isContextLost()) return; box = document.createElement('div'); box.style.cssText = 'position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#0e1514;color:#dfe8d0;font:600 16px Inter,sans-serif;text-align:center'; box.innerHTML = '<div><p>Die Grafik wurde vom Gerät angehalten.<br>Dein Spielstand ist gespeichert.</p><button class="btn">Neu laden</button></div>'; box.querySelector('button').onclick = () => location.reload(); document.body.appendChild(box); }, 1500); }); cv.addEventListener('webglcontextrestored', () => { if (box){ box.remove(); box = null; } }); }
 const FPS = {t:0, n:0, el:null}; function fpsTick(){ if (!settings.fps){ if (FPS.el){ FPS.el.remove(); FPS.el = null; } return; } const now = performance.now(); FPS.n++; if (!FPS.el){ FPS.el = document.createElement('div'); FPS.el.style.cssText = 'position:fixed;left:50%;top:4px;transform:translateX(-50%);z-index:50;font:600 12px Inter,sans-serif;color:#dfe8d0;background:rgba(20,30,28,.75);padding:2px 8px;border-radius:9px;pointer-events:none'; document.body.appendChild(FPS.el); FPS.t = now; FPS.n = 0; } if (now - FPS.t > 1000){ FPS.el.textContent = `${Math.round(FPS.n*1000/(now - FPS.t))} Bilder/s${POST ? ` · Stufe ${POST.info.step}` : ''}`; FPS.t = now; FPS.n = 0; } }
-function drawFrame(){ fpsTick(); if (mode === 'over') cullWorld(camera); if (POST) POST.draw(scene, camera); else { RU.uT.value = performance.now()/1000 % 3600; camera.layers.enable(1); renderer.render(scene, camera); } }
+// Die Welt hat tausende Einzelteile. Beim Zeichnen wird nur durchgegangen, was in Sichtweite steht (der Rest kostete je Bild mehrere Millisekunden Rechenzeit)
+const NEARW = {all:null, act:[], keep:[], x:1e9, z:1e9, n:0, dirty:true, list:[]};
+for (const f of ['add', 'remove']){ const o = world[f]; world[f] = function(...a){ NEARW.dirty = true; return o.apply(this, a); }; }
+function reachOf(o){ let r = o.userData.reach; if (r !== undefined) return r; r = 0; o.updateMatrixWorld(true); const c = o.position, b = new THREE.Box3(); o.traverse(m => { if (m.isLight || m.isInstancedMesh || m.isMesh && !m.frustumCulled) r = Infinity; }); if (r === 0){ b.setFromObject(o); if (!b.isEmpty()) r = Math.hypot(Math.max(Math.abs(b.min.x - c.x), Math.abs(b.max.x - c.x)), Math.max(Math.abs(b.min.z - c.z), Math.abs(b.max.z - c.z))); if (r > 60) r = Infinity; } o.userData.reach = r; return r; }
+function nearWorld(){ const W = NEARW, cp = camera.position, far = Math.min(scene.fog.far, 200) + 45;
+  if (W.dirty || --W.n < 0 || Math.hypot(cp.x - W.x, cp.z - W.z) > 8){ W.dirty = false; W.n = 15; W.x = cp.x; W.z = cp.z; W.keep.length = 0; const land = new Set(); for (const c of chunks.values()) land.add(c.group); for (const c of CELLS) land.add(c.g);
+    for (const o of world.children) if (!land.has(o)){ const d = Math.hypot(o.position.x - cp.x, o.position.z - cp.z); if (d < far || d - reachOf(o) < far) W.keep.push(o); } }
+  const L = W.list; L.length = 0; for (const o of W.keep) L.push(o); for (const c of chunks.values()) if (c.group.visible) L.push(c.group); for (const c of CELLS) if (c.g.visible) L.push(c.g); return L; }
+function drawFrame(){ if (mode === 'over') cullWorld(camera); if (CUT.on || window.__camOv || world.visible && mode !== 'over'){ drawAll(); return; } const all = world.children; world.children = world.visible ? nearWorld() : []; try { drawAll(); } finally { world.children = all; } }
+function drawAll(){ fpsTick(); if (borderPuffs) borderPuffs.count = CUT.on || window.__camOv || HALF - Math.max(Math.abs(camera.position.x), Math.abs(camera.position.z)) < 170 ? borderPuffs.instanceMatrix.count : 0; if (POST) POST.draw(scene, camera); else { RU.uT.value = performance.now()/1000 % 3600; camera.layers.enable(1); renderer.render(scene, camera); } }
 // ============================================================ Welt-Update
 let worldT = 0, mmT = 0, qT = 0;
 function updateWorld(dt){

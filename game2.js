@@ -24,7 +24,12 @@ const clipRect = (P, x0, z0, x1, z1) => { for (const [ax, lim, sg] of [[0, x0, 1
 // ---------- Boden-Materialien (rechnet die Grafikkarte, daher aus jeder Nähe scharf): 1 Asphalt, 2 Gehwegplatten, 3 Bordstein, 4 Kies/Erde, 5 Gras, 6 Farbe auf der Straße, 7 Kopfsteinpflaster
 const GND_GLSL = `
   float gH(vec2 p){ vec3 q = fract(vec3(p.xyx)*0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y)*q.z); }
+#if __VERSION__ >= 300
+  uniform highp sampler2D uNz;
+  float gN(vec2 p){ vec2 i = floor(p), f = p - i; f = f*f*(3.0 - 2.0*f); vec4 h = texelFetch(uNz, ivec2(i) & 255, 0); return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y); }
+#else
   float gN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0 - 2.0*f); return mix(mix(gH(i), gH(i + vec2(1.0, 0.0)), f.x), mix(gH(i + vec2(0.0, 1.0)), gH(i + vec2(1.0, 1.0)), f.x), f.y); }
+#endif
   float gF(vec2 p){ mat2 m = mat2(0.8, 0.6, -0.6, 0.8); vec2 a = m*p, b = m*a*2.1 + 7.3; return gN(a + 0.35*vec2(gN(p*1.7 + 4.0), gN(p*1.7 + 13.0)))*0.52 + gN(b)*0.31 + gN(m*b*2.05 + 1.7)*0.17; }
   vec2 gV(vec2 p){ vec2 i = floor(p), f = fract(p); float a = 9.0, b = 9.0; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++){ vec2 g = vec2(float(x), float(y)), o = vec2(gH(i + g), gH(i + g + 19.7)); float d = length(g + o*0.86 + 0.07 - f); if (d < a){ b = a; a = d; } else if (d < b) b = d; } return vec2(a, b - a); }
   vec3 gGrass(vec3 c, vec2 w, float px){
@@ -32,7 +37,7 @@ const GND_GLSL = `
     float zo = gF(w*0.028 + 50.0); c = mix(c, c*vec3(1.13, 1.04, 0.8), smoothstep(0.52, 0.66, zo)*0.75); c = mix(c, c*vec3(0.74, 0.96, 0.86), smoothstep(0.48, 0.34, zo)*0.8); c *= 0.72 + 0.54*big; c = mix(c, c*vec3(1.2, 1.08, 0.74), smoothstep(0.54, 0.72, mid)*0.7); c = mix(c, c*vec3(0.68, 0.86, 0.78), smoothstep(0.52, 0.3, mid)*0.55);
     vec2 q = w + vec2(gN(w*1.7), gN(w*1.7 + 9.0))*0.2; float blades = gN(vec2(q.x*17.0 + q.y*5.0, q.y*4.5 - q.x*1.5)), bl2 = gN(vec2(q.x*4.0 - q.y*15.0, q.x*13.0 + q.y*4.0)); c *= 1.0 + fine*(0.42*(blades - 0.5) + 0.3*(bl2 - 0.5));
     float dirt = smoothstep(0.7, 0.82, gF(w*0.2 + 40.0)); c = mix(c, vec3(0.36, 0.29, 0.2)*(0.8 + 0.4*gN(w*9.0)), dirt*0.62);
-    vec2 v = gV(w*1.35 + 11.0); float dot1 = step(v.x, 0.075)*step(0.72, gH(floor(w*0.7)))*fine; c = mix(c, mix(vec3(0.86, 0.82, 0.68), vec3(0.8, 0.68, 0.35), step(0.5, gH(floor(w*1.35 + 11.0) + 3.0))), dot1*0.85); return c; }
+    if (fine > 0.0 && gH(floor(w*0.7)) > 0.72){ vec2 v = gV(w*1.35 + 11.0); float dot1 = step(v.x, 0.075)*fine; c = mix(c, mix(vec3(0.86, 0.82, 0.68), vec3(0.8, 0.68, 0.35), step(0.5, gH(floor(w*1.35 + 11.0) + 3.0))), dot1*0.85); } return c; }
   vec3 gCob(vec3 c, vec2 r, vec2 w, float midF, float fine){ vec2 q = r*5.2; q.x += 0.5*mod(floor(q.y), 2.0) + 0.16*gN(w*3.0); vec2 id = floor(q), f = fract(q) - 0.5; float d = max(abs(f.x), abs(f.y)*1.05), h = gH(id); vec3 st = mix(vec3(1.05, 0.98, 0.9), vec3(0.9, 0.98, 1.08), gH(id + 4.4)); c *= mix(vec3(1.0), st*(0.66 + 0.6*h), midF)*(0.84 + 0.3*gF(w*0.22)); c = mix(c, mix(vec3(0.2, 0.19, 0.17), vec3(0.28, 0.36, 0.18), smoothstep(0.42, 0.6, gF(w*0.3 + 4.0))), smoothstep(0.36, 0.48, d)*0.8*midF); return c*(1.0 + fine*0.3*(0.35 - length(f - vec2(-0.08, -0.08)))); }
   vec3 gLeaf(vec2 w){ vec2 v = gV(w*7.5); float h = gH(floor(w*7.5 + gN(w*7.5))); vec3 a = mix(vec3(0.42, 0.32, 0.19), vec3(0.58, 0.46, 0.27), h); a = mix(a, vec3(0.4, 0.25, 0.16), step(0.72, gN(w*3.7 + 5.0))); a = mix(a, vec3(0.42, 0.44, 0.18), step(0.74, gN(w*2.9 + 15.0))); return a*(0.72 + 0.36*smoothstep(0.0, 0.2, v.y)); }
   // weiche Flecken: l = Ort im Fleck (-1..1), dadurch unregelmäßiger, weicher Rand
@@ -74,8 +79,8 @@ const DECAL_M = new THREE.MeshLambertMaterial({color:0xb4b4b4, vertexColors:true
 DECAL_M.onBeforeCompile = sh => { Object.assign(sh.uniforms, RU); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aT; attribute vec2 aL; varying vec2 vL; varying vec2 vT; varying vec2 vG;').replace('#include <project_vertex>', '#include <project_vertex>\nvG = (modelMatrix*vec4(transformed, 1.0)).xz; vT = aT; vL = aL;');
   sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vL; varying vec2 vT; varying vec2 vG; uniform float uT, uRO; uniform sampler2D uRefl; uniform mat4 uTM; uniform vec3 uSky; float gWet = 0.0;' + GND_GLSL).replace('#include <color_fragment>', '#include <color_fragment>\n{ float gt = floor(vT.x + 0.5); if (gt > 19.5) diffuseColor = gPatch(diffuseColor, gt, vG, vT.y, vL, max(fwidth(vG.x), fwidth(vG.y))); else diffuseColor = gGround(diffuseColor, gt, vG, vT.y); }' + (GFX < 2 ? '' : `
 { float gt = floor(vT.x + 0.5); mBump = 0.05; mRough = gt < 0.5 ? 0.9 : gt < 1.5 ? 0.62 + 0.3*gN(vG*3.0) : gt < 2.5 ? 0.66 : gt < 4.5 ? 0.85 : gt < 5.5 ? 0.92 : gt < 6.5 ? 0.6 : gt < 7.5 ? 0.46 + 0.3*gN(vG*2.0) : gt < 11.5 ? 0.62 : gt > 21.5 && gt < 22.5 ? 0.12 : gt > 28.5 && gt < 30.5 ? 0.35 : 0.9; if (gt > 6.5 && gt < 7.5) mBump = 0.085; if (gt > 21.5 && gt < 22.5){ mBump = 0.004; float e = 1.0 - length(vL) + (gF(vG*0.9 + 3.0) - 0.5)*0.85; gWet = smoothstep(0.12, 0.34, e); vec2 rp = vec2(gN(vG*2.2 + uT*0.5), gN(vG*2.2 + 9.0 - uT*0.4)) - 0.5; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.13, 0.14, 0.13), gWet); vec4 q = uTM*vec4(vG.x, 0.06, vG.y, 1.0); gRef = mix(uSky*0.8, texture2D(uRefl, clamp(q.xy/q.w + rp*0.02, 0.002, 0.998)).rgb, uRO); gRef = gRef/(1.0 + 1.5*max(gRef.r, max(gRef.g, gRef.b)));  } }`)).replace('#include <output_fragment>', GFX < 2 ? '#include <output_fragment>' : 'outgoingLight = mix(outgoingLight, gRef + outgoingLight*0.35, gWet*0.55);\n#include <output_fragment>').replace('float gWet = 0.0;', 'float gWet = 0.0; vec3 gRef = vec3(0.0);'); };
-const grassShade = m => { m.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vG;').replace('#include <project_vertex>', '#include <project_vertex>\nvG = (modelMatrix*vec4(transformed, 1.0)).xz;');
-  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vG;' + GND_GLSL).replace('#include <map_fragment>', '#include <map_fragment>\n{ float gr = smoothstep(0.02, 0.1, diffuseColor.g - max(diffuseColor.r, diffuseColor.b)*0.94); vec3 gg = gGrass(diffuseColor.rgb, vG, max(fwidth(vG.x), fwidth(vG.y))); float rk = 0.82 + 0.36*gF(vG*0.7); diffuseColor.rgb = mix(diffuseColor.rgb*rk, gg, gr); }' + (GFX < 2 ? '' : '\nmBump = 0.05; mRough = 0.92;')); }; m.customProgramCacheKey = () => 'gras'; return m; };
+const grassShade = m => { m.onBeforeCompile = sh => { sh.uniforms.uNz = RU.uNz; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vG;').replace('#include <project_vertex>', '#include <project_vertex>\nvG = (modelMatrix*vec4(transformed, 1.0)).xz;');
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vG;' + GND_GLSL).replace('#include <map_fragment>', '#include <map_fragment>\n{ float gr = smoothstep(0.02, 0.1, diffuseColor.g - max(diffuseColor.r, diffuseColor.b)*0.94); vec3 gg = gGrass(diffuseColor.rgb, vG, max(fwidth(vG.x), fwidth(vG.y))); float rk = gr < 1.0 ? 0.82 + 0.36*gF(vG*0.7) : 1.0; diffuseColor.rgb = mix(diffuseColor.rgb*rk, gg, gr); }' + (GFX < 2 ? '' : '\nmBump = 0.05; mRough = 0.92;')); }; m.customProgramCacheKey = () => 'gras'; return m; };
 const OP_T = {'#4e5054':1, '#5f5e59':1, '#7e766a':7, '#8c8a82':8, '#8a6656':9, '#987060':9, '#a39d90':10, '#a89c88':7, '#a0937e':10, '#d8cdb4':10, '#9aa478':5, '#8fae5c':5, '#b89a68':11, '#c4b28a':11, '#c8bc9a':11, '#b0a890':11, '#9a958a':8, '#a8c070':5, '#55565a':1, '#6a6a68':1, '#74767a':1, '#66656a':1, '#b4afa4':2, '#9a978c':2, '#8a887e':2, '#b8b0a0':7, '#a8a49a':2, '#d0ccc2':3, '#7aa05a':5, '#8a9a62':5, '#86907a':5, '#7a9a5a':5, '#6a7a5a':5, '#6f8a55':5, '#5f8f4a':5};
 const opType = o => o.c === '#8a877e' ? (o.k === 'p' ? 7 : 4) : OP_T[o.c] || (/^rgb/.test(o.c || '') ? (/^rgba\((96|30|90)/.test(o.c) ? 0 : 6) : 4);
 function groundDecals(x0, z0, size){ const x1 = x0 + size, z1 = z0 + size, P = [], C = [], N = [], U = [], Lc = [];
@@ -163,7 +168,7 @@ function buildChunk(ci, cj){
   if (hilly){ const pa = pg.attributes.position; for (let i=0;i<pa.count;i++) pa.setY(i, terrH(cx + pa.getX(i), cz + pa.getZ(i))); pg.computeVertexNormals(); }
   const gm = new THREE.Mesh(pg, grassShade(new THREE.MeshLambertMaterial({map:tex, color:0xb4b4b4})));
   if (typeof groundClutter === 'function') groundClutter(c, x0, z0);
-  gm.position.set(cx, 0, cz); if (!hilly) gm.layers.set(1); gm.receiveShadow = true; c.group.add(gm);
+  gm.position.set(cx, 0, cz); if (!hilly) gm.layers.set(1); gm.receiveShadow = true; gm.renderOrder = 1; c.group.add(gm);   // Boden zuletzt: was unter Bäumen und Häusern liegt, wird gar nicht erst berechnet
   // Lokale Listen für schnelle Prüfungen
   const near = (o, r) => Math.abs(o.x-cx) < CH/2 + r && Math.abs(o.z-cz) < CH/2 + r;
   const lt = TOWNS.filter(t => near(t, t.r + 14)), ll = LAKES.filter(l => near(l, l.r*1.4 + 6)), lm = [], lr = roadPath.filter(s => Math.min(s[0],s[2]) < x0+CH+6 && Math.max(s[0],s[2]) > x0-6 && Math.min(s[1],s[3]) < z0+CH+6 && Math.max(s[1],s[3]) > z0-6), lc = CAVES.filter(cv2 => near(cv2, 20));
@@ -234,14 +239,16 @@ function disposeChunk(c){
   c.group.traverse(o => { if (o.isMesh){ if (o.isInstancedMesh) o.dispose(); if (o.geometry && (o.geometry.type === 'PlaneGeometry' || o.geometry.userData.own)) o.geometry.dispose(); if (o.material && o.material.map){ o.material.map.dispose(); o.material.dispose(); } } });
   for (const k of c.keys) tgrid.delete(k);
 }
+let chunkT = 0;   // ferne Stücke mit Pause bauen, damit nicht mehrere Ruckler aufeinanderfolgen
 function streamChunks(budget){
   if (mode !== 'over') return;
-  const pci = Math.floor((player.pos.x + HALF)/CH), pcj = Math.floor((player.pos.z + HALF)/CH), R = 3;
+  // zwei Stücke in jede Richtung (mind. 160 m) reichen, der Nebel ist nach 96 m dicht. Nur Zwischensequenzen sehen weiter
+  const pci = Math.floor((player.pos.x + HALF)/CH), pcj = Math.floor((player.pos.z + HALF)/CH), R = CUT.on || window.__camOv || budget > 60 ? 3 : 2, now = performance.now();
   let built = 0;
   const want = [];
   for (let j=pcj-R;j<=pcj+R;j++) for (let i=pci-R;i<=pci+R;i++){ if (i < 0 || j < 0 || i >= NCH || j >= NCH) continue; const k = i*1000 + j; if (!chunks.has(k)) want.push([Math.hypot(i-pci, j-pcj), i, j, k]); }
   want.sort((a,b) => a[0]-b[0]);
-  for (const [, i, j, k] of want){ if (built >= budget) break; chunks.set(k, buildChunk(i, j)); built++; }
+  for (const [, i, j, k] of want){ if (built >= budget || budget === 1 && started && now < chunkT && Math.max(Math.abs(i - pci), Math.abs(j - pcj)) > 1) break; chunkT = now + 150; chunks.set(k, buildChunk(i, j)); built++; }
   for (const [k, c] of chunks) if (Math.abs(c.ci - pci) > R + 1 || Math.abs(c.cj - pcj) > R + 1){ disposeChunk(c); chunks.delete(k); }
 }
 

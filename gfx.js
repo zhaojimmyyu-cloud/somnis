@@ -2,7 +2,11 @@
 // Stufe 1 niedrig = wie früher · 2 mittel · 3 hoch
 const GFXSET = (() => { try { return JSON.parse(localStorage.getItem('forgebound_settings') || '{}'); } catch (e){ return {}; } })();
 const GFX = ({niedrig:1, mittel:2, hoch:3})[GFXSET.gfx] || (matchMedia('(pointer: coarse)').matches ? 2 : 3);
-const RU = {uT:{value:0}, uRefl:{value:null}, uTM:{value:new THREE.Matrix4()}, uRO:{value:0}, uSky:{value:new THREE.Color(0xb4cbd0)}};   // Zeit, Spiegelbild, Spiegel-Matrix, Spiegel an, Himmel
+// Zufallstabelle für den Boden: je Feld die vier Eckwerte, so braucht Rauschen nur einen Zugriff statt vier Rechnungen je Bildpunkt (spart auf dem Tablet am meisten)
+function noiseTab(){ const N = 256, h = new Uint8Array(N*N), d = new Uint8Array(N*N*4); let s = 987654321; for (let i = 0; i < N*N; i++){ s = (Math.imul(s, 1664525) + 1013904223) >>> 0; h[i] = (Math.imul(s ^ s >>> 15, 0x2c1b3c6d) >>> 24); }
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++){ const o = (y*N + x)*4, x1 = (x + 1) & 255, y1 = (y + 1) & 255; d[o] = h[y*N + x]; d[o + 1] = h[y*N + x1]; d[o + 2] = h[y1*N + x]; d[o + 3] = h[y1*N + x1]; }
+  const t = new THREE.DataTexture(d, N, N); t.magFilter = t.minFilter = THREE.NearestFilter; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.needsUpdate = true; return t; }
+const RU = {uT:{value:0}, uRefl:{value:null}, uTM:{value:new THREE.Matrix4()}, uRO:{value:0}, uSky:{value:new THREE.Color(0xb4cbd0)}, uNz:{value:noiseTab()}};   // Zeit, Spiegelbild, Spiegel-Matrix, Spiegel an, Himmel
 const NOISE_GLSL = `
   float rH(vec3 p){ p = fract(p*0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y)*p.z); }
   float rN(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.0 - 2.0*f); return mix(mix(mix(rH(i), rH(i + vec3(1, 0, 0)), f.x), mix(rH(i + vec3(0, 1, 0)), rH(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(rH(i + vec3(0, 0, 1)), rH(i + vec3(1, 0, 1)), f.x), mix(rH(i + vec3(0, 1, 1)), rH(i + vec3(1, 1, 1)), f.x), f.y), f.z); }`;
@@ -32,7 +36,7 @@ if (GFX >= 2){ const C = THREE.ShaderChunk, taps = GFX > 2 ? 14 : 7, bt = GFX > 
         mMetal = 0.6*(1.0 - ru); mRough = mix(0.34, 0.86, ru); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.02, 0.72, 0.55), ru*0.55);
       #endif
       }
-    #else
+    #elif !defined(OHNEKORN)
       float fd = clamp(1.0 - px*9.0, 0.0, 1.0); if (fd > 0.0){ vec3 q = wpos*7.0; float n0 = rN(q); dH = vec2(rN(q + sx*mat3(viewMatrix)*7.0) - n0, rN(q + sy*mat3(viewMatrix)*7.0) - n0)*0.022*fd; mRough = 0.62 + 0.3*n0; diffuseColor.rgb *= 1.0 + 0.1*fd*(rN(wpos*2.3) - 0.5); }
     #endif
     }

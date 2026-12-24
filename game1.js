@@ -78,13 +78,14 @@ const SKY = 0xb4cbd0;
 scene.background = new THREE.Color(SKY);
 scene.fog = new THREE.Fog(SKY, 46, 96);
 const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio, isTouch ? 1.5 : 2));
+const pixelR = () => Math.min(devicePixelRatio, isTouch ? Math.max(1, Math.min(1.5, Math.sqrt(2.2e6/(innerWidth*innerHeight)))) : 2);   // große Tablets: höchstens 2,2 Millionen Bildpunkte
+renderer.setPixelRatio(pixelR());
 renderer.shadowMap.enabled = true; try { const st = JSON.parse(localStorage.getItem('forgebound_settings') || '{}'); if (st.noShadow) renderer.shadowMap.enabled = false; } catch(e){} renderer.shadowMap.type = GFX > 1 ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 $('game').appendChild(renderer.domElement);
 const camera = new THREE.PerspectiveCamera(50, 1, 0.5, 220);
 const CAM = new THREE.Vector3(0, 15.5, 10);
 function resize(){
-  const w = innerWidth, h = innerHeight; renderer.setSize(w,h); camera.aspect = w/h;
+  const w = innerWidth, h = innerHeight; renderer.setPixelRatio(pixelR()); renderer.setSize(w,h); camera.aspect = w/h;
   CAM.set(0, h > w ? 21 : 15.5, h > w ? 13 : 10); camera.updateProjectionMatrix();
 }
 addEventListener('resize', resize); resize();
