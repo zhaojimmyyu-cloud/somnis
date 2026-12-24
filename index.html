@@ -2603,7 +2603,6 @@ for (const l of LAKES){
 }
 }
 const mountMeshes = [];
-const caveFx = [];
 const crysMat = new THREE.MeshLambertMaterial({color:0xb266ff, emissive:0x5a1aa0, flatShading:true});
 for (const cv of CAVES){
   const {x, z} = cv;
@@ -5447,7 +5446,7 @@ class Enemy {
     if (this.state === 'return' && (this.uferT || 0) > 4){ this.uferT += dt; return; }   // Rückweg versperrt: dann waten, statt am Ufer festzuhängen
     if (!this.land || this.state === 'leap') return; const [lx, lz] = this.land, d = Math.hypot(lx - this.pos.x, lz - this.pos.z);
     if (d < 1.2){ if (!inWater(this.pos.x, lz)) this.pos.z = lz; else if (!inWater(lx, this.pos.z)) this.pos.x = lx; else { this.pos.x = lx; this.pos.z = lz; } } else { const k = Math.min(1, 9*dt/d); this.pos.x += (lx - this.pos.x)*k; this.pos.z += (lz - this.pos.z)*k; }
-    if (this.state === 'dash'){ this.state = 'recover'; this.t = this.cur.rec; } if (this.state === 'idle') this.wt = 0;
+    if (this.state === 'dash'){ this.state = 'recover'; this.t = this.cur.rec; } if (this.state === 'idle'){ this.wt = 0; this.uferT = 0; return; }
     this.uferT = (this.uferT || 0) + dt; if (this.uferT > 3 && this.state === 'chase'){ this.state = 'return'; this.uferT = 0; }
   }
   constructor(kind, lvl, x, z, camp, boss){
@@ -5899,7 +5898,7 @@ function harvestHit(reach, deg){
 const dunNodes = [];
 function placeDunNodes(tiles, walls){
   dunNodes.length = 0;
-  const m1 = new THREE.MeshLambertMaterial({color:0xc4d0d2, emissive:0x26343a, flatShading:true}), m2 = new THREE.MeshLambertMaterial({color:0x9a6e50, emissive:0x140c08, flatShading:true}), rockM = mat(0x5a5462);
+  const m1 = tiefM('ader1', () => new THREE.MeshLambertMaterial({color:0xc4d0d2, emissive:0x26343a, flatShading:true})), m2 = tiefM('ader2', () => new THREE.MeshLambertMaterial({color:0x9a6e50, emissive:0x140c08, flatShading:true})), rockM = mat(0x5a5462);
   const n = 8 + Math.floor(Math.random()*6);
   for (let k=0, tries=0; k<n && tries<300; tries++){
     const [i,j] = tiles[Math.floor(Math.random()*tiles.length)];
@@ -5931,7 +5930,7 @@ function placeDunChests(tiles, walls){
     const lm2 = new THREE.Mesh(box(1.14,0.14,0.79), woodM); lm2.position.set(0, 0.07, -0.37); lid.add(lm2);
     for (const s of [-0.4, 0.4]){ const b = new THREE.Mesh(box(0.1,0.62,0.78), bandM); b.position.set(s,0.3,0); g.add(b); }
     const lock = new THREE.Mesh(box(0.16,0.2,0.06), bandM); lock.position.set(0, 0.55, 0.4); g.add(lock);
-    const glint = new THREE.Mesh(sph(0.1,8,6), new THREE.MeshBasicMaterial({color:0xffe090})); glint.position.set(0, 1.0, 0.2); g.add(glint);   // kein Punktlicht: die Zahl der Lichter bleibt auf jeder Ebene gleich
+    const glint = new THREE.Mesh(sph(0.1,8,6), tiefM('glanz', () => new THREE.MeshBasicMaterial({color:0xffe090}))); glint.position.set(0, 1.0, 0.2); g.add(glint);   // kein Punktlicht: die Zahl der Lichter bleibt auf jeder Ebene gleich
     g.position.set(x, 0, z); g.rotation.y = Math.atan2(dun.exit.x - x, dun.exit.z - z) + (Math.random() - 0.5); dunGroup.add(g);
     dunChests.push({x, z, g, lid, open:false, glint});
   }
@@ -7274,7 +7273,7 @@ function leaveDungeon(){
 }
 function onBossKilled(e){
   if (mode !== 'dun' || !dun) return;
-  dun.bossDead = true; fightT = 0; fightKind = ''; jingle('sieg', 0.2); setTimeout(() => jingle('seele'), 13500); if (dun.deckel) dun.deckel.visible = false; dun.glow.intensity = 0.9;
+  dun.bossDead = true; fightT = 0; fightKind = ''; jingle('sieg', 0.2); { const d0 = dun; setTimeout(() => { if (dun === d0 && mode === 'dun') jingle('seele'); }, 13500); } if (dun.deckel) dun.deckel.visible = false; dun.glow.intensity = 0.9;
   sys(`Abkürzung frei: ${dun.cave.name}. Am Eingang kannst du dich ab jetzt durch den alten Schacht direkt zu Ebene ${dun.floor + 1} abseilen.`);
   G.depth = G.depth || {}; G.depth[dun.cave.id] = Math.max(G.depth[dun.cave.id] || 0, dun.floor + 1);
   G.titles.includes('Wächterbrecher') || unlockTitle('Wächterbrecher', '+5 % Schaden gegen Bosse');
@@ -7362,15 +7361,17 @@ const TIEF_MOEBEL = {
 function tiefWagen(B){ const L = 11, G = 0x3f6154, C = 0xc6c0a8; B.box('blech', 0, 0.45, 0, L, 0.3, 2.3, 0x2e3432); for (const s of [-1, 1]){ B.box('blech', 0, 1.0, s*1.15, L, 0.9, 0.08, G); B.box('blech', 0, 2.42, s*1.15, L, 0.3, 0.08, C); for (let i = 0; i < 10; i++) B.box('blech', -L/2 + 0.1 + i*(L - 0.2)/9, 1.85, s*1.15, 0.2, 0.9, 0.09, C); for (let i = 0; i < 9; i++) if ((i*5 + (s > 0 ? 1 : 0)) % 4) B.box('scherbe', -L/2 + 0.7 + i*(L - 0.2)/9, 1.85, s*1.15, 1.0, 0.82, 0.03, 0x7a8c8a); }
   for (const s of [-1, 1]){ B.box('blech', s*L/2, 1.35, 0, 0.08, 1.7, 2.3, G); B.box('scherbe', s*(L/2 + 0.05), 1.85, 0, 0.03, 0.7, 1.7, 0x6a7a78); } B.box('blech', 0, 2.62, 0, L + 0.1, 0.12, 2.4, 0x77766a); for (let i = 0; i < 6; i++) B.box('blech', -4.4 + i*1.75, 2.72, 0, 0.5, 0.1, 1.1, 0x5d5c54); for (const x of [-3.8, -2.7, 2.7, 3.8]) for (const s of [-1, 1]) B.cyl('blech', x, 0.34, s*0.75, 0.34, 0.12, 0x4a3c32, Math.PI/2, 0, 0, 14); }
 function tiefGleis(B, x, z, quer){ B.frame(x, 0, z, quer ? Math.PI/2 : 0); for (const s of [-1, 1]) B.box('blech', 0, 0.14, s*0.72, 4, 0.12, 0.09, 0x6a4c38); for (let i = 0; i < 5; i++) B.box('holz', -1.6 + i*0.8, 0.08, 0, 0.24, 0.08, 2.0, 0x4a4034); B.end(); }
+// Materialien einmal anlegen und behalten: sonst wächst der Speicher mit jeder Ebene, und Wegwerfen würde die Shader neu bauen
+const tiefM = (k, mk) => tiefCache['m' + k] || (tiefCache['m' + k] = mk());
 function buildDungeon(){
-  dunGroup.traverse(o => { if (o.isMesh && o.geometry && o.userData.weg) o.geometry.dispose(); }); dunGroup.clear();
+  dunGroup.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.isMesh && o.geometry && o.userData.weg) o.geometry.dispose(); }); dunGroup.clear();
   const {grid, rooms, cave} = dun, art = cave.art || 'bunker', T = tiefMat(art), walls = [], tiles = []; dun.obs = [];
   const offen = (i, j) => i >= 0 && j >= 0 && i < DW && j < DW && !!grid[j*DW + i], imRaum = (i, j) => rooms.some(r => i >= r.x && i < r.x + r.w && j >= r.z && j < r.z + r.h);
   for (let j = 0; j < DW; j++) for (let i = 0; i < DW; i++){ if (offen(i, j)){ tiles.push([i, j]); continue; } let edge = false; for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) if (offen(i + di, j + dj)) edge = true; if (edge) walls.push([i, j]); }
   const add = o => { o.userData.weg = 1; dunGroup.add(o); return o; }, mx = new THREE.Matrix4(), col = new THREE.Color(), inst = (geo, m, list, y, tint) => { const M = add(new THREE.InstancedMesh(geo, m, list.length)); list.forEach(([i, j], k) => { mx.makeRotationY(m === T.boden && art !== 'labor' ? Math.floor(hash(i*5, j*11)*4)*Math.PI/2 : 0).setPosition(cellC(i), y, cellC(j)); M.setMatrixAt(k, mx); M.setColorAt(k, col.setScalar(tint(i, j))); }); M.receiveShadow = true; M.frustumCulled = false; return M; };
   const WH = 2.8; inst(new THREE.BoxGeometry(CS, WH, CS), [T.wand, T.wand, T.top, T.top, T.wand, T.wand], walls, WH/2, (i, j) => 0.82 + hash(j, i)*0.18).castShadow = true;
   { const g = new THREE.PlaneGeometry(CS, CS); g.rotateX(-Math.PI/2); inst(g, T.boden, tiles, 0.02, (i, j) => 0.78 + hash(i*3, j*7)*0.22); }
-  { const f = add(new THREE.Mesh(new THREE.PlaneGeometry(DW*CS*2, DW*CS*2), new THREE.MeshBasicMaterial({color:0x0a0b0b, fog:false}))); f.rotation.x = -Math.PI/2; f.position.y = -0.03; }
+  { const f = add(new THREE.Mesh(new THREE.PlaneGeometry(DW*CS*2, DW*CS*2), tiefM('grund', () => new THREE.MeshBasicMaterial({color:0x0a0b0b, fog:false})))); f.rotation.x = -Math.PI/2; f.position.y = -0.03; }
   const s = rooms[0], e = rooms[rooms.length - 1], ex0 = cellC(s.x + 1), ez0 = cellC(s.z);
   dun.exit = {x:ex0, z:ez0 + 1.8}; dun.stairs = {x:cellC(e.x + (e.w>>1)), z:cellC(e.z + (e.h>>1))};
   const B = bauer(cave.lvl*31 + dun.floor), R = B.r, frei = (x, z, d = 4.2) => Math.hypot(x - dun.exit.x, z - dun.exit.z) > d && Math.hypot(x - dun.stairs.x, z - dun.stairs.z) > d;
@@ -7395,16 +7396,16 @@ function buildDungeon(){
   // Treppe nach unten: Schacht mit Geländer. Solange der Wächter lebt, liegt eine Stahlplatte darauf
   const X = dun.stairs.x, Z = dun.stairs.z; for (let k = 0; k < 6; k++) B.box('stein', X, 0.05 - k*0.004, Z + 1.0 - k*0.4, 2.0, 0.02, 0.38, bauTon(0x8d897e, 1 - k*0.18)); for (const [a, b, sx, sz] of [[-1.15, 0, 0.06, 2.6], [1.15, 0, 0.06, 2.6], [0, -1.3, 2.36, 0.06]]) for (const y of [0.55, 1.0]) B.box('blech', X + a, y, Z + b, sx, 0.06, sz, 0xa8924e); for (const [a, b] of [[-1.15, 1.3], [1.15, 1.3], [-1.15, -1.3], [1.15, -1.3]]) B.box('blech', X + a, 0.5, Z + b, 0.08, 1.05, 0.08, 0xa8924e);
   const G = B.done(0, 0, 0, 0, dunGroup); G.traverse(o => { if (o.isMesh && !o.isInstancedMesh) o.userData.weg = 1; });
-  if (dun.boss){ dun.deckel = add(new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.12, 2.5), new THREE.MeshLambertMaterial({color:0x4a5054}))); dun.deckel.position.set(X, 0.13, Z); }
-  const glasM = new THREE.MeshBasicMaterial({color:0xffc070}); lampen.forEach(([x, y, z, di, dj], k) => { const f = add(new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.28, 0.13), glasM)); f.position.set(x, y, z); if (k % 3 === 0 && k < 9){ const l = new THREE.PointLight(0xffa860, 1.1, 14, 1.6); l.position.set(x - di*0.6, 2.3, z - dj*0.6); dunGroup.add(l); } });
+  if (dun.boss){ dun.deckel = add(new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.12, 2.5), tiefM('deckel', () => new THREE.MeshLambertMaterial({color:0x4a5054})))); dun.deckel.position.set(X, 0.13, Z); }
+  const glasM = tiefM('glas', () => new THREE.MeshBasicMaterial({color:0xffc070})); lampen.forEach(([x, y, z, di, dj], k) => { const f = add(new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.28, 0.13), glasM)); f.position.set(x, y, z); if (k % 3 === 0 && k < 9){ const l = new THREE.PointLight(0xffa860, 1.1, 14, 1.6); l.position.set(x - di*0.6, 2.3, z - dj*0.6); dunGroup.add(l); } });
   for (let n = Math.ceil(Math.min(lampen.length, 9)/3); n < 3; n++) dunGroup.add(new THREE.PointLight(0xffa860, 0, 1));   // immer gleich viele Lichter, sonst baut jede Ebene die Shader neu
-  const tag = new THREE.PointLight(0xdce8ea, 1.3, 9, 1.4); tag.position.set(ex0, 2.6, ez0 - 0.6); dunGroup.add(tag); { const p = add(new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.9), new THREE.MeshBasicMaterial({color:0xcfd9d6}))); p.position.set(ex0, 2.3, ez0 - 1.97); }
+  const tag = new THREE.PointLight(0xdce8ea, 1.3, 9, 1.4); tag.position.set(ex0, 2.6, ez0 - 0.6); dunGroup.add(tag); { const p = add(new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.9), tiefM('tag', () => new THREE.MeshBasicMaterial({color:0xcfd9d6})))); p.position.set(ex0, 2.3, ez0 - 1.97); }
   dun.glow = new THREE.PointLight(0xffd8a0, dun.boss ? 0 : 0.9, 9); dun.glow.position.set(X, 1.8, Z); dunGroup.add(dun.glow);
   // Schilder mit dem Namen des Ortes
-  { const m = new THREE.MeshLambertMaterial({map:tiefSchild(art, cave.name, `Ebene ${dun.floor}`)}), g = new THREE.PlaneGeometry(3.4, 0.74); let n = 0; for (const r of rooms) for (let i = r.x + (r.w>>1), q = 0; q < r.w; q++, i = r.x + (i + 1 - r.x) % r.w){ if (offen(i, r.z - 1) || r === s && i === s.x + 1 || voll.has(i + ',' + r.z) || n > 5) continue; const p = add(new THREE.Mesh(g, m)); p.position.set(cellC(i), 2.2, cellC(r.z) - 1.94); n++; break; } }
+  { const m = tiefM('schild', () => new THREE.MeshLambertMaterial()); if (m.map) m.map.dispose(); m.map = tiefSchild(art, cave.name, `Ebene ${dun.floor}`); const g = new THREE.PlaneGeometry(3.4, 0.74); let n = 0; for (const r of rooms) for (let i = r.x + (r.w>>1), q = 0; q < r.w; q++, i = r.x + (i + 1 - r.x) % r.w){ if (offen(i, r.z - 1) || r === s && i === s.x + 1 || voll.has(i + ',' + r.z) || n > 5) continue; const p = add(new THREE.Mesh(g, m)); p.position.set(cellC(i), 2.2, cellC(r.z) - 1.94); n++; break; } }
   // Schlafblumen: je tiefer, desto mehr hat sich die Krankheit ausgebreitet
-  { const rand2 = tiles.filter(([i, j]) => (!offen(i - 1, j) || !offen(i + 1, j)) && (!offen(i, j - 1) || !offen(i, j + 1)) && !voll.has(i + ',' + j) && frei(cellC(i), cellC(j))), n = Math.min(rand2.length, 3 + dun.floor), g = new THREE.ConeGeometry(0.11, 0.34, 5, 1, true); g.translate(0, 0.17, 0); if (n){ const I = add(new THREE.InstancedMesh(g, new THREE.MeshLambertMaterial({color:0x9b8ab8, emissive:0x2a2040, side:THREE.DoubleSide}), n*9)), q = new THREE.Quaternion(), E2 = new THREE.Euler(), S1 = new THREE.Vector3(), P1 = new THREE.Vector3(); for (let k = 0; k < n; k++){ const [i, j] = rand2.splice(Math.floor(R()*rand2.length), 1)[0], di = offen(i - 1, j) ? 1 : -1, dj = offen(i, j - 1) ? 1 : -1; for (let b = 0; b < 9; b++){ const w = R(0.7, 1.7); mx.compose(P1.set(cellC(i) + di*R(0.7, 1.8), 0.02, cellC(j) + dj*R(0.7, 1.8)), q.setFromEuler(E2.set(R(-0.5, 0.5), R(0, 6), R(-0.5, 0.5))), S1.set(w, w, w)); I.setMatrixAt(k*9 + b, mx); } } I.frustumCulled = false; } }
-  placeDunNodes(tiles, walls); placeDunChests(tiles, walls);
+  { const rand2 = tiles.filter(([i, j]) => (!offen(i - 1, j) || !offen(i + 1, j)) && (!offen(i, j - 1) || !offen(i, j + 1)) && !voll.has(i + ',' + j) && frei(cellC(i), cellC(j))), n = Math.min(rand2.length, 3 + dun.floor), g = new THREE.ConeGeometry(0.11, 0.34, 5, 1, true); g.translate(0, 0.17, 0); if (n){ const I = add(new THREE.InstancedMesh(g, tiefM('blume', () => new THREE.MeshLambertMaterial({color:0x9b8ab8, emissive:0x2a2040, side:THREE.DoubleSide})), n*9)), q = new THREE.Quaternion(), E2 = new THREE.Euler(), S1 = new THREE.Vector3(), P1 = new THREE.Vector3(); for (let k = 0; k < n; k++){ const [i, j] = rand2.splice(Math.floor(R()*rand2.length), 1)[0], di = offen(i - 1, j) ? 1 : -1, dj = offen(i, j - 1) ? 1 : -1; for (let b = 0; b < 9; b++){ const w = R(0.7, 1.7); mx.compose(P1.set(cellC(i) + di*R(0.7, 1.8), 0.02, cellC(j) + dj*R(0.7, 1.8)), q.setFromEuler(E2.set(R(-0.5, 0.5), R(0, 6), R(-0.5, 0.5))), S1.set(w, w, w)); I.setMatrixAt(k*9 + b, mx); } } I.frustumCulled = false; } }
+  placeDunNodes(tiles, walls); placeDunChests(tiles, walls); for (const c of dunNodes.concat(dunChests)) if (c.g) c.g.traverse(o => { if (o.isMesh) o.userData.weg = 1; });
   dun.seen = new Uint8Array(DW*DW);
 }
 // ---------- Eingänge in der Welt: Betonportal im Hang (Hügel und Hindernisse stehen in game2.js)
@@ -7547,7 +7548,7 @@ function buildInn(floor){
   } else {
     // Obergeschoss: langer Flur, links und rechts je 4 Zimmer
     const FW = 3, RW = 4.2, RD = 4.4, N = 4, LEN = N*RW;
-    const fl = new THREE.Mesh(new THREE.PlaneGeometry(FW + RD*2 + 1, LEN + 4), new THREE.MeshLambertMaterial({map:innenBoden() || plankTex})); fl.rotation.x = -Math.PI/2; intGroup.add(fl);
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(FW + RD*2 + 1, LEN + 4), new THREE.MeshLambertMaterial({map:innenBoden() || plankTex})); fl.material.map.repeat.set((FW + RD*2 + 1)/5, (LEN + 4)/5); fl.rotation.x = -Math.PI/2; intGroup.add(fl);
     ib(new THREE.BoxGeometry(FW - 0.4, 0.02, LEN + 2), 0x4a6052, 0, 0.02, 0);   // Teppich im Flur
     const wallM = FACADES[2], wh = 2.8, zs = -LEN/2;
     for (const s of [-1,1]){
@@ -9666,7 +9667,6 @@ function updateWorld(dt){
     if (d > 0.2){ c.g.position.x += dx/d*c.sp*dt; c.g.position.z += dz/d*c.sp*dt; c.g.rotation.y = Math.atan2(-dx,-dz); c.g.position.y = Math.abs(Math.sin(worldT*10 + c.cx))*0.05; }
   }
   for (const {t, s} of townLabels) s.visible = Math.hypot(t.x-player.pos.x, t.z-player.pos.z) < t.r + 60;
-  for (const f of caveFx){ if (f.isLight) f.intensity = 1.1 + Math.sin(worldT*13)*0.25 + Math.sin(worldT*7.3)*0.15; else f.scale.y = 1 + Math.sin(worldT*15 + f.position.x)*0.2; }
   for (const n of npcs){
     if (Math.abs(n.t.x-player.pos.x) > n.t.r + 70 || Math.abs(n.t.z-player.pos.z) > n.t.r + 70) continue;
     n.w -= dt;

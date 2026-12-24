@@ -80,7 +80,7 @@ function harvestHit(reach, deg){
 const dunNodes = [];
 function placeDunNodes(tiles, walls){
   dunNodes.length = 0;
-  const m1 = new THREE.MeshLambertMaterial({color:0xc4d0d2, emissive:0x26343a, flatShading:true}), m2 = new THREE.MeshLambertMaterial({color:0x9a6e50, emissive:0x140c08, flatShading:true}), rockM = mat(0x5a5462);
+  const m1 = tiefM('ader1', () => new THREE.MeshLambertMaterial({color:0xc4d0d2, emissive:0x26343a, flatShading:true})), m2 = tiefM('ader2', () => new THREE.MeshLambertMaterial({color:0x9a6e50, emissive:0x140c08, flatShading:true})), rockM = mat(0x5a5462);
   const n = 8 + Math.floor(Math.random()*6);
   for (let k=0, tries=0; k<n && tries<300; tries++){
     const [i,j] = tiles[Math.floor(Math.random()*tiles.length)];
@@ -112,7 +112,7 @@ function placeDunChests(tiles, walls){
     const lm2 = new THREE.Mesh(box(1.14,0.14,0.79), woodM); lm2.position.set(0, 0.07, -0.37); lid.add(lm2);
     for (const s of [-0.4, 0.4]){ const b = new THREE.Mesh(box(0.1,0.62,0.78), bandM); b.position.set(s,0.3,0); g.add(b); }
     const lock = new THREE.Mesh(box(0.16,0.2,0.06), bandM); lock.position.set(0, 0.55, 0.4); g.add(lock);
-    const glint = new THREE.Mesh(sph(0.1,8,6), new THREE.MeshBasicMaterial({color:0xffe090})); glint.position.set(0, 1.0, 0.2); g.add(glint);   // kein Punktlicht: die Zahl der Lichter bleibt auf jeder Ebene gleich
+    const glint = new THREE.Mesh(sph(0.1,8,6), tiefM('glanz', () => new THREE.MeshBasicMaterial({color:0xffe090}))); glint.position.set(0, 1.0, 0.2); g.add(glint);   // kein Punktlicht: die Zahl der Lichter bleibt auf jeder Ebene gleich
     g.position.set(x, 0, z); g.rotation.y = Math.atan2(dun.exit.x - x, dun.exit.z - z) + (Math.random() - 0.5); dunGroup.add(g);
     dunChests.push({x, z, g, lid, open:false, glint});
   }

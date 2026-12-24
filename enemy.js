@@ -83,7 +83,7 @@ class Enemy {
     if (this.state === 'return' && (this.uferT || 0) > 4){ this.uferT += dt; return; }   // Rückweg versperrt: dann waten, statt am Ufer festzuhängen
     if (!this.land || this.state === 'leap') return; const [lx, lz] = this.land, d = Math.hypot(lx - this.pos.x, lz - this.pos.z);
     if (d < 1.2){ if (!inWater(this.pos.x, lz)) this.pos.z = lz; else if (!inWater(lx, this.pos.z)) this.pos.x = lx; else { this.pos.x = lx; this.pos.z = lz; } } else { const k = Math.min(1, 9*dt/d); this.pos.x += (lx - this.pos.x)*k; this.pos.z += (lz - this.pos.z)*k; }
-    if (this.state === 'dash'){ this.state = 'recover'; this.t = this.cur.rec; } if (this.state === 'idle') this.wt = 0;
+    if (this.state === 'dash'){ this.state = 'recover'; this.t = this.cur.rec; } if (this.state === 'idle'){ this.wt = 0; this.uferT = 0; return; }
     this.uferT = (this.uferT || 0) + dt; if (this.uferT > 3 && this.state === 'chase'){ this.state = 'return'; this.uferT = 0; }
   }
   constructor(kind, lvl, x, z, camp, boss){

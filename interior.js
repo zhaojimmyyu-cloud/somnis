@@ -127,7 +127,7 @@ function buildInn(floor){
   } else {
     // Obergeschoss: langer Flur, links und rechts je 4 Zimmer
     const FW = 3, RW = 4.2, RD = 4.4, N = 4, LEN = N*RW;
-    const fl = new THREE.Mesh(new THREE.PlaneGeometry(FW + RD*2 + 1, LEN + 4), new THREE.MeshLambertMaterial({map:innenBoden() || plankTex})); fl.rotation.x = -Math.PI/2; intGroup.add(fl);
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(FW + RD*2 + 1, LEN + 4), new THREE.MeshLambertMaterial({map:innenBoden() || plankTex})); fl.material.map.repeat.set((FW + RD*2 + 1)/5, (LEN + 4)/5); fl.rotation.x = -Math.PI/2; intGroup.add(fl);
     ib(new THREE.BoxGeometry(FW - 0.4, 0.02, LEN + 2), 0x4a6052, 0, 0.02, 0);   // Teppich im Flur
     const wallM = FACADES[2], wh = 2.8, zs = -LEN/2;
     for (const s of [-1,1]){

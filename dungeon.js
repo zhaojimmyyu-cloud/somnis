@@ -80,7 +80,7 @@ function leaveDungeon(){
 }
 function onBossKilled(e){
   if (mode !== 'dun' || !dun) return;
-  dun.bossDead = true; fightT = 0; fightKind = ''; jingle('sieg', 0.2); setTimeout(() => jingle('seele'), 13500); if (dun.deckel) dun.deckel.visible = false; dun.glow.intensity = 0.9;
+  dun.bossDead = true; fightT = 0; fightKind = ''; jingle('sieg', 0.2); { const d0 = dun; setTimeout(() => { if (dun === d0 && mode === 'dun') jingle('seele'); }, 13500); } if (dun.deckel) dun.deckel.visible = false; dun.glow.intensity = 0.9;
   sys(`Abkürzung frei: ${dun.cave.name}. Am Eingang kannst du dich ab jetzt durch den alten Schacht direkt zu Ebene ${dun.floor + 1} abseilen.`);
   G.depth = G.depth || {}; G.depth[dun.cave.id] = Math.max(G.depth[dun.cave.id] || 0, dun.floor + 1);
   G.titles.includes('Wächterbrecher') || unlockTitle('Wächterbrecher', '+5 % Schaden gegen Bosse');

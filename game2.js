@@ -310,7 +310,6 @@ for (const l of LAKES){
 }
 }
 const mountMeshes = [];
-const caveFx = [];
 const crysMat = new THREE.MeshLambertMaterial({color:0xb266ff, emissive:0x5a1aa0, flatShading:true});
 for (const cv of CAVES){
   const {x, z} = cv;
