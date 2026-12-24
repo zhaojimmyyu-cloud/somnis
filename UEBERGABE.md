@@ -1,8 +1,16 @@
-# Somnis (früher Forgebound) – Übergabe (Stand 23.12.2026, Version 78)
+# Somnis (früher Forgebound) – Übergabe (Stand 23.12.2026, Version 79)
 
 Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spielstand-Schlüssel: `forgebound_save_v6`.
 
 
+
+## Version 79 (Steuerungshinweise, Nachrichten, Tempo)
+- `#ctl` (`showControls`/`updateControls` in tutorial.js): Tastenhinweise bei jedem Spielstart, benutzte Tasten werden abgehakt. Im Touch-Modus stehen dort die Knöpfe (`kbd.t`).
+- `message(text, farbe, isSys)`: `sys()` erzeugt große blaue Kästen (`.msg.sys`, 9 s). `#msgs` liegt jetzt unter dem Tutorial-Banner; höchstens 4 Nachrichten, bei Touch 2.
+- Wegweiser: `HOME.road` (Waldweg von der Hütte ins Dorf), `tutRoute`/`followLine` in tutorial.js legen die Pfeile auf die Straße.
+- Tipps: `updateTips` (Gold/Handel, Pferd), gemerkt in `G.tips`. Fehlt in alten Spielständen, dann `{}`.
+- Tempo: `gN` liest eine Zufallstabelle (`RU.uNz`, `noiseTab`) statt vier Hash-Rechnungen; neue Materialien mit `GND_GLSL` müssen `uNz` in `sh.uniforms` bekommen. `nearWorld()` in render.js: beim Zeichnen steht in `world.children` nur, was in Sichtweite ist (Welt hat ~2800 Kinder); danach wird die volle Liste zurückgesetzt. `streamChunks`: 2 statt 3 Stücke je Richtung, ferne im Abstand von 150 ms. `OHNEKORN` = kein Feinkorn auf Laub und Halmen. `hudText` schreibt nur bei Änderung. Automatische Grafikstufe ab 27 ms statt 32 ms.
+- Boden: `SOFT` in game2.js listet die Beläge mit unregelmäßigem Rand (`gEdge`, Attribut `aE` = halbe Länge, halbe Breite, Art). Stadtstraßen mit Bordstein bleiben gerade. `gScat` streut einzelne Blätter, Kiesel und Ziegel statt eines Mosaiks. Belag 12 = Ufersand. Farne sind jetzt Wedel (`VEG.fern` in oldworld.js).
 
 ## Version 78 (Gebäude, Streifen, Waffenwechsel)
 - Streifen auf Handys: Tiefentextur wurde mit halber Genauigkeit gelesen. `uniform highp sampler2D tD` in render.js (nie entfernen). Nachstellen: Tiefe auf 1/2048 runden.

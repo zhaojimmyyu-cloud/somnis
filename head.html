@@ -169,6 +169,7 @@ body.cutting #hud,body.cutting #side,body.cutting #touch,body.cutting #clock,bod
 #tI{width:auto;min-width:110px;height:46px;border-radius:12px;padding:0 14px;left:50%;transform:translateX(-50%);bottom:250px;border-color:#ffd84a;background:rgba(60,40,10,.8);display:none}
 </style>
 <div id="tut"><span class="ar">➜</span><span id="tutT"></span><button id="tutX" title="Tutorial ausblenden">✕</button></div>
+<div id="ctl"><div class="ck" data-c="move"><kbd class="t">Links ziehen</kbd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Laufen</span></div><div class="ck" data-c="act"><kbd class="t">Aktion</kbd><kbd>F</kbd><span>Aktion</span></div><div class="ck" data-c="roll"><kbd class="t">Rolle</kbd><kbd>Leertaste</kbd><span>Rollen</span></div><div class="ck" data-c="swap"><kbd class="t">⇄</kbd><kbd>X</kbd><span>Waffe wechseln</span></div><button id="ctlX" title="Hinweise ausblenden" aria-label="Hinweise ausblenden">✕</button></div>
 <div id="touch">
   <div id="stickzone"><div id="stick"><div id="knob"></div></div></div>
   <div id="tbtns">
@@ -635,6 +636,25 @@ body.title #gear,body.cutting #gear{visibility:hidden!important}
 #bGear{color:var(--ma)!important;border-color:var(--ms2)!important;background:rgba(35,50,47,.93)!important}
 #clock,#clock.night{border:1.5px solid var(--ms2);background:rgba(35,50,47,.92)}#clock.bloodm{border-color:var(--dream)}
 .msg{border-left-color:var(--ms2);background:rgba(35,50,47,.9)}#tut{border:1.5px solid var(--ma);background:rgba(35,50,47,.96)}
+/* ============ v79: große Nachrichten links (unter dem Tutorial-Banner) und Tastenhinweise beim Spielstart ============ */
+#msgs{top:136px;width:min(430px,42vw);gap:8px}
+.msg{padding:9px 14px;font-size:17px;font-weight:600;border-left-width:5px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.4);animation:msgIn .3s ease-out}
+.msg.sys{padding:11px 16px 12px;font-size:19px;border:2px solid #6db8f2;border-left-width:8px;background:rgba(16,36,56,.95);animation:msgIn .35s ease-out,msgGlow .8s ease-in-out .35s 3}
+.msg.sys b{display:block;margin-bottom:3px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8cd0ff}
+@keyframes msgIn{from{opacity:0;transform:translateX(-40px)}}
+@keyframes msgGlow{50%{box-shadow:0 0 26px 5px rgba(109,184,242,.75)}}
+.tc #msgs{top:166px;width:min(300px,30vw)}@media(max-width:900px){#msgs{top:150px}}
+.tc .msg{font-size:14px;padding:6px 10px}.tc .msg.sys{font-size:15px;padding:7px 11px 8px}.tc .msg.sys b{font-size:11px;margin-bottom:1px}
+@media(max-width:700px){.tc #msgs{top:256px;width:min(230px,56vw)}}
+#ctl{position:fixed;left:50%;bottom:158px;transform:translateX(-50%);z-index:4;display:none;align-items:center;gap:8px 22px;width:max-content;max-width:94vw;padding:12px 16px 12px 20px;border-radius:14px;border:2px solid var(--ma);background:rgba(35,50,47,.95);color:var(--mt);font:700 16px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#ctl .ck{display:flex;align-items:center;gap:4px;white-space:nowrap;transition:opacity .3s}#ctl .ck span{margin-left:5px}
+#ctl kbd{min-width:32px;padding:5px 9px;border-radius:7px;border:1px solid var(--ma);border-bottom-width:4px;background:var(--mt);color:#20282b;font:800 15px Inter,sans-serif;text-align:center}
+#ctl .ck.ok{opacity:.5}#ctl .ck.ok span::after{content:' ✓'}
+#ctl .t,.tc #ctl kbd{display:none}.tc #ctl .t{display:block}
+.tc #ctl{bottom:310px;flex-wrap:wrap;justify-content:center;pointer-events:none}.tc #ctl button{pointer-events:auto}@media(min-width:901px) and (min-height:501px){.tc #ctl{bottom:120px;max-width:calc(100vw - 460px)}}@media(max-width:700px){.tc #ctl{bottom:390px;padding-right:34px}.tc #ctl button{position:absolute;right:2px;top:2px}}@media(max-height:500px){.tc #ctl{bottom:auto;top:150px;max-width:290px}}
+#ctl button{background:none;border:0;color:var(--md);font-size:17px;cursor:pointer;padding:6px}
+body.title #ctl,body.cutting #ctl{display:none!important}
+@media(max-width:820px){#ctl{bottom:210px;gap:8px 12px;padding:10px 12px;font-size:14px}#ctl kbd{min-width:26px;padding:4px 7px;font-size:13px}}
 .tb{border-color:var(--ms2)!important;background:rgba(27,34,36,.72);color:var(--mt)}.tb.on{background:rgba(82,107,82,.8)}#tA{border-color:var(--ma)!important}#tP{border-color:#9ab67a!important}#tI{background:var(--deep);border-color:var(--ma)!important}
 #stick{border-color:rgba(183,185,154,.5);background:rgba(27,34,36,.3)}#knob{background:rgba(183,185,154,.6)}
 .fpic{border-color:rgba(135,151,123,.45);background:radial-gradient(circle at 50% 35%,rgba(164,181,160,.34),rgba(18,24,25,.6))}.fpic.on{border-color:var(--mt);box-shadow:0 0 0 2px rgba(216,208,185,.4)}.lsl input{accent-color:var(--ma)}

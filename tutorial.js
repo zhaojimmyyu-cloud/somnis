@@ -24,17 +24,35 @@ function streetRoute(t, a, b){
   const thin = []; for (const p of out) if (!thin.length || Math.hypot(p[0]-thin[thin.length-1][0], p[1]-thin[thin.length-1][1]) > 2.5) thin.push(p);
   if (routeCache.size > 200) routeCache.clear(); routeCache.set(key, thin); return thin;
 }
-// Weg zum Ziel: durch das Stadttor statt quer durch Zaun oder Mauer (bei der Übungswiese über den Feldweg)
+// Vom Standort aus einem Weg folgen: nächste Stelle suchen, ein Stück voraus einsteigen, den Rest des Wegs behalten
+function followLine(L, px, pz){
+  let bi = 0, bf = 0, bd = 1e9;
+  for (let i=0;i<L.length-1;i++){ const [ax, az] = L[i], dx = L[i+1][0] - ax, dz = L[i+1][1] - az, f = Math.max(0, Math.min(1, ((px-ax)*dx + (pz-az)*dz)/(dx*dx + dz*dz || 1))), d = Math.hypot(ax + dx*f - px, az + dz*f - pz); if (d < bd){ bd = d; bi = i; bf = f; } }
+  let ahead = 2.5 + Math.min(10, bd*0.6);
+  for (; bi < L.length - 1; bi++, bf = 0){ const [ax, az] = L[bi], [bx, bz] = L[bi+1], len = Math.hypot(bx-ax, bz-az), rest = len*(1 - bf); if (ahead < rest){ const f = bf + ahead/len; return [[px, pz], [ax + (bx-ax)*f, az + (bz-az)*f], ...L.slice(bi + 1)]; } ahead -= rest; }
+  return [[px, pz], L[L.length-1]];
+}
+const lineDist = (L, x, z) => { let d = 1e9; for (let i=0;i<L.length-1;i++) d = Math.min(d, segDist(x, z, [...L[i], ...L[i+1]])); return d; };
+// Weg zum Ziel: auf dem gemalten Weg bis zum Tor und im Ort über die Straßen, nie quer durch Wald, Zaun oder Mauer
 function tutRoute(px, pz, tx, tz){
   if (mode !== 'over') return [[px, pz], [tx, tz]];
-  const tIn = TOWNS.find(t => Math.hypot(t.x-px, t.z-pz) < t.r), tTg = TOWNS.find(t => Math.hypot(t.x-tx, t.z-tz) < t.r);
-  if (tIn === tTg) return [[px, pz], [tx, tz]];
-  const pts = [[px, pz]];
-  const viaGate = (t, from, to, out) => { let best = null, bd = 1e9; for (const g of t.gates){ const ix = t.x + Math.cos(g)*(t.r - 5), iz = t.z + Math.sin(g)*(t.r - 5), ox = t.x + Math.cos(g)*(t.r + 5), oz = t.z + Math.sin(g)*(t.r + 5); const d = out ? Math.hypot(ix-from[0], iz-from[1]) + Math.hypot(ox-to[0], oz-to[1]) : Math.hypot(ox-from[0], oz-from[1]) + Math.hypot(ix-to[0], iz-to[1]); if (d < bd){ bd = d; best = out ? [[ix, iz], [ox, oz]] : [[ox, oz], [ix, iz]]; } } return best; };
-  if (tIn){ const gw = viaGate(tIn, [px, pz], [tx, tz], true); pts.push(...streetRoute(tIn, [px, pz], gw[0]), ...gw); }
-  if (TUT_CAMP && TUT_CAMP.path && Math.hypot(tx - TUT_CAMP.x, tz - TUT_CAMP.z) < 30 && !tTg){ const last = pts[pts.length-1]; let j0 = 0, bd = 1e9; TUT_CAMP.path.forEach((p, j) => { const dd = Math.hypot(p[0]-last[0], p[1]-last[1]); if (dd < bd){ bd = dd; j0 = j; } }); for (let j=j0+1;j<TUT_CAMP.path.length - 1;j++) pts.push(TUT_CAMP.path[j]); }
-  if (tTg){ const gw = viaGate(tTg, pts[pts.length-1], [tx, tz], false); pts.push(...gw, ...streetRoute(tTg, gw[1], [tx, tz])); }
-  pts.push([tx, tz]); return pts;
+  const tIn = TOWNS.find(t => Math.hypot(t.x-px, t.z-pz) < t.r), tTg = TOWNS.find(t => Math.hypot(t.x-tx, t.z-tz) < t.r), T = [tx, tz];
+  if (tIn && tIn === tTg) return Math.hypot(tx-px, tz-pz) < 9 ? [[px, pz], T] : followLine([...streetRoute(tIn, [px, pz], T), T], px, pz);
+  if (!tIn && !tTg) return [[px, pz], T];
+  const gatePts = (t, g) => [[t.x + Math.cos(g)*(t.r + 5), t.z + Math.sin(g)*(t.r + 5)], [t.x + Math.cos(g)*(t.r - 5), t.z + Math.sin(g)*(t.r - 5)]];   // außen, innen
+  const bestGate = (t, a, b) => t.gates.map(g => gatePts(t, g)).reduce((m, q) => { const d = Math.hypot(q[0][0]-a[0], q[0][1]-a[1]) + Math.hypot(q[1][0]-b[0], q[1][1]-b[1]); return !m || d < m.d ? {q, d} : m; }, null).q;
+  const camp = TUT_CAMP && TUT_CAMP.path, L = [];
+  if (tIn){   // hinaus, zur Übungswiese über den Feldweg
+    const toCamp = camp && tIn === TOWNS[0] && Math.hypot(tx - TUT_CAMP.x, tz - TUT_CAMP.z) < 30, q = toCamp ? gatePts(tIn, TUT_CAMP.gate) : bestGate(tIn, T, [px, pz]);
+    L.push(...streetRoute(tIn, [px, pz], q[1]), q[1]); if (toCamp) L.push(...TUT_CAMP.path.slice(0, -1)); else L.push(q[0]);
+  }
+  if (tTg){   // hinein: auf dem Waldweg oder Feldweg, wenn einer in der Nähe ist
+    const ways = tTg === TOWNS[0] && !tIn ? [HOME.road, camp && camp.slice().reverse()].filter(Boolean).map(w => [lineDist(w, px, pz), w]).sort((a, b) => a[0] - b[0]) : [], way = ways.length && ways[0][0] < 90 ? ways[0][1] : null;
+    const q = way ? gatePts(tTg, Math.atan2(way[way.length-1][1] - tTg.z, way[way.length-1][0] - tTg.x)) : bestGate(tTg, L[L.length-1] || [px, pz], T);
+    if (way) L.push(...way); else { if (!L.length) L.push([px, pz]); L.push(q[0]); }
+    L.push(q[1], ...streetRoute(tTg, q[1], T));
+  }
+  L.push(T); return followLine(L, px, pz);
 }
 // Aktueller Schritt: {x, z, text} oder null
 function tutStep(){
@@ -103,6 +121,52 @@ function updateTutorial(dt){
   if (tutBeam.visible){ tutBeam.position.set(s.x, terrH(s.x, s.z) + 15, s.z); tutBeam.material.opacity = 0.16 + Math.sin(tutPhase*3)*0.06; }
 }
 $('tutX').onclick = () => { G.tut = 99; $('tut').style.display = 'none'; tutArrows.visible = tutBeam.visible = false; message('Tutorial ausgeblendet.', '#ffe0a0'); };
+
+// Steuerungshinweise beim Spielstart (Tasten, im Touch-Modus die Knöpfe): jede benutzte Taste wird abgehakt; weg, wenn alle benutzt sind oder nach 40 s Spielzeit
+const CTL_KEYS = {KeyW:'move', KeyA:'move', KeyS:'move', KeyD:'move', ArrowUp:'move', ArrowDown:'move', ArrowLeft:'move', ArrowRight:'move', KeyF:'act', Space:'roll', KeyX:'swap'};
+let ctlT = 0;
+const ctlOpen = () => ctlT > 0 && started && !overlay && !CUT.on && !player.dead;
+function showControls(){ ctlT = 40; for (const c of $('ctl').querySelectorAll('.ck')) c.classList.remove('ok'); }
+function updateControls(dt){ const on = ctlOpen(); if (on) ctlT -= dt; $('ctl').style.display = on ? 'flex' : 'none'; }
+function ctlUsed(k){
+  if (!k || !ctlOpen()) return;
+  $('ctl').querySelector(`[data-c="${k}"]`).classList.add('ok');
+  if (!$('ctl').querySelector('.ck:not(.ok)')) ctlT = Math.min(ctlT, 1.5);
+}
+addEventListener('keydown', e => ctlUsed(CTL_KEYS[e.code]), true);
+for (const [id, k] of [['stickzone', 'move'], ['tI', 'act'], ['tD', 'roll'], ['tW', 'swap']]) $(id).addEventListener('pointerdown', () => ctlUsed(k), true);   // Touch: Knöpfe statt Tasten
+$('ctlX').onclick = () => { ctlT = 0; };
+
+// Spätere Tipps, jeder nur einmal je Spielstand (G.tips; fehlt in alten Spielständen)
+let tipT = 0, tipCalm = 0, tipFar = 0;
+function updateTips(dt){
+  tipT -= dt; if (tipT > 0) return; tipT = 1;
+  const T = G.tips || {};
+  tipCalm = started && !overlay && !CUT.on && !player.dead && !riding && combatLvl < 0.1 && !tutEndPending ? tipCalm + 1 : 0;
+  // Gold: im Ort, einige Sekunden nach der ersten Belohnung. Wer schon weiter ist, braucht es nicht mehr
+  if (!T.gold && tipCalm >= 8 && player.safe && Object.keys(G.done).length){ G.tips = {...T, gold:1}; if (G.level < 6) goldTip(); saveGame(false); return; }
+  // Pferd: wer nach dem Tutorial zu Fuß die Welt erkundet; noch einmal, sobald das Gold reicht
+  if (G.horse || (G.tut !== undefined && G.tut < 99) || mode !== 'over' || !tipCalm) return;
+  const p = player.pos, roam = !player.safe && TOWNS.every(t => Math.hypot(t.x - p.x, t.z - p.z) > t.r + 25) && Math.hypot(HOME.x - p.x, HOME.z - p.z) > 40;
+  if (roam) tipFar++;
+  if (!T.horse && tipFar >= 25){ G.tips = {...T, horse:1}; sys(`Tipp: Du willst die Welt erkunden? Hol dir ein Pferd! Damit reist du fast doppelt so schnell. ${stableHint()}`); saveGame(false); }
+  else if (T.horse && !T.horse2 && tipFar >= 60 && G.gold >= 450){ G.tips = {...T, horse2:1}; sys(`Dein Gold reicht jetzt für ein eigenes Pferd. ${stableHint()}`); saveGame(false); }
+}
+// Nächster Stall in einem Ort, den man schon kennt (sonst irgendein Ort)
+function stableHint(){
+  const S = interact.filter(n => n.civ === 'stable'), known = S.filter(n => discovered.towns[n.t.id]), n = (known.length ? known : S).sort((a, b) => Math.hypot(a.x - player.pos.x, a.z - player.pos.z) - Math.hypot(b.x - player.pos.x, b.z - player.pos.z))[0];
+  return n ? `Der nächste Stall steht in ${n.t.name}, ein Pferd kostet dort ${n.t.city ? 450 : 380} Gold.` : 'Pferde gibt es im Stall, in vielen Dörfern und Städten.';
+}
+function goldTip(){
+  openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc;
+  talkEl.innerHTML = `<div class="who">Tipp: Gold und Handel <span class="dim">· Du hast ${G.gold} Gold</span></div>
+    <p><b>Wofür?</b> Mit Gold bezahlst du Heiltränke, bessere Waffen und Rüstung, Reisen mit der Kutsche und später ein eigenes Pferd.</p>
+    <p><b>Woher?</b> Belohnungen für Aufträge, besiegte Gegner und Truhen. Außerdem lässt sich fast alles verkaufen, was du sammelst: Beute, Holz, Erz.</p>
+    <p><b>So handelst du:</b> Geh in einem Ort zum <b>Händler</b> und sprich ihn an (${settings.touch ? 'Knopf „Aktion“' : 'Taste F'}). Oben kaufst du, unten bei „Verkaufen“ machst du deine Sachen zu Gold. Händler zahlen den halben Wert. Sammlerstücke bringen in Städten den vollen Preis, heb sie dafür auf.</p>
+    <p class="dim">Verkaufe nicht alles: Schmied und Alchemist brauchen Material, wenn sie dir etwas herstellen sollen.</p>
+    <div class="menu row"><button class="btn" id="tipMap">Karte öffnen</button><button class="btn" data-bye>Verstanden</button></div>`;
+  $('tipMap').onclick = () => { closeOverlay(); openOverlay('map'); };
+}
 
 // Abschlussfenster: wie es weitergeht
 function tutEndWindow(){

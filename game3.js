@@ -12,11 +12,14 @@ function updatePops(dt){
     if (p.t > 0.8){ p.el.remove(); pops.splice(i,1); }
   }
 }
-function message(text, color){
+function message(text, color, isSys){   // isSys: Systemnachricht, größer, mit Kopfzeile und länger sichtbar
   const boxEl = $('msgs'), el = document.createElement('div');
-  el.className = 'msg out'; el.textContent = text; el.style.color = color; boxEl.appendChild(el);
-  while (boxEl.children.length > (settings.touch ? 3 : 5)) boxEl.firstChild.remove();
-  setTimeout(() => { el.style.opacity = 0; setTimeout(() => el.remove(), 700); }, 5000);
+  el.className = 'msg out'; el.textContent = text; el.style.color = color;
+  if (isSys){ el.classList.add('sys'); const tag = document.createElement('b'); tag.textContent = 'System'; el.prepend(tag); }
+  boxEl.appendChild(el);
+  const ct = $('ctl').getBoundingClientRect(), low = Math.min(innerHeight - (settings.touch ? 90 : 230), ct.height ? ct.top - 6 : 1e9);
+  while (boxEl.children.length > (settings.touch ? 2 : 4) || boxEl.children.length > 1 && boxEl.getBoundingClientRect().bottom > low) boxEl.firstChild.remove();   // nie über die Leisten unten
+  setTimeout(() => { el.style.opacity = 0; setTimeout(() => el.remove(), 700); }, isSys ? 9000 : 6000);
 }
 function fanGeo(radius, deg){
   const half = deg*Math.PI/360, seg = 16, v = [];

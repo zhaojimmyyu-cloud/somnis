@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Somnis Prototyp v78</title>
+<title>Somnis Prototyp v79</title>
 <meta name="claude:search" content="Somnis (früher Forgebound) ist ein deutsches Low-Poly-Abenteuer-RPG im Browser. Man erkundet eine offene 3D-Welt mit Dörfern, verlassenen Städten, Autobahnen und Höhlen, kämpft, sammelt, stellt Ausrüstung her und forscht im Labor. Action-Rollenspiel, Open World, 3D-Spiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -169,6 +169,7 @@ body.cutting #hud,body.cutting #side,body.cutting #touch,body.cutting #clock,bod
 #tI{width:auto;min-width:110px;height:46px;border-radius:12px;padding:0 14px;left:50%;transform:translateX(-50%);bottom:250px;border-color:#ffd84a;background:rgba(60,40,10,.8);display:none}
 </style>
 <div id="tut"><span class="ar">➜</span><span id="tutT"></span><button id="tutX" title="Tutorial ausblenden">✕</button></div>
+<div id="ctl"><div class="ck" data-c="move"><kbd class="t">Links ziehen</kbd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Laufen</span></div><div class="ck" data-c="act"><kbd class="t">Aktion</kbd><kbd>F</kbd><span>Aktion</span></div><div class="ck" data-c="roll"><kbd class="t">Rolle</kbd><kbd>Leertaste</kbd><span>Rollen</span></div><div class="ck" data-c="swap"><kbd class="t">⇄</kbd><kbd>X</kbd><span>Waffe wechseln</span></div><button id="ctlX" title="Hinweise ausblenden" aria-label="Hinweise ausblenden">✕</button></div>
 <div id="touch">
   <div id="stickzone"><div id="stick"><div id="knob"></div></div></div>
   <div id="tbtns">
@@ -370,7 +371,7 @@ svg{display:block;width:100%;height:100%}
 </div></div>
 <div class="ov" id="menu"><div class="card" style="text-align:center">
   <h2>Menü</h2>
-  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">78</b></div>
+  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">79</b></div>
   <div class="menu">
     <button class="btn" id="mResume">Weiterspielen</button>
     <button class="btn" id="mSave">Spiel speichern</button>
@@ -635,6 +636,25 @@ body.title #gear,body.cutting #gear{visibility:hidden!important}
 #bGear{color:var(--ma)!important;border-color:var(--ms2)!important;background:rgba(35,50,47,.93)!important}
 #clock,#clock.night{border:1.5px solid var(--ms2);background:rgba(35,50,47,.92)}#clock.bloodm{border-color:var(--dream)}
 .msg{border-left-color:var(--ms2);background:rgba(35,50,47,.9)}#tut{border:1.5px solid var(--ma);background:rgba(35,50,47,.96)}
+/* ============ v79: große Nachrichten links (unter dem Tutorial-Banner) und Tastenhinweise beim Spielstart ============ */
+#msgs{top:136px;width:min(430px,42vw);gap:8px}
+.msg{padding:9px 14px;font-size:17px;font-weight:600;border-left-width:5px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.4);animation:msgIn .3s ease-out}
+.msg.sys{padding:11px 16px 12px;font-size:19px;border:2px solid #6db8f2;border-left-width:8px;background:rgba(16,36,56,.95);animation:msgIn .35s ease-out,msgGlow .8s ease-in-out .35s 3}
+.msg.sys b{display:block;margin-bottom:3px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8cd0ff}
+@keyframes msgIn{from{opacity:0;transform:translateX(-40px)}}
+@keyframes msgGlow{50%{box-shadow:0 0 26px 5px rgba(109,184,242,.75)}}
+.tc #msgs{top:166px;width:min(300px,30vw)}@media(max-width:900px){#msgs{top:150px}}
+.tc .msg{font-size:14px;padding:6px 10px}.tc .msg.sys{font-size:15px;padding:7px 11px 8px}.tc .msg.sys b{font-size:11px;margin-bottom:1px}
+@media(max-width:700px){.tc #msgs{top:256px;width:min(230px,56vw)}}
+#ctl{position:fixed;left:50%;bottom:158px;transform:translateX(-50%);z-index:4;display:none;align-items:center;gap:8px 22px;width:max-content;max-width:94vw;padding:12px 16px 12px 20px;border-radius:14px;border:2px solid var(--ma);background:rgba(35,50,47,.95);color:var(--mt);font:700 16px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#ctl .ck{display:flex;align-items:center;gap:4px;white-space:nowrap;transition:opacity .3s}#ctl .ck span{margin-left:5px}
+#ctl kbd{min-width:32px;padding:5px 9px;border-radius:7px;border:1px solid var(--ma);border-bottom-width:4px;background:var(--mt);color:#20282b;font:800 15px Inter,sans-serif;text-align:center}
+#ctl .ck.ok{opacity:.5}#ctl .ck.ok span::after{content:' ✓'}
+#ctl .t,.tc #ctl kbd{display:none}.tc #ctl .t{display:block}
+.tc #ctl{bottom:310px;flex-wrap:wrap;justify-content:center;pointer-events:none}.tc #ctl button{pointer-events:auto}@media(min-width:901px) and (min-height:501px){.tc #ctl{bottom:120px;max-width:calc(100vw - 460px)}}@media(max-width:700px){.tc #ctl{bottom:390px;padding-right:34px}.tc #ctl button{position:absolute;right:2px;top:2px}}@media(max-height:500px){.tc #ctl{bottom:auto;top:150px;max-width:290px}}
+#ctl button{background:none;border:0;color:var(--md);font-size:17px;cursor:pointer;padding:6px}
+body.title #ctl,body.cutting #ctl{display:none!important}
+@media(max-width:820px){#ctl{bottom:210px;gap:8px 12px;padding:10px 12px;font-size:14px}#ctl kbd{min-width:26px;padding:4px 7px;font-size:13px}}
 .tb{border-color:var(--ms2)!important;background:rgba(27,34,36,.72);color:var(--mt)}.tb.on{background:rgba(82,107,82,.8)}#tA{border-color:var(--ma)!important}#tP{border-color:#9ab67a!important}#tI{background:var(--deep);border-color:var(--ma)!important}
 #stick{border-color:rgba(183,185,154,.5);background:rgba(27,34,36,.3)}#knob{background:rgba(183,185,154,.6)}
 .fpic{border-color:rgba(135,151,123,.45);background:radial-gradient(circle at 50% 35%,rgba(164,181,160,.34),rgba(18,24,25,.6))}.fpic.on{border-color:var(--mt);box-shadow:0 0 0 2px rgba(216,208,185,.4)}.lsl input{accent-color:var(--ma)}
@@ -683,7 +703,7 @@ body.title #gear,body.cutting #gear{visibility:hidden!important}
   <div class="menu" id="startMenu"></div>
   <div class="sopt" id="startOpt" style="display:none"></div>
   <div class="foot" id="loading">Lade 3D-Engine …</div>
-  <div class="ver">Prototyp · Version <b class="vnum">78</b></div>
+  <div class="ver">Prototyp · Version <b class="vnum">79</b></div>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
@@ -692,7 +712,11 @@ body.title #gear,body.cutting #gear{visibility:hidden!important}
 // Stufe 1 niedrig = wie früher · 2 mittel · 3 hoch
 const GFXSET = (() => { try { return JSON.parse(localStorage.getItem('forgebound_settings') || '{}'); } catch (e){ return {}; } })();
 const GFX = ({niedrig:1, mittel:2, hoch:3})[GFXSET.gfx] || (matchMedia('(pointer: coarse)').matches ? 2 : 3);
-const RU = {uT:{value:0}, uRefl:{value:null}, uTM:{value:new THREE.Matrix4()}, uRO:{value:0}, uSky:{value:new THREE.Color(0xb4cbd0)}};   // Zeit, Spiegelbild, Spiegel-Matrix, Spiegel an, Himmel
+// Zufallstabelle für den Boden: je Feld die vier Eckwerte, so braucht Rauschen nur einen Zugriff statt vier Rechnungen je Bildpunkt (spart auf dem Tablet am meisten)
+function noiseTab(){ const N = 256, h = new Uint8Array(N*N), d = new Uint8Array(N*N*4); let s = 987654321; for (let i = 0; i < N*N; i++){ s = (Math.imul(s, 1664525) + 1013904223) >>> 0; h[i] = (Math.imul(s ^ s >>> 15, 0x2c1b3c6d) >>> 24); }
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++){ const o = (y*N + x)*4, x1 = (x + 1) & 255, y1 = (y + 1) & 255; d[o] = h[y*N + x]; d[o + 1] = h[y*N + x1]; d[o + 2] = h[y1*N + x]; d[o + 3] = h[y1*N + x1]; }
+  const t = new THREE.DataTexture(d, N, N); t.magFilter = t.minFilter = THREE.NearestFilter; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.needsUpdate = true; return t; }
+const RU = {uT:{value:0}, uRefl:{value:null}, uTM:{value:new THREE.Matrix4()}, uRO:{value:0}, uSky:{value:new THREE.Color(0xb4cbd0)}, uNz:{value:noiseTab()}};   // Zeit, Spiegelbild, Spiegel-Matrix, Spiegel an, Himmel
 const NOISE_GLSL = `
   float rH(vec3 p){ p = fract(p*0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y)*p.z); }
   float rN(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.0 - 2.0*f); return mix(mix(mix(rH(i), rH(i + vec3(1, 0, 0)), f.x), mix(rH(i + vec3(0, 1, 0)), rH(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(rH(i + vec3(0, 0, 1)), rH(i + vec3(1, 0, 1)), f.x), mix(rH(i + vec3(0, 1, 1)), rH(i + vec3(1, 1, 1)), f.x), f.y), f.z); }`;
@@ -722,7 +746,7 @@ if (GFX >= 2){ const C = THREE.ShaderChunk, taps = GFX > 2 ? 14 : 7, bt = GFX > 
         mMetal = 0.6*(1.0 - ru); mRough = mix(0.34, 0.86, ru); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.02, 0.72, 0.55), ru*0.55);
       #endif
       }
-    #else
+    #elif !defined(OHNEKORN)
       float fd = clamp(1.0 - px*9.0, 0.0, 1.0); if (fd > 0.0){ vec3 q = wpos*7.0; float n0 = rN(q); dH = vec2(rN(q + sx*mat3(viewMatrix)*7.0) - n0, rN(q + sy*mat3(viewMatrix)*7.0) - n0)*0.022*fd; mRough = 0.62 + 0.3*n0; diffuseColor.rgb *= 1.0 + 0.1*fd*(rN(wpos*2.3) - 0.5); }
     #endif
     }
@@ -774,7 +798,7 @@ const waterFx = (m, depth) => { if (GFX < 2) return m; m.onBeforeCompile = sh =>
     { vec2 w = vWp.xz; float h0 = wv(w), e = 0.12; vec3 n = normalize(vec3(h0 - wv(w + vec2(e, 0.0)), e*2.2, h0 - wv(w + vec2(0.0, e)))); vec3 V = normalize(-viewMatrix[3].xyz*mat3(viewMatrix) - vWp), Lw = normalize((vec4(directionalLights[0].direction, 0.0)*viewMatrix).xyz), li = (reflectedLight.directDiffuse + reflectedLight.indirectDiffuse)/max(diffuseColor.rgb, vec3(0.05)); float px = max(fwidth(w.x), fwidth(w.y));
       float dp = ${depth < 0 ? 'vDp' : depth.toFixed(2)}*(0.75 + 0.5*gF(w*0.06)); vec3 body = mix(vec3(0.3, 0.54, 0.5), vec3(0.06, 0.21, 0.29), clamp(dp, 0.0, 1.0)); body *= 0.88 + 0.24*h0;
       // Brechung: der Blick knickt an der Oberfläche ab, darunter liegt der Grund mit Kies und Steinen; je tiefer, desto mehr schluckt das Wasser
-      float D = 0.35 + dp*1.7; vec3 rr = refract(-V, normalize(vec3(n.x*0.5, 1.0, n.z*0.5)), 0.75); vec2 bw = w + rr.xz/max(-rr.y, 0.35)*D; vec2 vo = gV(bw*1.7), v2o = gV(bw*4.6 + 3.0); vec3 bed = mix(vec3(0.47, 0.42, 0.31), vec3(0.36, 0.36, 0.33), smoothstep(0.35, 0.65, gF(bw*0.4))); bed *= 0.72 + 0.4*smoothstep(0.02, 0.2, v2o.y); float st = step(0.62, gN(floor(bw*1.7) + 3.7))*smoothstep(0.1, 0.24, vo.y); bed = mix(bed, vec3(0.42, 0.43, 0.41)*(0.8 + 0.5*vo.y), st*0.8); vec3 ab = exp(-D*vec3(1.35, 0.52, 0.42)); body = mix(body, bed*1.25, ab*clamp(1.15 - px*1.2, 0.0, 1.0)*smoothstep(1.05, 0.45, dp));
+      float D = 0.35 + dp*1.7; vec3 rr = refract(-V, normalize(vec3(n.x*0.5, 1.0, n.z*0.5)), 0.75); vec2 bw = w + rr.xz/max(-rr.y, 0.35)*D; vec2 vo = gV(bw*1.7), v2o = gV(bw*4.6 + 3.0); vec3 bed = mix(vec3(0.47, 0.42, 0.31), vec3(0.36, 0.36, 0.33), smoothstep(0.35, 0.65, gF(bw*0.4))); bed *= 0.88 + 0.2*smoothstep(0.0, 0.4, v2o.y); float st = step(0.62, gN(floor(bw*1.7) + 3.7))*smoothstep(0.1, 0.24, vo.y); bed = mix(bed, vec3(0.42, 0.43, 0.41)*(0.8 + 0.5*vo.y), st*0.8); vec3 ab = exp(-D*vec3(1.35, 0.52, 0.42)); body = mix(body, bed*1.25, ab*clamp(1.15 - px*1.2, 0.0, 1.0)*smoothstep(1.05, 0.45, dp));
       float ca = caus(bw)*0.75*clamp(1.0 - px*1.6, 0.0, 1.0); vec3 c = (body + vec3(0.4, 0.5, 0.4)*ca*(1.0 - 0.9*clamp(dp, 0.0, 1.0))*smoothstep(0.25, 0.7, gF(w*0.35 + uT*0.05)))*li;
       float F = 0.1 + 0.9*pow(1.0 - clamp(dot(n, V), 0.0, 1.0), 3.0); vec4 rp = uTM*vec4(vWp, 1.0); vec2 ruv = rp.xy/rp.w + n.xz*0.055; vec3 rc = mix(uSky, texture2D(uRefl, clamp(ruv, 0.002, 0.998)).rgb, uRO); c = mix(c, rc, clamp(F*1.25, 0.0, 0.85));
       vec3 H = normalize(Lw + V); c += directLight.color*pow(max(dot(n, H), 0.0), 240.0)*1.7; c += li*0.16*smoothstep(0.7, 0.78, h0)*smoothstep(0.45, 0.8, gN(w*3.4 + uT*0.2));
@@ -1935,7 +1959,7 @@ function rollRarity(bonus=0){
   for (let i=0;i<th.length;i++) if (r < th[i] - luck*(i+1)) return i;
   return th.length;
 }
-function sys(t){ message('[System] '+t, '#8cc8ff'); sfx('sys'); }
+function sys(t){ message(t, '#f2f8ff', true); sfx('sys'); }
 function addXp(n){
   G.xp += n; G.ep = (G.ep || 0) + Math.round(n);
   while (G.xp >= xpNext()){
@@ -1963,13 +1987,14 @@ const SKY = 0xb4cbd0;
 scene.background = new THREE.Color(SKY);
 scene.fog = new THREE.Fog(SKY, 46, 96);
 const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio, isTouch ? 1.5 : 2));
+const pixelR = () => Math.min(devicePixelRatio, isTouch ? Math.max(1, Math.min(1.5, Math.sqrt(2.2e6/(innerWidth*innerHeight)))) : 2);   // große Tablets: höchstens 2,2 Millionen Bildpunkte
+renderer.setPixelRatio(pixelR());
 renderer.shadowMap.enabled = true; try { const st = JSON.parse(localStorage.getItem('forgebound_settings') || '{}'); if (st.noShadow) renderer.shadowMap.enabled = false; } catch(e){} renderer.shadowMap.type = GFX > 1 ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 $('game').appendChild(renderer.domElement);
 const camera = new THREE.PerspectiveCamera(50, 1, 0.5, 220);
 const CAM = new THREE.Vector3(0, 15.5, 10);
 function resize(){
-  const w = innerWidth, h = innerHeight; renderer.setSize(w,h); camera.aspect = w/h;
+  const w = innerWidth, h = innerHeight; renderer.setPixelRatio(pixelR()); renderer.setSize(w,h); camera.aspect = w/h;
   CAM.set(0, h > w ? 21 : 15.5, h > w ? 13 : 10); camera.updateProjectionMatrix();
 }
 addEventListener('resize', resize); resize();
@@ -2115,6 +2140,8 @@ for (let i=0; i+2<roadSegs.length; i+=3){
   let lx = x1, lz = z1;
   for (let k=1;k<=n;k++){ const f = k/n, o = k === n ? 0 : (vnoise(f*L/260 + i*17.3, i*9.1, 1) - 0.5)*2*amp*Math.sin(Math.PI*f), x = x1 + (x2 - x1)*f + px*o, z = z1 + (z2 - z1)*f + pz*o; roadPath.push([lx, lz, x, z]); lx = x; lz = z; }
 }
+// Gemalter Verlauf des Waldwegs, von der Hütte bis zum Tor (die letzte Dreiergruppe ist der Waldweg)
+{ const k = roadPath.findIndex(s => s[0] === HOME.path[0][0] && s[1] === HOME.path[0][1]), door = HOME.path[2], L = [HOME.path[0].slice()]; for (let i = k; i < roadPath.length; i++) L.push([roadPath[i][2], roadPath[i][3]]); L.push(door.slice()); HOME.road = L.reverse(); }
 const nearRoad = (x,z,d) => roadPath.some(s => segDist(x,z,s) < d);
 const inTown = (x,z,pad=0) => TOWNS.find(t => Math.hypot(x-t.x,z-t.z) < t.r+pad);
 // Höhengelände: große, begehbare Bergmassive
@@ -2279,37 +2306,54 @@ const clipRect = (P, x0, z0, x1, z1) => { for (const [ax, lim, sg] of [[0, x0, 1
 // ---------- Boden-Materialien (rechnet die Grafikkarte, daher aus jeder Nähe scharf): 1 Asphalt, 2 Gehwegplatten, 3 Bordstein, 4 Kies/Erde, 5 Gras, 6 Farbe auf der Straße, 7 Kopfsteinpflaster
 const GND_GLSL = `
   float gH(vec2 p){ vec3 q = fract(vec3(p.xyx)*0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y)*q.z); }
+#if __VERSION__ >= 300
+  uniform highp sampler2D uNz;
+  float gN(vec2 p){ vec2 i = floor(p), f = p - i; f = f*f*(3.0 - 2.0*f); vec4 h = texelFetch(uNz, ivec2(i) & 255, 0); return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y); }
+#else
   float gN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0 - 2.0*f); return mix(mix(gH(i), gH(i + vec2(1.0, 0.0)), f.x), mix(gH(i + vec2(0.0, 1.0)), gH(i + vec2(1.0, 1.0)), f.x), f.y); }
+#endif
+#if __VERSION__ >= 300
+  vec4 gR(vec2 i){ return texelFetch(uNz, ivec2(i) & 255, 0); }
+#else
+  vec4 gR(vec2 i){ return vec4(gH(i), gH(i + 5.3), gH(i + 41.0), gH(i + 19.7)); }
+#endif
   float gF(vec2 p){ mat2 m = mat2(0.8, 0.6, -0.6, 0.8); vec2 a = m*p, b = m*a*2.1 + 7.3; return gN(a + 0.35*vec2(gN(p*1.7 + 4.0), gN(p*1.7 + 13.0)))*0.52 + gN(b)*0.31 + gN(m*b*2.05 + 1.7)*0.17; }
-  vec2 gV(vec2 p){ vec2 i = floor(p), f = fract(p); float a = 9.0, b = 9.0; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++){ vec2 g = vec2(float(x), float(y)), o = vec2(gH(i + g), gH(i + g + 19.7)); float d = length(g + o*0.86 + 0.07 - f); if (d < a){ b = a; a = d; } else if (d < b) b = d; } return vec2(a, b - a); }
+  float gFs(vec2 p){ mat2 m = mat2(0.8, 0.6, -0.6, 0.8); vec2 a = m*p, b = m*a*2.1 + 7.3; return gN(a)*0.52 + gN(b)*0.31 + gN(m*b*2.05 + 1.7)*0.17; }   // wie gF, ohne Verwirbelung (billiger)
+  vec2 gV(vec2 p){ vec2 i = floor(p), f = fract(p); float a = 9.0, b = 9.0; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++){ vec2 g = vec2(float(x), float(y)), o = gR(i + g).xw; float d = length(g + o*0.86 + 0.07 - f); if (d < a){ b = a; a = d; } else if (d < b) b = d; } return vec2(a, b - a); }
   vec3 gGrass(vec3 c, vec2 w, float px){
-    float big = gF(w*0.09), mid = gF(w*0.42 + 3.0), fine = clamp(1.0 - px*7.0, 0.0, 1.0);
-    float zo = gF(w*0.028 + 50.0); c = mix(c, c*vec3(1.13, 1.04, 0.8), smoothstep(0.52, 0.66, zo)*0.75); c = mix(c, c*vec3(0.74, 0.96, 0.86), smoothstep(0.48, 0.34, zo)*0.8); c *= 0.72 + 0.54*big; c = mix(c, c*vec3(1.2, 1.08, 0.74), smoothstep(0.54, 0.72, mid)*0.7); c = mix(c, c*vec3(0.68, 0.86, 0.78), smoothstep(0.52, 0.3, mid)*0.55);
+    float big = gFs(w*0.09), mid = gF(w*0.42 + 3.0), fine = clamp(1.0 - px*7.0, 0.0, 1.0);
+    float zo = gFs(w*0.028 + 50.0); c = mix(c, c*vec3(1.13, 1.04, 0.8), smoothstep(0.52, 0.66, zo)*0.75); c = mix(c, c*vec3(0.74, 0.96, 0.86), smoothstep(0.48, 0.34, zo)*0.8); c *= 0.72 + 0.54*big; c = mix(c, c*vec3(1.2, 1.08, 0.74), smoothstep(0.54, 0.72, mid)*0.7); c = mix(c, c*vec3(0.68, 0.86, 0.78), smoothstep(0.52, 0.3, mid)*0.55);
     vec2 q = w + vec2(gN(w*1.7), gN(w*1.7 + 9.0))*0.2; float blades = gN(vec2(q.x*17.0 + q.y*5.0, q.y*4.5 - q.x*1.5)), bl2 = gN(vec2(q.x*4.0 - q.y*15.0, q.x*13.0 + q.y*4.0)); c *= 1.0 + fine*(0.42*(blades - 0.5) + 0.3*(bl2 - 0.5));
-    float dirt = smoothstep(0.7, 0.82, gF(w*0.2 + 40.0)); c = mix(c, vec3(0.36, 0.29, 0.2)*(0.8 + 0.4*gN(w*9.0)), dirt*0.62);
-    vec2 v = gV(w*1.35 + 11.0); float dot1 = step(v.x, 0.075)*step(0.72, gH(floor(w*0.7)))*fine; c = mix(c, mix(vec3(0.86, 0.82, 0.68), vec3(0.8, 0.68, 0.35), step(0.5, gH(floor(w*1.35 + 11.0) + 3.0))), dot1*0.85); return c; }
+    float dirt = smoothstep(0.7, 0.82, gFs(w*0.2 + 40.0)); if (dirt > 0.0) c = mix(c, vec3(0.36, 0.29, 0.2)*(0.8 + 0.4*gN(w*9.0)), dirt*0.62);
+    if (fine > 0.0 && gH(floor(w*0.7)) > 0.72){ vec2 v = gV(w*1.35 + 11.0); float dot1 = step(v.x, 0.075)*fine; c = mix(c, mix(vec3(0.86, 0.82, 0.68), vec3(0.8, 0.68, 0.35), step(0.5, gH(floor(w*1.35 + 11.0) + 3.0))), dot1*0.85); } return c; }
   vec3 gCob(vec3 c, vec2 r, vec2 w, float midF, float fine){ vec2 q = r*5.2; q.x += 0.5*mod(floor(q.y), 2.0) + 0.16*gN(w*3.0); vec2 id = floor(q), f = fract(q) - 0.5; float d = max(abs(f.x), abs(f.y)*1.05), h = gH(id); vec3 st = mix(vec3(1.05, 0.98, 0.9), vec3(0.9, 0.98, 1.08), gH(id + 4.4)); c *= mix(vec3(1.0), st*(0.66 + 0.6*h), midF)*(0.84 + 0.3*gF(w*0.22)); c = mix(c, mix(vec3(0.2, 0.19, 0.17), vec3(0.28, 0.36, 0.18), smoothstep(0.42, 0.6, gF(w*0.3 + 4.0))), smoothstep(0.36, 0.48, d)*0.8*midF); return c*(1.0 + fine*0.3*(0.35 - length(f - vec2(-0.08, -0.08)))); }
-  vec3 gLeaf(vec2 w){ vec2 v = gV(w*7.5); float h = gH(floor(w*7.5 + gN(w*7.5))); vec3 a = mix(vec3(0.42, 0.32, 0.19), vec3(0.58, 0.46, 0.27), h); a = mix(a, vec3(0.4, 0.25, 0.16), step(0.72, gN(w*3.7 + 5.0))); a = mix(a, vec3(0.42, 0.44, 0.18), step(0.74, gN(w*2.9 + 15.0))); return a*(0.72 + 0.36*smoothstep(0.0, 0.2, v.y)); }
+  // Einzelne Dinge locker verstreut (Blätter, Kiesel, Ziegel): asp = Länge zu Breite, cov = wie dicht. Ergibt (Deckung, Zufall je Ding, Licht)
+  vec3 gScat(vec2 p, float asp, float cov){ vec2 i = floor(p), f = fract(p); vec3 r = vec3(0.0); float top = -1.0; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++){ vec2 g = vec2(float(x), float(y)); vec4 h = gR(i + g); if (h.y > cov || h.y < top) continue; vec2 o = f - g - h.xw*0.9 - 0.05; float a = h.z*6.283, s = sin(a), c = cos(a); o = vec2(o.x*c + o.y*s, (o.y*c - o.x*s)*asp); float z = 0.36 + 0.26*h.w, m = 1.0 - smoothstep(z*0.72, z, length(o)); if (m > 0.05){ top = h.y; r = vec3(m, h.z, o.y/z); } } return r; }
+  vec3 gLeafC(float h){ return h < 0.55 ? mix(vec3(0.4, 0.3, 0.18), vec3(0.56, 0.44, 0.26), h/0.55) : h < 0.78 ? vec3(0.41, 0.26, 0.17) : vec3(0.42, 0.43, 0.2); }
+  // Rand von Wegen und Plätzen: Gras wächst unregelmäßig hinein. l = Ort quer/längs, e = (halbe Länge, halbe Breite, Art)
+  float gEdge(vec2 w, vec2 l, vec3 e, float t, float px){ float d = e.z > 2.5 ? l.x + 0.75 : e.z > 1.5 ? e.y - abs(l.y) : e.y - length(vec2(max(abs(l.x) - e.x, 0.0), l.y)); float big = e.x < 0.01 && e.y > 5.0 ? 1.0 : 0.0; if (d > 1.4 + 1.2*big) return 1.0; if (d < -1.3 - 0.8*big) return 0.0;
+    float k = min(1.0, e.y*0.5)*(t < 1.5 ? 0.55 : 1.0); float n1 = gN(w*2.6 + 8.0); vec2 q = w + (n1 - 0.5)*0.16; float bl = gN(vec2(q.x*11.0 + q.y*3.0, q.y*3.5 - q.x*1.2));
+    d += ((gN(mat2(0.8, 0.6, -0.6, 0.8)*w*0.62 + 70.0) - 0.5)*1.05 + (n1 - 0.5)*0.7)*k + (big > 0.5 ? (gN(w*0.16 + 3.0) - 0.6)*2.0 : 0.0) + (bl - 0.5)*0.5*k*clamp(1.0 - px*5.0, 0.0, 1.0); return smoothstep(-0.12, 0.26 + px, d); }
   // weiche Flecken: l = Ort im Fleck (-1..1), dadurch unregelmäßiger, weicher Rand
-  vec4 gPatch(vec4 c, float t, vec2 w, float ang, vec2 l, float px){ float fine = clamp(1.0 - px*7.0, 0.0, 1.0), midF = clamp(1.0 - px*2.4, 0.0, 1.0), e = 1.0 - length(l) + (gF(w*0.9 + 3.0) - 0.5)*0.85 + (gN(w*5.0) - 0.5)*0.16; vec2 r = vec2(w.x*cos(ang) + w.y*sin(ang), -w.x*sin(ang) + w.y*cos(ang)); float a = smoothstep(0.1, 0.22, e);
-    if (t < 20.5){ c.rgb = mix(vec3(0.42, 0.34, 0.23), vec3(0.56, 0.48, 0.35), gF(w*0.8))*(0.84 + 0.3*gN(w*11.0)); vec2 v = gV(w*4.5); c.rgb = mix(c.rgb, vec3(0.62, 0.59, 0.52)*(0.7 + 0.5*gH(floor(w*4.5))), step(v.x, 0.2)*midF*0.8); a = smoothstep(0.08, 0.42, e)*0.92; }   // Erde und Sand
-    else if (t < 21.5){ c.rgb = gLeaf(w); float ho = gN(w*4.2 + 8.0); a = smoothstep(0.05, 0.12, e - (1.0 - smoothstep(0.0, 0.6, e))*0.45*ho); }   // Laubteppich
+  vec4 gPatch(vec4 c, float t, vec2 w, float ang, vec2 l, float px){ if (t < 28.5 && length(l) > 1.5){ c.a = 0.0; return c; } float fine = clamp(1.0 - px*7.0, 0.0, 1.0), midF = clamp(1.0 - px*2.4, 0.0, 1.0), e = 1.0 - length(l) + (gF(w*0.9 + 3.0) - 0.5)*0.85 + (gN(w*5.0) - 0.5)*0.16; vec2 r = vec2(w.x*cos(ang) + w.y*sin(ang), -w.x*sin(ang) + w.y*cos(ang)); float a = smoothstep(0.1, 0.22, e);
+    if (t < 20.5){ c.rgb = mix(vec3(0.42, 0.34, 0.23), vec3(0.56, 0.48, 0.35), gF(w*0.8))*(0.84 + 0.3*gN(w*11.0)); vec2 v = gV(w*4.5); c.rgb = mix(c.rgb, vec3(0.62, 0.59, 0.52)*(0.7 + 0.5*gH(floor(w*4.5))), step(v.x, 0.2)*midF*0.8); a = smoothstep(-0.02, 0.5, e + (gN(w*7.0) - 0.5)*0.35)*0.88; }   // Erde und Sand
+    else if (t < 21.5){ float cov = smoothstep(-0.05, 0.75, e), un = 0.5*smoothstep(0.1, 0.7, e); vec3 A = gScat(w*4.6, 2.1, cov*0.95), B = A.x > 0.98 ? vec3(0.0) : gScat(mat2(0.8, 0.6, -0.6, 0.8)*w*5.3 + 7.7, 2.1, cov*0.9); c.rgb = vec3(0.27, 0.24, 0.14)*(0.8 + 0.4*gN(w*6.0)); a = un; if (B.x > 0.0){ c.rgb = mix(c.rgb, gLeafC(B.y)*0.86*(1.0 + 0.14*B.z), max(B.x, 1.0 - un)); a = max(a, B.x); } if (A.x > 0.0){ c.rgb = mix(c.rgb, gLeafC(A.y)*(1.0 + 0.14*A.z), A.x); a = max(a, A.x); } }   // Laub: einzelne Blätter, zum Rand hin immer weniger
     else if (t < 22.5){ float d2 = e; vec3 sky = mix(vec3(0.27, 0.32, 0.33), vec3(0.42, 0.47, 0.48), smoothstep(0.3, 0.8, gN(r*vec2(0.5, 1.3) + 2.0))); c.rgb = mix(vec3(0.17, 0.18, 0.17), sky, smoothstep(0.16, 0.42, d2)); c.rgb += 0.16*smoothstep(0.018, 0.0, abs(gN(w*0.7 + 30.0) - 0.62))*smoothstep(0.3, 0.5, d2); a = smoothstep(0.02, 0.16, d2)*0.9; }   // Pfütze mit nassem Rand
-    else if (t < 23.5){ vec3 un = gCob(vec3(0.52, 0.49, 0.43), r, w, midF, fine); un = mix(un, vec3(0.36, 0.29, 0.2)*(0.8 + 0.4*gN(w*9.0)), smoothstep(0.45, 0.62, gF(w*0.7 + 9.0))); float rim = smoothstep(0.12, 0.17, e)*(1.0 - smoothstep(0.17, 0.3, e)); c.rgb = mix(un, vec3(0.13, 0.13, 0.13), rim*0.85); a = smoothstep(0.1, 0.14, e); }   // Schlagloch, darunter altes Pflaster
+    else if (t < 23.5){ vec3 un = gCob(vec3(0.52, 0.49, 0.43), r, w, midF, fine); un = mix(un, vec3(0.36, 0.29, 0.2)*(0.8 + 0.4*gN(w*9.0)), smoothstep(0.45, 0.62, gF(w*0.7 + 9.0))); float rim = smoothstep(0.12, 0.17, e)*(1.0 - smoothstep(0.17, 0.3, e)); c.rgb = mix(un, vec3(0.2, 0.18, 0.15), rim*0.6); a = smoothstep(0.06, 0.2, e); }   // Schlagloch, darunter altes Pflaster
     else if (t < 24.5){ c.rgb = gGrass(vec3(0.37, 0.46, 0.27), w, px); a = smoothstep(0.1, 0.2, e + (gN(w*9.0) - 0.5)*0.24); }   // Gras kriecht über den Rand
     else if (t < 25.5){ vec2 v = gV(w*2.6 + 11.0); float h = gH(floor(w*0.35) + 9.0); vec3 fl = h < 0.3 ? vec3(0.93, 0.8, 0.34) : h < 0.58 ? vec3(0.93, 0.91, 0.83) : h < 0.8 ? vec3(0.82, 0.42, 0.32) : vec3(0.52, 0.62, 0.84); c.rgb = mix(vec3(0.33, 0.47, 0.22), vec3(0.5, 0.6, 0.27), gF(w*0.7)); c.rgb *= 0.86 + 0.3*gN(w*12.0); a = smoothstep(0.02, 0.5, e)*0.72; float dot1 = 1.0 - smoothstep(0.13, 0.17 + px, v.x); c.rgb = mix(c.rgb, fl, dot1); a = max(a*0.8, dot1*smoothstep(0.05, 0.2, e)); }   // Blumenwiese
     else if (t < 26.5){ vec2 v = gV(w*2.2); c.rgb = mix(vec3(0.22, 0.37, 0.2), vec3(0.33, 0.5, 0.25), smoothstep(0.1, 0.5, v.x))*(0.85 + 0.3*gN(w*7.0)); a = smoothstep(0.0, 0.4, e)*0.8; }   // Klee
-    else if (t < 27.5){ vec2 q = vec2(r.x*7.0 + gN(w*0.6)*1.6, r.y*1.3); c.rgb = mix(vec3(0.66, 0.6, 0.33), vec3(0.8, 0.73, 0.45), gN(q)); c.rgb *= 0.78 + 0.4*gN(vec2(q.x*2.3, r.y*2.0)); a = smoothstep(0.0, 0.55, e)*0.72; }   // trockenes Gras
-    else if (t < 28.5){ vec2 v = gV(w*2.4); float h = gH(floor(w*2.4)); c.rgb = mix(vec3(0.42, 0.41, 0.37), vec3(0.64, 0.61, 0.54), h)*(0.6 + 0.6*smoothstep(0.0, 0.16, v.y)); a = smoothstep(0.1, 0.16, e); }   // Schotter
+    else if (t < 27.5){ vec2 q = vec2(r.x*7.0 + gN(w*0.6)*1.6, r.y*1.3); c.rgb = mix(vec3(0.66, 0.6, 0.33), vec3(0.8, 0.73, 0.45), gN(q)); c.rgb *= 0.78 + 0.4*gN(vec2(q.x*2.3, r.y*2.0)); a = smoothstep(0.0, 0.65, e)*0.6; }   // trockenes Gras
+    else if (t < 28.5){ float cov = smoothstep(-0.05, 0.8, e), un = 0.72*smoothstep(0.0, 0.6, e + (gN(w*7.0) - 0.5)*0.35); vec3 A = gScat(w*3.4, 1.3, cov*0.6), B = A.x > 0.98 ? vec3(0.0) : gScat(w*8.5 + 3.3, 1.25, cov*0.95); c.rgb = mix(vec3(0.38, 0.33, 0.24), vec3(0.48, 0.42, 0.32), gN(w*3.0)); a = un; vec3 s1 = vec3(0.4, 0.39, 0.35), s2 = vec3(0.6, 0.57, 0.51); if (B.x > 0.0){ c.rgb = mix(c.rgb, mix(s1, s2, B.y)*(0.92 + 0.16*B.z), max(B.x, 1.0 - un)); a = max(a, B.x); } if (A.x > 0.0){ c.rgb = mix(c.rgb, mix(s1, s2, A.y)*(0.94 + 0.2*A.z), A.x); a = max(a, A.x); } }   // Kies: lose Steine auf Erde
     else if (t < 29.5){ float R = length(l); vec2 p = l*4.0; float gr = max(step(0.72, fract(p.x)), step(0.72, fract(p.y))); c.rgb = mix(vec3(0.27, 0.275, 0.28), vec3(0.42, 0.42, 0.41), gr); c.rgb = mix(c.rgb, vec3(0.13), smoothstep(0.02, 0.05, 0.06 - abs(R - 0.78))); c.rgb = mix(c.rgb, vec3(0.36, 0.3, 0.24), 0.45*gN(w*6.0)); c.rgb = mix(c.rgb, vec3(0.5, 0.5, 0.47), step(0.84, R)); a = 1.0 - smoothstep(0.96, 1.0, R); }   // Kanaldeckel
     else if (t < 30.5){ float bar = step(0.5, fract(l.x*4.0 + 0.25)), fr = step(0.86, max(abs(l.x), abs(l.y))); c.rgb = mix(vec3(0.06), vec3(0.36, 0.36, 0.35), max(bar, fr)); c.rgb = mix(c.rgb, vec3(0.38, 0.28, 0.18), 0.35*gN(w*7.0)); a = 1.0; }   // Gully
     else if (t < 31.5){ float v = abs(abs(l.y) - 0.8); a = (1.0 - smoothstep(0.1, 0.2, v))*(0.35 + 0.4*gN(vec2(l.x*9.0, l.y*3.0)))*smoothstep(1.0, 0.5, abs(l.x)); c.rgb = vec3(0.08); }   // Bremsspur
-    else { vec2 v = gV(w*6.0); float h = gH(floor(w*6.0)); vec3 br = h < 0.45 ? vec3(0.47, 0.31, 0.24) : vec3(0.5, 0.47, 0.41); c.rgb = br*(0.6 + 0.6*smoothstep(0.0, 0.2, v.y)); a = smoothstep(0.1, 0.2, e - 0.4*gN(w*6.0)*(1.0 - smoothstep(0.0, 0.7, e))); }   // Ziegelbruch
+    else { float cov = smoothstep(-0.05, 0.7, e), un = 0.6*smoothstep(0.05, 0.6, e); vec3 A = gScat(w*3.6, 1.9, cov*0.85), B = A.x > 0.98 ? vec3(0.0) : gScat(w*7.0 + 5.1, 1.4, cov*0.9); c.rgb = vec3(0.36, 0.31, 0.25)*(0.8 + 0.4*gN(w*8.0)); a = un; if (B.x > 0.0){ c.rgb = mix(c.rgb, mix(vec3(0.44, 0.31, 0.25), vec3(0.5, 0.47, 0.41), B.y), max(B.x, 1.0 - un)); a = max(a, B.x); } if (A.x > 0.0){ c.rgb = mix(c.rgb, (A.y < 0.6 ? vec3(0.47, 0.31, 0.24) : vec3(0.5, 0.46, 0.4))*(1.0 + 0.12*A.z), A.x); a = max(a, A.x); } }   // Ziegelbruch
     c.a = a; return c; }
   vec4 gGround(vec4 c, float t, vec2 w, float ang){ float px = max(fwidth(w.x), fwidth(w.y)), fine = clamp(1.0 - px*7.0, 0.0, 1.0), midF = clamp(1.0 - px*2.4, 0.0, 1.0); vec2 r = vec2(w.x*cos(ang) + w.y*sin(ang), -w.x*sin(ang) + w.y*cos(ang)); vec3 moss = vec3(0.3, 0.38, 0.2);
     if (t < 0.5) c.rgb *= 0.9 + 0.2*gF(w*0.8);
     else if (t < 1.5){ float b = gF(w*0.16), m = gF(w*0.9); c.rgb *= 0.8 + 0.4*b; c.rgb *= 0.9 + 0.2*m; c.rgb *= 1.0 + fine*0.5*(gN(w*30.0) - 0.5); c.rgb += fine*0.09*step(0.87, gH(floor(w*22.0)));   // Körnung
-      vec2 cell = floor(r/vec2(5.5, 3.4)), fp = fract(r/vec2(5.5, 3.4)); float has = step(0.8, gH(cell)); vec2 lo = 0.12 + 0.3*vec2(gH(cell + 3.1), gH(cell + 5.7)), hi = 0.6 + 0.3*vec2(gH(cell + 8.3), gH(cell + 2.9)); float ins = has*step(lo.x, fp.x)*step(fp.x, hi.x)*step(lo.y, fp.y)*step(fp.y, hi.y); vec2 ed = min(fp - lo, hi - fp)*vec2(5.5, 3.4); c.rgb *= 1.0 - ins*0.2; c.rgb *= 1.0 - ins*midF*0.4*(1.0 - smoothstep(0.03, 0.08, min(ed.x, ed.y)));   // Flicken mit Teernaht
+      vec2 cell = floor(r/vec2(5.5, 3.4)), fp = fract(r/vec2(5.5, 3.4)); float has = step(0.8, gH(cell)); vec2 lo = 0.12 + 0.3*vec2(gH(cell + 3.1), gH(cell + 5.7)), hi = 0.6 + 0.3*vec2(gH(cell + 8.3), gH(cell + 2.9)); float ins = has*step(lo.x, fp.x)*step(fp.x, hi.x)*step(lo.y, fp.y)*step(fp.y, hi.y); vec2 ed = min(fp - lo, hi - fp)*vec2(5.5, 3.4); vec2 e2 = max(ed, vec2(0.0)); float em = 1.4*e2.x*e2.y/(e2.x + e2.y + 0.01) + (gF(w*1.1 + 17.0) - 0.42)*0.55; ins *= smoothstep(0.0, 0.08, em); c.rgb *= 1.0 - ins*0.14; c.rgb *= 1.0 - ins*midF*0.2*(1.0 - smoothstep(0.03, 0.14, em));   // Flicken mit Teernaht
       vec2 cw = w + vec2(gF(w*0.7), gF(w*0.7 + 5.0))*2.6; float cr = gV(cw*0.24).y, zone = smoothstep(0.42, 0.62, gF(w*0.07 + 21.0)); float line = (1.0 - smoothstep(0.004, 0.02 + px*0.25, cr))*zone*midF; c.rgb = mix(c.rgb, vec3(0.1, 0.105, 0.1), line*0.85); float mo = (1.0 - smoothstep(0.0, 0.075, cr))*zone*smoothstep(0.5, 0.68, gF(w*0.5 + 3.0)); c.rgb = mix(c.rgb, moss*(0.8 + 0.5*gN(w*13.0)), mo*0.85);   // Risse, aus denen Moos wächst
       float oil = smoothstep(0.76, 0.86, gF(w*0.33 + 60.0)); c.rgb *= 1.0 - oil*0.35; }
     else if (t < 2.5){ vec2 q = r/vec2(0.72, 0.48); q.x += 0.5*mod(floor(q.y), 2.0); vec2 id = floor(q), f = fract(q); float h = gH(id), e = min(min(f.x, 1.0 - f.x)*0.72, min(f.y, 1.0 - f.y)*0.48), jo = (1.0 - smoothstep(0.012, 0.03 + px*0.5, e))*midF; c.rgb *= 0.84 + 0.26*h*midF + 0.13*(1.0 - midF); c.rgb *= 0.88 + 0.24*gF(w*0.3); c.rgb *= 1.0 + fine*0.24*(gN(w*24.0) - 0.5); c.rgb = mix(c.rgb, mix(vec3(0.24, 0.235, 0.21), moss, smoothstep(0.42, 0.6, gF(w*0.24 + 8.0))), jo*0.8);
@@ -2322,26 +2366,33 @@ const GND_GLSL = `
       vec2 cw = w + vec2(gF(w*0.7), gF(w*0.7 + 5.0))*2.2; float cr = gV(cw*0.36).y; c.rgb = mix(c.rgb, js*0.8, (1.0 - smoothstep(0.004, 0.02 + px*0.25, cr))*step(0.66, h)*midF*0.8); }   // Betonplatten
     else if (t > 8.5 && t < 9.5){ vec2 q = r*4.6; float row = floor(q.y), k = mod(floor(q.x) + row, 4.0); vec2 f = fract(q); bool ho = k < 2.0; vec2 id = ho ? vec2(floor(q.x) - k, row) : vec2(floor(q.x), row - (k - 2.0) + 77.0); float e = ho ? min(min(f.y, 1.0 - f.y), k < 1.0 ? f.x : 1.0 - f.x) : min(min(f.x, 1.0 - f.x), k < 3.0 ? 1.0 - f.y : f.y); float h = gH(id); c.rgb *= mix(vec3(1.0), mix(vec3(0.78, 0.74, 0.74), vec3(1.18, 1.1, 1.02), h), midF)*(0.8 + 0.4*gF(w*0.35)); c.rgb = mix(c.rgb, mix(vec3(0.3, 0.27, 0.22), moss, smoothstep(0.45, 0.62, gF(w*0.3 + 6.0))), (1.0 - smoothstep(0.05, 0.13, e))*0.75*midF); c.rgb *= 1.0 + fine*0.2*(gN(w*26.0) - 0.5); }   // Klinker
     else if (t > 9.5 && t < 10.5){ vec2 q = r/2.4; q.y += 0.5*mod(floor(q.x), 2.0); vec2 f = fract(q); float ra = length(vec2(f.x - 0.5, f.y + 0.1))*8.5, an = atan(f.x - 0.5, f.y + 0.1)*(2.0 + floor(ra))*1.3; vec2 id = vec2(floor(ra), floor(an)) + floor(q)*17.0, ff = abs(vec2(fract(ra), fract(an)) - 0.5); float h = gH(id), d = max(ff.x, ff.y); c.rgb *= mix(vec3(1.0), mix(vec3(0.74, 0.76, 0.8), vec3(1.16, 1.1, 1.0), h), midF)*(0.82 + 0.34*gF(w*0.25)); c.rgb = mix(c.rgb, mix(vec3(0.3, 0.29, 0.26), moss, smoothstep(0.5, 0.66, gF(w*0.3 + 1.0))), smoothstep(0.38, 0.48, d)*0.7*midF); }   // Kleinpflaster im Segmentbogen
-    else if (t > 10.5){ c.rgb *= 0.78 + 0.44*gF(w*0.4); float rut = gF(vec2(r.x*0.25, r.y*1.9)); c.rgb *= 0.86 + 0.28*rut; vec2 v = gV(w*3.4); c.rgb = mix(c.rgb, vec3(0.62, 0.58, 0.5)*(0.7 + 0.5*gH(floor(w*3.4))), step(v.x, 0.17)*midF*0.8); c.rgb = mix(c.rgb, gGrass(vec3(0.42, 0.54, 0.27), w, px), smoothstep(0.58, 0.7, gF(w*0.55 + 31.0))*0.85); c.rgb *= 1.0 + fine*0.25*(gN(w*22.0) - 0.5); }   // Feldweg
+    else if (t > 11.5){ c.rgb *= 0.84 + 0.3*gF(w*0.45); c.rgb *= 1.0 + 0.07*(gN(vec2(r.x*1.1 + 2.0*gN(w*0.5), r.y*5.0)) - 0.5) + fine*0.22*(gN(w*26.0) - 0.5); vec3 A = gScat(w*3.1, 1.3, 0.16 + 0.3*smoothstep(0.5, 0.7, gN(w*0.5 + 9.0))); c.rgb = mix(c.rgb, mix(vec3(0.46, 0.43, 0.37), vec3(0.68, 0.64, 0.55), A.y)*(0.94 + 0.16*A.z), A.x*midF*0.9); }   // Ufersand mit einzelnen Kieseln
+    else if (t > 10.5){ c.rgb *= 0.78 + 0.44*gF(w*0.4); float rut = gF(vec2(r.x*0.25, r.y*1.9)); c.rgb *= 0.86 + 0.28*rut; vec2 v = gV(w*3.4); c.rgb = mix(c.rgb, vec3(0.62, 0.58, 0.5)*(0.7 + 0.5*gH(floor(w*3.4))), step(v.x, 0.17)*midF*0.8); float gk = smoothstep(0.58, 0.7, gF(w*0.55 + 31.0)); if (gk > 0.0) c.rgb = mix(c.rgb, gGrass(vec3(0.42, 0.54, 0.27), w, px), gk*0.85); c.rgb *= 1.0 + fine*0.25*(gN(w*22.0) - 0.5); }   // Feldweg
     else { vec2 q = r*vec2(5.2, 5.2); q.x += 0.5*mod(floor(q.y), 2.0) + 0.16*gN(w*3.0); vec2 id = floor(q), f = fract(q) - 0.5; float d = max(abs(f.x), abs(f.y)*1.05), h = gH(id); c.rgb *= 0.86 + 0.26*gF(w*0.22); c.rgb *= mix(1.0, 0.72 + 0.52*h, midF); c.rgb = mix(c.rgb, mix(vec3(0.2, 0.19, 0.17), moss*0.9, smoothstep(0.45, 0.62, gF(w*0.3 + 4.0))), smoothstep(0.37, 0.48, d)*0.75*midF); c.rgb *= 1.0 + fine*0.22*(0.35 - length(f)); }
     return c; }`;
 const DECAL_M = new THREE.MeshLambertMaterial({color:0xb4b4b4, vertexColors:true, transparent:true, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-1, polygonOffsetUnits:-1});
-DECAL_M.onBeforeCompile = sh => { Object.assign(sh.uniforms, RU); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aT; attribute vec2 aL; varying vec2 vL; varying vec2 vT; varying vec2 vG;').replace('#include <project_vertex>', '#include <project_vertex>\nvG = (modelMatrix*vec4(transformed, 1.0)).xz; vT = aT; vL = aL;');
-  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vL; varying vec2 vT; varying vec2 vG; uniform float uT, uRO; uniform sampler2D uRefl; uniform mat4 uTM; uniform vec3 uSky; float gWet = 0.0;' + GND_GLSL).replace('#include <color_fragment>', '#include <color_fragment>\n{ float gt = floor(vT.x + 0.5); if (gt > 19.5) diffuseColor = gPatch(diffuseColor, gt, vG, vT.y, vL, max(fwidth(vG.x), fwidth(vG.y))); else diffuseColor = gGround(diffuseColor, gt, vG, vT.y); }' + (GFX < 2 ? '' : `
+DECAL_M.onBeforeCompile = sh => { Object.assign(sh.uniforms, RU); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aT; attribute vec2 aL; attribute vec3 aE; varying vec3 vE; varying vec2 vL; varying vec2 vT; varying vec2 vG;').replace('#include <project_vertex>', '#include <project_vertex>\nvG = (modelMatrix*vec4(transformed, 1.0)).xz; vT = aT; vL = aL; vE = aE;');
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vE; varying vec2 vL; varying vec2 vT; varying vec2 vG; uniform float uT, uRO; uniform sampler2D uRefl; uniform mat4 uTM; uniform vec3 uSky; float gWet = 0.0;' + GND_GLSL).replace('#include <color_fragment>', '#include <color_fragment>\n{ float gt = floor(vT.x + 0.5); if (gt > 19.5) diffuseColor = gPatch(diffuseColor, gt, vG, vT.y, vL, max(fwidth(vG.x), fwidth(vG.y))); else { float gpx = max(fwidth(vG.x), fwidth(vG.y)), ga = vE.z > 0.5 ? gEdge(vG, vL, vE, gt, gpx) : 1.0; if (ga > 0.004) diffuseColor = gGround(diffuseColor, gt, vG, vT.y); diffuseColor.a *= ga; } if (diffuseColor.a < 0.004) discard; }' + (GFX < 2 ? '' : `
 { float gt = floor(vT.x + 0.5); mBump = 0.05; mRough = gt < 0.5 ? 0.9 : gt < 1.5 ? 0.62 + 0.3*gN(vG*3.0) : gt < 2.5 ? 0.66 : gt < 4.5 ? 0.85 : gt < 5.5 ? 0.92 : gt < 6.5 ? 0.6 : gt < 7.5 ? 0.46 + 0.3*gN(vG*2.0) : gt < 11.5 ? 0.62 : gt > 21.5 && gt < 22.5 ? 0.12 : gt > 28.5 && gt < 30.5 ? 0.35 : 0.9; if (gt > 6.5 && gt < 7.5) mBump = 0.085; if (gt > 21.5 && gt < 22.5){ mBump = 0.004; float e = 1.0 - length(vL) + (gF(vG*0.9 + 3.0) - 0.5)*0.85; gWet = smoothstep(0.12, 0.34, e); vec2 rp = vec2(gN(vG*2.2 + uT*0.5), gN(vG*2.2 + 9.0 - uT*0.4)) - 0.5; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.13, 0.14, 0.13), gWet); vec4 q = uTM*vec4(vG.x, 0.06, vG.y, 1.0); gRef = mix(uSky*0.8, texture2D(uRefl, clamp(q.xy/q.w + rp*0.02, 0.002, 0.998)).rgb, uRO); gRef = gRef/(1.0 + 1.5*max(gRef.r, max(gRef.g, gRef.b)));  } }`)).replace('#include <output_fragment>', GFX < 2 ? '#include <output_fragment>' : 'outgoingLight = mix(outgoingLight, gRef + outgoingLight*0.35, gWet*0.55);\n#include <output_fragment>').replace('float gWet = 0.0;', 'float gWet = 0.0; vec3 gRef = vec3(0.0);'); };
-const grassShade = m => { m.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vG;').replace('#include <project_vertex>', '#include <project_vertex>\nvG = (modelMatrix*vec4(transformed, 1.0)).xz;');
-  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vG;' + GND_GLSL).replace('#include <map_fragment>', '#include <map_fragment>\n{ float gr = smoothstep(0.02, 0.1, diffuseColor.g - max(diffuseColor.r, diffuseColor.b)*0.94); vec3 gg = gGrass(diffuseColor.rgb, vG, max(fwidth(vG.x), fwidth(vG.y))); float rk = 0.82 + 0.36*gF(vG*0.7); diffuseColor.rgb = mix(diffuseColor.rgb*rk, gg, gr); }' + (GFX < 2 ? '' : '\nmBump = 0.05; mRough = 0.92;')); }; m.customProgramCacheKey = () => 'gras'; return m; };
-const OP_T = {'#4e5054':1, '#5f5e59':1, '#7e766a':7, '#8c8a82':8, '#8a6656':9, '#987060':9, '#a39d90':10, '#a89c88':7, '#a0937e':10, '#d8cdb4':10, '#9aa478':5, '#8fae5c':5, '#b89a68':11, '#c4b28a':11, '#c8bc9a':11, '#b0a890':11, '#9a958a':8, '#a8c070':5, '#55565a':1, '#6a6a68':1, '#74767a':1, '#66656a':1, '#b4afa4':2, '#9a978c':2, '#8a887e':2, '#b8b0a0':7, '#a8a49a':2, '#d0ccc2':3, '#7aa05a':5, '#8a9a62':5, '#86907a':5, '#7a9a5a':5, '#6a7a5a':5, '#6f8a55':5, '#5f8f4a':5};
+const grassShade = m => { m.onBeforeCompile = sh => { sh.uniforms.uNz = RU.uNz; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vG;').replace('#include <project_vertex>', '#include <project_vertex>\nvG = (modelMatrix*vec4(transformed, 1.0)).xz;');
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vG;' + GND_GLSL).replace('#include <map_fragment>', '#include <map_fragment>\n{ float gr = smoothstep(0.02, 0.1, diffuseColor.g - max(diffuseColor.r, diffuseColor.b)*0.94); vec3 gg = gGrass(diffuseColor.rgb, vG, max(fwidth(vG.x), fwidth(vG.y))); float rk = gr < 1.0 ? 0.82 + 0.36*gF(vG*0.7) : 1.0; diffuseColor.rgb = mix(diffuseColor.rgb*rk, gg, gr); }' + (GFX < 2 ? '' : '\nmBump = 0.05; mRough = 0.92;')); }; m.customProgramCacheKey = () => 'gras'; return m; };
+const OP_T = {'#c9b98a':12, '#6aa0c0':12, '#3f7fb8':12, '#4e5054':1, '#5f5e59':1, '#7e766a':7, '#8c8a82':8, '#8a6656':9, '#987060':9, '#a39d90':10, '#a89c88':7, '#a0937e':10, '#d8cdb4':10, '#9aa478':5, '#8fae5c':5, '#b89a68':11, '#c4b28a':11, '#c8bc9a':11, '#b0a890':11, '#9a958a':8, '#a8c070':5, '#55565a':1, '#6a6a68':1, '#74767a':1, '#66656a':1, '#b4afa4':2, '#9a978c':2, '#8a887e':2, '#b8b0a0':7, '#a8a49a':2, '#d0ccc2':3, '#7aa05a':5, '#8a9a62':5, '#86907a':5, '#7a9a5a':5, '#6a7a5a':5, '#6f8a55':5, '#5f8f4a':5};
 const opType = o => o.c === '#8a877e' ? (o.k === 'p' ? 7 : 4) : OP_T[o.c] || (/^rgb/.test(o.c || '') ? (/^rgba\((96|30|90)/.test(o.c) ? 0 : 6) : 4);
-function groundDecals(x0, z0, size){ const x1 = x0 + size, z1 = z0 + size, P = [], C = [], N = [], U = [], Lc = [];
-  for (const o of opsIn(x0, z0, x1, z1)){ let pts;
-    if (o.k === 'l'){ const dx = o.x2 - o.x1, dz = o.z2 - o.z1, L = Math.hypot(dx, dz) || 1e-6, w = o.w/2, a = Math.atan2(dz, dx), nx = -dz/L*w, nz = dx/L*w; if ((o.cap || 'round') === 'butt') pts = [[o.x1 + nx, o.z1 + nz], [o.x2 + nx, o.z2 + nz], [o.x2 - nx, o.z2 - nz], [o.x1 - nx, o.z1 - nz]];
+// Naturbeläge (Wege, Plätze, Wiesen, Ufer) bekommen einen unregelmäßigen Rand; Stadtstraßen mit Bordstein bleiben gerade
+const SOFT = new Set(['#8a877e', '#66656a', '#b89a68', '#c4b28a', '#c8bc9a', '#b0a890', '#9aa478', '#8fae5c', '#a8c070', '#d8cdb4', '#a89c88', '#a0937e', '#7aa05a']);
+function groundDecals(x0, z0, size){ const x1 = x0 + size, z1 = z0 + size, P = [], C = [], N = [], U = [], Lc = [], Ed = [];
+  for (const o of opsIn(x0, z0, x1, z1)){ let pts; const butt = o.k === 'l' && (o.cap || 'round') === 'butt', soft = o.k !== 'p' && o.k !== 'm' && SOFT.has(o.c) && (o.r || o.w/2) > 0.8, ext = soft ? (o.k === 'c' && o.r > 5 ? 2 : 1) : 0;
+    if (o.k === 'l'){ const dx = o.x2 - o.x1, dz = o.z2 - o.z1, L = Math.hypot(dx, dz) || 1e-6, w = o.w/2 + ext, a = Math.atan2(dz, dx), nx = -dz/L*w, nz = dx/L*w; if ((o.cap || 'round') === 'butt') pts = [[o.x1 + nx, o.z1 + nz], [o.x2 + nx, o.z2 + nz], [o.x2 - nx, o.z2 - nz], [o.x1 - nx, o.z1 - nz]];
       else { pts = []; const n = w > 2 ? 14 : 7; for (let i = 0; i <= n; i++){ const t = a + Math.PI/2 - i/n*Math.PI; pts.push([o.x2 + Math.cos(t)*w, o.z2 + Math.sin(t)*w]); } for (let i = 0; i <= n; i++){ const t = a - Math.PI/2 - i/n*Math.PI; pts.push([o.x1 + Math.cos(t)*w, o.z1 + Math.sin(t)*w]); } } }
-    else if (o.k === 'c' || o.k === 'm'){ const n = o.r > 3 ? 36 : 14; pts = Array.from({length:n}, (_, i) => [o.x + Math.cos(i/n*6.28319)*o.r, o.z + Math.sin(i/n*6.28319)*o.r]); } else pts = o.pts;
-    const q = clipRect(pts, x0, z0, x1, z1); if (q.length < 3) continue; const c = opCol(o.c || '#7d776c'), ty = opType(o), an = o.k === 'l' ? Math.atan2(o.z2 - o.z1, o.x2 - o.x1) : o.k === 'p' ? Math.atan2(o.pts[1][1] - o.pts[0][1], o.pts[1][0] - o.pts[0][0]) : 0; let ar = 0; for (let i = 0; i < q.length; i++){ const a = q[i], b = q[(i + 1) % q.length]; ar += a[0]*b[1] - b[0]*a[1]; }
-    for (let i = 1; i < q.length - 1; i++) for (const v of ar < 0 ? [q[0], q[i], q[i + 1]] : [q[0], q[i + 1], q[i]]){ P.push(v[0], 0.006, v[1]); N.push(0, 1, 0); C.push(...c); U.push(ty, an); Lc.push(0, 0); } }
-  if (typeof groundPatches === 'function') for (const [x, z, a, b, rot, ty] of groundPatches(x0, z0, size)){ const co = Math.cos(rot), si = Math.sin(rot), v = [[-1, -1], [-1, 1], [1, 1], [1, -1]]; for (const i of [0, 1, 2, 0, 2, 3]){ const [u, w] = v[i]; P.push(x + u*a*co - w*b*si, 0.008, z + u*a*si + w*b*co); N.push(0, 1, 0); C.push(1, 1, 1, 1); U.push(ty, rot); Lc.push(u, w); } }   // Pfützen, Laub, Schlaglöcher …
-  if (!P.length) return null; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 4)); g.setAttribute('aT', new THREE.Float32BufferAttribute(U, 2)); g.setAttribute('aL', new THREE.Float32BufferAttribute(Lc, 2)); g.userData.own = true; const m = new THREE.Mesh(g, DECAL_M); m.layers.set(1); m.receiveShadow = true; m.renderOrder = -5; return m; }
+    else if (o.k === 'c' || o.k === 'm'){ const n = o.r > 3 ? 36 : 14; pts = Array.from({length:n}, (_, i) => [o.x + Math.cos(i/n*6.28319)*(o.r + ext), o.z + Math.sin(i/n*6.28319)*(o.r + ext)]); } else pts = o.pts;
+    const q = clipRect(pts, x0, z0, x1, z1); if (q.length < 3) continue; const c = opCol(o.c === '#6aa0c0' || o.c === '#3f7fb8' ? '#8f8262' : o.c || '#7d776c'), ty = opType(o), an = o.k === 'l' ? Math.atan2(o.z2 - o.z1, o.x2 - o.x1) : o.k === 'p' ? Math.atan2(o.pts[1][1] - o.pts[0][1], o.pts[1][0] - o.pts[0][0]) : 0; let ar = 0; for (let i = 0; i < q.length; i++){ const a = q[i], b = q[(i + 1) % q.length]; ar += a[0]*b[1] - b[0]*a[1]; }
+    const mx = o.k === 'l' ? (o.x1 + o.x2)/2 : o.x, mz = o.k === 'l' ? (o.z1 + o.z2)/2 : o.z, ca = Math.cos(an), sa = Math.sin(an), eL = o.k === 'l' ? Math.hypot(o.x2 - o.x1, o.z2 - o.z1)/2 : 0, eW = o.k === 'l' ? o.w/2 : o.r;
+    for (let i = 1; i < q.length - 1; i++) for (const v of ar < 0 ? [q[0], q[i], q[i + 1]] : [q[0], q[i + 1], q[i]]){ P.push(v[0], 0.006, v[1]); N.push(0, 1, 0); C.push(...c); U.push(ty, an); if (soft){ const ux = v[0] - mx, uz = v[1] - mz; Lc.push(ux*ca + uz*sa, -ux*sa + uz*ca); Ed.push(eL, eW, butt ? 2 : 1); } else { Lc.push(0, 0); Ed.push(0, 0, 0); } }
+    if (o.k === 'p' && (o.c === '#c9b98a' || o.c === '#6aa0c0')){ const n = o.pts.length; let gx = 0, gz = 0; for (const p of o.pts){ gx += p[0]/n; gz += p[1]/n; } const out = p => { const x = p[0] - gx, z = p[1] - gz, l = Math.hypot(x, z) || 1; return [p[0] + x/l*1.6, p[1] + z/l*1.6]; };   // Ufersand läuft ins Gras aus
+      for (let i = 0; i < n; i++){ const A = o.pts[i], B = o.pts[(i + 1) % n], ex = B[0] - A[0], ez = B[1] - A[1], el = Math.hypot(ex, ez) || 1, A2 = out(A), sg = (A2[0] - A[0])*ez - (A2[1] - A[1])*ex > 0 ? 1 : -1, r = clipRect([A, B, out(B), A2], x0, z0, x1, z1); if (r.length < 3) continue; let a2 = 0; for (let k = 0; k < r.length; k++){ const a = r[k], b = r[(k + 1) % r.length]; a2 += a[0]*b[1] - b[0]*a[1]; }
+        for (let k = 1; k < r.length - 1; k++) for (const v of a2 < 0 ? [r[0], r[k], r[k + 1]] : [r[0], r[k + 1], r[k]]){ P.push(v[0], 0.006, v[1]); N.push(0, 1, 0); C.push(...c); U.push(ty, an); Lc.push(-sg*((v[0] - A[0])*ez - (v[1] - A[1])*ex)/el, 0); Ed.push(0, 2, 3); } } } }
+  if (typeof groundPatches === 'function') for (const [x, z, a, b, rot, ty] of groundPatches(x0, z0, size)){ const co = Math.cos(rot), si = Math.sin(rot), v = [[-1, -1], [-1, 1], [1, 1], [1, -1]]; for (const i of [0, 1, 2, 0, 2, 3]){ const [u, w] = v[i]; P.push(x + u*a*co - w*b*si, 0.008, z + u*a*si + w*b*co); N.push(0, 1, 0); C.push(1, 1, 1, 1); U.push(ty, rot); Lc.push(u, w); Ed.push(0, 0, 0); } }   // Pfützen, Laub, Schlaglöcher …
+  if (!P.length) return null; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 4)); g.setAttribute('aT', new THREE.Float32BufferAttribute(U, 2)); g.setAttribute('aL', new THREE.Float32BufferAttribute(Lc, 2)); g.setAttribute('aE', new THREE.Float32BufferAttribute(Ed, 3)); g.userData.own = true; const m = new THREE.Mesh(g, DECAL_M); m.layers.set(1); m.receiveShadow = true; m.renderOrder = -5; return m; }
 const rangeT = (x,z) => { let best = 9; for (const R of RANGES) best = Math.min(best, Math.hypot((x-R.x)/(R.rx+40), (z-R.z)/(R.rz+40))); return best; };
 function baseColor(x, z){
   const edge = HALF - Math.max(Math.abs(x), Math.abs(z));
@@ -2371,10 +2422,12 @@ function paintOverview(){
   paintOps(c, -HALF, -HALF, HALF*2, MAPPX, 1.2);
 }
 // Straßen, Seen, Berge als Vektoren
+const roadIn = [];
 for (let [x1,z1,x2,z2] of roadPath){ // Landstraßen nur außerhalb der Orte malen – innen gibt es eigene Gassen
   for (const t of TOWNS){ const clip = (ax, az, bx, bz) => { const d = Math.hypot(bx-ax, bz-az) || 1; return [t.x + (bx-ax)/d*(t.r + 1), t.z + (bz-az)/d*(t.r + 1)]; };
     if (Math.hypot(x1-t.x, z1-t.z) < 1) [x1, z1] = clip(t.x, t.z, x2, z2); if (Math.hypot(x2-t.x, z2-t.z) < 1) [x2, z2] = clip(t.x, t.z, x1, z1); }
-  opLine(x1,z1,x2,z2,7,'#8a877e'); opLine(x1,z1,x2,z2,5,'#66656a'); }
+  opLine(x1,z1,x2,z2,7,'#8a877e'); roadIn.push([x1,z1,x2,z2]); }
+for (const s of roadIn) opLine(...s, 5, '#66656a');   // erst alle Ränder, dann alle Fahrbahnen: so liegt kein runder Rand mehr quer auf der Straße
 const canopyMat = new THREE.MeshLambertMaterial({color:0xffffff, flatShading:true, transparent:true, opacity:1});
 const cloudSea = new THREE.Mesh(new THREE.RingGeometry(HALF-2, HALF+260, 4, 1, Math.PI/4), new THREE.MeshLambertMaterial({color:0x2c4630}));
 cloudSea.rotation.x = -Math.PI/2; cloudSea.position.y = 0.6; cloudSea.scale.set(Math.SQRT2, Math.SQRT2, 1); world.add(cloudSea);
@@ -2408,7 +2461,7 @@ function buildChunk(ci, cj){
   const N = 20, sm = document.createElement('canvas'); sm.width = sm.height = N; const sg = sm.getContext('2d'), img = sg.createImageData(N,N);
   for (let j=0;j<N;j++) for (let i=0;i<N;i++){ const [r,gg,b] = baseColor(x0 + (i+0.5)/N*CH, z0 + (j+0.5)/N*CH), o = (j*N+i)*4; img.data[o] = r; img.data[o+1] = gg; img.data[o+2] = b; img.data[o+3] = 255; }
   sg.putImageData(img,0,0); g.imageSmoothingEnabled = true; g.drawImage(sm, -256/N/2, -256/N/2, 256 + 256/N, 256 + 256/N);
-  for (let k=0;k<70;k++){ const bx = rnd()*256, bz = rnd()*256; if (groundH(x0 + bx/256*CH, z0 + bz/256*CH) > 2) continue; g.fillStyle = `rgba(${rnd()<0.5?40:150},${rnd()<0.5?90:170},30,${0.04 + rnd()*0.05})`; g.beginPath(); g.arc(bx, bz, 4 + rnd()*14, 0, 7); g.fill(); }
+  for (let k=0;k<70;k++){ const bx = rnd()*256, bz = rnd()*256; if (groundH(x0 + bx/256*CH, z0 + bz/256*CH) > 2) continue; const cl = `${rnd()<0.5?40:150},${rnd()<0.5?90:170},30,`, al = 0.04 + rnd()*0.05, cr = (4 + rnd()*14)*1.35, gd = g.createRadialGradient(bx, bz, 0, bx, bz, cr); gd.addColorStop(0, `rgba(${cl}${al*1.3})`); gd.addColorStop(0.5, `rgba(${cl}${al*0.8})`); gd.addColorStop(1, `rgba(${cl}0)`); g.fillStyle = gd; g.fillRect(bx - cr, bz - cr, cr*2, cr*2); }
   if (hillyC) for (let k=0;k<160;k++){ const bx = rnd()*256, bz = rnd()*256; g.fillStyle = `rgba(${rnd()<0.5?60:230},${rnd()<0.5?60:230},${rnd()<0.5?60:235},${0.05 + rnd()*0.07})`; g.fillRect(bx, bz, 2 + rnd()*6, 1 + rnd()*3); }
   if (hillyC) paintOps(g, x0, z0, CH, 256); else { const dm = groundDecals(x0, z0, CH); if (dm) c.group.add(dm); }
   const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
@@ -2418,7 +2471,7 @@ function buildChunk(ci, cj){
   if (hilly){ const pa = pg.attributes.position; for (let i=0;i<pa.count;i++) pa.setY(i, terrH(cx + pa.getX(i), cz + pa.getZ(i))); pg.computeVertexNormals(); }
   const gm = new THREE.Mesh(pg, grassShade(new THREE.MeshLambertMaterial({map:tex, color:0xb4b4b4})));
   if (typeof groundClutter === 'function') groundClutter(c, x0, z0);
-  gm.position.set(cx, 0, cz); if (!hilly) gm.layers.set(1); gm.receiveShadow = true; c.group.add(gm);
+  gm.position.set(cx, 0, cz); if (!hilly) gm.layers.set(1); gm.receiveShadow = true; gm.renderOrder = 1; c.group.add(gm);   // Boden zuletzt: was unter Bäumen und Häusern liegt, wird gar nicht erst berechnet
   // Lokale Listen für schnelle Prüfungen
   const near = (o, r) => Math.abs(o.x-cx) < CH/2 + r && Math.abs(o.z-cz) < CH/2 + r;
   const lt = TOWNS.filter(t => near(t, t.r + 14)), ll = LAKES.filter(l => near(l, l.r*1.4 + 6)), lm = [], lr = roadPath.filter(s => Math.min(s[0],s[2]) < x0+CH+6 && Math.max(s[0],s[2]) > x0-6 && Math.min(s[1],s[3]) < z0+CH+6 && Math.max(s[1],s[3]) > z0-6), lc = CAVES.filter(cv2 => near(cv2, 20));
@@ -2469,7 +2522,7 @@ function buildChunk(ci, cj){
   c.specks = specks;
   inst(VEG.stem, VEG.white, mush, (im,[x,z,s,y=0],i) => { mx.compose(new THREE.Vector3(x,y+0.12*s,z), q.identity(), new THREE.Vector3(s,s,s)); im.setMatrixAt(i,mx); im.setColorAt(i, col.setHex(0xf0e8d8)); });
   inst(VEG.cap, VEG.white, mush, (im,[x,z,s,y=0],i) => { mx.compose(new THREE.Vector3(x,y+0.24*s,z), q.identity(), new THREE.Vector3(s,s*0.8,s)); im.setMatrixAt(i,mx); im.setColorAt(i, col.setHex([0xd0302a,0xc88a3a,0xe8d8b0][i%3])); });
-  inst(VEG.fern, VEG.white, ferns, (im,[x,z,s,y=0],i) => { q.setFromEuler(new THREE.Euler(0, i*1.3, 0)); mx.compose(new THREE.Vector3(x,y+0.15*s,z), q, new THREE.Vector3(s*1.3,s*0.6,s*1.3)); im.setMatrixAt(i,mx); im.setColorAt(i, col.setHex([0x3a7a34,0x2f6a2c,0x4a8a3a][i%3])); });
+  inst(VEG.fern, CLUT.m, ferns, (im,[x,z,s,y=0],i) => { q.setFromEuler(new THREE.Euler(0, i*1.3, 0)); mx.compose(new THREE.Vector3(x,y,z), q, new THREE.Vector3(s,s,s)); im.setMatrixAt(i,mx); im.setColorAt(i, col.setHex([0x3a7a34,0x2f6a2c,0x4a8a3a][i%3])); });
   inst(VEG.pebble, NAT.rock, pebbles, (im,[x,z,s,y=0],i) => { q.setFromEuler(new THREE.Euler(i, i*2, 0)); mx.compose(new THREE.Vector3(x,y+0.05*s,z), q, new THREE.Vector3(s,s*0.6,s)); im.setMatrixAt(i,mx); im.setColorAt(i, col.setHex(0x9a968c).multiplyScalar(0.8 + (i%4)*0.08)); });
   // Hochwald-Riesen: Stamm + Krone aus mehreren Kugeln (Kronen-Material kann durchsichtig werden)
   inst(VEG.tallTrunk, VEG.trunkM, tall, (im,[x,z,s,th,y=0],i) => { mx.compose(new THREE.Vector3(x,y+th/2,z), q.setFromAxisAngle(up, i), new THREE.Vector3(s*1.2,th,s*1.2)); im.setMatrixAt(i,mx); }, true);
@@ -2489,14 +2542,16 @@ function disposeChunk(c){
   c.group.traverse(o => { if (o.isMesh){ if (o.isInstancedMesh) o.dispose(); if (o.geometry && (o.geometry.type === 'PlaneGeometry' || o.geometry.userData.own)) o.geometry.dispose(); if (o.material && o.material.map){ o.material.map.dispose(); o.material.dispose(); } } });
   for (const k of c.keys) tgrid.delete(k);
 }
+let chunkT = 0;   // ferne Stücke mit Pause bauen, damit nicht mehrere Ruckler aufeinanderfolgen
 function streamChunks(budget){
   if (mode !== 'over') return;
-  const pci = Math.floor((player.pos.x + HALF)/CH), pcj = Math.floor((player.pos.z + HALF)/CH), R = 3;
+  // zwei Stücke in jede Richtung (mind. 160 m) reichen, der Nebel ist nach 96 m dicht. Nur Zwischensequenzen sehen weiter
+  const pci = Math.floor((player.pos.x + HALF)/CH), pcj = Math.floor((player.pos.z + HALF)/CH), R = CUT.on || window.__camOv || budget > 60 ? 3 : 2, now = performance.now();
   let built = 0;
   const want = [];
   for (let j=pcj-R;j<=pcj+R;j++) for (let i=pci-R;i<=pci+R;i++){ if (i < 0 || j < 0 || i >= NCH || j >= NCH) continue; const k = i*1000 + j; if (!chunks.has(k)) want.push([Math.hypot(i-pci, j-pcj), i, j, k]); }
   want.sort((a,b) => a[0]-b[0]);
-  for (const [, i, j, k] of want){ if (built >= budget) break; chunks.set(k, buildChunk(i, j)); built++; }
+  for (const [, i, j, k] of want){ if (built >= budget || budget === 1 && started && now < chunkT && Math.max(Math.abs(i - pci), Math.abs(j - pcj)) > 1) break; chunkT = now + 150; chunks.set(k, buildChunk(i, j)); built++; }
   for (const [k, c] of chunks) if (Math.abs(c.ci - pci) > R + 1 || Math.abs(c.cj - pcj) > R + 1){ disposeChunk(c); chunks.delete(k); }
 }
 
@@ -2585,7 +2640,7 @@ function leafGeo(N, {n = 420, size = 0.24, seed = 1, cy = 2.75, core = 0.23, clu
 function pineGeo(seed, far){ const r = NRN(seed + 3), P = [], C = [], O = [], L = far ? 5 : 8, H = 3.5; for (let l = 0; l < L; l++){ const t = l/(L - 1), y = 0.75 + t*(H - 0.95), R = 1.25*Math.pow(1 - t, 0.85) + 0.16, k = far ? 6 : Math.round(9 - t*3), a0 = r(0, 6.28); for (let i = 0; i < k; i++){ const a = a0 + i/k*6.283 + r(-0.12, 0.12), q = R*r(0.82, 1.12), w = (far ? 0.62 : 0.42)*q + 0.1, c = Math.cos(a), s = Math.sin(a), y1 = y + 0.36, y2 = y - q*0.3, ym = y + 0.1, m = q*0.5, b = (0.7 + 0.35*t)*r(0.86, 1.12), I = [0, y1, 0], T = [c*q, y2, s*q], X = [c*m - s*w, ym - q*0.16, s*m + c*w], Y = [c*m + s*w, ym - q*0.16, s*m - c*w], M = [c*m, ym + 0.1, s*m];
         for (const [v, z] of [[I, 0.6], [X, 1], [M, 0.95], [I, 0.6], [M, 0.95], [Y, 1], [M, 0.95], [X, 1], [T, 1.25], [M, 0.95], [T, 1.25], [Y, 1]]){ P.push(...v); C.push(b*z, b*z, b*z); O.push(c*0.75, 0.55, s*0.75); } } } return bufGeo(P, C, O); }
 // Stoff aus Blättern: Licht von beiden Seiten weich, dazu Wind aus der Grafikkarte
-const leafMat = (o = {}) => { const m = new THREE.MeshLambertMaterial(Object.assign({color:0xffffff, side:THREE.DoubleSide, vertexColors:true}, o)); m.onBeforeCompile = sh => { sh.uniforms.uT = RU.uT; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uT;').replace('#include <begin_vertex>', `#include <begin_vertex>
+const leafMat = (o = {}) => { const m = new THREE.MeshLambertMaterial(Object.assign({color:0xffffff, side:THREE.DoubleSide, vertexColors:true}, o)); m.defines = {OHNEKORN:1}; m.onBeforeCompile = sh => { sh.uniforms.uT = RU.uT; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uT;').replace('#include <begin_vertex>', `#include <begin_vertex>
     { vec3 wi = instanceMatrix[3].xyz; float hh = max(position.y - 0.6, 0.0), g = sin(uT*1.3 + wi.x*0.21 + wi.z*0.17)*0.6 + sin(uT*2.9 + wi.x*0.7 + position.y*1.7)*0.25; transformed.x += g*hh*0.022; transformed.z += cos(uT*1.1 + wi.z*0.3)*hh*0.014; transformed += vec3(sin(uT*5.1 + position.x*9.0 + wi.x), sin(uT*4.3 + position.z*8.0), cos(uT*4.7 + position.y*9.0))*0.012; }`); sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(vNormal);'); }; m.customProgramCacheKey = () => 'laub'; return m; };
 const NAT = (() => { const wood = new THREE.MeshLambertMaterial({color:0xffffff, vertexColors:true, flatShading:true}), rock = new THREE.MeshLambertMaterial({color:0xffffff, vertexColors:true, flatShading:true}), leaf = leafMat();
   wood.defines = {HOLZ:1}; rock.defines = {STEIN:1};
@@ -2597,7 +2652,7 @@ const NAT = (() => { const wood = new THREE.MeshLambertMaterial({color:0xffffff,
   const tip = Array.from({length:22}, (_, i) => { const a = i*2.4, y = 1 - (i + 0.5)/22*1.5, q = Math.sqrt(Math.max(0, 1 - y*y))*0.72; return {p:V3a(Math.cos(a)*q, y*0.72, Math.sin(a)*q), kids:0, r:0}; }), ball = (seed, n, size) => leafGeo(tip, {seed, n, size, cy:0, core:0.27, clump:n > 60 ? 6 : 5, cr:0.46, rx:0.95, ry:0.95});
   return {T, wood, leaf, rock, rocks:[0, 1, 2, 3].map(s => [rockGeo(s, 3), rockGeo(s, 1)]), pebble:rockGeo(9, 0).scale(0.15, 0.15, 0.15), puff:[ball(1, 200, 0.34), ball(1, 44, 0.7)], bush:[ball(2, 180, 0.28), ball(2, 36, 0.6)], leafB:leafMat({emissive:0x2a1622})}; })();
 const NAT_LEAF = {a:[0x5f8f4c, 0x6d9a52, 0x568545, 0x7aa058, 0x87a552], d:[0x34583f, 0x3d6547, 0x2f5039, 0x466c48], birch:[0x8fae52, 0xa0b45a, 0x9ab862], herbst:[0xb8853e, 0xa8683a, 0xc2a04a], bl:[0xe9bfd2, 0xdca8c6, 0xf1d3de, 0xc7a5dc]};
-canopyMat.dispose(); { const m = leafMat({transparent:true, opacity:1}); canopyMat.copy(m); canopyMat.onBeforeCompile = m.onBeforeCompile; canopyMat.customProgramCacheKey = () => 'laub'; }
+canopyMat.dispose(); { const m = leafMat({transparent:true, opacity:1}); canopyMat.copy(m); canopyMat.defines = m.defines; canopyMat.onBeforeCompile = m.onBeforeCompile; canopyMat.customProgramCacheKey = () => 'laub'; }
 VEG.crown = NAT.puff[0]; VEG.bush = NAT.bush[0]; VEG.pebble = NAT.pebble;
 // Ein Stück Landschaft bepflanzen: list = [x, z, Größe, Art, y] · Art: 0/1 hell, 2 Nadelwald, 'b' Birke, 's' Stadt. Gibt je Baum die Instanzen zurück (zum Fällen)
 function plantTrees(c, list){ const by = new Map(), ref = []; list.forEach(([x, z, s, f, y = 0], i) => { const h = hash(Math.round(x*10), Math.round(z*10)), h2 = hash(Math.round(z*7), Math.round(x*3)); let v, pal; if (f === 'b'){ v = 3; pal = NAT_LEAF.birch; } else if (f === 2){ v = 5 + (h2 < 0.5 ? 0 : 1); pal = NAT_LEAF.d; } else if (h < 0.075){ v = 4; pal = NAT_LEAF.bl; } else if (h > 0.93 && f !== 's'){ v = 5; pal = NAT_LEAF.d; } else { v = Math.floor(h2*3); pal = h > 0.86 ? NAT_LEAF.herbst : NAT_LEAF.a; }
@@ -3334,7 +3389,7 @@ function groundPatches(x0, z0, size){ const key = x0*7919 + z0; if (PATCH.has(ke
       if (v2 < 0.8){ const n = D - Math.PI/2, g = -d, s2 = r(); const ex = x + Math.cos(n)*(g - 0.5), ez = z + Math.sin(n)*(g - 0.5), q = I.rd(ex, ez); if (q < 0.3 && q > -1.2){ if (s2 < 0.32) add(ex, ez, r(1.6, 4.2), r(0.4, 0.9), D, 'leaf'); else if (s2 < 0.72) add(ex, ez, r(1.6, 4.5), r(0.4, 0.9), D, 'soil'); else if (s2 < 0.88) add(ex, ez, r(1.4, 3.4), r(0.4, 0.8), D, 'grass'); else add(ex, ez, 0.44, 0.27, D, 'drain'); } } continue; }   // Rinnstein
     if (d < 4.2){ const D = dirAt(x, z); if (d < 0.6) continue; if (v < 0.18) add(x, z, r(0.9, 2.6), r(0.5, 1.1), D, 'grass'); else if (v < 0.42) add(x, z, r(0.9, 2.4), r(0.6, 1.2), rot, 'leaf'); else if (v < 0.5) add(x, z, r(0.7, 1.6), r(0.5, 0.9), D, 'water'); else if (v < 0.62) add(x, z, r(0.8, 2), r(0.6, 1.2), rot, 'soil'); else if (v < 0.65) add(x, z, r(0.8, 1.7), r(0.6, 1.1), rot, 'brick'); continue; }   // Gehweg
     if (I.cities.length && covered(x, z)){ if (I.inB(x, z, 0.4)) continue; const t = v < 0.2 ? 'grass' : v < 0.36 ? 'leaf' : v < 0.46 ? 'soil' : v < 0.58 ? 'bloom' : v < 0.68 ? 'clover' : v < 0.76 ? 'gravel' : v < 0.79 ? 'brick' : v < 0.9 ? 'dry' : ''; if (t) add(x, z, r(1.4, 4), r(1, 2.6), rot, t); continue; }   // Höfe und Gärten
-    if (terrH(x, z) > 0.4) continue; const cr = I.country(x, z); if (cr < 4.4){ const t = v < 0.25 ? 'hole' : v < 0.5 ? 'soil' : v < 0.75 ? 'grass' : v < 0.88 ? 'water' : 'gravel'; add(x, z, r(0.8, 2.2), r(0.5, 1.2), rot, t); continue; }
+    if (terrH(x, z) > 0.4) continue; const cr = I.country(x, z); if (cr < 4.4){ const t = v < 0.25 ? (cr < 1.6 ? 'hole' : 'soil') : v < 0.5 ? 'soil' : v < 0.75 ? 'grass' : v < 0.88 ? 'water' : 'gravel'; add(x, z, r(0.8, 2.2), r(0.5, 1.2), rot, t); continue; }
     const f = forest(x, z)[0], t = f ? (v < 0.4 ? 'leaf' : v < 0.62 ? 'soil' : v < 0.85 ? 'clover' : 'gravel') : v < 0.3 ? 'bloom' : v < 0.52 ? 'clover' : v < 0.72 ? 'dry' : v < 0.84 ? 'soil' : v < 0.92 ? 'gravel' : 'grass'; const S = t === 'soil' || t === 'gravel' ? [1.2, 3] : [2.4, 7]; add(x, z, r(...S), r(...S)*0.7, rot, t); }   // Wiese und Wald
   return L; }
 const CLUT = (() => { const mk = (P, C) => { const g = new THREE.BufferGeometry(), N = []; for (let i = 0; i < P.length/3; i++) N.push(0, 1, 0); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); return g; };
@@ -3343,8 +3398,12 @@ const CLUT = (() => { const mk = (P, C) => { const g = new THREE.BufferGeometry(
   const [wp, wc] = [[], []]; for (let k = 0; k < 7; k++){ const a = k*0.9, L = 0.2 + (k % 2)*0.09, w = 0.07, c = Math.cos(a), s = Math.sin(a), mx = c*L*0.55, mz = s*L*0.55; wp.push(0, 0.02, 0, mx - s*w, 0.13, mz + c*w, c*L, 0.05, s*L, 0, 0.02, 0, c*L, 0.05, s*L, mx + s*w, 0.13, mz - c*w); wc.push(0.55, 0.6, 0.5, 1, 1, 0.9, 1.1, 1.1, 1, 0.55, 0.6, 0.5, 1.1, 1.1, 1, 0.85, 0.9, 0.8); }
   const leafG = new THREE.CircleGeometry(0.085, 5); leafG.rotateX(-Math.PI/2); leafG.scale(1.5, 1, 0.8); const wh = g => { const n = g.attributes.position.count; g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(n*3).fill(1), 3)); return g; };
   const brick = box(0.24, 0.1, 0.12); brick.translate(0, 0.04, 0); const twig = cyl(0.012, 0.022, 0.7, 4); twig.rotateZ(Math.PI/2); twig.translate(0, 0.02, 0);
-  const m = new THREE.MeshLambertMaterial({color:0xffffff, side:THREE.DoubleSide, vertexColors:true}), mf = m.clone(), lit = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(vNormal);'); }; m.onBeforeCompile = lit; m.customProgramCacheKey = () => 'halm'; mf.customProgramCacheKey = () => 'bluete'; mf.onBeforeCompile = sh => { lit(sh); sh.vertexShader = sh.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\nif (color.r < 5.0) vColor.rgb = vec3(0.36, 0.5, 0.25)*color; else vColor.rgb = instanceColor.rgb;'); };   // Stiele grün, Blüten farbig
+  const m = new THREE.MeshLambertMaterial({color:0xffffff, side:THREE.DoubleSide, vertexColors:true}); m.defines = {OHNEKORN:1}; const mf = m.clone(); mf.defines = m.defines; const lit = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(vNormal);'); }; m.onBeforeCompile = lit; m.customProgramCacheKey = () => 'halm'; mf.customProgramCacheKey = () => 'bluete'; mf.onBeforeCompile = sh => { lit(sh); sh.vertexShader = sh.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\nif (color.r < 5.0) vColor.rgb = vec3(0.36, 0.5, 0.25)*color; else vColor.rgb = instanceColor.rgb;'); };   // Stiele grün, Blüten farbig
   return {tuft:mk(...blades(9, 0.26, 0.022, 0.45)), tall:mk(...blades(11, 0.42, 0.017, 0.32)), flower:mk(fp, fc), weed:mk(wp, wc), leaf:wh(leafG), stone:wh(rockGeo(21, 0).scale(0.1, 0.1, 0.1)), brick:wh(brick), twig:wh(twig), m, mf}; })();
+// Farn aus gebogenen Wedeln (vorher ein fünfeckiger Kegel, der von oben wie ein grünes Fünfeck aussah)
+{ const P = [], C = []; for (let k = 0; k < 9; k++){ const a = k*0.698 + (k % 3)*0.12, L = 0.5 + (k*7 % 5)*0.045, c = Math.cos(a), s = Math.sin(a), n = 6, at = t => [t*L, 0.03 + 0.34*Math.sin(t*2.3)*(0.8 + (k % 2)*0.3)], pt = (t, o) => { const [r, y] = at(t); P.push(c*r - s*o, y, s*r + c*o); const b = 0.6 + t*0.75; C.push(b, b, b*0.85); };
+    for (let q = 0; q < n; q++) for (const sd of [-1, 1]){ const t = 0.12 + q/n*0.88, w = 0.17*Math.sin(Math.min(1, t*1.25)*2.6)*(1 - t*0.35) + 0.02; pt(t, 0); pt(Math.min(1, t + 0.13), 0); pt(Math.min(1.02, t + 0.14), sd*w); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(P.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); VEG.fern = g; }
 function groundClutter(c, x0, z0){ const dens = isTouch ? 0.55 : 1, r = gndRng(x0, z0, 1), I = gndInfo(x0, z0), A = {tuft:[], tall:[], flower:[], weed:[], leaf:[], stone:[], brick:[], twig:[]}, push = (k, x, y, z, s) => A[k].push([x, y, z, s]);
   for (const [x, z, a, b, rot, t] of groundPatches(x0, z0, CH)){ const n = {20:3, 21:9, 23:3, 24:9, 25:16, 26:7, 27:11, 28:7, 32:8}[t]; if (!n) continue; const nn = Math.min(46, Math.round(n*Math.sqrt(a*b)*dens));   // Kleinteile passend zum Fleck
     for (let k = 0; k < nn; k++){ const q = Math.sqrt(r())*0.82, w = r(0, 6.283), u = Math.cos(w)*q*a, v = Math.sin(w)*q*b, co = Math.cos(rot), si = Math.sin(rot), X = x + u*co - v*si, Z = z + u*si + v*co, e = r(); if (I.inB(X, Z)) continue;
@@ -4707,11 +4766,14 @@ function updatePops(dt){
     if (p.t > 0.8){ p.el.remove(); pops.splice(i,1); }
   }
 }
-function message(text, color){
+function message(text, color, isSys){   // isSys: Systemnachricht, größer, mit Kopfzeile und länger sichtbar
   const boxEl = $('msgs'), el = document.createElement('div');
-  el.className = 'msg out'; el.textContent = text; el.style.color = color; boxEl.appendChild(el);
-  while (boxEl.children.length > (settings.touch ? 3 : 5)) boxEl.firstChild.remove();
-  setTimeout(() => { el.style.opacity = 0; setTimeout(() => el.remove(), 700); }, 5000);
+  el.className = 'msg out'; el.textContent = text; el.style.color = color;
+  if (isSys){ el.classList.add('sys'); const tag = document.createElement('b'); tag.textContent = 'System'; el.prepend(tag); }
+  boxEl.appendChild(el);
+  const ct = $('ctl').getBoundingClientRect(), low = Math.min(innerHeight - (settings.touch ? 90 : 230), ct.height ? ct.top - 6 : 1e9);
+  while (boxEl.children.length > (settings.touch ? 2 : 4) || boxEl.children.length > 1 && boxEl.getBoundingClientRect().bottom > low) boxEl.firstChild.remove();   // nie über die Leisten unten
+  setTimeout(() => { el.style.opacity = 0; setTimeout(() => el.remove(), 700); }, isSys ? 9000 : 6000);
 }
 function fanGeo(radius, deg){
   const half = deg*Math.PI/360, seg = 16, v = [];
@@ -8131,17 +8193,35 @@ function streetRoute(t, a, b){
   const thin = []; for (const p of out) if (!thin.length || Math.hypot(p[0]-thin[thin.length-1][0], p[1]-thin[thin.length-1][1]) > 2.5) thin.push(p);
   if (routeCache.size > 200) routeCache.clear(); routeCache.set(key, thin); return thin;
 }
-// Weg zum Ziel: durch das Stadttor statt quer durch Zaun oder Mauer (bei der Übungswiese über den Feldweg)
+// Vom Standort aus einem Weg folgen: nächste Stelle suchen, ein Stück voraus einsteigen, den Rest des Wegs behalten
+function followLine(L, px, pz){
+  let bi = 0, bf = 0, bd = 1e9;
+  for (let i=0;i<L.length-1;i++){ const [ax, az] = L[i], dx = L[i+1][0] - ax, dz = L[i+1][1] - az, f = Math.max(0, Math.min(1, ((px-ax)*dx + (pz-az)*dz)/(dx*dx + dz*dz || 1))), d = Math.hypot(ax + dx*f - px, az + dz*f - pz); if (d < bd){ bd = d; bi = i; bf = f; } }
+  let ahead = 2.5 + Math.min(10, bd*0.6);
+  for (; bi < L.length - 1; bi++, bf = 0){ const [ax, az] = L[bi], [bx, bz] = L[bi+1], len = Math.hypot(bx-ax, bz-az), rest = len*(1 - bf); if (ahead < rest){ const f = bf + ahead/len; return [[px, pz], [ax + (bx-ax)*f, az + (bz-az)*f], ...L.slice(bi + 1)]; } ahead -= rest; }
+  return [[px, pz], L[L.length-1]];
+}
+const lineDist = (L, x, z) => { let d = 1e9; for (let i=0;i<L.length-1;i++) d = Math.min(d, segDist(x, z, [...L[i], ...L[i+1]])); return d; };
+// Weg zum Ziel: auf dem gemalten Weg bis zum Tor und im Ort über die Straßen, nie quer durch Wald, Zaun oder Mauer
 function tutRoute(px, pz, tx, tz){
   if (mode !== 'over') return [[px, pz], [tx, tz]];
-  const tIn = TOWNS.find(t => Math.hypot(t.x-px, t.z-pz) < t.r), tTg = TOWNS.find(t => Math.hypot(t.x-tx, t.z-tz) < t.r);
-  if (tIn === tTg) return [[px, pz], [tx, tz]];
-  const pts = [[px, pz]];
-  const viaGate = (t, from, to, out) => { let best = null, bd = 1e9; for (const g of t.gates){ const ix = t.x + Math.cos(g)*(t.r - 5), iz = t.z + Math.sin(g)*(t.r - 5), ox = t.x + Math.cos(g)*(t.r + 5), oz = t.z + Math.sin(g)*(t.r + 5); const d = out ? Math.hypot(ix-from[0], iz-from[1]) + Math.hypot(ox-to[0], oz-to[1]) : Math.hypot(ox-from[0], oz-from[1]) + Math.hypot(ix-to[0], iz-to[1]); if (d < bd){ bd = d; best = out ? [[ix, iz], [ox, oz]] : [[ox, oz], [ix, iz]]; } } return best; };
-  if (tIn){ const gw = viaGate(tIn, [px, pz], [tx, tz], true); pts.push(...streetRoute(tIn, [px, pz], gw[0]), ...gw); }
-  if (TUT_CAMP && TUT_CAMP.path && Math.hypot(tx - TUT_CAMP.x, tz - TUT_CAMP.z) < 30 && !tTg){ const last = pts[pts.length-1]; let j0 = 0, bd = 1e9; TUT_CAMP.path.forEach((p, j) => { const dd = Math.hypot(p[0]-last[0], p[1]-last[1]); if (dd < bd){ bd = dd; j0 = j; } }); for (let j=j0+1;j<TUT_CAMP.path.length - 1;j++) pts.push(TUT_CAMP.path[j]); }
-  if (tTg){ const gw = viaGate(tTg, pts[pts.length-1], [tx, tz], false); pts.push(...gw, ...streetRoute(tTg, gw[1], [tx, tz])); }
-  pts.push([tx, tz]); return pts;
+  const tIn = TOWNS.find(t => Math.hypot(t.x-px, t.z-pz) < t.r), tTg = TOWNS.find(t => Math.hypot(t.x-tx, t.z-tz) < t.r), T = [tx, tz];
+  if (tIn && tIn === tTg) return Math.hypot(tx-px, tz-pz) < 9 ? [[px, pz], T] : followLine([...streetRoute(tIn, [px, pz], T), T], px, pz);
+  if (!tIn && !tTg) return [[px, pz], T];
+  const gatePts = (t, g) => [[t.x + Math.cos(g)*(t.r + 5), t.z + Math.sin(g)*(t.r + 5)], [t.x + Math.cos(g)*(t.r - 5), t.z + Math.sin(g)*(t.r - 5)]];   // außen, innen
+  const bestGate = (t, a, b) => t.gates.map(g => gatePts(t, g)).reduce((m, q) => { const d = Math.hypot(q[0][0]-a[0], q[0][1]-a[1]) + Math.hypot(q[1][0]-b[0], q[1][1]-b[1]); return !m || d < m.d ? {q, d} : m; }, null).q;
+  const camp = TUT_CAMP && TUT_CAMP.path, L = [];
+  if (tIn){   // hinaus, zur Übungswiese über den Feldweg
+    const toCamp = camp && tIn === TOWNS[0] && Math.hypot(tx - TUT_CAMP.x, tz - TUT_CAMP.z) < 30, q = toCamp ? gatePts(tIn, TUT_CAMP.gate) : bestGate(tIn, T, [px, pz]);
+    L.push(...streetRoute(tIn, [px, pz], q[1]), q[1]); if (toCamp) L.push(...TUT_CAMP.path.slice(0, -1)); else L.push(q[0]);
+  }
+  if (tTg){   // hinein: auf dem Waldweg oder Feldweg, wenn einer in der Nähe ist
+    const ways = tTg === TOWNS[0] && !tIn ? [HOME.road, camp && camp.slice().reverse()].filter(Boolean).map(w => [lineDist(w, px, pz), w]).sort((a, b) => a[0] - b[0]) : [], way = ways.length && ways[0][0] < 90 ? ways[0][1] : null;
+    const q = way ? gatePts(tTg, Math.atan2(way[way.length-1][1] - tTg.z, way[way.length-1][0] - tTg.x)) : bestGate(tTg, L[L.length-1] || [px, pz], T);
+    if (way) L.push(...way); else { if (!L.length) L.push([px, pz]); L.push(q[0]); }
+    L.push(q[1], ...streetRoute(tTg, q[1], T));
+  }
+  L.push(T); return followLine(L, px, pz);
 }
 // Aktueller Schritt: {x, z, text} oder null
 function tutStep(){
@@ -8210,6 +8290,52 @@ function updateTutorial(dt){
   if (tutBeam.visible){ tutBeam.position.set(s.x, terrH(s.x, s.z) + 15, s.z); tutBeam.material.opacity = 0.16 + Math.sin(tutPhase*3)*0.06; }
 }
 $('tutX').onclick = () => { G.tut = 99; $('tut').style.display = 'none'; tutArrows.visible = tutBeam.visible = false; message('Tutorial ausgeblendet.', '#ffe0a0'); };
+
+// Steuerungshinweise beim Spielstart (Tasten, im Touch-Modus die Knöpfe): jede benutzte Taste wird abgehakt; weg, wenn alle benutzt sind oder nach 40 s Spielzeit
+const CTL_KEYS = {KeyW:'move', KeyA:'move', KeyS:'move', KeyD:'move', ArrowUp:'move', ArrowDown:'move', ArrowLeft:'move', ArrowRight:'move', KeyF:'act', Space:'roll', KeyX:'swap'};
+let ctlT = 0;
+const ctlOpen = () => ctlT > 0 && started && !overlay && !CUT.on && !player.dead;
+function showControls(){ ctlT = 40; for (const c of $('ctl').querySelectorAll('.ck')) c.classList.remove('ok'); }
+function updateControls(dt){ const on = ctlOpen(); if (on) ctlT -= dt; $('ctl').style.display = on ? 'flex' : 'none'; }
+function ctlUsed(k){
+  if (!k || !ctlOpen()) return;
+  $('ctl').querySelector(`[data-c="${k}"]`).classList.add('ok');
+  if (!$('ctl').querySelector('.ck:not(.ok)')) ctlT = Math.min(ctlT, 1.5);
+}
+addEventListener('keydown', e => ctlUsed(CTL_KEYS[e.code]), true);
+for (const [id, k] of [['stickzone', 'move'], ['tI', 'act'], ['tD', 'roll'], ['tW', 'swap']]) $(id).addEventListener('pointerdown', () => ctlUsed(k), true);   // Touch: Knöpfe statt Tasten
+$('ctlX').onclick = () => { ctlT = 0; };
+
+// Spätere Tipps, jeder nur einmal je Spielstand (G.tips; fehlt in alten Spielständen)
+let tipT = 0, tipCalm = 0, tipFar = 0;
+function updateTips(dt){
+  tipT -= dt; if (tipT > 0) return; tipT = 1;
+  const T = G.tips || {};
+  tipCalm = started && !overlay && !CUT.on && !player.dead && !riding && combatLvl < 0.1 && !tutEndPending ? tipCalm + 1 : 0;
+  // Gold: im Ort, einige Sekunden nach der ersten Belohnung. Wer schon weiter ist, braucht es nicht mehr
+  if (!T.gold && tipCalm >= 8 && player.safe && Object.keys(G.done).length){ G.tips = {...T, gold:1}; if (G.level < 6) goldTip(); saveGame(false); return; }
+  // Pferd: wer nach dem Tutorial zu Fuß die Welt erkundet; noch einmal, sobald das Gold reicht
+  if (G.horse || (G.tut !== undefined && G.tut < 99) || mode !== 'over' || !tipCalm) return;
+  const p = player.pos, roam = !player.safe && TOWNS.every(t => Math.hypot(t.x - p.x, t.z - p.z) > t.r + 25) && Math.hypot(HOME.x - p.x, HOME.z - p.z) > 40;
+  if (roam) tipFar++;
+  if (!T.horse && tipFar >= 25){ G.tips = {...T, horse:1}; sys(`Tipp: Du willst die Welt erkunden? Hol dir ein Pferd! Damit reist du fast doppelt so schnell. ${stableHint()}`); saveGame(false); }
+  else if (T.horse && !T.horse2 && tipFar >= 60 && G.gold >= 450){ G.tips = {...T, horse2:1}; sys(`Dein Gold reicht jetzt für ein eigenes Pferd. ${stableHint()}`); saveGame(false); }
+}
+// Nächster Stall in einem Ort, den man schon kennt (sonst irgendein Ort)
+function stableHint(){
+  const S = interact.filter(n => n.civ === 'stable'), known = S.filter(n => discovered.towns[n.t.id]), n = (known.length ? known : S).sort((a, b) => Math.hypot(a.x - player.pos.x, a.z - player.pos.z) - Math.hypot(b.x - player.pos.x, b.z - player.pos.z))[0];
+  return n ? `Der nächste Stall steht in ${n.t.name}, ein Pferd kostet dort ${n.t.city ? 450 : 380} Gold.` : 'Pferde gibt es im Stall, in vielen Dörfern und Städten.';
+}
+function goldTip(){
+  openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc;
+  talkEl.innerHTML = `<div class="who">Tipp: Gold und Handel <span class="dim">· Du hast ${G.gold} Gold</span></div>
+    <p><b>Wofür?</b> Mit Gold bezahlst du Heiltränke, bessere Waffen und Rüstung, Reisen mit der Kutsche und später ein eigenes Pferd.</p>
+    <p><b>Woher?</b> Belohnungen für Aufträge, besiegte Gegner und Truhen. Außerdem lässt sich fast alles verkaufen, was du sammelst: Beute, Holz, Erz.</p>
+    <p><b>So handelst du:</b> Geh in einem Ort zum <b>Händler</b> und sprich ihn an (${settings.touch ? 'Knopf „Aktion“' : 'Taste F'}). Oben kaufst du, unten bei „Verkaufen“ machst du deine Sachen zu Gold. Händler zahlen den halben Wert. Sammlerstücke bringen in Städten den vollen Preis, heb sie dafür auf.</p>
+    <p class="dim">Verkaufe nicht alles: Schmied und Alchemist brauchen Material, wenn sie dir etwas herstellen sollen.</p>
+    <div class="menu row"><button class="btn" id="tipMap">Karte öffnen</button><button class="btn" data-bye>Verstanden</button></div>`;
+  $('tipMap').onclick = () => { closeOverlay(); openOverlay('map'); };
+}
 
 // Abschlussfenster: wie es weitergeht
 function tutEndWindow(){
@@ -9582,6 +9708,7 @@ const TR_EN = {
   'Welt wird geladen …':'Loading world …','Lade 3D-Engine …':'Loading 3D engine …','Dein Spielstand wird in diesem Browser gespeichert.':'Your progress is saved in this browser.','☁ Dein Spielstand wird im Browser und in deinem Claude-Konto gespeichert.':'☁ Your progress is saved in this browser and your Claude account.',
   '🎬 Szenen-Galerie':'🎬 Scene gallery','Tippen oder Leertaste: überspringen':'Tap or Space: skip',
   // Hilfe
+  'Laufen':'Move','Links ziehen':'Drag left side','Aktion':'Action','Rollen':'Roll','Waffe wechseln':'Switch weapon','System':'System','Hinweise ausblenden':'Hide hints',
   'Tastatur & Maus':'Keyboard & mouse','Laufen (auch Pfeiltasten)':'Move (arrow keys too)','Linksklick':'Left click','Rechtsklick':'Right click','Leertaste':'Space','Maus':'Mouse','Zielen':'Aim','Tipps':'Tips','Diese Hilfe':'This help','Menü / Fenster schließen':'Menu / close window','Schwerer Schlag':'Heavy strike','Wirbelschlag (rundherum)':'Whirlwind (all around)','Schildstoß (betäubt)':'Shield bash (stuns)','Ausweichrolle':'Dodge roll','Heiltrank trinken':'Drink healing potion','Waffe wechseln (z. B. Bogen ↔ Schwert)':'Switch weapon (e.g. bow ↔ sword)','Aufs Pferd / absteigen':'Mount / dismount','Kombo-Angriff (halten = weiter schlagen)':'Combo attack (hold to keep striking)','Laufen (linke Bildschirmhälfte)':'Move (left half of screen)','Kombo, zielt automatisch':'Combo, auto-aims','Schwer, Wirbel, Schild':'Heavy, whirl, shield','Ausweichen':'Dodge','Heil-, Ausdauer-, Krafttrank':'Healing, stamina, strength potion','Antippen öffnet die Karte':'Tap to open the map','Blendet Joystick & Knöpfe aus/ein':'Shows/hides joystick & buttons','Skills':'Skills','Aktion':'Action','Die Welt von Aldmoor':'The world of Aldmoor',
   // Leiste
   'Schwert':'Sword','Schwer':'Heavy','Wirbel':'Whirl','Schild':'Shield','Rolle':'Roll','Heilung':'Heal','Wechseln':'Switch','Bogen':'Bow','Stab':'Staff','Sterne':'Stars','Dolche':'Daggers','Sporen':'Spur','Trank':'Potion','Angriff':'Attack','Pferd':'Horse','Axt':'Axe','Hammer':'Hammer','Speer':'Spear',
@@ -9736,18 +9863,20 @@ $('skills').innerHTML = SLOTS.map(([k,h,t]) => `<div class="slot out" data-k="${
 const slotEls = SLOTS.map(([k]) => [k, document.querySelector(`.slot[data-k="${k}"]`)]);
 const touchCd = [['heavy','tH'],['q','tQ'],['e','tE'],['dodge','tD']].map(([k,id]) => [k, $(id).querySelector('.sh')]);
 let hudT = 0;
+// Anzeige nur anfassen, wenn sich der Text ändert (sonst zeichnet der Browser sie jedes Bild neu)
+const hudText = (el, v) => { v = String(v); if (el.textContent !== v) el.textContent = v; };
 function updateHud(){
-  $('lvl').textContent = `Lv ${G.level}` + (G.pts > 0 ? `  (+${G.pts})` : '');
-  $('ttl').textContent = `${G.gold} Gold` + (G.title && !settings.touch ? ` · »${G.title}«` : '');
-  $('zone').textContent = mode === 'int' ? `${inside.kind === 'guild' ? 'Abenteurergilde' : inside.kind === 'hall' ? 'Rathaus' : inside.door.inn ? 'Gasthaus' : inside.door.hut ? 'Deine Hütte' : 'Wohnhaus'}${inside.door.hut ? '' : ' · ' + inside.t.name}${G.rank !== undefined ? ' · Rang ' + RANKS[G.rank] : ''}` : mode === 'dun' ? `${dun.cave.name} · Ebene ${dun.floor}` : player.safe ? `${player.safe.name} · sicherer Ort` : (powerT > 0 ? `Kraft ${Math.ceil(powerT)} s` : '');
+  hudText($('lvl'), `Lv ${G.level}` + (G.pts > 0 ? `  (+${G.pts})` : ''));
+  hudText($('ttl'), `${G.gold} Gold` + (G.title && !settings.touch ? ` · »${G.title}«` : ''));
+  hudText($('zone'), mode === 'int' ? `${inside.kind === 'guild' ? 'Abenteurergilde' : inside.kind === 'hall' ? 'Rathaus' : inside.door.inn ? 'Gasthaus' : inside.door.hut ? 'Deine Hütte' : 'Wohnhaus'}${inside.door.hut ? '' : ' · ' + inside.t.name}${G.rank !== undefined ? ' · Rang ' + RANKS[G.rank] : ''}` : mode === 'dun' ? `${dun.cave.name} · Ebene ${dun.floor}` : player.safe ? `${player.safe.name} · sicherer Ort` : (powerT > 0 ? `Kraft ${Math.ceil(powerT)} s` : ''));
   const mh = maxHp(), ms = maxSt();
-  $('hpb').firstElementChild.style.width = (player.hp/mh*100)+'%'; $('hpb').lastElementChild.textContent = `${Math.ceil(player.hp)} / ${mh}`;
-  $('stb').firstElementChild.style.width = (player.st/ms*100)+'%'; $('stb').lastElementChild.textContent = `Ausdauer ${Math.floor(player.st)}`;
+  $('hpb').firstElementChild.style.width = (player.hp/mh*100)+'%'; hudText($('hpb').lastElementChild, `${Math.ceil(player.hp)} / ${mh}`);
+  $('stb').firstElementChild.style.width = (player.st/ms*100)+'%'; hudText($('stb').lastElementChild, `Ausdauer ${Math.floor(player.st)}`);
   $('xpb').firstElementChild.style.width = (G.xp/xpNext()*100)+'%';
   $('dead').style.display = player.dead ? 'grid' : 'none';
-  for (const [k,el] of slotEls){ if (k === 'attack' || k === 'swap') continue; const left = player.cd[k], tot = CD[k]; el.querySelector('.sh').style.height = (Math.min(1,left/tot)*100)+'%'; el.querySelector('.cd').textContent = left <= 0.05 ? '' : left < 1 ? left.toFixed(1) : Math.ceil(left); }
+  for (const [k,el] of slotEls){ if (k === 'attack' || k === 'swap') continue; const left = player.cd[k], tot = CD[k]; el.querySelector('.sh').style.height = (Math.min(1,left/tot)*100)+'%'; hudText(el.querySelector('.cd'), left <= 0.05 ? '' : left < 1 ? left.toFixed(1) : Math.ceil(left)); }
   for (const [k,sh] of touchCd) sh.style.height = (Math.min(1, player.cd[k]/CD[k])*100)+'%';
-  $('potN').textContent = have('heiltrank'); $('tPn').textContent = have('heiltrank');
+  hudText($('potN'), have('heiltrank')); hudText($('tPn'), have('heiltrank'));
   hudT -= 1; if (hudT <= 0){ hudT = 20; const w = weaponType(); document.querySelector('.slot[data-k="attack"] .lb').textContent = w.n; document.querySelector('.slot[data-k="q"] .lb').textContent = w.ranged === 'magic' ? 'Sterne' : 'Wirbel'; document.querySelector('.slot[data-k="dodge"] .lb').textContent = player.mounted ? 'Sporen' : 'Rolle'; $('tD').querySelector('span').textContent = player.mounted ? 'Sporen' : 'Rolle'; const aw = altWeapon(); document.querySelector('.slot[data-k="swap"] .lb').textContent = aw ? WT[GEAR[aw.t].wt].n : 'Wechseln'; $('tW').style.display = aw && settings.touch ? '' : 'none'; const ik = aw ? aw.t : ''; if ($('tW').dataset.k !== ik){ $('tW').dataset.k = ik; $('tW').querySelector('span').innerHTML = aw ? `<i class="swi">${gearIcon(aw.t)}</i><b class="sws">⇄</b>` : '⇄'; } }
   // Interaktion
   let label = null;
@@ -10122,9 +10251,10 @@ function begin2(fresh){
   $('start').style.display = 'none'; $('confirm').style.display = 'none'; document.body.classList.remove('title'); overlay = null; started = true; camSnap = true; last = performance.now();
   musicMode = null; playMusic('over');
   if (fresh){ lookFirst = true; openOverlay('look'); }
-  else { sys(`Willkommen zurück${G.look.name ? ', ' + G.look.name : ''}.`); if (G._respec){ delete G._respec; setTimeout(() => sys(`Neu: Es gibt keine Klassen mehr. Alle Werte stehen bei 1, du hast ${G.pts} Punkte zum Verteilen (Status).`), 1200); } }
+  else { showControls(); sys(`Willkommen zurück${G.look.name ? ', ' + G.look.name : ''}.`); if (G._respec){ delete G._respec; setTimeout(() => sys(`Neu: Es gibt keine Klassen mehr. Alle Werte stehen bei 1, du hast ${G.pts} Punkte zum Verteilen (Status).`), 1200); } }
 }
 function welcome(){
+  showControls();
   if (!G.hutWoke && G.level === 1 && !G.xp && mode === 'over'){ G.hutWoke = true; wakeInHut(); setTimeout(() => sys('Du erwachst in deiner kleinen Holzhütte im Wald.'), 400); setTimeout(() => sys(`Willkommen, ${G.look.name || 'Abenteurer'}. Das System wurde aktiviert.`), 1600); setTimeout(() => sys('Quest-Hinweis: Folge dem Waldweg nach Morgenrot – Dorfälteste Mira wartet am Brunnen.'), 2900); saveGame(false); return; }
   setTimeout(() => sys(`Willkommen, ${G.look.name || 'Abenteurer'}. Das System wurde aktiviert.`), 300);
   setTimeout(() => sys('Quest-Hinweis: Sprich mit Dorfälteste Mira am Brunnen (gelbes !).'), 1700);
@@ -10132,7 +10262,7 @@ function welcome(){
 buildBody(); buildWeapon(); buildGearLook(); updateMarks(); buildStart();
 // Welt schon im Hintergrund vorladen, während der Startbildschirm offen ist
 { const s0 = readSave(); if (s0 && s0.pos && !s0.dun && (s0.wv || 1) >= WORLD_V) player.pos.set(s0.pos[0], 0, s0.pos[1]); else player.pos.set(START.x, 0, START.z);
-  const pre = setInterval(() => { if (started){ clearInterval(pre); return; } streamChunks(1); if (chunks.size >= 49) clearInterval(pre); }, 60); }
+  const pre = setInterval(() => { if (started){ clearInterval(pre); return; } streamChunks(1); if (chunks.size >= 25) clearInterval(pre); }, 60); }
 // ============================================================ Grafik, Teil 2: Bildstufe. Szene → Umgebungsschatten + Nebel (halbe Auflösung) → Leuchten → ACES
 const POST = (() => {
   if (GFX < 2 || !renderer.capabilities.isWebGL2 || !renderer.extensions.has('EXT_color_buffer_float')) return null;
@@ -10179,7 +10309,7 @@ const POST = (() => {
   return { get info(){ return {W, H, scale, step, ema:+ema.toFixed(1), refl:RU.uRO.value, GFX}; }, set step(v){ step = v; }, hold:false,
     draw(scene, cam0){ const now = performance.now(), d = now - lastT; lastT = now; frameN++; RU.uT.value = (now/1000) % 3600;
       // zu langsam? dann schrittweise: Spiegelung, Umgebungsschatten und Nebel, erst zuletzt ein wenig Auflösung (sonst wird die Figur pixelig); nach 25 s flüssigem Lauf wieder eine Stufe hoch
-      if (!this.hold && !settings.gfx && d < 150){ ema += (d - ema)*0.05; if (ema > 32){ slowT += d; fastT = 0; } else { slowT = Math.max(0, slowT - d*2); fastT = ema < 18.5 ? fastT + d : 0; } if (slowT > 4000 && step < 4){ step++; slowT = fastT = 0; ema = 20; } else if (fastT > 25000 && step > 0 && ups < 2){ step--; ups++; fastT = 0; } }
+      if (!this.hold && !settings.gfx && d < 150){ ema += (d - ema)*0.05; if (ema > 27){ slowT += d; fastT = 0; } else { slowT = Math.max(0, slowT - d*2); fastT = ema < 18.5 ? fastT + d : 0; } if (slowT > 3000 && step < 4){ step++; slowT = fastT = 0; ema = 20; } else if (fastT > 25000 && step > 0 && ups < 2){ step--; ups++; fastT = 0; } }
       scale = step >= 4 ? 0.8 : step >= 3 ? 0.9 : 1; size(); const over = mode === 'over' || mode === 'town', cut = CUT.on, studio = overlay === 'look';
       cam0.layers.enable(1); RU.uSky.value.copy(scene.background && scene.background.isColor ? scene.background : blk);
       if (now > reflT){ reflT = now + 500; reflNear = mode === 'over' && !cut && !studio && step < 1 && waterNear() ? 1 : 0; }
@@ -10203,7 +10333,16 @@ const POST = (() => {
 // Grafikspeicher verloren (Handy zu voll, App im Hintergrund): speichern, neu aufbauen lassen, sonst Knopf zum Neuladen
 { const cv = renderer.domElement; let box = null; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); try { if (started) saveGame(false); } catch (x){} setTimeout(() => { if (box || !renderer.getContext().isContextLost()) return; box = document.createElement('div'); box.style.cssText = 'position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#0e1514;color:#dfe8d0;font:600 16px Inter,sans-serif;text-align:center'; box.innerHTML = '<div><p>Die Grafik wurde vom Gerät angehalten.<br>Dein Spielstand ist gespeichert.</p><button class="btn">Neu laden</button></div>'; box.querySelector('button').onclick = () => location.reload(); document.body.appendChild(box); }, 1500); }); cv.addEventListener('webglcontextrestored', () => { if (box){ box.remove(); box = null; } }); }
 const FPS = {t:0, n:0, el:null}; function fpsTick(){ if (!settings.fps){ if (FPS.el){ FPS.el.remove(); FPS.el = null; } return; } const now = performance.now(); FPS.n++; if (!FPS.el){ FPS.el = document.createElement('div'); FPS.el.style.cssText = 'position:fixed;left:50%;top:4px;transform:translateX(-50%);z-index:50;font:600 12px Inter,sans-serif;color:#dfe8d0;background:rgba(20,30,28,.75);padding:2px 8px;border-radius:9px;pointer-events:none'; document.body.appendChild(FPS.el); FPS.t = now; FPS.n = 0; } if (now - FPS.t > 1000){ FPS.el.textContent = `${Math.round(FPS.n*1000/(now - FPS.t))} Bilder/s${POST ? ` · Stufe ${POST.info.step}` : ''}`; FPS.t = now; FPS.n = 0; } }
-function drawFrame(){ fpsTick(); if (mode === 'over') cullWorld(camera); if (POST) POST.draw(scene, camera); else { RU.uT.value = performance.now()/1000 % 3600; camera.layers.enable(1); renderer.render(scene, camera); } }
+// Die Welt hat tausende Einzelteile. Beim Zeichnen wird nur durchgegangen, was in Sichtweite steht (der Rest kostete je Bild mehrere Millisekunden Rechenzeit)
+const NEARW = {all:null, act:[], keep:[], x:1e9, z:1e9, n:0, dirty:true, list:[]};
+for (const f of ['add', 'remove']){ const o = world[f]; world[f] = function(...a){ NEARW.dirty = true; return o.apply(this, a); }; }
+function reachOf(o){ let r = o.userData.reach; if (r !== undefined) return r; r = 0; o.updateMatrixWorld(true); const c = o.position, b = new THREE.Box3(); o.traverse(m => { if (m.isLight || m.isInstancedMesh || m.isMesh && !m.frustumCulled) r = Infinity; }); if (r === 0){ b.setFromObject(o); if (!b.isEmpty()) r = Math.hypot(Math.max(Math.abs(b.min.x - c.x), Math.abs(b.max.x - c.x)), Math.max(Math.abs(b.min.z - c.z), Math.abs(b.max.z - c.z))); if (r > 60) r = Infinity; } o.userData.reach = r; return r; }
+function nearWorld(){ const W = NEARW, cp = camera.position, far = Math.min(scene.fog.far, 200) + 45;
+  if (W.dirty || --W.n < 0 || Math.hypot(cp.x - W.x, cp.z - W.z) > 8){ W.dirty = false; W.n = 15; W.x = cp.x; W.z = cp.z; W.keep.length = 0; const land = new Set(); for (const c of chunks.values()) land.add(c.group); for (const c of CELLS) land.add(c.g);
+    for (const o of world.children) if (!land.has(o)){ const d = Math.hypot(o.position.x - cp.x, o.position.z - cp.z); if (d < far || d - reachOf(o) < far) W.keep.push(o); } }
+  const L = W.list; L.length = 0; for (const o of W.keep) L.push(o); for (const c of chunks.values()) if (c.group.visible) L.push(c.group); for (const c of CELLS) if (c.g.visible) L.push(c.g); return L; }
+function drawFrame(){ if (mode === 'over') cullWorld(camera); if (CUT.on || window.__camOv || world.visible && mode !== 'over'){ drawAll(); return; } const all = world.children; world.children = world.visible ? nearWorld() : []; try { drawAll(); } finally { world.children = all; } }
+function drawAll(){ fpsTick(); if (borderPuffs) borderPuffs.count = CUT.on || window.__camOv || HALF - Math.max(Math.abs(camera.position.x), Math.abs(camera.position.z)) < 170 ? borderPuffs.instanceMatrix.count : 0; if (POST) POST.draw(scene, camera); else { RU.uT.value = performance.now()/1000 % 3600; camera.layers.enable(1); renderer.render(scene, camera); } }
 // ============================================================ Welt-Update
 let worldT = 0, mmT = 0, qT = 0;
 function updateWorld(dt){
@@ -10299,7 +10438,7 @@ function frame(now){
   if (CUT.on && CUT.scene && CUT.scene.sky){ sun.intensity = Math.min(sun.intensity, 0.42); hemiL.intensity = Math.min(hemiL.intensity, 0.42); }   // Szenen bringen ihr Licht mit, egal wie spät es im Spiel ist
   lookStudio(zoom); if (zoom) studioFrame();
   drawFrame();
-  updatePops(isPaused() ? 0 : dt); updateGather(isPaused() ? 0 : dt); updateTutorial(dt); updateBolts(dt);
+  updatePops(isPaused() ? 0 : dt); updateGather(isPaused() ? 0 : dt); updateTutorial(dt); updateControls(dt); updateTips(dt); updateBolts(dt);
     if (!isPaused()){ updateMount(dt); updateFishing(dt); if (G.cls === 'priester' && !player.dead && player.hp < maxHp()) player.hp = Math.min(maxHp(), player.hp + dt*(1 + maxHp()*0.004)); } updateBubbles(isPaused() ? 0 : dt); if (!isPaused()) updateGuildVisitors(dt); if (!isPaused()) updateDayNight(dt); else if (mode === 'over') applySky(); { const inside = mode === 'over' && inHoch(player.pos.x, player.pos.z, -12), tgt = inside ? 0.3 : 1; canopyMat.opacity += (tgt - canopyMat.opacity)*Math.min(1, dt*3); canopyMat.depthWrite = canopyMat.opacity > 0.97; } if (mode === 'over'){ updateWorkshops(dt); updateSmoke(dt); } updateAmbient(isPaused() ? 0 : dt); if (!isPaused()) updateWildlife(dt); if (overlay === "inv") updatePreview(dt);
   for (const e of enemies) e.updateUi();
   updateHud();
