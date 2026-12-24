@@ -1,4 +1,4 @@
-# Somnis – Storyline (Entwurf 2, passend zu Version 80)
+# Somnis – Storyline (Entwurf 3, passend zu Version 80)
 
 Ersetzt „Forgebound v80 – Storyline und neues Opening“. Alles mit **[NEU]** ist ein Vorschlag und noch nicht beschlossen.
 
@@ -27,15 +27,17 @@ Ersetzt „Forgebound v80 – Storyline und neues Opening“. Alles mit **[NEU]*
 
 ## 2. Die Geschichte in drei Sätzen
 
-Vor 80 Jahren schlief die Welt ein. Nur wenige blieben wach, und ihre Nachkommen leben heute in kleinen Dörfern zwischen leeren Städten. Als auch dein jüngeres Geschwister einschläft, suchst du ein Heilmittel und weckst dabei Stück für Stück die alte Welt.
+Vor 80 Jahren schlief die Welt ein. Nur wer ein seltenes Gen trug, blieb wach, und die Nachkommen leben heute in kleinen Dörfern zwischen leeren Städten. Als auch dein jüngeres Geschwister einschläft, suchst du ein Heilmittel und weckst dabei Stück für Stück die alte Welt.
 
 ## 3. Die Welt und ihre Regeln
 
 - **Somnis:** Die Schlafkrankheit brach vor 80 Jahren im Land **Soltara** aus. Ganz Somnis spielt in Soltara.
 - **Schläfer:** Sie altern nicht und brauchen keine Nahrung. **[NEU]** Nur so kann jemand nach 80 Jahren erwachen und sich erinnern.
-- **Die Roten:** Ihre Vorfahren waren immun. Erkennungszeichen ist ein feiner roter Schimmer am Rand der Iris, unabhängig von der gewählten Augenfarbe.
+- **Überall:** Der Blütenstaub hat die ganze Welt erreicht. Es gibt keinen sicheren Ort, auch die Dörfer nicht.
+- **Die Roten:** Sie tragen ein Gen, das immun macht, und zwar ein Leben lang. Erkennungszeichen ist ein feiner roter Schimmer am Rand der Iris, unabhängig von der gewählten Augenfarbe.
 - **Farben:** Violett heißt Schlaf, warmes Rot heißt wach. Deshalb passt auch der Dorfname Morgenrot.
-- **Die Immunität lässt nach. [NEU]** Manche Jüngere schlafen wieder ein. Deshalb eilt es, und deshalb braucht es am Ende ein Schutzmittel.
+- **Nicht jeder erbt das Gen. [NEU]** Auch zwei Rote können ein Kind ohne Schutz bekommen. Dieses Kind hat keinen roten Schimmer und schläft irgendwann ein. Niemand weiß, wann.
+- **Warum nicht sofort? [NEU]** Beim Ausbruch war der Staub so dicht, dass alle ohne das Gen in wenigen Wochen einschliefen. Heute ist er außerhalb der Schlafzonen dünn und sammelt sich über Jahre im Körper.
 - **Schlafzonen:** Rund um die alten Städte treibt violetter Blütenstaub. Tiere und Pflanzen sind dort verändert, in ihrem Gewebe stecken Gegenstoffe.
 - **Strom:** Gibt es nicht mehr, nur einzelne alte Solarplatten. Licht bleibt dezent.
 - **Ton:** ruhig, geheimnisvoll, hoffnungsvoll. Niemand wird grausam gezeigt.
@@ -44,9 +46,9 @@ Vor 80 Jahren schlief die Welt ein. Nur wenige blieben wach, und ihre Nachkommen
 | Mittel | Wirkung in der Geschichte |
 |---|---|
 | Linderung | Beruhigt den Schlaf, weckt aber nicht |
-| Weckmittel | Weckt Schläfer von damals. Gegen die neue Form hilft es nicht **[NEU]** |
-| Schutzmittel | Wer es nimmt, schläft nicht mehr ein |
-| Heilmittel | Weckt alle, auch die neuen Schläfer |
+| Weckmittel | Weckt Schläfer von damals. Ihr Körper hat in 80 Jahren eigene Abwehrstoffe gebildet, das Mittel gibt nur den letzten Anstoß. Wer erst kurz schläft, hat diese Abwehr noch nicht **[NEU]** |
+| Schutzmittel | Schützt Menschen ohne das Gen. Familien trauen sich wieder, Kinder zu bekommen |
+| Heilmittel | Weckt alle, auch wer erst kurz schläft |
 
 ### Das Rätsel bleibt
 Woher Somnis kam, wird **nie** aufgelöst. Es gibt nur drei Andeutungen **[NEU]**:
@@ -58,8 +60,8 @@ Woher Somnis kam, wird **nie** aufgelöst. Es gibt nur drei Andeutungen **[NEU]*
 
 | Figur | Rolle |
 |---|---|
-| **Du** | Eine oder einer der Roten. Die Herkunft aus dem Editor bleibt (Förster, Sanitäter, Schrauber, Bote) |
-| **Jona [NEU]** | Dein jüngeres Geschwister, 19. Vor drei Wochen eingeschlafen, liegt in der Schlafhalle. Dein Grund loszugehen |
+| **Du** | Trägst das Gen und kannst nie einschlafen. Die Herkunft aus dem Editor bleibt (Förster, Sanitäter, Schrauber, Bote) |
+| **Jona [NEU]** | Dein jüngeres Geschwister, 19. Hat das Gen nicht geerbt. Ihr wusstet beide, dass es passieren kann, nur nicht wann. Vor drei Wochen eingeschlafen, liegt in der Schlafhalle. Dein Grund loszugehen |
 | **Dorfälteste Mira** | Leitet Morgenrot und das Labor. Glaubt an das Heilmittel, als alle anderen aufgegeben haben |
 | **Försterin Ilka** | Lebt in Glimmermoor. **[NEU]** Enkelin und Namensträgerin von Dr. Brandt, hütet deren Notizbuch, ohne es zu verstehen |
 | **Dr. Ilka Brandt** | Forschte vor 80 Jahren an Somnis. **[NEU]** Schläft selbst, seit sie das Mittel an sich getestet hat |
@@ -85,7 +87,7 @@ Du erwachst in deiner Hütte. Auf dem Tisch liegt Jonas Schal. Der Waldweg führ
 2. **Die Schlafhalle:** Mira führt dich zu Jona. *Film 3*
 3. **Was in ihnen steckt:** Proben von Tieren und Pflanzen sammeln und im Labor untersuchen.
 4. **Der erste Atemzug:** Linderung herstellen. Jona schläft ruhiger, wacht aber nicht auf. *Film 4*
-5. **Windherz:** Linderung zu Müller Gerd bringen. Auch dort ist gerade jemand Junges eingeschlafen. Jetzt ist klar: Es beginnt von vorn.
+5. **Windherz:** Linderung zu Müller Gerd bringen. Auch dort ist gerade jemand ohne das Gen eingeschlafen, und eine Familie wartet voller Angst auf ihr erstes Kind. Jetzt ist klar: Linderung reicht nicht.
 6. **Das Notizbuch:** Försterin Ilka in Glimmermoor gibt dir das Buch ihrer Großmutter. Die letzte Seite nennt einen Bunker in Kronfall.
 
 ### Akt 2: Die Schlafzone
@@ -93,7 +95,7 @@ Du erwachst in deiner Hütte. Auf dem Tisch liegt Jonas Schal. Der Waldweg führ
 2. **Lager in den Ruinen:** Ein kleines Lager einrichten, damit man in der Nähe rasten kann.
 3. **Der Bunker von Kronfall:** Brandts Aufzeichnungen finden, am Ende wartet ein Boss.
 4. **Das Weckmittel:** Im Labor herstellen.
-5. **Das erste Erwachen:** Du gibst es Jona. Nichts geschieht. Dann schlägt im Bett daneben ein Fremder die Augen auf. *Film 6*
+5. **Das erste Erwachen:** Du gibst es Jona. Nichts geschieht, denn Jona schläft erst zu kurz. Dann schlägt im Bett daneben ein Fremder die Augen auf. *Film 6*
 
 ### Akt 3: Die Stimme
 1. **Erinnerung des Funkers:** Er kennt noch eine Frequenz, auf der immer jemand sendete. *Film 7*
@@ -123,7 +125,7 @@ Startet nach der Charaktererstellung, danach geht es wie bisher in der Hütte we
 | 20–34 s | Die Erdkugel bei Nacht. Von Soltara laufen violette Adern los, die Lichter gehen nacheinander aus | „Es begann in Soltara.“ · „Sie nannten es Somnis.“ | Puls, dann Stille |
 | 34–42 s | Dieselbe Straße, dunkel und leer | „Wer einschlief, wachte nicht mehr auf.“ | nur Wind |
 | 42–54 s | Überblende: dieselbe Straße überwachsen. Flug über den Wald nach Morgenrot, Rauch über den Dächern | „Einige blieben wach. Man nennt sie die Roten.“ | warmer Akkord, Vögel |
-| 54–60 s | Die Schlafhalle, Jonas Hand auf der Decke. Dann der Titel **SOMNIS** | „Und nun schlafen auch sie ein.“ | ein Atemzug |
+| 54–60 s | Die Schlafhalle, Jonas Hand auf der Decke. Dann der Titel **SOMNIS** | „Doch nicht jedes ihrer Kinder bleibt wach.“ | ein Atemzug |
 
 **Warum anders als vorher:** Der Film beginnt bei einem Menschen statt beim Globus und endet mit deinem Grund loszugehen.
 
@@ -160,7 +162,7 @@ Im Film ist man unverwundbar, Gegner stehen still. Kein Film startet im Kampf (G
 
 - **Somnis:** „Eine Krankheit, die nicht tötet. Sie lässt nur niemanden mehr aufwachen. Seit 80 Jahren.“
 - **Die Schläfer:** „Sie altern nicht. Mein Großvater ist jünger als ich, sagt Mira.“
-- **Die Roten:** „Achte auf den Rand der Augen. Der rote Schimmer heißt: Diese Familie blieb wach.“
+- **Die Roten:** „Achte auf den Rand der Augen. Der rote Schimmer heißt: Dieser Mensch schläft nie ein. Fehlt er, weiß niemand, wie viel Zeit bleibt.“
 - **Die Schlafzonen:** „Wo der Staub violett in der Luft hängt, bleib nicht zu lange.“
 - **Die alten Städte:** „Astravia hatte eine Million Lichter. Heute zählt man dort die Sterne.“
 
