@@ -26,11 +26,11 @@ const PATTERNS = {
 const isPattern = a => 'hops pool mdash blink combo wave donut sweep spiral gap chaser cross orbs vac'.split(' ').includes(a.t);
 const hazards = [];
 const hzY = (x, z) => 0.13 + (mode === 'over' ? terrH(x, z) : 0);
-const hzMat = (col, o) => new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:o, depthWrite:false, depthTest:false, side:THREE.DoubleSide});
+const hzMat = (col, o) => new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:o, depthWrite:false, depthTest:false, side:THREE.DoubleSide, forceSinglePass:true});
 const hzHit = (dmg, x, z) => { if (dmg > 0 && !player.dead) damagePlayer(dmg, {x, z}); };
 function hzFree(h){ if (h.g){ scene.remove(h.g); h.g.traverse(o => { if (o.geometry){ o.geometry.dispose(); o.material.dispose(); } }); h.g = null; } }
 function hzDrop(owner, all){ for (let i = hazards.length - 1; i >= 0; i--){ const h = hazards[i]; if ((!owner || h.e === owner) && (all || !h.live)){ hzFree(h); hazards.splice(i, 1); } } }
-function updateHazards(dt){ for (let i = hazards.length - 1; i >= 0; i--){ const h = hazards[i]; if (h.wait > 0){ h.wait -= dt; continue; } if (!h.on){ h.on = true; if (h.start) h.start(h); } h.t += dt; if (h.up(h, dt)){ hzFree(h); const k = hazards.indexOf(h); if (k >= 0) hazards.splice(k, 1); } } }
+function updateHazards(dt){ for (let i = hazards.length - 1; i >= 0; i--){ const h = hazards[i]; if (!h) continue; if (h.wait > 0){ h.wait -= dt; continue; } if (!h.on){ h.on = true; if (h.start) h.start(h); } h.t += dt; if (h.up(h, dt)){ hzFree(h); const k = hazards.indexOf(h); if (k >= 0) hazards.splice(k, 1); } } }
 const hzAdd = h => { h.t = 0; h.wait = h.wait || 0; hazards.push(h); return h; };
 // Markierte Fläche: wird rot gefüllt, schlägt dann ein; linger = bleibt danach gefährlich liegen
 // form: {r} Kreis · {r0,r1} Ring · {len,w,ang,both} Balken · {r,arc,ang} Kegel
