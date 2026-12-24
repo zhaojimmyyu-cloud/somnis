@@ -1,4 +1,4 @@
-# Somnis – Storyline (Entwurf 5, passend zu Version 84)
+# Somnis – Storyline (Entwurf 5, passend zu Version 85)
 
 Ersetzt „Forgebound v80 – Storyline und neues Opening“. Abgestimmt am 24.12.2026. **[NEU]** markiert Einzelheiten, die Claude ergänzt hat und die sich noch leicht ändern lassen.
 
@@ -28,7 +28,7 @@ Ersetzt „Forgebound v80 – Storyline und neues Opening“. Abgestimmt am 24.1
 
 ## 2. Die Geschichte in drei Sätzen
 
-Vor 80 Jahren ließ die Schlafkrankheit Somnis vier von fünf Menschen einschlafen, und wer nicht gepflegt wurde, starb. Nur wer ein seltenes Gen trug, blieb wach, und die Nachkommen leben heute in kleinen Dörfern zwischen leeren Städten. Als dein jüngeres Geschwister Jona einschläft und immer schwächer wird, suchst du das Heilmittel, das auch die Menschheit retten kann.
+Vor 80 Jahren ließ die Schlafkrankheit Somnis mehr als neun von zehn Menschen einschlafen, und wer nicht gepflegt wurde, starb. Nur wer ein seltenes Gen trug, blieb wach, und die Nachkommen leben heute in kleinen Dörfern zwischen leeren Städten. Als dein jüngeres Geschwister Jona einschläft und immer schwächer wird, suchst du das Heilmittel, das auch die Menschheit retten kann.
 
 ## 3. Die Welt und ihre Regeln
 
@@ -36,9 +36,9 @@ Vor 80 Jahren ließ die Schlafkrankheit Somnis vier von fünf Menschen einschlaf
 - **Überall:** Der Blütenstaub hat die ganze Welt erreicht. Es gibt keinen sicheren Ort, auch die Dörfer nicht.
 - **Schläfer altern ganz normal.** Sie können nicht selbst essen und trinken. Ohne Pflege sterben sie nach wenigen Tagen.
 - **Mit Pflege** überleben sie länger, werden aber Woche für Woche schwächer. Dafür gibt es die Schlafhalle in Morgenrot.
-- **Damals** schliefen so viele so schnell ein, dass niemand mehr da war, der sie pflegen konnte. Vier von fünf Menschen starben.
+- **Damals** schliefen so viele so schnell ein, dass niemand mehr da war, der sie pflegen konnte. Mehr als neun von zehn Menschen starben.
 - **Zeitraum:** Ausbruch am 14. März 2050, nach 78 Tagen war die ganze Welt betroffen. Das Spiel beginnt 2130.
-- **Zahlen:** 2050 lebten rund 9,66 Milliarden Menschen (UN-Prognose). 80 % starben, 1,93 Milliarden überlebten. **[NEU]** In den harten Jahren danach starben viele weitere, deshalb gibt es heute nur kleine Dörfer.
+- **Zahlen:** 2050 lebten rund 9,66 Milliarden Menschen (UN-Prognose). 91 % starben, rund 869 Millionen überlebten. **[NEU]** In den harten Jahren danach starben viele weitere, deshalb gibt es heute nur kleine Dörfer.
 - **Niemand konnte warnen:** Wer etwas bemerkte, schlief ein, bevor er es weitersagen konnte. Sogar die Nachrichten brachen mitten im Satz ab.
 - **Die Ärzte und Forscher** schliefen mit ein. Ihr Wissen liegt noch in den Bunkern, Laboren und Krankenhäusern. In den Dörfern gibt es nur Hausmittel und Kräuter.
 - **Die Roten:** Sie tragen ein Gen, das ein Leben lang immun macht. Erkennungszeichen ist ein feiner roter Schimmer am Rand der Iris, unabhängig von der gewählten Augenfarbe.
@@ -131,17 +131,17 @@ Du erwachst in deiner Hütte. Das zweite Bett ist leer, darauf liegt Jonas Schal
 ### Nach dem Finale
 Das Spiel geht frei weiter: Heilmittel und Schutzmittel in alle Dörfer bringen, erste Kinder werden geboren, eine alte Stadt wird Stück für Stück wieder bewohnt.
 
-## 6. Opening „Somnis“ (Film 1, 85 Sekunden, fertig in Version 81, erweitert in Version 84)
+## 6. Opening „Somnis“ (Film 1, 85 Sekunden, fertig in Version 81, erweitert in Version 84, Einschlafen und 91 % in Version 85)
 
 Startet nach der Charaktererstellung, danach geht es in der Hütte weiter.
 
 | Zeit | Bild | Untertitel |
 |---|---|---|
-| 0–11 s | Straße am Abend. Eine Frau schläft auf der Bank ein, neben ihr blüht die erste violette Blume | „März 2050. Ein ganz normaler Abend.“ · „Zuerst dachten alle, sie seien nur müde.“ |
+| 0–11 s | Straße am Abend. Eine Frau auf der Bank bekommt schwere Lider, lehnt sich zurück, die Augen fallen zu und sie sinkt zur Seite. Neben ihr blüht die erste violette Blume | „März 2050. Ein ganz normaler Abend.“ · „Zuerst dachten alle, sie seien nur müde.“ |
 | 11–20 s | Globus mit laufendem Datum. Rot breitet sich von Soltara aus, Flugrouten tragen es weiter | „Es begann in Soltara.“ · „Sie nannten es Somnis. Wer einschlief, wachte nicht mehr auf.“ |
 | 20–27 s | Nachrichtenstudio. Der Sprecher schläft mitten in der Eilmeldung ein, die Bildwand fällt aus | „Wer es bemerkte, schlief ein, bevor er andere warnen konnte.“ |
 | 27–37 s | Globus, am 30. Mai 2050 ist die ganze Welt rot | „Dann schwiegen auch die Nachrichten.“ · „Und die Ärzte. Niemand blieb, um zu helfen.“ |
-| 37–49 s | 9.660.000.000 Menschen fallen in roten Zahlen um 80 % auf 1.932.000.000 Überlebende | „Wer schlief, konnte nicht essen und nicht trinken. Milliarden starben.“ „Nur jeder Fünfte überlebte.“ |
+| 37–49 s | 9.660.000.000 Menschen fallen in roten Zahlen um 91 % auf 869.400.000 Überlebende | „Wer schlief, konnte nicht essen und nicht trinken. Milliarden starben.“ „Nur jeder Elfte überlebte.“ |
 | 49–60 s | Drei Augen in verschiedenen Farben, in allen derselbe rote Rand | „Die Überlebenden trugen ein seltenes Gen. Es hielt sie wach.“ „Man erkennt sie am roten Schimmer in den Augen.“ |
 | 60–68 s | Dieselbe Straße überwachsen | „80 Jahre später.“ · „Ihre Nachkommen nennt man die Roten.“ |
 | 68–76 s | Flug über Morgenrot | „In kleinen Dörfern fangen sie neu an.“ |
@@ -196,9 +196,10 @@ Im Film ist man unverwundbar, Gegner stehen still. Kein Film startet im Kampf (G
 2. **Version 82 (fertig):** Schlafhalle innen, Jona und Akt 1 komplett. Alte Spielstände ab Level 8 stehen bei Akt 2 und können Akt 1 im Quest-Reiter nachholen.
 3. **Version 83 (fertig):** Höhlen zu U-Bahn, Bunker und Labor, neue Innenräume, Gegner am Ufer, Schwimmen kostet Ausdauer
 4. **Version 84 (fertig):** Opening erklärt, wer überlebt hat und warum
-5. **Version 85:** Akt 2 mit Bunker und Lagern
-6. **Version 86:** Akt 3 mit Fernsehturm
-7. **Version 87:** Akt 4, Finale und freies Spiel
+5. **Version 85 (fertig):** Einschlafen im Opening, 91 %, Karte dreht sich mit. Der Erzähler folgt, sobald die Stimme passt
+6. **Version 86:** Akt 2 mit Bunker und Lagern
+7. **Version 87:** Akt 3 mit Fernsehturm
+8. **Version 88:** Akt 4, Finale und freies Spiel
 
 ### Version 81 ist fertig, wenn …
 - [x] Neues Spiel → Charaktererstellung → Opening → Hütte → Tutorial ohne Bruch läuft
