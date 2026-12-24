@@ -140,7 +140,7 @@ Startet nach der Charaktererstellung, danach geht es in der Hütte weiter.
 | 0–11 s | Straße am Abend. Eine Frau schläft auf der Bank ein, neben ihr blüht die erste violette Blume | „März 2050. Ein ganz normaler Abend.“ · „Zuerst dachten alle, sie seien nur müde.“ |
 | 11–20 s | Globus mit laufendem Datum. Rot breitet sich von Soltara aus, Flugrouten tragen es weiter | „Es begann in Soltara.“ · „Sie nannten es Somnis. Wer einschlief, wachte nicht mehr auf.“ |
 | 20–27 s | Nachrichtenstudio. Der Sprecher schläft mitten in der Eilmeldung ein, die Bildwand fällt aus | „Wer es bemerkte, schlief ein, bevor er andere warnen konnte.“ |
-| 27–37 s | Globus, am 31. Mai 2050 ist die ganze Welt rot | „Dann schwiegen auch die Nachrichten.“ · „Und die Ärzte. Niemand blieb, um zu helfen.“ |
+| 27–37 s | Globus, am 30. Mai 2050 ist die ganze Welt rot | „Dann schwiegen auch die Nachrichten.“ · „Und die Ärzte. Niemand blieb, um zu helfen.“ |
 | 37–49 s | 9.660.000.000 Menschen fallen in roten Zahlen um 80 % auf 1.932.000.000 Überlebende | „Nur jeder Fünfte blieb wach.“ |
 | 49–57 s | Dieselbe Straße überwachsen | „80 Jahre später.“ · „Die Nachkommen der Überlebenden nennt man die Roten.“ |
 | 57–65 s | Flug über Morgenrot | „In kleinen Dörfern fangen sie neu an.“ |

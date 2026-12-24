@@ -141,7 +141,7 @@ function buildHalle(){
 }
 
 // ---------- Filmmusik: tiefer Ton, Herzschlag, Stille, warmer Schluss
-function filmTon(){ if (!AC) return null; const bus = AC.createGain(); bus.gain.value = settings.music === false ? 0.3 : 0.9*(settings.mv ?? 1); bus.connect(master); const t0 = AC.currentTime + 0.05, N = [], Hz = m => 440*Math.pow(2, (m - 69)/12);
+function filmTon(){ if (!AC) return null; const bus = AC.createGain(); bus.gain.value = settings.music === false ? 0 : 0.9*(settings.mv ?? 1); bus.connect(master); const t0 = AC.currentTime + 0.05, N = [], Hz = m => 440*Math.pow(2, (m - 69)/12);
   const voice = (type, m, at, dur, vol, a = 0.5, cut = 900, rel = 1.2) => { const o = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter(), T = t0 + at; o.type = type; o.frequency.value = Hz(m); o.detune.value = (N.length % 5 - 2)*3; f.type = 'lowpass'; f.frequency.value = cut; g.gain.setValueAtTime(0.0001, T); g.gain.linearRampToValueAtTime(vol, T + a); g.gain.setValueAtTime(vol, T + Math.max(a, dur)); g.gain.exponentialRampToValueAtTime(0.0001, T + Math.max(a, dur) + rel); o.connect(f); f.connect(g); g.connect(bus); if (musBus && musBus.reverb) g.connect(musBus.reverb); o.start(T); o.stop(T + Math.max(a, dur) + rel + 0.1); N.push(o); };
   const bell = (m, at, v) => { voice('sine', m, at, 0.03, v, 0.006, 6000, 1.9); voice('sine', m + 12, at, 0.02, v*0.3, 0.006, 6000, 0.8); };
   const drum = (at, v) => { const o = AC.createOscillator(), g = AC.createGain(), T = t0 + at; o.frequency.setValueAtTime(92, T); o.frequency.exponentialRampToValueAtTime(38, T + 0.22); g.gain.setValueAtTime(0.0001, T); g.gain.linearRampToValueAtTime(v, T + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, T + 0.5); o.connect(g); g.connect(bus); o.start(T); o.stop(T + 0.6); N.push(o); };
@@ -158,7 +158,8 @@ function openingMusik(){ const M = filmTon(); if (!M) return null; const {voice,
   [[69, 57.5], [72, 58.6], [76, 59.7], [77, 61], [76, 62.4], [72, 65], [74, 66.6], [76, 68], [81, 71]].forEach(([m, a]) => bell(m, a, 0.045)); return M; }
 
 // ---------- Film 1: Opening. Zahlen: UN-Prognose für 2050 (World Population Prospects 2024), rund 9,66 Milliarden Menschen
-const FILM_START = [2050, 2, 14], FILM_TAGE = 78, FILM_MENSCH = 9660e6, FILM_TOT = 0.8, FILM_MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+// FILM_TAGE = Tage nach dem ersten: Tag 1 ist der 14. März, Tag 78 der 30. Mai
+const FILM_START = [2050, 2, 14], FILM_TAGE = 77, FILM_MENSCH = 9660e6, FILM_TOT = 0.8, FILM_MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 const OPEN_TXT = [[1, 4.6, 'März 2050. Ein ganz normaler Abend.'], [5.2, 10.3, 'Zuerst dachten alle, sie seien nur müde.'], [12, 15.2, 'Es begann in Soltara.'], [15.6, 19.6, 'Sie nannten es Somnis. Wer einschlief, wachte nicht mehr auf.'], [23.4, 27, 'Wer es bemerkte, schlief ein, bevor er andere warnen konnte.'], [27.8, 31.2, 'Dann schwiegen auch die Nachrichten.'], [31.8, 36.4, 'Und die Ärzte. Niemand blieb, um zu helfen.'], [46.4, 49.2, 'Nur jeder Fünfte blieb wach.'], [50.2, 52.6, '80 Jahre später.'], [53.2, 57, 'Die Nachkommen der Überlebenden nennt man die Roten.'], [58, 64, 'In kleinen Dörfern fangen sie neu an.'], [65.8, 70, 'Doch nicht jedes ihrer Kinder bleibt wach.']];
 const FILM_D0 = 11.8, FILM_D1 = 37;   // so lange läuft das Datum
 function buildOpening(){
