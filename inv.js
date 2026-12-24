@@ -152,14 +152,14 @@ function openStation(st, town){ curStation = {st, town}; craftEl.dataset.mode = 
 const WT_SKILL = {schwert:'Ausgewogen: solide Reichweite und Tempo.', lang:'Große Reichweite – hält Gegner auf Abstand.', krumm:'Weiter Bogen (180°) – trifft mehrere Gegner.', axt:'Wuchtige Hiebe. Fällt Bäume doppelt so schnell.', speer:'Sehr weite, schmale Stiche.', dolch:'Blitzschnelle Hiebe, ideal für Krits.', bogen:'Fernkampf: verschießt Pfeile.'};
 function sourceOf(k){
   const gs = needSource(k); if (gs) return gs;
-  const bs = {quarz:'Felsen abbauen', amethyst:'Erzadern ab mittlerer Höhe; Rohkristall schleifen', saphir:'Erzadern im Hochgebirge, Dungeon-Kristalle', sternsplitter:'Dungeon-Kristalle, Wächter', mithrilerz:'Erzadern im Hochgebirge, Dungeon-Kristalle', mithril:'Schmiede: aus Mithrilerz', sternerz:'Gipfel-Erzadern, nur nachts', sternenstahl:'Schmiede: Sternerz + Sternenstaub', esche:'Bäume fällen', eibe:'Bäume in dunklen Wäldern', mondholz:'Bäume fällen, nur nachts'}[k]; if (bs) return bs;
-  if (T5_BASE.includes(k)) return 'Wächter in tiefen Dungeons';
+  const bs = {quarz:'Felsen abbauen', amethyst:'Erzadern ab mittlerer Höhe; Rohkristall schleifen', saphir:'Erzadern im Hochgebirge, Kristalle unter der Erde', sternsplitter:'Kristalle unter der Erde, Wächter', mithrilerz:'Erzadern im Hochgebirge, Kristalle unter der Erde', mithril:'Schmiede: aus Mithrilerz', sternerz:'Gipfel-Erzadern, nur nachts', sternenstahl:'Schmiede: Sternerz + Sternenstaub', esche:'Bäume fällen', eibe:'Bäume in dunklen Wäldern', mondholz:'Bäume fällen, nur nachts'}[k]; if (bs) return bs;
+  if (T5_BASE.includes(k)) return 'Wächter tief unter der Erde';
   if (SHOP_BASIC.includes(k) || SHOP_CITY.includes(k)) return 'Händler';
   const mon = Object.values(MON).find(m => m.drop === k || m.drop2 === k || m.drop3 === k); if (mon) return 'Beute: ' + mon.n + (mon.drop3 === k ? ' (selten)' : '');
-  const src = {holz:'Bäume fällen', harz:'Bäume fällen', stein:'Felsen abbauen', eisenerz:'Felsen & Erzadern', silbererz:'Erzadern im Hochgebirge', mondkristall:'Gipfel & Dungeon-Kristalle'}[k];
+  const src = {holz:'Bäume fällen', harz:'Bäume fällen', stein:'Felsen abbauen', eisenerz:'Felsen & Erzadern', silbererz:'Erzadern im Hochgebirge', mondkristall:'Gipfel & Kristalle unter der Erde'}[k];
   if (src) return src;
   const r = Object.entries(POTION_RECIPES).find(([id, r]) => (r.out || id) === k); if (r) return 'Herstellen: ' + STATIONS[r[1].st].n;
-  return 'Dungeon-Truhen';
+  return 'Vorratskisten unter der Erde';
 }
 const needList = (need, gold) => Object.entries(need).map(([k,n]) => `<div class="nd ${have(k) >= n ? 'ok' : 'no'}" title="${esc(sourceOf(k))}"><span class="ni">${itemIcon(needIconId(k))}</span><span>${esc(needName(k))}</span><b>${have(k)}/${n}</b><small>${esc(sourceOf(k))}</small></div>`).join('') + (gold ? `<div class="nd ${G.gold >= gold ? 'ok' : 'no'}"><span class="ni">${pic('ui_gold') || svgWrap(IC.coin('#ffd84a'))}</span><span>Gold</span><b>${gold}</b></div>` : '');
 function statLines(g, b){
@@ -263,9 +263,9 @@ function questsFor(npc){
     {type:'craft', n:1, title:'Werde Handwerker', intro:'Ein Abenteurer ohne eigene Ausrüstung lebt nicht lange. Stell an einer Werkstatt irgendetwas her!', gold:30, xp:40*lvl},
     {type:'visit', place:'town:'+otherTown.id, title:`Botengang nach ${otherTown.name}`, intro:`Bring diese Nachricht nach ${otherTown.name}. Der Weg führt über die Straße.`, gold:gold(lvl), xp:40*lvl},
     {type:'hunt', kind:k3, n:5, title:`Großjagd: ${MON[k3].n}`, intro:`Für die Gilde zählt jeder Erfolg. Besiege 5 ${MON[k3].n}.`, gold:gold(lvl)*2, xp:60*lvl},
-    {type:'visit', place:'cave:'+cave.id, title:`Gerücht: ${cave.name}`, intro:`Reisende erzählen von einer Höhle in den ${cave.R.name}. Finde den Eingang!`, gold:gold(cave.lvl)*2, xp:80*Math.max(lvl, cave.lvl), reward:'krafttrank'},
+    {type:'visit', place:'cave:'+cave.id, title:`Gerücht: ${cave.name}`, intro:`Reisende erzählen von einer alten Anlage am Fuß der ${cave.R.name}: „${cave.name}“. Finde den Eingang!`, gold:gold(cave.lvl)*2, xp:80*Math.max(lvl, cave.lvl), reward:'krafttrank'},
   ];
-  if (t.id === 'gruenau') list.splice(0, 0, {type:'visit', place:'cave:'+CAVES[0].id, title:`Die ${CAVES[0].name}`, intro:`Gut gemacht! Weit im ${dirWord(CAVES[0].x - t.x, CAVES[0].z - t.z)}, am Fuß des ${CAVES[0].R.name}, liegt die ${CAVES[0].name}. Abenteurer werden dort stark. Ich habe sie dir auf der Karte markiert – geh sie dir ansehen!`, gold:50, xp:80, reward:'heiltrank'});
+  if (t.id === 'gruenau') list.splice(0, 0, {type:'visit', place:'cave:'+CAVES[0].id, title:CAVES[0].name, intro:`Gut gemacht! Weit im ${dirWord(CAVES[0].x - t.x, CAVES[0].z - t.z)}, am Fuß des ${CAVES[0].R.name}, liegt ein Eingang der alten U-Bahn: ${CAVES[0].name}. Abenteurer werden dort stark. Ich habe sie dir auf der Karte markiert – geh sie dir ansehen!`, gold:50, xp:80, reward:'heiltrank'});
   if (t.id === 'gruenau') list.unshift({type:'hunt', kind:'slime', n:3, title:'Erste Schritte', intro:'Willkommen in Morgenrot! Schleimlinge fressen unsere Felder kahl. Zeig mir, was du kannst: Besiege 3 Schleimlinge.', gold:30, xp:40, reward:'heiltrank'});
   return list.map((q,i) => Object.assign(q, {id:`${npc.id}_${i}`, giver:npc.name, town:t.id}));
 }
@@ -350,7 +350,7 @@ function doInteract(){
   else if (n.type === 'ruin') openRuinChest(n.ruin);
   else if (n.type === 'enter'){ if (n.kind !== 'home' || n.inn) markBuilding(n.st || (n.inn ? 'inn' : n.kind), n.t, n.x, n.z); enterBuilding(n); }
 }
-const intLabel = n => n.type === 'labor' ? 'Labor öffnen' : n.hut ? 'Deine Hütte betreten' : n.type === 'ruin' ? 'Alte Vorräte durchsuchen' : n.kind === 'civic' ? `${CIV[n.civ].n} betreten` : n.type === 'fish' ? 'Angeln' : n.kind === 'smithy' ? 'Schmiede betreten' : n.kind === 'lab' ? 'Alchemielabor betreten' : n.type === 'coach' ? 'In die Kutsche einsteigen' : n.type === 'coachman' ? 'Mit dem Kutscher reden' : n.type === 'enter' ? (n.kind === 'guild' ? 'Gilde betreten' : n.kind === 'hall' ? 'Rathaus betreten' : n.kind === 'schlaf' ? 'Schlafhalle betreten' : n.inn ? 'Gasthaus betreten' : 'Haus betreten') : n.type === 'npc' ? `Mit ${n.name} reden` : n.type === 'station' ? `${STATIONS[n.st].n} öffnen` : `${n.cave.name} betreten (ab Lv ${n.cave.lvl})`;
+const intLabel = n => n.type === 'labor' ? 'Labor öffnen' : n.hut ? 'Deine Hütte betreten' : n.type === 'ruin' ? 'Alte Vorräte durchsuchen' : n.kind === 'civic' ? `${CIV[n.civ].n} betreten` : n.type === 'fish' ? 'Angeln' : n.kind === 'smithy' ? 'Schmiede betreten' : n.kind === 'lab' ? 'Alchemielabor betreten' : n.type === 'coach' ? 'Auf den Pferdewagen steigen' : n.type === 'coachman' ? 'Mit dem Fuhrmann reden' : n.type === 'enter' ? (n.kind === 'guild' ? 'Gilde betreten' : n.kind === 'hall' ? 'Rathaus betreten' : n.kind === 'schlaf' ? 'Schlafhalle betreten' : n.inn ? 'Gasthaus betreten' : 'Haus betreten') : n.type === 'npc' ? `Mit ${n.name} reden` : n.type === 'station' ? `${STATIONS[n.st].n} öffnen` : `${n.cave.name} betreten (ab Lv ${n.cave.lvl})`;
 
 // Besondere Beute benutzen: Masken anlegen, alte Waffe auspacken, Schatzkarte lesen
 function useSpecial(k){

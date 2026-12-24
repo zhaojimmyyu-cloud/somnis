@@ -76,17 +76,17 @@ function harvestHit(reach, deg){
   
   if (!gatherHintShown && G.gatherTip !== 1){ gatherHintShown = true; G.gatherTip = 1; setTimeout(() => sys('Tipp: Eine Axt fällt Bäume doppelt so schnell. Erz schmilzt du in der Schmiede zu Barren.'), 800); }
 }
-// Kristalladern im Dungeon (abbaubar)
+// Kristalladern unter der Erde (abbaubar)
 const dunNodes = [];
 function placeDunNodes(tiles, walls){
   dunNodes.length = 0;
-  const m1 = new THREE.MeshLambertMaterial({color:0xb070ff, emissive:0x4a1a9a, flatShading:true}), m2 = new THREE.MeshLambertMaterial({color:0xd07a3a, emissive:0x3a1a08, flatShading:true}), rockM = mat(0x5a5462);
+  const m1 = tiefM('ader1', () => new THREE.MeshLambertMaterial({color:0xc4d0d2, emissive:0x26343a, flatShading:true})), m2 = tiefM('ader2', () => new THREE.MeshLambertMaterial({color:0x9a6e50, emissive:0x140c08, flatShading:true})), rockM = mat(0x5a5462);
   const n = 8 + Math.floor(Math.random()*6);
   for (let k=0, tries=0; k<n && tries<300; tries++){
     const [i,j] = tiles[Math.floor(Math.random()*tiles.length)];
     if (!walls.some(([a,b]) => Math.abs(a-i) + Math.abs(b-j) === 1)) continue;
     const x = cellC(i) + rand(-0.8,0.8), z = cellC(j) + rand(-0.8,0.8);
-    if (Math.hypot(x - dun.exit.x, z - dun.exit.z) < 4 || dunNodes.some(o => Math.hypot(o.x-x, o.z-z) < 6)) continue;
+    if (Math.hypot(x - dun.exit.x, z - dun.exit.z) < 4 || Math.hypot(x - dun.stairs.x, z - dun.stairs.z) < 3 || (dun.obs || []).some(o => Math.abs(o.x-x) < o.hw + 1.1 && Math.abs(o.z-z) < o.hd + 1.1) || dunNodes.some(o => Math.hypot(o.x-x, o.z-z) < 6)) continue;
     const g = new THREE.Group(), base = new THREE.Mesh(sph(0.7,5,3), rockM); base.scale.set(1.2,0.7,1); base.position.y = 0.3; g.add(base);
     const cm = Math.random() < 0.6 ? m1 : m2;
     for (let c=0;c<5;c++){ const cr = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.7 + Math.random()*0.6, 5), cm); cr.position.set(Math.cos(c*1.3)*0.4, 0.7, Math.sin(c*1.3)*0.35); cr.rotation.set(Math.sin(c)*0.5, 0, Math.cos(c*2)*0.5); g.add(cr); }
@@ -95,31 +95,31 @@ function placeDunNodes(tiles, walls){
   }
 }
 
-// ---------- Schatztruhen im Dungeon (versteckt in Ecken, je tiefer desto besser)
+// ---------- Vorratskisten unter der Erde (versteckt in Ecken, je tiefer desto besser)
 const dunChests = [];
 function placeDunChests(tiles, walls){
   dunChests.length = 0;
   const wset = new Set(walls.map(([a,b]) => a + ',' + b));
   const corner = ([i,j]) => (wset.has((i-1)+','+j) || wset.has((i+1)+','+j)) && (wset.has(i+','+(j-1)) || wset.has(i+','+(j+1)));
-  const cands = tiles.filter(corner).filter(([i,j]) => Math.hypot(cellC(i) - dun.exit.x, cellC(j) - dun.exit.z) > 14);
+  const cands = tiles.filter(corner).filter(([i,j]) => !(dun.obs || []).some(o => Math.abs(o.x-cellC(i)) < o.hw + 0.8 && Math.abs(o.z-cellC(j)) < o.hd + 0.8)).filter(([i,j]) => Math.hypot(cellC(i) - dun.exit.x, cellC(j) - dun.exit.z) > 14);
   const n = Math.min(cands.length, (Math.random() < 0.75 ? 1 : 0) + (Math.random() < 0.45 ? 1 : 0) + (dun.floor % 5 === 0 ? 1 : 0));
-  const woodM = mat(0x7a4a22), bandM = mat(0xd8b048), darkM = mat(0x3a2412);
+  const woodM = mat(0x5a664e), bandM = mat(0x9a9684), darkM = mat(0x3a2412);
   for (let k=0;k<n;k++){
     const [i,j] = cands.splice(Math.floor(Math.random()*cands.length), 1)[0];
     const x = cellC(i), z = cellC(j), g = new THREE.Group();
     const base = new THREE.Mesh(box(1.1,0.6,0.75), woodM); base.position.y = 0.3; base.castShadow = true; g.add(base);
     const lid = new THREE.Group(); lid.position.set(0, 0.6, 0.37); g.add(lid);
-    const lm2 = new THREE.Mesh(new THREE.CylinderGeometry(0.375,0.375,1.1,8,1,false,0,Math.PI), woodM); lm2.rotation.z = Math.PI/2; lm2.position.z = -0.37; lid.add(lm2);
+    const lm2 = new THREE.Mesh(box(1.14,0.14,0.79), woodM); lm2.position.set(0, 0.07, -0.37); lid.add(lm2);
     for (const s of [-0.4, 0.4]){ const b = new THREE.Mesh(box(0.1,0.62,0.78), bandM); b.position.set(s,0.3,0); g.add(b); }
     const lock = new THREE.Mesh(box(0.16,0.2,0.06), bandM); lock.position.set(0, 0.55, 0.4); g.add(lock);
-    const glint = new THREE.PointLight(0xffd070, 0.6, 4); glint.position.set(0, 1.0, 0.6); g.add(glint);
+    const glint = new THREE.Mesh(sph(0.1,8,6), tiefM('glanz', () => new THREE.MeshBasicMaterial({color:0xffe090}))); glint.position.set(0, 1.0, 0.2); g.add(glint);   // kein Punktlicht: die Zahl der Lichter bleibt auf jeder Ebene gleich
     g.position.set(x, 0, z); g.rotation.y = Math.atan2(dun.exit.x - x, dun.exit.z - z) + (Math.random() - 0.5); dunGroup.add(g);
     dunChests.push({x, z, g, lid, open:false, glint});
   }
 }
 function chestRarity(deep){ const q = Math.random(), s = Math.min(1, deep/40); return q < 0.02 + 0.03*s ? 4 : q < 0.12 + 0.1*s ? 3 : q < 0.42 + 0.1*s ? 2 : 1; }
 function openChest(c){
-  if (c.open) return; c.open = true; sfx('level'); c.glint.intensity = 0;
+  if (c.open) return; c.open = true; sfx('level'); c.glint.visible = false;
   let t = 0; const anim = () => { t += 0.05; c.lid.rotation.x = -Math.min(1.9, t*3); if (t < 0.7) requestAnimationFrame(anim); }; anim();
   const deep = dun.cave.lvl + dun.floor, bonus = Math.min(0.06, deep*0.003), got = [];
   // Ausrüstung
@@ -133,6 +133,6 @@ function openChest(c){
   for (let i=0;i<2;i++){ const m = mats[Math.floor(Math.random()*mats.length)], q = 1 + Math.floor(Math.random()*3); addItem(m, q, true); got.push(`${q}× ${ITEMS[m].n}`); }
   const gold = 20 + Math.floor(Math.random()*30*(1 + deep*0.15)); G.gold += gold; got.push(`${gold} Gold`);
   if (Math.random() < 0.5){ addItem('heiltrank', 1, true); got.push('Heiltrank'); }
-  sys('Schatztruhe geöffnet: ' + got.join(', ')); popup(new THREE.Vector3(c.x, 0, c.z), 1.6, 'Schatz!', '#ffd84a', 26);
+  sys('Vorratskiste geöffnet: ' + got.join(', ')); popup(new THREE.Vector3(c.x, 0, c.z), 1.6, 'Vorräte!', '#ffd84a', 26);
   refreshInv && refreshInv();
 }

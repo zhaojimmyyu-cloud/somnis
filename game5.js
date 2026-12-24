@@ -22,7 +22,6 @@ function updateWorld(dt){
     if (d > 0.2){ c.g.position.x += dx/d*c.sp*dt; c.g.position.z += dz/d*c.sp*dt; c.g.rotation.y = Math.atan2(-dx,-dz); c.g.position.y = Math.abs(Math.sin(worldT*10 + c.cx))*0.05; }
   }
   for (const {t, s} of townLabels) s.visible = Math.hypot(t.x-player.pos.x, t.z-player.pos.z) < t.r + 60;
-  for (const f of caveFx){ if (f.isLight) f.intensity = 1.1 + Math.sin(worldT*13)*0.25 + Math.sin(worldT*7.3)*0.15; else f.scale.y = 1 + Math.sin(worldT*15 + f.position.x)*0.2; }
   for (const n of npcs){
     if (Math.abs(n.t.x-player.pos.x) > n.t.r + 70 || Math.abs(n.t.z-player.pos.z) > n.t.r + 70) continue;
     n.w -= dt;

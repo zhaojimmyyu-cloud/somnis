@@ -1,8 +1,21 @@
-# Somnis (früher Forgebound) – Übergabe (Stand 24.12.2026, Version 82)
+# Somnis (früher Forgebound) – Übergabe (Stand 24.12.2026, Version 84)
 
 Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spielstand-Schlüssel: `forgebound_save_v6`.
 
 
+
+## Neu in v84: Opening erklärt, wer überlebt hat
+- Neue Szene `buildAuge` in `film.js`: drei Augen mit verschiedenen Farben, in allen der rote Rand. Sie liegt bei `FILM_AUGE` und dauert `FILM_AUGL` Sekunden. Alles danach läuft mit `t = z - FILM_AUGL`. Texte in `OPEN_TXT` und Schnitte in `cuts` stehen in echter Filmzeit.
+- Neue Sätze: warum die Schläfer starben, wer überlebte (das Gen), woran man die Roten erkennt.
+
+## Neu in v83: U-Bahn, Bunker, Labor und alte Innenräume
+- `unten.js` (nach `dungeon.js`): Aussehen unter der Erde. `cave.art` = `ubahn`, `bunker` oder `labor` (Liste `NAMES` in game1.js). Die Kennungen `cave0` bis `cave10` und die Level bleiben gleich, sie stehen in Spielständen. Möbel in `TIEF_MOEBEL` (Rückgabe = Hindernis), Wagen `tiefWagen`, Portale in der Welt ganz unten in der Datei.
+- `dun.obs` = Hindernisse unter der Erde, von `dunResolve` beachtet. Möbel stehen nur an Raumwänden, nie an Durchgängen, am Ausgang oder an der Treppe.
+- Jede Ebene hat immer gleich viele Punktlichter (fehlende werden mit Stärke 0 aufgefüllt, Vorratskisten haben keins). Sonst baut jede Ebene die Shader neu und es ruckelt.
+- `innen.js` (nach `interior.js`): Wände, Böden und Wandschmuck je Gebäude (`INNEN`, `WAND_PLAN`). `ib` tauscht die Außenfassaden aus und verwittert die Farben (`altMat`). Hütte und Schlafhalle behalten ihre Holzwände (`innenArt()` = null).
+- Gegner bleiben am Ufer (`ufer` in enemy.js) und kehren nach 3 Sekunden um. Ausgenommen: fliegende sowie `kroete` und `hydra`. Wer auf dem Rückweg festhängt, darf nach 4 Sekunden waten.
+- Schwimmen kostet Ausdauer (5 je Sekunde, im Stehen 2). Bei 0 sinkt das Leben langsam, aber nie unter 10 %.
+- Wörter: Pferdewagen, Fuhrmann, Wagenstation, Vorratskiste. Interne Schlüssel (`met`, `coach`, `runenstein`, `kutscher`) bleiben wegen der Spielstände.
 
 ## Neu in v82: Schlafhalle, Jona und Akt 1
 - `akt.js` (nach `film.js`): die ganze Geschichte. Stand in `G.akt = {n, schritt, wahl}`, `G.story` bleibt unangetastet. Schritte in `AKT1`, Belohnungen in `AKT1_LOHN`, Gespräche `aktRede` (mehrere Seiten), Wegweiser `aktZiel`, Karte im Quest-Reiter `aktKarte`, Wächter `aktTick`.
@@ -85,10 +98,8 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 7. Kommunikation: Deutsch, kurz, mit Bild, direkte Empfehlungen.
 
 ## Offene Punkte
-- Version 83 nach `Somnis-Storyline.md`: Akt 2 mit Bunker unter Kronfall und Lagern
-- Innenräume im alten Holzstil; alte Begriffe („Met“, „Kutsche“)
-- Höhlen zu U-Bahn/Bunker/Labor; kleine Lager in Ruinenstädten
-- Ausdauer beim Schwimmen; Gegner meiden Flüsse noch nicht
+- Version 85 nach `Somnis-Storyline.md`: Akt 2 mit Bunker unter Kronfall und Lagern
+- Kleine Lager in Ruinenstädten
 - Vorschlag: Bushaltestellen, Telefonzellen
 
 ## Neu in Version 74

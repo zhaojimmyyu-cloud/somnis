@@ -212,7 +212,7 @@ function damagePlayer(amount, src){
   if (player.hp <= 0){
     player.hp = 0; player.dead = true; sfx('death'); jingle('ende', 0.3);
     const bed = G.bed && townById(G.bed.t), t = bed || townById(player.respawn);
-    sys(mode === 'dun' ? 'Du bist gefallen. Du wirst vor den Höhleneingang getragen …' : bed && G.bed.hut ? 'Du bist gefallen. Du erwachst gleich in deiner Hütte im Wald …' : bed ? `Du bist gefallen. Du erwachst gleich in deinem Bett im Gasthaus von ${t.name} …` : `Du bist gefallen. Du erwachst gleich in ${t.name} …`);
+    sys(mode === 'dun' ? 'Du bist gefallen. Du wirst vor den Eingang getragen …' : bed && G.bed.hut ? 'Du bist gefallen. Du erwachst gleich in deiner Hütte im Wald …' : bed ? `Du bist gefallen. Du erwachst gleich in deinem Bett im Gasthaus von ${t.name} …` : `Du bist gefallen. Du erwachst gleich in ${t.name} …`);
     setTimeout(() => {
       if (mode === 'dun') leaveDungeon(true); else if (mode === 'int'){ leaveBuilding(); if (bed) player.pos.set(G.bed.x, 0, G.bed.z); else player.pos.set(t.x, 0, t.z+8); } else if (bed) player.pos.set(G.bed.x, 0, G.bed.z); else player.pos.set(t.x, 0, t.z+8);
       player.vx = player.vz = 0; player.hp = maxHp(); player.st = maxSt(); player.inv = 1.5; player.dead = false; body.rotation.z = 0; camSnap = true;
@@ -234,8 +234,10 @@ function updatePlayer(dt){
   if (p.flash > 0){ p.flash -= dt; torsoMat.color.setHex(p.flash > 0 ? 0xff4d4d : torsoColor); }
   if (p.dead){ body.rotation.z = Math.min(Math.PI/2, body.rotation.z + dt*4); return; }
   if (attackHeld) act.attack();
-  const swim = !p.mounted && inWater(p.pos.x, p.pos.z); if (swim && !p.swim){ sfx('dodge'); message('Du schwimmst – im Wasser bist du langsam.', '#a8d2f0'); } p.swim = swim;
-  const m = moveVec(), spd = moveSpd()*(swim ? 0.42 : 1)*(p.webT > 0 ? 0.45 : 1); p.webT = Math.max(0, (p.webT || 0) - dt);
+  const swim = !p.mounted && inWater(p.pos.x, p.pos.z); if (swim && !p.swim){ sfx('dodge'); message('Du schwimmst. Das ist langsam und kostet Ausdauer.', '#a8d2f0'); } p.swim = swim;
+  const m = moveVec(), spd = moveSpd()*(swim ? p.st > 0 ? 0.42 : 0.3 : 1)*(p.webT > 0 ? 0.45 : 1); p.webT = Math.max(0, (p.webT || 0) - dt);
+  if (swim){ const st0 = p.st; p.stDelay = 0.6; p.st = Math.max(0, p.st - (m.lengthSq() > 0.01 ? 5 : 2)*dt); if (st0 >= 35 && p.st < 35) message('Deine Kräfte lassen nach. Schwimm ans Ufer!', '#ffb08a');
+    if (p.st <= 0){ const min = maxHp()*0.1; if (p.hp > min) p.hp = Math.max(min, p.hp - maxHp()*0.05*dt); if (!p.erschT || worldT - p.erschT > 5){ p.erschT = worldT; message('Du bist erschöpft und schluckst Wasser.', '#ff9a7a'); } } }
   p.spur = Math.max(0, (p.spur || 0) - dt);
   if (p.dodge > 0){ p.dodge -= dt; p.vx = p.ddx*15; p.vz = p.ddz*15; body.rotation.x = -Math.PI*2*(1 - Math.max(0,p.dodge)/0.28); }
   else { body.rotation.x = 0; const slow = p.atk > 0 ? 0.45 : 1; p.vx = toward(p.vx, m.x*spd*slow + p.lx, 40*dt); p.vz = toward(p.vz, m.z*spd*slow + p.lz, 40*dt); }

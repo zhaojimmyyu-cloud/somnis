@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Somnis Prototyp v82</title>
+<title>Somnis Prototyp v84</title>
 <meta name="claude:search" content="Somnis ist ein deutsches Low-Poly-Abenteuer-RPG im Browser. Man erkundet eine offene 3D-Welt mit Dörfern, verlassenen Städten, Autobahnen und Höhlen, kämpft, sammelt, stellt Ausrüstung her und forscht im Labor. Action-Rollenspiel, Open World, 3D-Spiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -374,7 +374,7 @@ svg{display:block;width:100%;height:100%}
 </div></div>
 <div class="ov" id="menu"><div class="card" style="text-align:center">
   <h2>Menü</h2>
-  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">82</b></div>
+  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">84</b></div>
   <div class="menu">
     <button class="btn" id="mResume">Weiterspielen</button>
     <button class="btn" id="mSave">Spiel speichern</button>
@@ -706,7 +706,7 @@ body.title #ctl,body.cutting #ctl{display:none!important}
   <div class="menu" id="startMenu"></div>
   <div class="sopt" id="startOpt" style="display:none"></div>
   <div class="foot" id="loading">Lade 3D-Engine …</div>
-  <div class="ver">Prototyp · Version <b class="vnum">82</b></div>
+  <div class="ver">Prototyp · Version <b class="vnum">84</b></div>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
@@ -828,8 +828,8 @@ const ITEMS = {
   harz:{n:'Baumharz', c:'#e8a030', p:5, d:'Tropft aus Bäumen – bindet Griffe und Pfeile. Dunkle Wälder geben mehr.'},
   stein:{n:'Bruchstein', c:'#9a968c', p:1, d:'Aus Felsen geschlagen. Für Wetzsteine.'},
   eisenerz:{n:'Eisenerz', c:'#c0703a', p:5, d:'Aus Felsen und Erzadern. In der Schmiede zu Barren schmelzen.'},
-  silbererz:{n:'Silbererz', c:'#dfe6f0', p:14, d:'Nur hoch im Gebirge oder tief im Dungeon. Für Stahl.'},
-  mondkristall:{n:'Mondkristall', c:'#8ad8ff', p:28, d:'Wächst auf Gipfeln und in Höhlen. Magisch aufgeladen.'},
+  silbererz:{n:'Silbererz', c:'#dfe6f0', p:14, d:'Nur hoch im Gebirge oder tief unter der Erde. Für Stahl.'},
+  mondkristall:{n:'Mondkristall', c:'#8ad8ff', p:28, d:'Wächst auf Gipfeln und tief unter der Erde.'},
   wetzstein:{n:'Wetzstein', c:'#8a8a9a', p:10, use:'power', d:'Schärft die Klinge: +25 % Schaden für 45 Sekunden.'},
   forelle:{n:'Forelle', c:'#8ab8d8', p:6, use:'food', d:'Frisch gefangen. Heilt 15 %.'}, karpfen:{n:'Karpfen', c:'#b8a070', p:9, use:'food', d:'Ein dicker Fisch. Heilt 15 %.'},
   goldbarsch:{n:'Goldbarsch', c:'#ffd84a', p:60, d:'Selten und begehrt – Sammler zahlen gut.'}, stiefel:{n:'Alter Stiefel', c:'#7a6a5a', p:1, d:'Nass und nutzlos.'},
@@ -1011,7 +1011,7 @@ const MON = {
     parts:[['s',[0.35,7,5],'B',[0,0,0],null,[0.7,0.9,1.6]],['k',[0.35,0.5,4],0x2a8ab0,[0,0,0.7],[1.57,0,0]],['b',[0.8,0.04,0.35],0x9ae8ff,[-0.45,0.1,-0.05],[0,0,0.4]],['b',[0.8,0.04,0.35],0x9ae8ff,[0.45,0.1,-0.05],[0,0,-0.4]],['s',[0.08,4,3],0xffffff,[-0.15,0.1,-0.42]],['s',[0.08,4,3],0xffffff,[0.15,0.1,-0.42]],['s',[0.04,4,2],0x111111,[-0.17,0.1,-0.48]],['s',[0.04,4,2],0x111111,[0.17,0.1,-0.48]]],
     atk:[{t:'p', range:10, wind:0.6, rec:1.3, spd:12}]},
   // Dungeon
-  spinne:{n:'Höhlenspinne', hp:30, dmg:10, spd:5.0, xp:18, r:0.6, h:1.4, col:0x2a2a30, drop:'spinnenseide', bio:['dun'], lv:[1,30], grp:[3,5],
+  spinne:{n:'Schachtspinne', hp:30, dmg:10, spd:5.0, xp:18, r:0.6, h:1.4, col:0x2a2a30, drop:'spinnenseide', bio:['dun'], lv:[1,30], grp:[3,5],
     parts:[['s',[0.45,6,4],'B',[0,0.55,0.3],null,[1,0.8,1.2]],['s',[0.28,6,4],'B',[0,0.5,-0.3]],['b',[0.05,0.05,0.04],0xff2020,[-0.08,0.6,-0.55]],['b',[0.05,0.05,0.04],0xff2020,[0.08,0.6,-0.55]],['b',[0.05,0.05,0.04],0xff2020,[-0.15,0.55,-0.52]],['b',[0.05,0.05,0.04],0xff2020,[0.15,0.55,-0.52]],
       ['b',[1.4,0.06,0.06],0x1a1a20,[0,0.45,-0.1],[0,0.4,0.3]],['b',[1.4,0.06,0.06],0x1a1a20,[0,0.45,0.1],[0,-0.4,0.3]],['b',[1.5,0.06,0.06],0x1a1a20,[0,0.45,0.3],[0,0.15,0.3]],['b',[1.5,0.06,0.06],0x1a1a20,[0,0.45,0.5],[0,-0.15,0.3]]],
     atk:[{t:'m', range:1.6, rad:1.0, off:0.9, wind:0.45, rec:0.7}]},
@@ -1067,7 +1067,7 @@ const MON = {
     parts:[['b',[0.45,0.5,1.1],'B',[0,1.0,0]],['b',[0.2,0.55,0.2],'B',[0,1.45,-0.5],[-0.4,0,0]],['b',[0.22,0.22,0.42],'B',[0,1.72,-0.7]],['k',[0.03,0.45,3],0xd8c8a0,[-0.12,2.0,-0.62],[0,0,0.4]],['k',[0.03,0.45,3],0xd8c8a0,[0.12,2.0,-0.62],[0,0,-0.4]],['c',[0.04,0.035,0.75,4],'B',[-0.15,0.38,-0.4]],['c',[0.04,0.035,0.75,4],'B',[0.15,0.38,-0.4]],['c',[0.04,0.035,0.75,4],'B',[-0.15,0.38,0.4]],['c',[0.04,0.035,0.75,4],'B',[0.15,0.38,0.4]],['s',[0.1,5,3],0xf4f0e6,[0,1.1,0.56]],['b',[0.05,0.05,0.03],0x111111,[-0.09,1.78,-0.91]],['b',[0.05,0.05,0.03],0x111111,[0.09,1.78,-0.91]]],
     atk:[]},
 };
-const BOSSES = {5:{k:'golem', n:'Uralter Golemwächter'}, 10:{k:'minotaurus', n:'Minotaurenfürst Askar'}, 15:{k:'troll', n:'Höhlenkönig Grumm'}, 20:{k:'hydra', n:'Nyx-Hydra'}};
+const BOSSES = {5:{k:'golem', n:'Der Steinwächter'}, 10:{k:'minotaurus', n:'Askar der Gehörnte'}, 15:{k:'troll', n:'Grumm aus der Tiefe'}, 20:{k:'hydra', n:'Die Vielköpfige'}};
 // Gemalte Item-Bilder: icons/items.webp, Kacheln 128 px, 16 je Reihe (erzeugt von tools/schnitt.py). Fehlt ein Bild oder die Datei, bleibt das alte SVG-Symbol.
 const PIC_KEYS = 'item_aalhaut item_augenlinse item_ausdauertrank item_baerenfell item_bier item_bluetenblatt item_brecherhorn item_brotzeit item_drachenschuppe item_drachenzahn item_dreiaugenstein item_eibe item_eintopf item_eisen item_eisenerz item_eisenkette item_esche item_faden item_feder item_fingernagel item_fischschuppe item_flasche item_fund item_geodenherz item_gewitterflaum item_giftstachel item_gipfelkristall item_gipfelsetzling item_glasglocke item_glibberblase item_glutkern item_glutknoten item_glutkohle item_glutschuppe item_goetterhaut item_goldknolle item_golemkern item_grabeserde item_grabrune item_hakenklaue item_handauge item_harz item_hasenfell item_hauer item_heilmittel item_heilmoos item_heiltrank item_holz item_hydraschuppe item_kaeferpanzer item_klangroehre item_knochen item_krafttrank item_kraut item_kroetenhaut item_kuhleder item_laternenflamme item_lavabrocken item_leinen item_leuchtfaden item_leuchtlamelle item_lichtblase item_lichtknospe item_linderung item_magmaader item_maskensplitter item_mithril item_mithrilerz item_mondholz item_moosbueschel item_moospolster item_mottenglas item_nachwachsknospe item_panzerbrocken item_pfeil item_pilzbaby item_pilzgeweih item_pilzkappe item_porzellansplitter item_radauge item_rauchband item_rehfell item_riesenhaut item_riesenknoechel item_riesentinte item_rindenmaske item_ringzahn item_ritterschwert item_ruinenfragment item_runenstein item_saeulenstueck item_saeureflaeschchen item_schattenfluegel item_schleimgel item_schlotherz item_schulterauge item_schutzmittel item_schwimmhaut item_seherauge item_sehnenstrang item_silbererz item_sonnenkern item_spinnenseide item_sporen item_stachel item_stahl item_starrsamen item_stein item_steinschale item_stelzenrohr item_sternengarn item_sternenstahl item_sternerz item_sternmaske item_stiefel item_stielauge item_stierhorn item_sturmmaske item_sturmsegel item_sturmsplitter item_sumpfperle item_tiefenlicht item_tintenauge item_titankern item_trollhaar item_uraltholz item_waechterglocke item_weckmittel item_weidenranke item_weltenast item_wetzstein item_wichtsamen item_wolfsfell item_wolle item_wurzel item_zyklopenauge ruestung_beinschienen ruestung_eisenhelm ruestung_federhut ruestung_hydragurt ruestung_kettenhemd ruestung_kristallpanzer ruestung_ledergurt ruestung_lederkappe ruestung_lederstiefel ruestung_lederwams ruestung_leinenhose ruestung_reiseumhang ruestung_rindenmaske ruestung_schattenmantel ruestung_sternmaske ruestung_sturmmaske ruestung_windlaeufer ruestung_wolfsumhang ruestung_wollhose ruestung_wollumhang schmuck_falkenring schmuck_lebensamulett schmuck_mondamulett schmuck_rubinring schmuck_silberring ui_auftraege ui_ausdauer ui_beenden ui_charakter ui_einstellungen ui_gold ui_inventar ui_karte ui_labor ui_leben ui_level ui_speichern waffe_axt waffe_dolche waffe_eisenschwert waffe_golemhammer waffe_jagdbogen waffe_krumm waffe_kurzschwert waffe_langschwert waffe_ritualdolch waffe_rost waffe_speer waffe_stahlklinge waffe_sturmbogen'.split(' '), PIC_AT = Object.fromEntries(PIC_KEYS.map((k, i) => [k, i])), PIC_SRC = 'icons/items.webp', PIC_W = 2048, PIC_H = Math.ceil(PIC_KEYS.length / 16) * 128;
 let picsOk = false;
@@ -1308,8 +1308,8 @@ const LOOT_NAMES_DE = {
   baumscheibe:'Baumscheibe', harz:'Baumharz', glutknoten:'Glutknoten', moospelz:'Moospelz', hakenklaue:'Hakenklaue', heilmoos:'Heilmoos', sporenschirm:'Sporenschirm', leuchtlamelle:'Leuchtlamelle', weidenranke:'Weidenranke', rindenmaske:'Rindenmaske', blattohr:'Blattohr', knollenmark:'Knollenmark', goldknolle:'Goldknolle', porzellanhaut:'Porzellanhaut', leuchtfaden:'Leuchtfaden',
   blubbsack:'Blubbsack', schwimmhaut:'Schwimmhaut', sumpfperle:'Sumpfperle', kannenblatt:'Kannenblatt', saeureflaeschchen:'Säurefläschchen', nachwachsknospe:'Nachwachsknospe', segelhaut:'Segelhaut', giftstachel:'Giftstachel', tiefenlicht:'Tiefenlicht', laternenflamme:'Laternenflamme', glasglocke:'Glasglocke', mondkristall:'Mondkristall',
   fluegelsplitter:'Flügelsplitter', aalhaut:'Aalhaut', sturmsplitter:'Sturmsplitter', geodenschale:'Geodenschale', rohkristall:'Rohkristall', geodenherz:'Geodenherz', turmstein:'Turmstein', moospolster:'Moospolster', gipfelkristall:'Gipfelkristall', basaltplatte:'Basaltplatte', lavabrocken:'Lavabrocken', schlotherz:'Schlotherz', hangflechte:'Hangflechte', riesenknoechel:'Riesenknöchel', gipfelsetzling:'Gipfelsetzling', sturmsegel:'Sturmsegel', maskensplitter:'Maskensplitter', sturmmaske:'Sturmmaske', saeulenstueck:'Säulenstück', magmaader:'Magmaader',
-  fingersehne:'Fingersehne', fingernagel:'Fingernagel', handauge:'Handauge', ruestungsteil:'Rüstungsteil', mottenglas:'Motte im Glas', ritterschwert:'Altes Ritterschwert', tintenklecks:'Tintenklecks', rauchband:'Rauchband', tintenauge:'Tintenauge', glutkohle:'Glutkohle', ringzahn:'Ringzahn', glutkern:'Glutkern', glockenkern:'Glockenkern', runenstein:'Runenstein', waechterglocke:'Wächterglocke', kolosshorn:'Kolosshorn', eisenkette:'Eisenkette', schulterauge:'Schulterauge',
-  grabeserde:'Grabeserde', grabrune:'Grabrune', sternenstaub:'Sternenstaub', porzellansplitter:'Porzellansplitter', sternmaske:'Sternmaske', bluetenlinse:'Blütenlinse', bluetenblatt:'Augenblütenblatt', starrsamen:'Starrsamen', brustauge:'Brustauge', riesenhaut:'Riesenhaut', riesentinte:'Blaue Riesentinte', inselherz:'Inselherz', uraltholz:'Uraltholz', ruinenfragment:'Ruinenfragment',
+  fingersehne:'Fingersehne', fingernagel:'Fingernagel', handauge:'Handauge', ruestungsteil:'Rüstungsteil', mottenglas:'Motte im Glas', ritterschwert:'Altes Ritterschwert', tintenklecks:'Tintenklecks', rauchband:'Rauchband', tintenauge:'Tintenauge', glutkohle:'Glutkohle', ringzahn:'Ringzahn', glutkern:'Glutkern', glockenkern:'Glockenkern', runenstein:'Zeichenstein', waechterglocke:'Wächterglocke', kolosshorn:'Kolosshorn', eisenkette:'Eisenkette', schulterauge:'Schulterauge',
+  grabeserde:'Grabeserde', grabrune:'Grabplattensplitter', sternenstaub:'Sternenstaub', porzellansplitter:'Porzellansplitter', sternmaske:'Sternmaske', bluetenlinse:'Blütenlinse', bluetenblatt:'Augenblütenblatt', starrsamen:'Starrsamen', brustauge:'Brustauge', riesenhaut:'Riesenhaut', riesentinte:'Blaue Riesentinte', inselherz:'Inselherz', uraltholz:'Uraltholz', ruinenfragment:'Ruinenfragment',
 };
 // ============================================================ Wirtschaft: Materialgruppen, Stufen, Beute, Rezepte
 const GRP = {metall:'Metall', holz:'Holz', kristall:'Kristall', leder:'Leder', panzer:'Panzerteil', faser:'Faser', knochen:'Knochen/Horn', brenn:'Brennstoff', alch:'Alchemie-Zutat', gefaess:'Gefäß', licht:'Licht', essen:'Essen', tinte:'Tinte/Kern'};
@@ -1332,7 +1332,7 @@ const LOOT_DEF = [
  ['stielauge','alch',2,1,'Ein Auge auf einem Stiel. Für Weitsicht-Tränke.'], ['seherauge','kat',3,3,'Sieht Unsichtbares. Katalysator für Zielsuche.'],
  ['hauer','holz',2,1,'Eine Baumscheibe mit Jahresringen. Für Holzschilde und Griffe.'], ['harz','alch',1,2,'Tropft aus Bäumen – bindet Griffe und Pfeile.'], ['glutknoten','brenn',2,3,'Ein glühender Holzknoten. Brennstoff ★2 und Katalysator für Feueraspekt.'],
  ['baerenfell','leder',2,1,'Dicker Moospelz. Für warme Umhänge und Rüstung.'], ['hakenklaue','knochen',2,2,'Gebogene Klaue. Dolche und Kletterhaken.'], ['heilmoos','alch',2,3,'Leuchtet grün. Katalysator für Lebensraub.'],
- ['pilzgeweih','ausr',2,1,'Ein Sporenschirm. Wertvoll – später als Gleitschirm nutzbar.'], ['leuchtlamelle','tinte',1,3,'Leuchtende Lamelle. Für Licht-Zauberbücher.'],
+ ['pilzgeweih','ausr',2,1,'Ein Sporenschirm. Wertvoll – später als Gleitschirm nutzbar.'], ['leuchtlamelle','tinte',1,3,'Leuchtende Lamelle. Sammler zahlen gut dafür.'],
  ['weidenranke','faser',2,1,'Biegsame Ranke. Seile und Peitschen.'], ['rindenmaske','ausr',2,3,'Benutzen: als Helm anlegen (Rüstung + Ausdauer).',{use:'gear', gear:'rindenmaske'}],
  ['hasenfell','leder',1,1,'Weiches Blattohr. Für Futter und Mützen.'], ['knollenmark','essen',1,2,'Essbar, heilt 15 %.',{use:'food'}], ['goldknolle','wert',2,3,'Eine goldene Knolle. Beim Sammler viel wert.'],
  ['rehfell','leder',2,1,'Glatte Porzellanhaut. Für leichte Rüstung.'], ['leuchtfaden','faser',2,3,'Leuchtender Faden. Für edle Stoffe.'],
@@ -1341,7 +1341,7 @@ const LOOT_DEF = [
  ['fischschuppe','leder',2,1,'Leichte Segelhaut. Umhänge und leichte Rüstung.'], ['giftstachel','knochen',2,2,'Spitzer Stachel mit Gift. Pfeilspitzen.'], ['tiefenlicht','licht',3,3,'Leuchtet auch unter Wasser.'],
  ['laternenflamme','licht',3,1,'Eine Flamme, die nie ausgeht.'], ['glasglocke','gefaess',2,2,'Feine Glasglocke. Für Laternen und Tränke.'], ['mondkristall','kristall',3,3,'Magisch aufgeladen. Stäbe, Schmuck, Verzauberung.'],
  ['feder','knochen',3,1,'Scharfer Flügelsplitter. Beste Pfeilspitzen.'], ['aalhaut','leder',3,2,'Glatt und zäh. Leichte Rüstung.'], ['sturmsplitter','kat',3,3,'Knistert vor Sturm. Katalysator für Kettenblitz und Weiten Schwung.'],
- ['kaeferpanzer','panzer',3,1,'Geodenschale mit Kristallen. Schwere Rüstung.'], ['rohkristall','kristall',2,2,'Ungeschliffener Kristall. Schmuck.'], ['geodenherz','tinte',4,3,'Kern für mächtige Zauberbücher.'],
+ ['kaeferpanzer','panzer',3,1,'Geodenschale mit Kristallen. Schwere Rüstung.'], ['rohkristall','kristall',2,2,'Ungeschliffener Kristall. Schmuck.'], ['geodenherz','tinte',4,3,'Ein schwerer, warmer Kern. Sehr wertvoll.'],
  ['steinschale','panzer',2,1,'Flacher Turmstein. Schilde, schwere Rüstung.'], ['moospolster','faser',2,2,'Dichtes Moospolster. Polster und Futter.'], ['gipfelkristall','kat',3,3,'Eiskalt. Katalysator für Frost.'],
  ['glutschuppe','panzer',3,1,'Feuerfeste Basaltplatte. Schwere Rüstung.'], ['lavabrocken','brenn',3,2,'Glühender Brocken. Brennstoff ★3.'], ['schlotherz','brenn',5,3,'Das Herz eines Schlots. Brennstoff ★5, Katalysator für Feueraspekt.'],
  ['trollhaar','faser',3,1,'Zähe Hangflechte. Seile, schwere Umhänge.'], ['riesenknoechel','knochen',3,2,'Ein riesiger Knöchel. Schwere Waffen.'], ['gipfelsetzling','wert',3,3,'Ein Setzling vom Gipfel. Beim Sammler viel wert.'],
@@ -1349,20 +1349,20 @@ const LOOT_DEF = [
  ['saeulenstueck','panzer',4,1,'Ein Stück Basaltsäule. Schwerste Rüstung.'], ['magmaader','brenn',4,2,'Flüssige Glut im Stein. Brennstoff ★4.'],
  ['spinnenseide','faser',3,1,'Feine Fingersehne. Nähfaden, Bogensehnen.'], ['fingernagel','knochen',3,2,'Dunkler, spitzer Nagel. Dolchspitzen.'], ['handauge','kat',3,3,'Sieht alles. Katalysator für Zielsuche.'],
  ['knochen','schrott',1,1,'Rostiges Rüstungsteil. In der Schmiede zu Eisen einschmelzen.'], ['mottenglas','licht',2,2,'Eine leuchtende Motte im Glas.'], ['ritterschwert','ausr',3,3,'Benutzen: eine alte, aber gute Waffe auspacken.',{use:'gear', gear:'random'}],
- ['schattenfluegel','tinte',2,1,'Tintenklecks. Tinte für Zauberbücher.'], ['rauchband','faser',4,2,'Ein Band aus Rauch. Schattenumhänge.'], ['tintenauge','kat',3,3,'Teilt sich gern. Katalysator für Mehrfachschuss.'],
+ ['schattenfluegel','tinte',2,1,'Tiefschwarze Tinte. Schreiber kaufen sie.'], ['rauchband','faser',4,2,'Ein Band aus Rauch. Schattenumhänge.'], ['tintenauge','kat',3,3,'Teilt sich gern. Katalysator für Mehrfachschuss.'],
  ['glutkohle','brenn',3,1,'Hart glühende Kohle. Brennstoff ★3.'], ['ringzahn','knochen',3,2,'Gebogener Zahn. Zackenwaffen.'], ['glutkern','brenn',4,3,'Pulsierende Glut. Brennstoff ★4, Katalysator für Feueraspekt.'],
- ['golemkern','tinte',3,1,'Glockenkern eines Wächters. Für Zauberbücher.'], ['runenstein','tinte',2,2,'Schlussstein mit Rune. Für Zauberbücher.'], ['waechterglocke','kat',3,3,'Eine schwere Glocke. Katalysator für Abpraller.'],
+ ['golemkern','tinte',3,1,'Glockenkern eines Wächters. Sehr wertvoll.'], ['runenstein','tinte',2,2,'Stein mit eingeritztem Zeichen. Etwas für Sammler.'], ['waechterglocke','kat',3,3,'Eine schwere Glocke. Katalysator für Abpraller.'],
  ['stierhorn','knochen',4,1,'Riesiges Kolosshorn. Speere und Lanzen.'], ['eisenkette','schrott',2,2,'Schwere Kette. In der Schmiede zu Eisen einschmelzen.'], ['schulterauge','kat',3,3,'Blickt in alle Richtungen. Katalysator für Zielsuche.'],
- ['grabeserde','alch',4,1,'Kalte Erde. Fluch- und Schattentränke.'], ['grabrune','tinte',3,2,'Leuchtende Grabrune. Für Zauberbücher.'],
+ ['grabeserde','alch',4,1,'Kalte Erde. Fluch- und Schattentränke.'], ['grabrune','tinte',3,2,'Splitter einer alten Grabplatte. Etwas für Sammler.'],
  ['sternenstaub','kristall',4,1,'Funkelnder Staub. Für Sternenstahl.'], ['porzellansplitter','wert',3,2,'Feines Porzellan. Beim Sammler viel wert.'], ['sternmaske','ausr',4,3,'Benutzen: als Helm anlegen (Rüstung + Krit).',{use:'gear', gear:'sternmaske'}],
- ['augenlinse','tinte',4,1,'Eine klare Blütenlinse. Fernrohre, Zauberbücher.'], ['bluetenblatt','alch',3,2,'Blatt eines Blütenauges. Alchemie.'], ['starrsamen','kat',4,3,'Starrt zurück. Katalysator für Durchschlag.'],
- ['zyklopenauge','tinte',4,1,'Das Brustauge eines Riesen. Begehrt bei Sammlern.'], ['riesenhaut','leder',4,2,'Sehr dicke Haut mit blauer Zeichnung.'], ['riesentinte','tinte',4,3,'Blaue Riesentinte. Für starke Zauberbücher.'],
+ ['augenlinse','tinte',4,1,'Eine klare Blütenlinse. Für Fernrohre.'], ['bluetenblatt','alch',3,2,'Blatt eines Blütenauges. Alchemie.'], ['starrsamen','kat',4,3,'Starrt zurück. Katalysator für Durchschlag.'],
+ ['zyklopenauge','tinte',4,1,'Das Brustauge eines Riesen. Begehrt bei Sammlern.'], ['riesenhaut','leder',4,2,'Sehr dicke Haut mit blauer Zeichnung.'], ['riesentinte','tinte',4,3,'Blaue Riesentinte. Schreiber zahlen viel dafür.'],
  ['titankern','tinte',5,1,'Das Herz einer wandelnden Insel.'], ['uraltholz','holz',4,2,'Uraltes Holz mit grünen Ringen. Bögen.'], ['ruinenfragment','ausr',3,3,'Benutzen: zeigt den Weg zu einer Ruinen-Truhe.',{use:'map'}],
 ];
 // neue Grundstoffe
 const BASE_DEF = [
  ['quarz','kristall',1,'Klarer Quarz aus Felsen.','crystal','#eef4fa'], ['amethyst','kristall',2,'Violetter Kristall aus Erzadern.','crystal','#9a5ad8'], ['saphir','kristall',3,'Blauer Edelstein aus dem Hochgebirge.','gem','#3a6ae0'],
- ['sternsplitter','kristall',4,'Splitter eines Sterns. Tiefe Dungeons.','crystal','#d8e8ff'], ['goettertraene','kristall',5,'Ein erstarrter Tropfen Blütensaft, klar wie Glas. Nur bei Wächtern.','drop','#fff0b0'],
+ ['sternsplitter','kristall',4,'Splitter eines Sterns. Tief unter der Erde.','crystal','#d8e8ff'], ['goettertraene','kristall',5,'Ein erstarrter Tropfen Blütensaft, klar wie Glas. Nur bei Wächtern.','drop','#fff0b0'],
  ['mithrilerz','erz',3,'Silberblaues Erz aus der Tiefe. In der Schmiede zu Mithril.','ore','#b8d0e8'], ['mithril','metall',3,'Leicht und hart. Metall ★3.','ingot','#d4e4f4'],
  ['sternerz','erz',4,'Funkelndes Erz von den Gipfeln, nur nachts. Für Sternenstahl.','ore','#3a4a8a'], ['sternenstahl','metall',4,'Nachtblaues Metall mit Funkeln. Metall ★4.','ingot','#2a3a6a'],
  ['drachenschuppe','metall',5,'Rot-goldene Schuppe. Metall und Panzer ★5. Nur bei Wächtern.','scale','#c83a2a'],
@@ -1976,7 +1976,7 @@ function addXp(n){
   while (G.xp >= xpNext()){
     if (G.level >= 100){ G.xp = 0; break; }
     G.xp -= xpNext(); G.level++; G.pts += 1;
-    if (G.level % 10 === 0) setTimeout(() => { sys(`Die Wildnis wird gefährlicher! Monster außerhalb von Dungeons sind jetzt um bis zu ${G.level} Stufen stärker (Wildnis-Stufe ${G.level/10}) – dafür bringen sie mehr Erfahrung und Gold.`); message('⚠ Die Monster der Wildnis werden stärker', '#ffb08a'); }, 600);
+    if (G.level % 10 === 0) setTimeout(() => { sys(`Die Wildnis wird gefährlicher! Monster an der Oberfläche sind jetzt um bis zu ${G.level} Stufen stärker (Wildnis-Stufe ${G.level/10}) – dafür bringen sie mehr Erfahrung und Gold.`); message('⚠ Die Monster der Wildnis werden stärker', '#ffb08a'); }, 600);
     sys(`Level aufgestiegen! Du bist jetzt Level ${G.level}.`);
     message('Du hast einen Statuspunkt erhalten. Öffne das Inventar → Status.', '#cfe8ff');
     player.hp = maxHp(); player.st = maxSt(); popup(player.pos, 2.4, 'LEVEL UP!', '#d8d0b9', 34); jingle('level');
@@ -2184,10 +2184,10 @@ function terrH(x, z){
 }
 for (const t of TOWNS) FLAT.push({x:t.x, z:t.z, r:t.r + 25, fall:90});
 FLAT.push({x:HOME.x, z:HOME.z, r:24, fall:40});
-// Höhlen am Südrand jedes Massivs (Eingang zeigt zur Kamera). Die nächste Höhle zur Hütte ist die leichteste; Kennungen bleiben fest (Spielstand)
+// Eingänge zu U-Bahn, Bunkern und Laboren (CAVES) am Südrand jedes Massivs (Eingang zeigt zur Kamera). Die nächste Höhle zur Hütte ist die leichteste; Kennungen bleiben fest (Spielstand)
 const CAVES = [];
 {
-  const NAMES = [['Höhle der Tiefen',1,'cave0'],['Moosgrotte',4,'cave8'],['Glutschlund',6,'cave1'],['Zyklopenstollen',9,'cave6'],['Frostgrotte',11,'cave2'],['Nebelloch',12,'cave10'],['Titanengruft',14,'cave7'],['Kristallschlund',16,'cave3'],['Sternenschacht',19,'cave9'],['Abgrund von Nyx',21,'cave4'],['Drachenhort',27,'cave5']];
+  const NAMES = [['U-Bahnhof Waldrand',1,'cave0','ubahn'],['Bunker Moosgrund',4,'cave8','bunker'],['Depot der Linie 6',6,'cave1','ubahn'],['Labor am Steinbruch',9,'cave6','labor'],['Bunker Frostberg',11,'cave2','bunker'],['U-Bahnhof Nebeltal',12,'cave10','ubahn'],['Bunker Eisentor',14,'cave7','bunker'],['Labor Kristallberg',16,'cave3','labor'],['Tiefbahnhof Sternplatz',19,'cave9','ubahn'],['Labor Nordwand',21,'cave4','labor'],['Regierungsbunker',27,'cave5','bunker']];
   for (const R of RANGES){
     for (const th of [Math.PI/2, Math.PI/2 - 0.35, Math.PI/2 + 0.35, Math.PI/2 - 0.7, Math.PI/2 + 0.7, Math.PI/2 - 1.05, Math.PI/2 + 1.05]){
       const x = R.x + Math.cos(th)*R.rx*0.9, z = R.z + Math.sin(th)*R.rz*0.9;
@@ -2197,7 +2197,7 @@ const CAVES = [];
     }
   }
   CAVES.sort((a,b) => Math.hypot(a.x-HOME.x,a.z-HOME.z) - Math.hypot(b.x-HOME.x,b.z-HOME.z)); CAVES.splice(NAMES.length);
-  CAVES.forEach((c,i) => { [c.name, c.lvl, c.id] = NAMES[i]; });
+  CAVES.forEach((c,i) => { [c.name, c.lvl, c.id, c.art] = NAMES[i]; });
 }
 const LAKES = [];
 {
@@ -2603,11 +2603,10 @@ for (const l of LAKES){
 }
 }
 const mountMeshes = [];
-const caveFx = [];
 const crysMat = new THREE.MeshLambertMaterial({color:0xb266ff, emissive:0x5a1aa0, flatShading:true});
 for (const cv of CAVES){
   const {x, z} = cv;
-  // ---- Höhleneingang in 3D: Felshügel, Steinbogen mit Rune, Tunnel mit Stufen in die Tiefe
+  // ---- Eingang in 3D: Felshügel und dunkler Tunnel (das Portal baut unten.js)
   const gy = terrH(x, z), rockM = Object.assign(new THREE.MeshLambertMaterial({color:0x6e675e, flatShading:true}), {defines:{STEIN:1}}), rockD = Object.assign(new THREE.MeshLambertMaterial({color:0x6a635a, flatShading:true}), {defines:{STEIN:1}});
   { // Hügel (unregelmäßig)
     const g = new THREE.SphereGeometry(6.6, 14, 9, 0, Math.PI*2, 0, Math.PI/2), p = g.attributes.position;
@@ -2623,27 +2622,14 @@ for (const cv of CAVES){
     const tubeIn = new THREE.Mesh(tg.clone(), new THREE.MeshLambertMaterial({color:0x3a3036, side:THREE.BackSide})); tubeIn.scale.set(0.985, 0.985, 1); tubeIn.position.copy(tube.position); world.add(tubeIn);
     for (let k=0;k<4;k++){ const st = new THREE.Mesh(new THREE.BoxGeometry(3.7 - k*0.15, 0.3, 0.7), rockD); st.position.set(x, gy + 0.1 - k*0.07, z + 3.0 - k*0.55); world.add(st); }
     { // dunkler Schlund mit Tiefenverlauf direkt im Bogen
-      const c = document.createElement('canvas'); c.width = 64; c.height = 64; const g2 = c.getContext('2d'), gr = g2.createRadialGradient(32, 64, 4, 32, 64, 64); gr.addColorStop(0, '#2a0f45'); gr.addColorStop(0.35, '#0c0614'); gr.addColorStop(1, '#030205'); g2.fillStyle = gr; g2.fillRect(0, 0, 64, 64);
+      const c = document.createElement('canvas'); c.width = 64; c.height = 64; const g2 = c.getContext('2d'), gr = g2.createRadialGradient(32, 64, 4, 32, 64, 64); gr.addColorStop(0, '#1c1d1c'); gr.addColorStop(0.35, '#0c0d0d'); gr.addColorStop(1, '#030303'); g2.fillStyle = gr; g2.fillRect(0, 0, 64, 64);
       const mouth = new THREE.Mesh(new THREE.CircleGeometry(2.3, 20, 0, Math.PI), new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)})); mouth.position.set(x, gy + 0.02, z + 1.2); world.add(mouth);
-      const mg = new THREE.Mesh(new THREE.CircleGeometry(1.1, 16, 0, Math.PI), new THREE.MeshBasicMaterial({color:0x8a3aff, transparent:true, opacity:0.35, blending:THREE.AdditiveBlending, depthWrite:false})); mg.position.set(x, gy + 0.02, z + 1.22); world.add(mg); caveFx.push(mg);
     }
     const back = new THREE.Mesh(new THREE.CircleGeometry(2.4, 16, 0, Math.PI), new THREE.MeshBasicMaterial({color:0x07040c})); back.position.set(x, gy - 1.6, z - 5.9); world.add(back);
-    const glow = new THREE.Mesh(new THREE.CircleGeometry(1.8, 16, 0, Math.PI), new THREE.MeshBasicMaterial({color:0x8a3aff, transparent:true, opacity:0.55, blending:THREE.AdditiveBlending, depthWrite:false})); glow.position.set(x, gy - 1.55, z - 5.85); world.add(glow); caveFx.push(glow);
-  }
-  { // Steinbogen aus Quadern, Schlussstein mit leuchtender Rune
-    for (let i=0;i<=10;i++){ const a = i/10*Math.PI, bx = Math.cos(a)*2.75, by = Math.sin(a)*2.9; const blk = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.9, 1.3), i % 2 ? rockM : rockD); blk.position.set(x + bx, gy + by + 0.05, z + 1.55); blk.rotation.z = a - Math.PI/2; blk.castShadow = true; world.add(blk); }
-    for (const sx of [-1, 1]){ const pil = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.4, 1.4), rockD); pil.position.set(x + sx*2.85, gy + 0.2, z + 1.55); world.add(pil); }
-    const key = new THREE.Mesh(new THREE.BoxGeometry(1.25, 1.15, 1.45), new THREE.MeshLambertMaterial({color:0x4a4250, emissive:0x2a0a50, flatShading:true})); key.position.set(x, gy + 3.05, z + 1.6); world.add(key);
-    const rune = new THREE.Mesh(new THREE.RingGeometry(0.22, 0.36, 6), new THREE.MeshBasicMaterial({color:0xd8a0ff, transparent:true, opacity:0.9, side:THREE.DoubleSide, forceSinglePass:true})); rune.position.set(x, gy + 3.05, z + 2.34); world.add(rune); caveFx.push(rune);
   }
   addOb(x, z - 5.6, 5.8); addOb(x - 3.1, z + 1.5, 0.95); addOb(x + 3.1, z + 1.5, 0.95);
   addOb(x - 5.8, z - 1.5, 1.6); addOb(x + 5.9, z - 1.8, 1.8);
-  for (const [dx,dz,h,rot] of [[-3.9,2.6,1.3,0.3],[-4.6,3.1,0.8,-0.4],[4.0,2.8,1.5,-0.25],[4.7,2.3,0.9,0.5],[-4.3,0.6,0.7,0.1]]){ const c = new THREE.Mesh(new THREE.ConeGeometry(0.28, h, 5), crysMat); c.position.set(x+dx, gy + h/2, z+dz); c.rotation.z = rot; c.castShadow = true; world.add(c); }
-  for (const dx of [-2.2, 2.2]){
-    const post = mesh(cyl(0.08,0.1,1.6,5), 0x4d2e1a); post.position.set(x+dx*1.75, gy + 0.8, z+2.8); world.add(post);
-    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.18,0.45,5), new THREE.MeshBasicMaterial({color:0xffa040})); flame.position.set(x+dx*1.75, gy + 1.8, z+2.8); world.add(flame); caveFx.push(flame);
-  }
-  cv.label = label(`${cv.name}\nab Level ${cv.lvl}`, '#e3ccff', x, 5.5, z, 4.5); cv.label.visible = false;
+  cv.label = label(`${cv.name}\nab Level ${cv.lvl}`, '#d8d0b9', x, 5.5, z, 4.5); cv.label.visible = false;
 }
 // ============================================================ Natur: Bäume mit gewachsenen Ästen (Space Colonization), Felsen mit Noise Displacement, Instanzen mit zwei Detailstufen
 // ---------- Baum: Äste wachsen auf freie Punkte in der Krone zu, bis alle erreicht sind
@@ -5012,7 +4998,7 @@ function damagePlayer(amount, src){
   if (player.hp <= 0){
     player.hp = 0; player.dead = true; sfx('death'); jingle('ende', 0.3);
     const bed = G.bed && townById(G.bed.t), t = bed || townById(player.respawn);
-    sys(mode === 'dun' ? 'Du bist gefallen. Du wirst vor den Höhleneingang getragen …' : bed && G.bed.hut ? 'Du bist gefallen. Du erwachst gleich in deiner Hütte im Wald …' : bed ? `Du bist gefallen. Du erwachst gleich in deinem Bett im Gasthaus von ${t.name} …` : `Du bist gefallen. Du erwachst gleich in ${t.name} …`);
+    sys(mode === 'dun' ? 'Du bist gefallen. Du wirst vor den Eingang getragen …' : bed && G.bed.hut ? 'Du bist gefallen. Du erwachst gleich in deiner Hütte im Wald …' : bed ? `Du bist gefallen. Du erwachst gleich in deinem Bett im Gasthaus von ${t.name} …` : `Du bist gefallen. Du erwachst gleich in ${t.name} …`);
     setTimeout(() => {
       if (mode === 'dun') leaveDungeon(true); else if (mode === 'int'){ leaveBuilding(); if (bed) player.pos.set(G.bed.x, 0, G.bed.z); else player.pos.set(t.x, 0, t.z+8); } else if (bed) player.pos.set(G.bed.x, 0, G.bed.z); else player.pos.set(t.x, 0, t.z+8);
       player.vx = player.vz = 0; player.hp = maxHp(); player.st = maxSt(); player.inv = 1.5; player.dead = false; body.rotation.z = 0; camSnap = true;
@@ -5034,8 +5020,10 @@ function updatePlayer(dt){
   if (p.flash > 0){ p.flash -= dt; torsoMat.color.setHex(p.flash > 0 ? 0xff4d4d : torsoColor); }
   if (p.dead){ body.rotation.z = Math.min(Math.PI/2, body.rotation.z + dt*4); return; }
   if (attackHeld) act.attack();
-  const swim = !p.mounted && inWater(p.pos.x, p.pos.z); if (swim && !p.swim){ sfx('dodge'); message('Du schwimmst – im Wasser bist du langsam.', '#a8d2f0'); } p.swim = swim;
-  const m = moveVec(), spd = moveSpd()*(swim ? 0.42 : 1)*(p.webT > 0 ? 0.45 : 1); p.webT = Math.max(0, (p.webT || 0) - dt);
+  const swim = !p.mounted && inWater(p.pos.x, p.pos.z); if (swim && !p.swim){ sfx('dodge'); message('Du schwimmst. Das ist langsam und kostet Ausdauer.', '#a8d2f0'); } p.swim = swim;
+  const m = moveVec(), spd = moveSpd()*(swim ? p.st > 0 ? 0.42 : 0.3 : 1)*(p.webT > 0 ? 0.45 : 1); p.webT = Math.max(0, (p.webT || 0) - dt);
+  if (swim){ const st0 = p.st; p.stDelay = 0.6; p.st = Math.max(0, p.st - (m.lengthSq() > 0.01 ? 5 : 2)*dt); if (st0 >= 35 && p.st < 35) message('Deine Kräfte lassen nach. Schwimm ans Ufer!', '#ffb08a');
+    if (p.st <= 0){ const min = maxHp()*0.1; if (p.hp > min) p.hp = Math.max(min, p.hp - maxHp()*0.05*dt); if (!p.erschT || worldT - p.erschT > 5){ p.erschT = worldT; message('Du bist erschöpft und schluckst Wasser.', '#ff9a7a'); } } }
   p.spur = Math.max(0, (p.spur || 0) - dt);
   if (p.dodge > 0){ p.dodge -= dt; p.vx = p.ddx*15; p.vz = p.ddz*15; body.rotation.x = -Math.PI*2*(1 - Math.max(0,p.dodge)/0.28); }
   else { body.rotation.x = 0; const slow = p.atk > 0 ? 0.45 : 1; p.vx = toward(p.vx, m.x*spd*slow + p.lx, 40*dt); p.vz = toward(p.vz, m.z*spd*slow + p.lz, 40*dt); }
@@ -5452,6 +5440,17 @@ function spikeFx(x, z, col){ const g = new THREE.Group(), m = new THREE.MeshLamb
 // Glimmsack: greller Lichtblitz vor dem Ansturm
 function lightFlash(en){ if (Math.hypot(player.pos.x - en.pos.x, player.pos.z - en.pos.z) > 14) return; let d = document.getElementById('lflash'); if (!d){ d = document.createElement('div'); d.id = 'lflash'; d.style.cssText = 'position:fixed;inset:0;background:#fff6d0;pointer-events:none;z-index:5;opacity:0;transition:opacity .6s'; document.body.appendChild(d); } d.style.transition = 'none'; d.style.opacity = '0.85'; requestAnimationFrame(() => { d.style.transition = 'opacity .9s'; d.style.opacity = '0'; }); message(`${en.name} blendet dich!`, '#ffe08a'); }
 class Enemy {
+  // Landtiere bleiben am Ufer stehen. Wer die Beute drüben nicht erreicht, kehrt nach 3 Sekunden um
+  ufer(dt){
+    if (this.state === 'idle') this.uferT = 0;   // jede Verfolgung beginnt bei 0
+    if (!inWater(this.pos.x, this.pos.z)){ this.land = [this.pos.x, this.pos.z]; this.uferT = Math.max(0, (this.uferT || 0) - dt*0.5); return; }
+    if (this.state === 'return' && (this.uferT || 0) > 4){ this.uferT += dt; return; }   // Rückweg versperrt: dann waten, statt am Ufer festzuhängen
+    if (!this.land || this.state === 'leap') return; const [lx, lz] = this.land, d = Math.hypot(lx - this.pos.x, lz - this.pos.z);
+    if (d < 1.2){ if (!inWater(this.pos.x, lz)) this.pos.z = lz; else if (!inWater(lx, this.pos.z)) this.pos.x = lx; else { this.pos.x = lx; this.pos.z = lz; } } else { const k = Math.min(1, 9*dt/d); this.pos.x += (lx - this.pos.x)*k; this.pos.z += (lz - this.pos.z)*k; }
+    if (this.state === 'dash'){ this.state = 'recover'; this.t = this.cur.rec; } if (this.state === 'idle') this.wt = 0;
+    if (this.state !== 'chase' && this.state !== 'return') return;   // Ausholen und Erholen zählen nicht
+    this.uferT = (this.uferT || 0) + dt; if (this.uferT > 3 && this.state === 'chase'){ this.state = 'return'; this.uferT = 0; }
+  }
   constructor(kind, lvl, x, z, camp, boss){
     const D = MON[kind];
     this.loot2 = D.drop2; this.loot3 = D.drop3;
@@ -5598,6 +5597,7 @@ class Enemy {
     resolve(this.pos, this.r, true);
     // Sicherheitsnetz: steckt der Gegner in einer Wand fest, zurück zur letzten freien Stelle
     { const q = {x:this.pos.x, z:this.pos.z}; resolve(q, this.r, true); if (Math.hypot(q.x-this.pos.x, q.z-this.pos.z) > 0.05){ this.stuckT = (this.stuckT || 0) + dt; if (this.stuckT > 0.3 && this.lastFree){ this.pos.x = this.lastFree[0]; this.pos.z = this.lastFree[1]; this.stuckT = 0; } } else { this.stuckT = 0; if (this.state !== 'leap' && !(this.state === 'cast' && this.v.position.y > 0.1)) this.lastFree = [this.pos.x, this.pos.z]; } }
+    if (mode === 'over' && !this.fly && this.kind !== 'kroete' && this.kind !== 'hydra') this.ufer(dt);
     this.pos.y = mode === 'over' ? terrH(this.pos.x, this.pos.z) : 0;
     if (this.state === 'dash' && Math.hypot(this.pos.x-bx, this.pos.z-bz) > 0.05){ this.state = 'stunned'; this.t = 1.2; sfx('thud'); }
     for (const o of enemies){ if (o !== this && !o.dead){ const ex = this.pos.x-o.pos.x, ez = this.pos.z-o.pos.z, d = Math.hypot(ex,ez), m = this.r+o.r; if (d < m && d > 1e-4){ const pu = (m-d)/2; this.pos.x += ex/d*pu; this.pos.z += ez/d*pu; } } }
@@ -5896,17 +5896,17 @@ function harvestHit(reach, deg){
   
   if (!gatherHintShown && G.gatherTip !== 1){ gatherHintShown = true; G.gatherTip = 1; setTimeout(() => sys('Tipp: Eine Axt fällt Bäume doppelt so schnell. Erz schmilzt du in der Schmiede zu Barren.'), 800); }
 }
-// Kristalladern im Dungeon (abbaubar)
+// Kristalladern unter der Erde (abbaubar)
 const dunNodes = [];
 function placeDunNodes(tiles, walls){
   dunNodes.length = 0;
-  const m1 = new THREE.MeshLambertMaterial({color:0xb070ff, emissive:0x4a1a9a, flatShading:true}), m2 = new THREE.MeshLambertMaterial({color:0xd07a3a, emissive:0x3a1a08, flatShading:true}), rockM = mat(0x5a5462);
+  const m1 = tiefM('ader1', () => new THREE.MeshLambertMaterial({color:0xc4d0d2, emissive:0x26343a, flatShading:true})), m2 = tiefM('ader2', () => new THREE.MeshLambertMaterial({color:0x9a6e50, emissive:0x140c08, flatShading:true})), rockM = mat(0x5a5462);
   const n = 8 + Math.floor(Math.random()*6);
   for (let k=0, tries=0; k<n && tries<300; tries++){
     const [i,j] = tiles[Math.floor(Math.random()*tiles.length)];
     if (!walls.some(([a,b]) => Math.abs(a-i) + Math.abs(b-j) === 1)) continue;
     const x = cellC(i) + rand(-0.8,0.8), z = cellC(j) + rand(-0.8,0.8);
-    if (Math.hypot(x - dun.exit.x, z - dun.exit.z) < 4 || dunNodes.some(o => Math.hypot(o.x-x, o.z-z) < 6)) continue;
+    if (Math.hypot(x - dun.exit.x, z - dun.exit.z) < 4 || Math.hypot(x - dun.stairs.x, z - dun.stairs.z) < 3 || (dun.obs || []).some(o => Math.abs(o.x-x) < o.hw + 1.1 && Math.abs(o.z-z) < o.hd + 1.1) || dunNodes.some(o => Math.hypot(o.x-x, o.z-z) < 6)) continue;
     const g = new THREE.Group(), base = new THREE.Mesh(sph(0.7,5,3), rockM); base.scale.set(1.2,0.7,1); base.position.y = 0.3; g.add(base);
     const cm = Math.random() < 0.6 ? m1 : m2;
     for (let c=0;c<5;c++){ const cr = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.7 + Math.random()*0.6, 5), cm); cr.position.set(Math.cos(c*1.3)*0.4, 0.7, Math.sin(c*1.3)*0.35); cr.rotation.set(Math.sin(c)*0.5, 0, Math.cos(c*2)*0.5); g.add(cr); }
@@ -5915,31 +5915,31 @@ function placeDunNodes(tiles, walls){
   }
 }
 
-// ---------- Schatztruhen im Dungeon (versteckt in Ecken, je tiefer desto besser)
+// ---------- Vorratskisten unter der Erde (versteckt in Ecken, je tiefer desto besser)
 const dunChests = [];
 function placeDunChests(tiles, walls){
   dunChests.length = 0;
   const wset = new Set(walls.map(([a,b]) => a + ',' + b));
   const corner = ([i,j]) => (wset.has((i-1)+','+j) || wset.has((i+1)+','+j)) && (wset.has(i+','+(j-1)) || wset.has(i+','+(j+1)));
-  const cands = tiles.filter(corner).filter(([i,j]) => Math.hypot(cellC(i) - dun.exit.x, cellC(j) - dun.exit.z) > 14);
+  const cands = tiles.filter(corner).filter(([i,j]) => !(dun.obs || []).some(o => Math.abs(o.x-cellC(i)) < o.hw + 0.8 && Math.abs(o.z-cellC(j)) < o.hd + 0.8)).filter(([i,j]) => Math.hypot(cellC(i) - dun.exit.x, cellC(j) - dun.exit.z) > 14);
   const n = Math.min(cands.length, (Math.random() < 0.75 ? 1 : 0) + (Math.random() < 0.45 ? 1 : 0) + (dun.floor % 5 === 0 ? 1 : 0));
-  const woodM = mat(0x7a4a22), bandM = mat(0xd8b048), darkM = mat(0x3a2412);
+  const woodM = mat(0x5a664e), bandM = mat(0x9a9684), darkM = mat(0x3a2412);
   for (let k=0;k<n;k++){
     const [i,j] = cands.splice(Math.floor(Math.random()*cands.length), 1)[0];
     const x = cellC(i), z = cellC(j), g = new THREE.Group();
     const base = new THREE.Mesh(box(1.1,0.6,0.75), woodM); base.position.y = 0.3; base.castShadow = true; g.add(base);
     const lid = new THREE.Group(); lid.position.set(0, 0.6, 0.37); g.add(lid);
-    const lm2 = new THREE.Mesh(new THREE.CylinderGeometry(0.375,0.375,1.1,8,1,false,0,Math.PI), woodM); lm2.rotation.z = Math.PI/2; lm2.position.z = -0.37; lid.add(lm2);
+    const lm2 = new THREE.Mesh(box(1.14,0.14,0.79), woodM); lm2.position.set(0, 0.07, -0.37); lid.add(lm2);
     for (const s of [-0.4, 0.4]){ const b = new THREE.Mesh(box(0.1,0.62,0.78), bandM); b.position.set(s,0.3,0); g.add(b); }
     const lock = new THREE.Mesh(box(0.16,0.2,0.06), bandM); lock.position.set(0, 0.55, 0.4); g.add(lock);
-    const glint = new THREE.PointLight(0xffd070, 0.6, 4); glint.position.set(0, 1.0, 0.6); g.add(glint);
+    const glint = new THREE.Mesh(sph(0.1,8,6), tiefM('glanz', () => new THREE.MeshBasicMaterial({color:0xffe090}))); glint.position.set(0, 1.0, 0.2); g.add(glint);   // kein Punktlicht: die Zahl der Lichter bleibt auf jeder Ebene gleich
     g.position.set(x, 0, z); g.rotation.y = Math.atan2(dun.exit.x - x, dun.exit.z - z) + (Math.random() - 0.5); dunGroup.add(g);
     dunChests.push({x, z, g, lid, open:false, glint});
   }
 }
 function chestRarity(deep){ const q = Math.random(), s = Math.min(1, deep/40); return q < 0.02 + 0.03*s ? 4 : q < 0.12 + 0.1*s ? 3 : q < 0.42 + 0.1*s ? 2 : 1; }
 function openChest(c){
-  if (c.open) return; c.open = true; sfx('level'); c.glint.intensity = 0;
+  if (c.open) return; c.open = true; sfx('level'); c.glint.visible = false;
   let t = 0; const anim = () => { t += 0.05; c.lid.rotation.x = -Math.min(1.9, t*3); if (t < 0.7) requestAnimationFrame(anim); }; anim();
   const deep = dun.cave.lvl + dun.floor, bonus = Math.min(0.06, deep*0.003), got = [];
   // Ausrüstung
@@ -5953,7 +5953,7 @@ function openChest(c){
   for (let i=0;i<2;i++){ const m = mats[Math.floor(Math.random()*mats.length)], q = 1 + Math.floor(Math.random()*3); addItem(m, q, true); got.push(`${q}× ${ITEMS[m].n}`); }
   const gold = 20 + Math.floor(Math.random()*30*(1 + deep*0.15)); G.gold += gold; got.push(`${gold} Gold`);
   if (Math.random() < 0.5){ addItem('heiltrank', 1, true); got.push('Heiltrank'); }
-  sys('Schatztruhe geöffnet: ' + got.join(', ')); popup(new THREE.Vector3(c.x, 0, c.z), 1.6, 'Schatz!', '#ffd84a', 26);
+  sys('Vorratskiste geöffnet: ' + got.join(', ')); popup(new THREE.Vector3(c.x, 0, c.z), 1.6, 'Vorräte!', '#ffd84a', 26);
   refreshInv && refreshInv();
 }
 // ============================================================ Ruinen der alten Welt: Reste aus der Zeit vor Somnis
@@ -6234,14 +6234,14 @@ function openStation(st, town){ curStation = {st, town}; craftEl.dataset.mode = 
 const WT_SKILL = {schwert:'Ausgewogen: solide Reichweite und Tempo.', lang:'Große Reichweite – hält Gegner auf Abstand.', krumm:'Weiter Bogen (180°) – trifft mehrere Gegner.', axt:'Wuchtige Hiebe. Fällt Bäume doppelt so schnell.', speer:'Sehr weite, schmale Stiche.', dolch:'Blitzschnelle Hiebe, ideal für Krits.', bogen:'Fernkampf: verschießt Pfeile.'};
 function sourceOf(k){
   const gs = needSource(k); if (gs) return gs;
-  const bs = {quarz:'Felsen abbauen', amethyst:'Erzadern ab mittlerer Höhe; Rohkristall schleifen', saphir:'Erzadern im Hochgebirge, Dungeon-Kristalle', sternsplitter:'Dungeon-Kristalle, Wächter', mithrilerz:'Erzadern im Hochgebirge, Dungeon-Kristalle', mithril:'Schmiede: aus Mithrilerz', sternerz:'Gipfel-Erzadern, nur nachts', sternenstahl:'Schmiede: Sternerz + Sternenstaub', esche:'Bäume fällen', eibe:'Bäume in dunklen Wäldern', mondholz:'Bäume fällen, nur nachts'}[k]; if (bs) return bs;
-  if (T5_BASE.includes(k)) return 'Wächter in tiefen Dungeons';
+  const bs = {quarz:'Felsen abbauen', amethyst:'Erzadern ab mittlerer Höhe; Rohkristall schleifen', saphir:'Erzadern im Hochgebirge, Kristalle unter der Erde', sternsplitter:'Kristalle unter der Erde, Wächter', mithrilerz:'Erzadern im Hochgebirge, Kristalle unter der Erde', mithril:'Schmiede: aus Mithrilerz', sternerz:'Gipfel-Erzadern, nur nachts', sternenstahl:'Schmiede: Sternerz + Sternenstaub', esche:'Bäume fällen', eibe:'Bäume in dunklen Wäldern', mondholz:'Bäume fällen, nur nachts'}[k]; if (bs) return bs;
+  if (T5_BASE.includes(k)) return 'Wächter tief unter der Erde';
   if (SHOP_BASIC.includes(k) || SHOP_CITY.includes(k)) return 'Händler';
   const mon = Object.values(MON).find(m => m.drop === k || m.drop2 === k || m.drop3 === k); if (mon) return 'Beute: ' + mon.n + (mon.drop3 === k ? ' (selten)' : '');
-  const src = {holz:'Bäume fällen', harz:'Bäume fällen', stein:'Felsen abbauen', eisenerz:'Felsen & Erzadern', silbererz:'Erzadern im Hochgebirge', mondkristall:'Gipfel & Dungeon-Kristalle'}[k];
+  const src = {holz:'Bäume fällen', harz:'Bäume fällen', stein:'Felsen abbauen', eisenerz:'Felsen & Erzadern', silbererz:'Erzadern im Hochgebirge', mondkristall:'Gipfel & Kristalle unter der Erde'}[k];
   if (src) return src;
   const r = Object.entries(POTION_RECIPES).find(([id, r]) => (r.out || id) === k); if (r) return 'Herstellen: ' + STATIONS[r[1].st].n;
-  return 'Dungeon-Truhen';
+  return 'Vorratskisten unter der Erde';
 }
 const needList = (need, gold) => Object.entries(need).map(([k,n]) => `<div class="nd ${have(k) >= n ? 'ok' : 'no'}" title="${esc(sourceOf(k))}"><span class="ni">${itemIcon(needIconId(k))}</span><span>${esc(needName(k))}</span><b>${have(k)}/${n}</b><small>${esc(sourceOf(k))}</small></div>`).join('') + (gold ? `<div class="nd ${G.gold >= gold ? 'ok' : 'no'}"><span class="ni">${pic('ui_gold') || svgWrap(IC.coin('#ffd84a'))}</span><span>Gold</span><b>${gold}</b></div>` : '');
 function statLines(g, b){
@@ -6345,9 +6345,9 @@ function questsFor(npc){
     {type:'craft', n:1, title:'Werde Handwerker', intro:'Ein Abenteurer ohne eigene Ausrüstung lebt nicht lange. Stell an einer Werkstatt irgendetwas her!', gold:30, xp:40*lvl},
     {type:'visit', place:'town:'+otherTown.id, title:`Botengang nach ${otherTown.name}`, intro:`Bring diese Nachricht nach ${otherTown.name}. Der Weg führt über die Straße.`, gold:gold(lvl), xp:40*lvl},
     {type:'hunt', kind:k3, n:5, title:`Großjagd: ${MON[k3].n}`, intro:`Für die Gilde zählt jeder Erfolg. Besiege 5 ${MON[k3].n}.`, gold:gold(lvl)*2, xp:60*lvl},
-    {type:'visit', place:'cave:'+cave.id, title:`Gerücht: ${cave.name}`, intro:`Reisende erzählen von einer Höhle in den ${cave.R.name}. Finde den Eingang!`, gold:gold(cave.lvl)*2, xp:80*Math.max(lvl, cave.lvl), reward:'krafttrank'},
+    {type:'visit', place:'cave:'+cave.id, title:`Gerücht: ${cave.name}`, intro:`Reisende erzählen von einer alten Anlage am Fuß der ${cave.R.name}: „${cave.name}“. Finde den Eingang!`, gold:gold(cave.lvl)*2, xp:80*Math.max(lvl, cave.lvl), reward:'krafttrank'},
   ];
-  if (t.id === 'gruenau') list.splice(0, 0, {type:'visit', place:'cave:'+CAVES[0].id, title:`Die ${CAVES[0].name}`, intro:`Gut gemacht! Weit im ${dirWord(CAVES[0].x - t.x, CAVES[0].z - t.z)}, am Fuß des ${CAVES[0].R.name}, liegt die ${CAVES[0].name}. Abenteurer werden dort stark. Ich habe sie dir auf der Karte markiert – geh sie dir ansehen!`, gold:50, xp:80, reward:'heiltrank'});
+  if (t.id === 'gruenau') list.splice(0, 0, {type:'visit', place:'cave:'+CAVES[0].id, title:CAVES[0].name, intro:`Gut gemacht! Weit im ${dirWord(CAVES[0].x - t.x, CAVES[0].z - t.z)}, am Fuß des ${CAVES[0].R.name}, liegt ein Eingang der alten U-Bahn: ${CAVES[0].name}. Abenteurer werden dort stark. Ich habe sie dir auf der Karte markiert – geh sie dir ansehen!`, gold:50, xp:80, reward:'heiltrank'});
   if (t.id === 'gruenau') list.unshift({type:'hunt', kind:'slime', n:3, title:'Erste Schritte', intro:'Willkommen in Morgenrot! Schleimlinge fressen unsere Felder kahl. Zeig mir, was du kannst: Besiege 3 Schleimlinge.', gold:30, xp:40, reward:'heiltrank'});
   return list.map((q,i) => Object.assign(q, {id:`${npc.id}_${i}`, giver:npc.name, town:t.id}));
 }
@@ -6432,7 +6432,7 @@ function doInteract(){
   else if (n.type === 'ruin') openRuinChest(n.ruin);
   else if (n.type === 'enter'){ if (n.kind !== 'home' || n.inn) markBuilding(n.st || (n.inn ? 'inn' : n.kind), n.t, n.x, n.z); enterBuilding(n); }
 }
-const intLabel = n => n.type === 'labor' ? 'Labor öffnen' : n.hut ? 'Deine Hütte betreten' : n.type === 'ruin' ? 'Alte Vorräte durchsuchen' : n.kind === 'civic' ? `${CIV[n.civ].n} betreten` : n.type === 'fish' ? 'Angeln' : n.kind === 'smithy' ? 'Schmiede betreten' : n.kind === 'lab' ? 'Alchemielabor betreten' : n.type === 'coach' ? 'In die Kutsche einsteigen' : n.type === 'coachman' ? 'Mit dem Kutscher reden' : n.type === 'enter' ? (n.kind === 'guild' ? 'Gilde betreten' : n.kind === 'hall' ? 'Rathaus betreten' : n.kind === 'schlaf' ? 'Schlafhalle betreten' : n.inn ? 'Gasthaus betreten' : 'Haus betreten') : n.type === 'npc' ? `Mit ${n.name} reden` : n.type === 'station' ? `${STATIONS[n.st].n} öffnen` : `${n.cave.name} betreten (ab Lv ${n.cave.lvl})`;
+const intLabel = n => n.type === 'labor' ? 'Labor öffnen' : n.hut ? 'Deine Hütte betreten' : n.type === 'ruin' ? 'Alte Vorräte durchsuchen' : n.kind === 'civic' ? `${CIV[n.civ].n} betreten` : n.type === 'fish' ? 'Angeln' : n.kind === 'smithy' ? 'Schmiede betreten' : n.kind === 'lab' ? 'Alchemielabor betreten' : n.type === 'coach' ? 'Auf den Pferdewagen steigen' : n.type === 'coachman' ? 'Mit dem Fuhrmann reden' : n.type === 'enter' ? (n.kind === 'guild' ? 'Gilde betreten' : n.kind === 'hall' ? 'Rathaus betreten' : n.kind === 'schlaf' ? 'Schlafhalle betreten' : n.inn ? 'Gasthaus betreten' : 'Haus betreten') : n.type === 'npc' ? `Mit ${n.name} reden` : n.type === 'station' ? `${STATIONS[n.st].n} öffnen` : `${n.cave.name} betreten (ab Lv ${n.cave.lvl})`;
 
 // Besondere Beute benutzen: Masken anlegen, alte Waffe auspacken, Schatzkarte lesen
 function useSpecial(k){
@@ -6494,7 +6494,7 @@ function setupCoaches(){
     const sign = new THREE.Group(); const post = mesh(cyl(0.06,0.07,2.2,5), 0x5a3a1e); post.position.y = 1.1; sign.add(post);
     const board = mesh(box(1.1,0.5,0.06), 0xc8a060); board.position.y = 1.9; sign.add(board);
     sign.position.set(sx - ox*3.5 + px*2.2, 0, sz - oz*3.5 + pz*2.2); world.add(sign);
-    const lab = label('Kutsche', '#ffe3a3', sign.position.x, 2.9, sign.position.z, 3); lab.visible = true;
+    const lab = label('Pferdewagen', '#ffe3a3', sign.position.x, 2.9, sign.position.z, 3); lab.visible = true;
     addOb(sx - ox*1.2, sz - oz*1.2, 1.2);
     const W = (lx, lz) => { const v = new THREE.Vector3(lx, 0, lz).applyAxisAngle(new THREE.Vector3(0,1,0), c.g.rotation.y); return [sx + v.x, sz + v.z]; };
     c.driver.visible = false;
@@ -6511,13 +6511,13 @@ function coachmanTalk(st){
   openOverlay('talk'); sfx('talk'); talkNpc = null;
   const dests = COACH.filter(o => o !== st && discovered.towns[o.t.id]).sort((a,b) => Math.hypot(a.t.x-st.t.x, a.t.z-st.t.z) - Math.hypot(b.t.x-st.t.x, b.t.z-st.t.z)).slice(0, 6);
   const list = dests.length ? dests.map(o => `${esc(o.t.name)} (${ruf(Math.hypot(o.t.x-st.t.x, o.t.z-st.t.z))} Ruf) – ${coachPrice(st.t, o.t)} Gold`).join('<br>') : 'Noch nirgendwohin – erst musst du die anderen Orte selbst entdecken.';
-  talkEl.innerHTML = `<div class="who">Kutscher · <span class="dim">${esc(st.t.name)}</span></div><div>Hoho, die Pferde sind ausgeruht! Steig hinten in die Kutsche, dann bringe ich dich, wohin du willst. Bezahlt wird drinnen.<div class="qbox" style="display:block;margin-top:8px">${list}</div></div><div class="btns"><button class="btn" data-board>Einsteigen</button><button class="btn" data-bye>Danke</button></div>`;
+  talkEl.innerHTML = `<div class="who">Fuhrmann · <span class="dim">${esc(st.t.name)}</span></div><div>Hoho, die Pferde sind ausgeruht! Steig hinten auf den Wagen, dann bringe ich dich, wohin du willst. Bezahlt wird drinnen.<div class="qbox" style="display:block;margin-top:8px">${list}</div></div><div class="btns"><button class="btn" data-board>Einsteigen</button><button class="btn" data-bye>Danke</button></div>`;
   talkEl.querySelector('[data-bye]').onclick = () => closeOverlay();
   talkEl.querySelector('[data-board]').onclick = () => { closeOverlay(); boardCoach(st); };
 }
 function boardCoach(st){
   player.inCoach = st; yaw.visible = false; player.pos.set(st.x, 0, st.z); player.vx = player.vz = 0; sfx('stairs');
-  message('Du sitzt in der Kutsche.', '#ffe3a3');
+  message('Du sitzt auf dem Pferdewagen.', '#ffe3a3');
   openCoach(st);
 }
 function leaveCoach(){
@@ -6530,10 +6530,10 @@ function openCoach(st){
   const dests = COACH.filter(o => o !== st && discovered.towns[o.t.id]).sort((a,b) => Math.hypot(a.t.x-st.t.x, a.t.z-st.t.z) - Math.hypot(b.t.x-st.t.x, b.t.z-st.t.z));
   const list = dests.map(o => { const p = coachPrice(st.t, o.t), km = ruf(Math.hypot(o.t.x-st.t.x, o.t.z-st.t.z)) + ' Ruf';
     return `<div class="rc row2"><span class="rci s">${svgWrap(IC[o.t.city ? 'hall' : 'guild']('#c8a060'))}</span><span><b>${esc(o.t.name)}</b> <span class="dim">${o.t.city ? 'Großstadt' : 'Dorf'} · ${km}</span></span><span>${p} Gold</span><button class="btn" data-ride="${o.t.id}" ${G.gold >= p ? '' : 'disabled'}>Fahren</button></div>`; }).join('');
-  craftEl.innerHTML = `<button class="btn x" data-close aria-label="Aussteigen">✕</button><h2>In der Kutsche · ${esc(st.t.name)}</h2>
+  craftEl.innerHTML = `<button class="btn x" data-close aria-label="Aussteigen">✕</button><h2>Pferdewagen · ${esc(st.t.name)}</h2>
     <div class="gold">Dein Gold: <b>${G.gold}</b></div>
-    <div class="dim" style="margin:6px 0 10px">Der Kutscher ruft nach hinten: „Wohin soll's gehen? Ich fahre nur zu Orten, die du schon kennst.“</div>
-    <div class="list">${list || '<div class="dim">Du kennst noch keinen anderen Ort. Erkunde die Welt zu Fuß – danach fährt dich die Kutsche hin.</div>'}</div>
+    <div class="dim" style="margin:6px 0 10px">Der Fuhrmann ruft nach hinten: „Wohin soll's gehen? Ich fahre nur zu Orten, die du schon kennst.“</div>
+    <div class="list">${list || '<div class="dim">Du kennst noch keinen anderen Ort. Erkunde die Welt zu Fuß – danach fährt dich der Pferdewagen hin.</div>'}</div>
     <div style="text-align:center;margin-top:10px"><button class="btn" data-exit>Aussteigen</button></div>`;
   craftEl.querySelector('[data-exit]').onclick = () => closeOverlay();
   craftEl.querySelector('[data-close]').onclick = () => closeOverlay();
@@ -6551,7 +6551,7 @@ function startRide(from, to){
   riding = {from, to, c, phase:'depart', t:0, path:[[from.x, from.z], from.rp(16), from.rp(80)], seg:0, spd:0};
   riding.c.g.position.set(from.x, terrH(from.x, from.z), from.z);
   yaw.visible = false; attackHeld = false;
-  message(`Die Kutsche fährt los – nach ${to.t.name}.`, '#ffe3a3');
+  message(`Der Pferdewagen fährt los – nach ${to.t.name}.`, '#ffe3a3');
 }
 function followPath(r, dt, vmax, decel){
   const [tx, tz] = r.path[r.seg + 1], g = r.c.g, dx = tx - g.position.x, dz = tz - g.position.z, d = Math.hypot(dx, dz);
@@ -6740,7 +6740,7 @@ function openLibrary(T, tab){
   if (tab === 'lex'){
     const list = Object.entries(MON).filter(([k,m]) => !m.bio.includes('wild') || true).sort((a,b) => a[1].lv[0] - b[1].lv[0]);
     const known = list.filter(([k]) => G.killsBy[k]).length;
-    body = `<div class="dim">${known} von ${list.length} Kreaturen erforscht. Besiege eine Kreatur, um ihren Eintrag freizuschalten.</div><div class="wgrid">${list.map(([k,m]) => { const n = G.killsBy[k] || 0; if (!n) return `<div class="wc lock"><div class="wi">❔</div><div class="wn">???</div><div class="wd">Lebensraum: ${m.bio.map(b => ({meadow:'Wiesen',forest:'Wälder',mount:'Gebirge',lake:'Seen',dun:'Höhlen',titan:'Titanenwälder',hoch:'Hochwälder',night:'Nachts',wild:'Wiesen'})[b] || b).join(', ')}</div></div>`;
+    body = `<div class="dim">${known} von ${list.length} Kreaturen erforscht. Besiege eine Kreatur, um ihren Eintrag freizuschalten.</div><div class="wgrid">${list.map(([k,m]) => { const n = G.killsBy[k] || 0; if (!n) return `<div class="wc lock"><div class="wi">❔</div><div class="wn">???</div><div class="wd">Lebensraum: ${m.bio.map(b => ({meadow:'Wiesen',forest:'Wälder',mount:'Gebirge',lake:'Seen',dun:'Unter der Erde',titan:'Titanenwälder',hoch:'Hochwälder',night:'Nachts',wild:'Wiesen'})[b] || b).join(', ')}</div></div>`;
       return `<div class="wc"><div class="wn" style="color:#${(m.col).toString(16).padStart(6,'0')}">${esc(m.n)}</div><div class="ws"><span>Leben ${m.hp}</span><span>Schaden ${m.dmg}</span><span>ab Lv ${m.lv[0]}</span></div><div class="wd">Beute: ${esc(ITEMS[m.drop] ? ITEMS[m.drop].n : '–')}${m.drop2 && ITEMS[m.drop2] ? ', ' + esc(ITEMS[m.drop2].n) : ''}</div><div class="wl">Besiegt: ${n}×</div></div>`; }).join('')}</div>`;
   } else if (tab === 'lore') body = LORE.map(([h, x]) => `<div class="quest" style="display:block"><b>${h}</b><div>${x}</div></div>`).join('');
   else if (tab === 'ench') body = enchCompendium();
@@ -7202,6 +7202,7 @@ const hemi = scene.children.find(o => o.isHemisphereLight);
 function dunCell(x, z){ const i = Math.floor(x/CS + DW/2), j = Math.floor(z/CS + DW/2); if (i < 0 || j < 0 || i >= DW || j >= DW) return 0; return dun.grid[j*DW+i]; }
 const cellC = (i) => (i - DW/2 + 0.5)*CS;
 function dunResolve(p, r){
+  if (dun.obs) for (const o of dun.obs) pushOut(p, o, r);
   const ci = Math.floor(p.x/CS + DW/2), cj = Math.floor(p.z/CS + DW/2);
   for (let j=cj-1;j<=cj+1;j++) for (let i=ci-1;i<=ci+1;i++){
     const solid = i < 0 || j < 0 || i >= DW || j >= DW || !dun.grid[j*DW+i]; if (!solid) continue;
@@ -7231,50 +7232,6 @@ function genDungeon(floor, bossFloor){
   }
   return {grid, rooms};
 }
-function buildDungeon(){
-  dunGroup.clear();
-  const {grid, rooms} = dun;
-  const floorM = new THREE.MeshLambertMaterial({color:0x2a2630});
-  const fl = new THREE.Mesh(new THREE.PlaneGeometry(DW*CS, DW*CS), floorM); fl.rotation.x = -Math.PI/2; fl.receiveShadow = true; dunGroup.add(fl);
-  const walls = [], tiles = [];
-  for (let j=0;j<DW;j++) for (let i=0;i<DW;i++){
-    if (grid[j*DW+i]){ tiles.push([i,j]); continue; }
-    let edge = false; for (let dj=-1;dj<=1;dj++) for (let di=-1;di<=1;di++){ const ii = i+di, jj = j+dj; if (ii>=0&&jj>=0&&ii<DW&&jj<DW&&grid[jj*DW+ii]) edge = true; }
-    if (edge) walls.push([i,j]);
-  }
-  const mx = new THREE.Matrix4(), q = new THREE.Quaternion(), col = new THREE.Color(), white = new THREE.MeshLambertMaterial({color:0xffffff, flatShading:true});
-  const wi = new THREE.InstancedMesh(new THREE.BoxGeometry(CS, 2.6, CS), white, walls.length);
-  walls.forEach(([i,j],k) => { mx.compose(new THREE.Vector3(cellC(i), 1.3 + hash(i,j)*0.5, cellC(j)), q, new THREE.Vector3(1,1,1)); wi.setMatrixAt(k,mx); wi.setColorAt(k, col.setHex(0x3a3442).multiplyScalar(0.7 + hash(j,i)*0.5)); });
-  wi.castShadow = true; wi.receiveShadow = true; wi.frustumCulled = false; dunGroup.add(wi);
-  const ti = new THREE.InstancedMesh(new THREE.BoxGeometry(CS*0.96, 0.1, CS*0.96), white, tiles.length);
-  tiles.forEach(([i,j],k) => { mx.compose(new THREE.Vector3(cellC(i), 0.02, cellC(j)), q, new THREE.Vector3(1,1,1)); ti.setMatrixAt(k,mx); ti.setColorAt(k, col.setHex(0x4a4450).multiplyScalar(0.6 + hash(i*3,j*7)*0.4)); });
-  ti.receiveShadow = true; ti.frustumCulled = false; dunGroup.add(ti);
-  // Felsbrocken und Kristalle als Deko
-  const crys = new THREE.MeshLambertMaterial({color:0x8a4aff, emissive:0x3a1a8a, flatShading:true});
-  for (let k=0;k<60;k++){
-    const [i,j] = tiles[Math.floor(Math.random()*tiles.length)], near = walls.some(([a,b]) => Math.abs(a-i) + Math.abs(b-j) === 1);
-    if (!near) continue;
-    const c = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.6 + Math.random()*0.9, 5), Math.random() < 0.5 ? crys : mat(0x5a5462));
-    c.position.set(cellC(i) + rand(-1.4,1.4), 0.4, cellC(j) + rand(-1.4,1.4)); c.rotation.z = rand(-0.4,0.4); dunGroup.add(c);
-  }
-  // Fackeln an Raumwänden (nur leuchtende Flammen, ein paar echte Lichter)
-  let lights = 0;
-  for (const r of rooms){
-    const fx = cellC(r.x) - CS/2 + 0.3, fz = cellC(r.z + (r.h>>1));
-    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.2,0.5,5), new THREE.MeshBasicMaterial({color:0xffa040})); flame.position.set(fx, 1.9, fz); dunGroup.add(flame);
-    if (lights < 3){ const l = new THREE.PointLight(0xff8a3d, 1.1, 14, 1.6); l.position.set(fx+0.6, 2.4, fz); dunGroup.add(l); lights++; }
-  }
-  // Ausgang und Treppe
-  const s = rooms[0], e = rooms[rooms.length-1];
-  dun.exit = {x:cellC(s.x+1), z:cellC(s.z+1)}; dun.stairs = {x:cellC(e.x + (e.w>>1)), z:cellC(e.z + (e.h>>1))};
-  const ex = new THREE.Mesh(new THREE.CircleGeometry(1.4, 16), new THREE.MeshBasicMaterial({color:0x8affc8, transparent:true, opacity:0.6})); ex.rotation.x = -Math.PI/2; ex.position.set(dun.exit.x, 0.1, dun.exit.z); dunGroup.add(ex);
-  dun.stairMat = new THREE.MeshBasicMaterial({color:dun.boss ? 0x552222 : 0xb070ff, transparent:true, opacity:0.75});
-  const st = new THREE.Mesh(new THREE.RingGeometry(0.6, 1.7, 6), dun.stairMat); st.rotation.x = -Math.PI/2; st.position.set(dun.stairs.x, 0.1, dun.stairs.z); dunGroup.add(st);
-  const hole = new THREE.Mesh(new THREE.CircleGeometry(0.6, 6), new THREE.MeshBasicMaterial({color:0x000000})); hole.rotation.x = -Math.PI/2; hole.position.set(dun.stairs.x, 0.11, dun.stairs.z); dunGroup.add(hole);
-  dun.glow = new THREE.PointLight(0xb070ff, dun.boss ? 0 : 1.2, 10); dun.glow.position.set(dun.stairs.x, 1.5, dun.stairs.z); dunGroup.add(dun.glow);
-  placeDunNodes(tiles, walls); placeDunChests(tiles, walls);
-  dun.seen = new Uint8Array(DW*DW);
-}
 function spawnDungeonFoes(){
   const lvl = dun.cave.lvl + dun.floor - 1;
   const pool = Object.keys(MON).filter(k => MON[k].bio.includes('dun') && lvl >= MON[k].lv[0]);
@@ -7296,14 +7253,14 @@ function spawnDungeonFoes(){
 }
 function clearEnemies(){ for (const e of [...enemies]) e.remove(); for (const s of shots) scene.remove(s.m); shots.length = 0; hzDrop(null, true); for (const c of camps){ c.spawned = false; } }
 function enterDungeon(cave, floor=1){
-  if (floor === 1 && G.level < cave.lvl - 2){ message(`${cave.name} ist gefährlich (empfohlen ab Level ${cave.lvl}). Du betrittst sie trotzdem …`, '#ffb08a'); }
+  if (floor === 1 && G.level < cave.lvl - 2){ message(`${cave.name} ist gefährlich (empfohlen ab Level ${cave.lvl}). Du gehst trotzdem hinein …`, '#ffb08a'); }
   clearEnemies();
   const boss = !!BOSSES[floor];
   dun = Object.assign(genDungeon(floor, boss), {cave, floor, boss, bossDead:false});
   buildDungeon(); spawnDungeonFoes();
   mode = 'dun'; world.visible = false; dunGroup.visible = true;
-  scene.background.setHex(0x050407); scene.fog.color.setHex(0x050407); scene.fog.near = 10; scene.fog.far = 42;
-  hemi.intensity = 0.16; sun.intensity = 0.12; torch.intensity = 1.5;
+  scene.background.setHex(0x0a0b0b); scene.fog.color.setHex(0x0a0b0b); scene.fog.near = 16; scene.fog.far = 48;
+  hemi.intensity = 0.34; sun.intensity = 0.14; torch.intensity = 1.5;
   player.pos.set(dun.exit.x + 2, 0, dun.exit.z + 2); player.safe = null; camSnap = true;
   G.depth = G.depth || {}; G.depth[cave.id] = Math.max(G.depth[cave.id] || 0, floor);
   sys(`${cave.name} · Ebene ${floor}${boss ? ' · Ein mächtiger Wächter erwartet dich!' : ''}`);
@@ -7318,18 +7275,18 @@ function leaveDungeon(){
 }
 function onBossKilled(e){
   if (mode !== 'dun' || !dun) return;
-  dun.bossDead = true; fightT = 0; fightKind = ''; jingle('sieg', 0.2); setTimeout(() => jingle('seele'), 13500); dun.stairMat.color.setHex(0xb070ff); dun.glow.intensity = 1.2;
-  sys(`Teleport-Rune freigeschaltet: Am Eingang von ${dun.cave.name} kannst du ab jetzt direkt zu Ebene ${dun.floor + 1} reisen.`);
+  dun.bossDead = true; fightT = 0; fightKind = ''; jingle('sieg', 0.2); { const d0 = dun; setTimeout(() => { if (dun === d0 && mode === 'dun') jingle('seele'); }, 13500); } if (dun.deckel) dun.deckel.visible = false; dun.glow.intensity = 0.9;
+  sys(`Abkürzung frei: ${dun.cave.name}. Am Eingang kannst du dich ab jetzt durch den alten Schacht direkt zu Ebene ${dun.floor + 1} abseilen.`);
   G.depth = G.depth || {}; G.depth[dun.cave.id] = Math.max(G.depth[dun.cave.id] || 0, dun.floor + 1);
   G.titles.includes('Wächterbrecher') || unlockTitle('Wächterbrecher', '+5 % Schaden gegen Bosse');
   addItem('stahl', 2);
 }
 function dunNear(){
   if (!dun) return null;
-  for (const c of dunChests) if (!c.open && Math.hypot(player.pos.x-c.x, player.pos.z-c.z) < 1.9) return {label:'Schatztruhe öffnen', fn:() => openChest(c)};
-  if (Math.hypot(player.pos.x-dun.exit.x, player.pos.z-dun.exit.z) < 2.2) return {label:'Höhle verlassen', fn:() => leaveDungeon()};
+  for (const c of dunChests) if (!c.open && Math.hypot(player.pos.x-c.x, player.pos.z-c.z) < 1.9) return {label:'Vorratskiste öffnen', fn:() => openChest(c)};
+  if (Math.hypot(player.pos.x-dun.exit.x, player.pos.z-dun.exit.z) < 2.2) return {label:'Nach oben', fn:() => leaveDungeon()};
   if (Math.hypot(player.pos.x-dun.stairs.x, player.pos.z-dun.stairs.z) < 2.2){
-    if (dun.boss && !dun.bossDead) return {label:'Versiegelt – besiege den Wächter', fn:() => message('Die Treppe ist versiegelt, solange der Wächter lebt.', '#ffb08a')};
+    if (dun.boss && !dun.bossDead) return {label:'Versperrt – besiege den Wächter', fn:() => message('Eine Stahlplatte versperrt die Treppe. Erst muss der Wächter besiegt sein.', '#ffb08a')};
     return {label:`Tiefer: Ebene ${dun.floor+1}`, fn:() => enterDungeon(dun.cave, dun.floor+1)};
   }
   return null;
@@ -7344,40 +7301,140 @@ function drawDunMap(c, W, local){
   const view = local ? 70 : DW*CS, k = W/view, ox = local ? player.pos.x - view/2 : -DW*CS/2, oz = local ? player.pos.z - view/2 : -DW*CS/2;
   for (let j=0;j<DW;j++) for (let i=0;i<DW;i++){
     if (!dun.seen[j*DW+i]) continue;
-    c.fillStyle = dun.grid[j*DW+i] ? '#5a5266' : '#1e1a24';
+    c.fillStyle = dun.grid[j*DW+i] ? '#6a7068' : '#20282b';
     c.fillRect(((i - DW/2)*CS - ox)*k, ((j - DW/2)*CS - oz)*k, CS*k+0.5, CS*k+0.5);
   }
   const dot = (x,z,col,r) => { c.fillStyle = col; c.beginPath(); c.arc((x-ox)*k, (z-oz)*k, r, 0, Math.PI*2); c.fill(); };
-  if (dun.seen[Math.floor(dun.stairs.z/CS+DW/2)*DW + Math.floor(dun.stairs.x/CS+DW/2)]) dot(dun.stairs.x, dun.stairs.z, '#c38cff', 6);
-  dot(dun.exit.x, dun.exit.z, '#8affc8', 5);
+  if (dun.seen[Math.floor(dun.stairs.z/CS+DW/2)*DW + Math.floor(dun.stairs.x/CS+DW/2)]) dot(dun.stairs.x, dun.stairs.z, '#d8b060', 6);
+  dot(dun.exit.x, dun.exit.z, '#cfe0da', 5);
   for (const e of enemies) if (!e.dead && dun.seen[Math.floor(e.pos.z/CS+DW/2)*DW + Math.floor(e.pos.x/CS+DW/2)]) dot(e.pos.x, e.pos.z, '#ff4a3a', e.boss ? 8 : 4);
   return [x => (x-ox)*k, z => (z-oz)*k];
 }
 
-// ---------- Teleport-Runen: nach jedem besiegten Wächter kann man direkt zur Ebene dahinter springen
+// ---------- Schacht: nach jedem besiegten Wächter kann man direkt zur Ebene dahinter springen
 function caveWarps(cave){ const d = (G.depth || {})[cave.id] || 0; return Object.keys(BOSSES).map(Number).filter(f => d > f).map(f => ({floor:f + 1, boss:BOSSES[f].n})); }
 function caveGate(cave){
   const W = caveWarps(cave);
   if (!W.length) return enterDungeon(cave);
   openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc;
-  talkEl.innerHTML = `<div class="who">Runenstein <span class="dim">· ${esc(cave.name)}</span></div>
-    <p>Die Runen leuchten auf. Wohin möchtest du reisen? Jeder besiegte Wächter öffnet einen Weg zur Ebene dahinter.</p>
-    <div class="menu row" style="flex-wrap:wrap"><button class="btn" data-warp="1">Eingang · Ebene 1</button>${W.map(w => `<button class="btn" data-warp="${w.floor}">✦ Ebene ${w.floor} <small style="opacity:.75">(nach ${esc(w.boss)})</small></button>`).join('')}<button class="btn ghost" data-bye>Abbrechen</button></div>`;
-  talkEl.querySelectorAll('[data-warp]').forEach(b => b.onclick = e => { e.stopPropagation(); const f = +b.dataset.warp; closeOverlay(); if (f > 1){ sfx('magic'); message(`Die Runen tragen dich zu Ebene ${f}.`, '#d0b0ff'); } enterDungeon(cave, f); });
+  talkEl.innerHTML = `<div class="who">Alter Schacht <span class="dim">· ${esc(cave.name)}</span></div>
+    <p>Neben der Treppe führt ein Schacht mit Seil in die Tiefe. Wie weit willst du hinab? Jeder besiegte Wächter macht den Weg zur Ebene dahinter frei.</p>
+    <div class="menu row" style="flex-wrap:wrap"><button class="btn" data-warp="1">Eingang · Ebene 1</button>${W.map(w => `<button class="btn" data-warp="${w.floor}">Ebene ${w.floor} <small style="opacity:.75">(nach ${esc(w.boss)})</small></button>`).join('')}<button class="btn ghost" data-bye>Abbrechen</button></div>`;
+  talkEl.querySelectorAll('[data-warp]').forEach(b => b.onclick = e => { e.stopPropagation(); const f = +b.dataset.warp; closeOverlay(); if (f > 1){ sfx('stairs'); message(`Du seilst dich bis Ebene ${f} ab.`, '#d8d0b9'); } enterDungeon(cave, f); });
+}
+// ============================================================ Unter der Erde: U-Bahn, Bunker, Labor (Aussehen von dungeon.js, Eingänge in der Welt)
+// cave.art aus game1.js: 'ubahn' | 'bunker' | 'labor'. Kein Strom: Licht nur von Öllampen und durch den Treppenschacht.
+const TIEF_N = {ubahn:'Alte U-Bahn', bunker:'Alter Bunker', labor:'Altes Labor'};
+const tiefCache = {};
+function tiefFleck(x, W, H, n, a = 0.16){ for (let i = 0; i < n; i++){ const px = Math.random()*W, py = Math.random()*H, r = 8 + Math.random()*46, g = x.createRadialGradient(px, py, 1, px, py, r); g.addColorStop(0, `rgba(34,30,22,${a})`); g.addColorStop(1, 'rgba(34,30,22,0)'); x.fillStyle = g; x.fillRect(px - r, py - r, r*2, r*2); } }
+function tiefRiss(x, W, H, n, c = 'rgba(25,24,22,.55)'){ x.strokeStyle = c; x.lineWidth = 1.4; for (let i = 0; i < n; i++){ let px = Math.random()*W, py = Math.random()*H; x.beginPath(); x.moveTo(px, py); for (let k = 0; k < 6; k++){ px += (Math.random() - 0.5)*36; py += Math.random()*24; x.lineTo(px, py); } x.stroke(); } }
+const TIEF_WAND = {
+  ubahn(x, W, H){ noiseFill(x, W, H, '#8a887c', 0.06); const tw = W/16, th = H/12; for (let r = 0; r < 12; r++) for (let c = 0; c < 16; c++){ if (Math.random() < 0.035) continue; const band = r === 3 || r === 4; x.fillStyle = band ? ['#3f6154','#456a5b','#3a5a4e'][Math.floor(Math.random()*3)] : ['#cbc7b4','#c4c0ac','#d0ccba'][Math.floor(Math.random()*3)]; x.fillRect(c*tw + 1, r*th + 1, tw - 2, th - 2); } tiefFleck(x, W, H, 14); const g = x.createLinearGradient(0, H*0.6, 0, H); g.addColorStop(0, 'rgba(40,36,26,0)'); g.addColorStop(1, 'rgba(40,36,26,.55)'); x.fillStyle = g; x.fillRect(0, 0, W, H); },
+  bunker(x, W, H){ noiseFill(x, W, H, '#8d8b84', 0.1); x.fillStyle = 'rgba(40,40,38,.35)'; for (let r = 1; r < 6; r++) x.fillRect(0, r*H/6, W, 2); x.fillRect(W/2, 0, 2, H); x.fillStyle = 'rgba(30,30,28,.6)'; for (let r = 0; r < 6; r += 2) for (const c of [0.12, 0.38, 0.62, 0.88]){ x.beginPath(); x.arc(c*W, (r + 0.5)*H/6, 3, 0, 7); x.fill(); } x.fillStyle = 'rgba(178,150,70,.6)'; x.fillRect(0, H*0.52, W, H*0.045); tiefFleck(x, W, H, 18, 0.2); tiefRiss(x, W, H, 4); },
+  labor(x, W, H){ noiseFill(x, W, H, '#b4bab0', 0.05); x.fillStyle = '#6f8577'; x.fillRect(0, H*0.64, W, H*0.36); x.fillStyle = '#54675c'; x.fillRect(0, H*0.62, W, H*0.03); x.fillStyle = 'rgba(40,46,42,.4)'; for (const c of [0, 0.5]) x.fillRect(c*W, 0, 2, H); x.fillStyle = 'rgba(120,100,78,.55)'; for (let i = 0; i < 4; i++) x.fillRect(Math.random()*W, Math.random()*H*0.5, 6 + Math.random()*30, 4 + Math.random()*20); tiefFleck(x, W, H, 16); tiefRiss(x, W, H, 2); }};
+const TIEF_BODEN = {
+  ubahn(x, W, H){ noiseFill(x, W, H, '#7c7a72', 0.09); x.strokeStyle = 'rgba(40,40,36,.6)'; x.lineWidth = 3; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) x.strokeRect(c*W/3, r*H/3, W/3, H/3); tiefFleck(x, W, H, 5, 0.12); tiefRiss(x, W, H, 2); },
+  bunker(x, W, H){ noiseFill(x, W, H, '#706e68', 0.12); tiefFleck(x, W, H, 6, 0.12); tiefRiss(x, W, H, 3); x.fillStyle = 'rgba(30,30,28,.5)'; x.fillRect(0, 0, W, 2); x.fillRect(0, 0, 2, H); },
+  labor(x, W, H){ for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++){ x.fillStyle = Math.random() < 0.04 ? '#5c5a52' : (r + c) % 2 ? '#8f9a90' : '#a9aea2'; x.fillRect(c*W/8, r*H/8, W/8 - 1, H/8 - 1); } tiefFleck(x, W, H, 6, 0.14); }};
+function tiefMat(art){ return tiefCache[art] = tiefCache[art] || {wand:new THREE.MeshLambertMaterial({map:canvasTex(256, 192, TIEF_WAND[art])}), top:new THREE.MeshLambertMaterial({color:0x2f2e2b}), boden:new THREE.MeshLambertMaterial({map:canvasTex(256, 256, TIEF_BODEN[art])})}; }
+function tiefSchild(art, name, unter){ return canvasTex(512, 112, (x, W, H) => { const [bg, fg] = {ubahn:['#27476a', '#e6e2d2'], bunker:['#a08a48', '#24231f'], labor:['#d2d6ca', '#2f4a3e']}[art]; noiseFill(x, W, H, bg, 0.08); x.strokeStyle = fg; x.lineWidth = 3; x.strokeRect(7, 7, W - 14, H - 14); x.fillStyle = fg; x.textAlign = 'center'; let s = 46; do { x.font = `700 ${s}px Inter, sans-serif`; s -= 2; } while (x.measureText(name).width > W - 44 && s > 18); x.fillText(name, W/2, 60); x.font = '600 23px Inter, sans-serif'; x.fillText(unter, W/2, 92); tiefFleck(x, W, H, 7, 0.3); }); }
+// Möbel: Ursprung = Mitte der Bodenplatte, Wand bei z = -2, Raum nach +z. Rückgabe [halbe Breite, halbe Tiefe, z] als Hindernis
+const TIEF_MOEBEL = {
+  ubahn:[
+    B => { for (const s of [-1, 1]) B.box('blech', s*0.9, 0.24, -1.45, 0.08, 0.48, 0.5, 0x4a5054); for (let i = 0; i < 4; i++) B.box('holz', 0, 0.5, -1.65 + i*0.14, 2.3, 0.05, 0.11, 0x7d6b52); for (let i = 0; i < 2; i++) B.box('holz', 0, 0.75 + i*0.2, -1.76, 2.3, 0.13, 0.05, 0x7d6b52); return [1.2, 0.35, -1.45]; },
+    B => { B.box('blech', 0, 0.95, -1.55, 0.95, 1.9, 0.7, 0x5d7468); B.box('glas', 0, 1.35, -1.19, 0.6, 0.4, 0.04, 0x2a3234); B.box('blech', 0, 0.75, -1.18, 0.5, 0.18, 0.05, 0x262b2c); B.box('blech', 0.28, 1.02, -1.18, 0.14, 0.2, 0.05, 0xb0a070); return [0.55, 0.4, -1.55]; },
+    B => { for (const s of [-1, 1]) B.cyl('blech', s*1.05, 1.0, -1.7, 0.04, 2.0, 0x5a6064, 0, 0, 0, 6); B.box('blech', 0, 1.45, -1.7, 2.2, 1.1, 0.07, 0x4c585a); B.box('putz', 0, 1.45, -1.65, 2.0, 0.92, 0.03, 0xcfc8b0); for (let i = 0; i < 5; i++) B.box('blech', -0.6 + i*0.3, 1.45 + Math.sin(i*2)*0.22, -1.62, 0.4, 0.035, 0.02, [0x9a4a3a, 0x3a5a7a, 0x4a7a5a][i % 3], 0, 0, i - 2); return [1.1, 0.12, -1.7]; },
+    B => { B.cyl('stein', 0, 1.45, -0.9, 0.36, 2.9, 0xb6b2a2, 0, 0, 0, 12); B.cyl('stein', 0, 0.16, -0.9, 0.46, 0.32, 0x7a786e, 0, 0, 0, 12); B.cyl('blech', 0, 1.7, -0.9, 0.38, 0.22, 0x3f6154, 0, 0, 0, 12); return [0.4, 0.4, -0.9]; },
+    B => { B.cyl('blech', -0.4, 0.45, -1.5, 0.27, 0.9, 0x55605a, 0, 0, 0, 10); B.rock('stein', 0.6, 0.14, -1.4, 0.34, 0x86827a, 0.6); B.rock('stein', 1.0, 0.08, -1.1, 0.2, 0x7a766e, 0.6); B.box('putz', 0.2, 0.05, -0.8, 0.4, 0.02, 0.3, 0xc4bda6, 0, 0.6); return [0.8, 0.4, -1.45]; }],
+  bunker:[
+    B => { for (const y of [0.42, 1.42]){ B.box('blech', 0, y, -1.45, 2.2, 0.07, 0.95, 0x4a5150); B.box('stoff', 0, y + 0.11, -1.45, 2.1, 0.15, 0.88, 0x77745f); B.box('stoff', -0.8, y + 0.24, -1.45, 0.45, 0.12, 0.6, 0xb0aa94); B.box('stoff', 0.35, y + 0.2, -1.45, 1.3, 0.05, 0.92, 0x5a654e); } for (const a of [-1, 1]) for (const b of [-1.9, -1.0]) B.box('blech', a*1.08, 0.95, b, 0.06, 1.9, 0.06, 0x3c4342); return [1.15, 0.5, -1.45]; },
+    B => { for (let i = 0; i < 4; i++){ B.box('blech', -0.9 + i*0.6, 0.95, -1.65, 0.57, 1.9, 0.5, [0x5f6a5c, 0x586356, 0x667062][i % 3]); B.box('blech', -0.72 + i*0.6, 1.0, -1.38, 0.04, 0.16, 0.05, 0x24282a); for (let k = 0; k < 3; k++) B.box('blech', -0.9 + i*0.6, 1.55 + k*0.07, -1.39, 0.3, 0.025, 0.03, 0x2c3230); } return [1.2, 0.3, -1.65]; },
+    B => { B.kiste(-0.6, 0, -1.4, 0.8, 0x66694c, 0.1); B.kiste(0.4, 0, -1.45, 0.72, 0x5d6148, -0.15); B.kiste(-0.15, 0.78, -1.45, 0.6, 0x6d6d50, 0.35); return [1.05, 0.45, -1.42]; },
+    B => { for (let i = 0; i < 3; i++) B.fass(-0.75 + i*0.72, 0, -1.5 + (i % 2)*0.12, 0.32, 0.92, [0x4f5f52, 0x7a5a3a, 0x4a565c][i]); return [1.1, 0.4, -1.45]; },
+    B => { B.box('blech', 0, 0.55, -1.35, 1.7, 0.8, 0.8, 0x4d5a4c); B.box('blech', 0, 0.1, -1.35, 1.9, 0.18, 0.95, 0x2f3533); B.cyl('blech', 0.55, 1.15, -1.45, 0.07, 0.9, 0x6a5444, 0, 0, 0, 8); B.cyl('blech', -0.86, 0.55, -1.35, 0.3, 0.1, 0x7d8078, 0, 0, Math.PI/2, 12); for (let i = 0; i < 4; i++) B.box('blech', -0.4 + i*0.2, 0.6, -0.94, 0.09, 0.45, 0.03, 0x2a302e); return [1.0, 0.5, -1.35]; },
+    B => { for (let r = 0; r < 3; r++) for (let i = 0; i < 4 - r; i++) B.ball('stoff', -0.9 + i*0.6 + r*0.3, 0.16 + r*0.26, -1.35, 0.34, 0.16, 0.24, 0x8a7f62); return [1.2, 0.35, -1.35]; }],
+  labor:[
+    B => { B.box('blech', 0, 0.9, -1.45, 2.4, 0.06, 0.85, 0xa8ada6); for (const a of [-1, 1]) B.box('blech', a*1.0, 0.44, -1.45, 0.35, 0.86, 0.75, 0x7f8c84); for (let i = 0; i < 5; i++) B.cyl('scherbe', -0.9 + i*0.42, 1.06, -1.5 + (i % 2)*0.2, 0.07 + (i % 3)*0.03, 0.26, [0x9ab0a8, 0xa89a6a, 0x8aa0b0][i % 3], i === 3 ? 1.5 : 0, 0, 0, 8, 0.7); B.box('blech', 0.75, 1.1, -1.55, 0.2, 0.34, 0.2, 0x2c3230); B.cyl('blech', 0.75, 1.32, -1.45, 0.05, 0.26, 0x2c3230, 0.5, 0, 0, 8); return [1.25, 0.45, -1.45]; },
+    B => { for (const a of [-1, 1]) B.box('blech', a*0.88, 1.0, -1.65, 0.05, 2.0, 0.5, 0x8d9890); for (let k = 0; k < 4; k++){ B.box('blech', 0, 0.1 + k*0.6, -1.65, 1.75, 0.04, 0.48, 0x8d9890); if (k < 3) for (let i = 0; i < 5; i++) if ((i*3 + k) % 4) B.cyl('scherbe', -0.65 + i*0.32, 0.24 + k*0.6, -1.65, 0.07, 0.24, [0x7f9a8c, 0xa08a58, 0x7a8ea0, 0xa8a89a][(i + k) % 4], 0, 0, 0, 8); } return [0.95, 0.3, -1.65]; },
+    B => { B.cyl('blech', 0, 0.2, -1.25, 0.68, 0.4, 0x66756c, 0, 0, 0, 16); B.cyl('scherbe', 0, 1.3, -1.25, 0.58, 1.8, 0x9cb4aa, 0, 0, 0, 16, 1); B.cyl('blech', 0, 2.3, -1.25, 0.66, 0.24, 0x66756c, 0, 0, 0, 16); B.cyl('blech', 0.35, 2.55, -1.5, 0.08, 0.5, 0x59665f, 0, 0, 0, 8); return [0.68, 0.65, -1.25]; },
+    B => { B.box('blech', 0, 0.62, -1.4, 2.0, 0.06, 0.75, 0x9aa29c); B.box('stoff', 0, 0.71, -1.4, 1.95, 0.12, 0.7, 0xb9b8a8); B.box('stoff', -0.75, 0.83, -1.4, 0.4, 0.1, 0.5, 0xcac8b8); for (const a of [-1, 1]) for (const b of [-1.7, -1.1]){ B.cyl('blech', a*0.85, 0.34, b, 0.03, 0.6, 0x7c8580, 0, 0, 0, 6); B.ball('blech', a*0.85, 0.06, b, 0.06, 0.06, 0.06, 0x2a2d2c); } return [1.05, 0.4, -1.4]; },
+    B => { for (let i = 0; i < 3; i++){ B.box('blech', -0.6 + i*0.6, 0.68, -1.6, 0.56, 1.36, 0.6, [0x7d8a80, 0x728075, 0x87928a][i]); for (let k = 0; k < 4; k++) B.box('blech', -0.6 + i*0.6, 0.2 + k*0.33, -1.29, 0.2, 0.03, 0.04, 0x2c3230); } for (let i = 0; i < 6; i++) B.box('putz', -0.7 + i*0.3, 0.03, -0.9 + (i % 3)*0.22, 0.21, 0.01, 0.3, 0xcac4b0, 0, i); return [0.95, 0.35, -1.6]; }]};
+// Alter Wagen auf dem Gleis, 11 m lang
+function tiefWagen(B){ const L = 11, G = 0x3f6154, C = 0xc6c0a8; B.box('blech', 0, 0.45, 0, L, 0.3, 2.3, 0x2e3432); for (const s of [-1, 1]){ B.box('blech', 0, 1.0, s*1.15, L, 0.9, 0.08, G); B.box('blech', 0, 2.42, s*1.15, L, 0.3, 0.08, C); for (let i = 0; i < 10; i++) B.box('blech', -L/2 + 0.1 + i*(L - 0.2)/9, 1.85, s*1.15, 0.2, 0.9, 0.09, C); for (let i = 0; i < 9; i++) if ((i*5 + (s > 0 ? 1 : 0)) % 4) B.box('scherbe', -L/2 + 0.7 + i*(L - 0.2)/9, 1.85, s*1.15, 1.0, 0.82, 0.03, 0x7a8c8a); }
+  for (const s of [-1, 1]){ B.box('blech', s*L/2, 1.35, 0, 0.08, 1.7, 2.3, G); B.box('scherbe', s*(L/2 + 0.05), 1.85, 0, 0.03, 0.7, 1.7, 0x6a7a78); } B.box('blech', 0, 2.62, 0, L + 0.1, 0.12, 2.4, 0x77766a); for (let i = 0; i < 6; i++) B.box('blech', -4.4 + i*1.75, 2.72, 0, 0.5, 0.1, 1.1, 0x5d5c54); for (const x of [-3.8, -2.7, 2.7, 3.8]) for (const s of [-1, 1]) B.cyl('blech', x, 0.34, s*0.75, 0.34, 0.12, 0x4a3c32, Math.PI/2, 0, 0, 14); }
+function tiefGleis(B, x, z, quer){ B.frame(x, 0, z, quer ? Math.PI/2 : 0); for (const s of [-1, 1]) B.box('blech', 0, 0.14, s*0.72, 4, 0.12, 0.09, 0x6a4c38); for (let i = 0; i < 5; i++) B.box('holz', -1.6 + i*0.8, 0.08, 0, 0.24, 0.08, 2.0, 0x4a4034); B.end(); }
+// Materialien einmal anlegen und behalten: sonst wächst der Speicher mit jeder Ebene, und Wegwerfen würde die Shader neu bauen
+const tiefM = (k, mk) => tiefCache['m' + k] || (tiefCache['m' + k] = mk());
+function buildDungeon(){
+  dunGroup.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.isMesh && o.geometry && o.userData.weg) o.geometry.dispose(); }); dunGroup.clear();
+  const {grid, rooms, cave} = dun, art = cave.art || 'bunker', T = tiefMat(art), walls = [], tiles = []; dun.obs = [];
+  const offen = (i, j) => i >= 0 && j >= 0 && i < DW && j < DW && !!grid[j*DW + i], imRaum = (i, j) => rooms.some(r => i >= r.x && i < r.x + r.w && j >= r.z && j < r.z + r.h);
+  for (let j = 0; j < DW; j++) for (let i = 0; i < DW; i++){ if (offen(i, j)){ tiles.push([i, j]); continue; } let edge = false; for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) if (offen(i + di, j + dj)) edge = true; if (edge) walls.push([i, j]); }
+  const add = o => { o.userData.weg = 1; dunGroup.add(o); return o; }, mx = new THREE.Matrix4(), col = new THREE.Color(), inst = (geo, m, list, y, tint) => { const M = add(new THREE.InstancedMesh(geo, m, list.length)); list.forEach(([i, j], k) => { mx.makeRotationY(m === T.boden && art !== 'labor' ? Math.floor(hash(i*5, j*11)*4)*Math.PI/2 : 0).setPosition(cellC(i), y, cellC(j)); M.setMatrixAt(k, mx); M.setColorAt(k, col.setScalar(tint(i, j))); }); M.receiveShadow = true; M.frustumCulled = false; return M; };
+  const WH = 2.8; inst(new THREE.BoxGeometry(CS, WH, CS), [T.wand, T.wand, T.top, T.top, T.wand, T.wand], walls, WH/2, (i, j) => 0.82 + hash(j, i)*0.18).castShadow = true;
+  { const g = new THREE.PlaneGeometry(CS, CS); g.rotateX(-Math.PI/2); inst(g, T.boden, tiles, 0.02, (i, j) => 0.78 + hash(i*3, j*7)*0.22); }
+  { const f = add(new THREE.Mesh(new THREE.PlaneGeometry(DW*CS*2, DW*CS*2), tiefM('grund', () => new THREE.MeshBasicMaterial({color:0x0a0b0b, fog:false})))); f.rotation.x = -Math.PI/2; f.position.y = -0.03; }
+  const s = rooms[0], e = rooms[rooms.length - 1], ex0 = cellC(s.x + 1), ez0 = cellC(s.z);
+  dun.exit = {x:ex0, z:ez0 + 1.8}; dun.stairs = {x:cellC(e.x + (e.w>>1)), z:cellC(e.z + (e.h>>1))};
+  const B = bauer(cave.lvl*31 + dun.floor), R = B.r, frei = (x, z, d = 4.2) => Math.hypot(x - dun.exit.x, z - dun.exit.z) > d && Math.hypot(x - dun.stairs.x, z - dun.stairs.z) > d;
+  const ob = (x, z, hw, hd) => dun.obs.push({x, z, r:0, box:true, hw, hd, c:1, s:0}), voll = new Set();
+  // Gleise in den Gängen, dazu ein abgestellter Wagen an einer langen Nordwand
+  if (art === 'ubahn'){
+    for (const [i, j] of tiles) if (!imRaum(i, j)){ if (!offen(i, j - 1) && offen(i - 1, j) && offen(i + 1, j)) tiefGleis(B, cellC(i), cellC(j) + 2, false); else if (!offen(i - 1, j) && offen(i, j - 1) && offen(i, j + 1)) tiefGleis(B, cellC(i) + 2, cellC(j), true); }
+    let wagen = 0; for (const r of rooms){ if (r.h < 4 || r.w < 4 || wagen > 1) continue; for (let i = r.x; i + 2 < r.x + r.w; i++){ if ([0, 1, 2].some(k => offen(i + k, r.z - 1) || !frei(cellC(i + k), cellC(r.z), 5.5)) || offen(i - 1, r.z) && i === r.x || offen(i + 3, r.z) && i + 3 === r.x + r.w) continue; const x = cellC(i + 1), z = cellC(r.z) - 0.4; for (let k = 0; k < 3; k++){ tiefGleis(B, cellC(i + k), z, false); voll.add((i + k) + ',' + r.z); } B.frame(x, 0.12, z); tiefWagen(B); B.end(); ob(x, z, 5.6, 1.25); wagen++; break; } }
+  }
+  // Möbel an den Raumwänden; Gänge und Durchgänge bleiben frei
+  const M = TIEF_MOEBEL[art], lampen = [];
+  for (const r of rooms){ const kand = []; for (let i = r.x; i < r.x + r.w; i++){ kand.push([i, r.z, 0, -1, 0]); kand.push([i, r.z + r.h - 1, 0, 1, Math.PI]); } for (let j = r.z + 1; j < r.z + r.h - 1; j++){ kand.push([r.x, j, -1, 0, Math.PI/2]); kand.push([r.x + r.w - 1, j, 1, 0, -Math.PI/2]); }
+    let lampe = false; for (const [i, j, di, dj, ry] of kand){ const x = cellC(i), z = cellC(j), key = i + ',' + j; if (offen(i + di, j + dj) || voll.has(key) || !frei(x, z)) continue; const q = R();
+      if (!lampe && q > 0.45){ lampe = true; const lx = x + di*1.85, lz = z + dj*1.85; B.box('blech', lx, 1.75, lz, 0.2, 0.05, 0.2, 0x3a3428); B.box('blech', lx, 2.12, lz, 0.22, 0.06, 0.22, 0x3a3428); lampen.push([lx, 1.93, lz, di, dj]); continue; }
+      if (q < 0.42){ voll.add(key); B.frame(x, 0, z, ry); const [hw, hd, oz] = M[Math.floor(R()*M.length)](B); B.end(); const [ox, oz2] = [Math.sin(ry)*oz, Math.cos(ry)*oz]; di ? ob(x + ox, z + oz2, hd, hw) : ob(x + ox, z + oz2, hw, hd); }
+      else if (q < 0.6) for (let k = 0; k < 3; k++) B.rock('stein', x + di*1.5 + R(-0.8, 0.8)*(di ? 0.3 : 1), 0.08, z + dj*1.5 + R(-0.8, 0.8)*(dj ? 0.3 : 1), R(0.12, 0.34), 0x85817a, 0.6); }
+  }
+  // Säulen in großen Räumen
+  for (const r of rooms) if (r.w >= 5 && r.h >= 5 && !dun.boss) for (const [i, j] of [[r.x + 1, r.z + r.h - 2], [r.x + r.w - 2, r.z + r.h - 2]]){ const x = cellC(i), z = cellC(j); if (!frei(x, z, 5)) continue; if (art === 'labor') B.box('stein', x, 1.4, z, 0.7, 2.8, 0.7, 0xaeb2a6); else B.cyl('stein', x, 1.4, z, 0.4, 2.8, art === 'ubahn' ? 0xb6b2a2 : 0x8d8b84, 0, 0, 0, 12); B.box('stein', x, 0.12, z, 1.0, 0.24, 1.0, 0x74726a); ob(x, z, 0.42, 0.42); }
+  // Treppe nach oben (Ausgang): Tageslicht fällt durch den Schacht
+  for (let k = 0; k < 6; k++) B.box('stein', ex0, 0.12 + k*0.17, ez0 - 0.1 - k*0.32, 2.5, 0.24 + k*0.34, 0.34, 0x9a968a); for (const a of [-1, 1]){ B.cyl('blech', ex0 + a*1.32, 1.35, ez0 - 0.9, 0.035, 2.2, 0x6a7a70, -1.08, 0, 0, 6); B.cyl('blech', ex0 + a*1.32, 0.5, ez0 + 0.05, 0.035, 1.0, 0x6a7a70, 0, 0, 0, 6); } ob(ex0, ez0 - 1.0, 1.35, 1.0);
+  // Treppe nach unten: Schacht mit Geländer. Solange der Wächter lebt, liegt eine Stahlplatte darauf
+  const X = dun.stairs.x, Z = dun.stairs.z; for (let k = 0; k < 6; k++) B.box('stein', X, 0.05 - k*0.004, Z + 1.0 - k*0.4, 2.0, 0.02, 0.38, bauTon(0x8d897e, 1 - k*0.18)); for (const [a, b, sx, sz] of [[-1.15, 0, 0.06, 2.6], [1.15, 0, 0.06, 2.6], [0, -1.3, 2.36, 0.06]]) for (const y of [0.55, 1.0]) B.box('blech', X + a, y, Z + b, sx, 0.06, sz, 0xa8924e); for (const [a, b] of [[-1.15, 1.3], [1.15, 1.3], [-1.15, -1.3], [1.15, -1.3]]) B.box('blech', X + a, 0.5, Z + b, 0.08, 1.05, 0.08, 0xa8924e);
+  const G = B.done(0, 0, 0, 0, dunGroup); G.traverse(o => { if (o.isMesh && !o.isInstancedMesh) o.userData.weg = 1; });
+  if (dun.boss){ dun.deckel = add(new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.12, 2.5), tiefM('deckel', () => new THREE.MeshLambertMaterial({color:0x4a5054})))); dun.deckel.position.set(X, 0.13, Z); }
+  const glasM = tiefM('glas', () => new THREE.MeshBasicMaterial({color:0xffc070})); lampen.forEach(([x, y, z, di, dj], k) => { const f = add(new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.28, 0.13), glasM)); f.position.set(x, y, z); if (k % 3 === 0 && k < 9){ const l = new THREE.PointLight(0xffa860, 1.1, 14, 1.6); l.position.set(x - di*0.6, 2.3, z - dj*0.6); dunGroup.add(l); } });
+  for (let n = Math.ceil(Math.min(lampen.length, 9)/3); n < 3; n++) dunGroup.add(new THREE.PointLight(0xffa860, 0, 1));   // immer gleich viele Lichter, sonst baut jede Ebene die Shader neu
+  const tag = new THREE.PointLight(0xdce8ea, 1.3, 9, 1.4); tag.position.set(ex0, 2.6, ez0 - 0.6); dunGroup.add(tag); { const p = add(new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.9), tiefM('tag', () => new THREE.MeshBasicMaterial({color:0xcfd9d6})))); p.position.set(ex0, 2.3, ez0 - 1.97); }
+  dun.glow = new THREE.PointLight(0xffd8a0, dun.boss ? 0 : 0.9, 9); dun.glow.position.set(X, 1.8, Z); dunGroup.add(dun.glow);
+  // Schilder mit dem Namen des Ortes
+  { const m = tiefM('schild', () => new THREE.MeshLambertMaterial()); if (m.map) m.map.dispose(); m.map = tiefSchild(art, cave.name, `Ebene ${dun.floor}`); const g = new THREE.PlaneGeometry(3.4, 0.74); let n = 0; for (const r of rooms) for (let i = r.x + (r.w>>1), q = 0; q < r.w; q++, i = r.x + (i + 1 - r.x) % r.w){ if (offen(i, r.z - 1) || r === s && i === s.x + 1 || voll.has(i + ',' + r.z) || n > 5) continue; const p = add(new THREE.Mesh(g, m)); p.position.set(cellC(i), 2.2, cellC(r.z) - 1.94); n++; break; } }
+  // Schlafblumen: je tiefer, desto mehr hat sich die Krankheit ausgebreitet
+  { const rand2 = tiles.filter(([i, j]) => (!offen(i - 1, j) || !offen(i + 1, j)) && (!offen(i, j - 1) || !offen(i, j + 1)) && !voll.has(i + ',' + j) && frei(cellC(i), cellC(j))), n = Math.min(rand2.length, 3 + dun.floor), g = new THREE.ConeGeometry(0.11, 0.34, 5, 1, true); g.translate(0, 0.17, 0); if (n){ const I = add(new THREE.InstancedMesh(g, tiefM('blume', () => new THREE.MeshLambertMaterial({color:0x9b8ab8, emissive:0x2a2040, side:THREE.DoubleSide})), n*9)), q = new THREE.Quaternion(), E2 = new THREE.Euler(), S1 = new THREE.Vector3(), P1 = new THREE.Vector3(); for (let k = 0; k < n; k++){ const [i, j] = rand2.splice(Math.floor(R()*rand2.length), 1)[0], di = offen(i - 1, j) ? 1 : -1, dj = offen(i, j - 1) ? 1 : -1; for (let b = 0; b < 9; b++){ const w = R(0.7, 1.7); mx.compose(P1.set(cellC(i) + di*R(0.7, 1.8), 0.02, cellC(j) + dj*R(0.7, 1.8)), q.setFromEuler(E2.set(R(-0.5, 0.5), R(0, 6), R(-0.5, 0.5))), S1.set(w, w, w)); I.setMatrixAt(k*9 + b, mx); } } I.frustumCulled = false; } }
+  placeDunNodes(tiles, walls); placeDunChests(tiles, walls); for (const c of dunNodes.concat(dunChests)) if (c.g) c.g.traverse(o => { if (o.isMesh) o.userData.weg = 1; });
+  dun.seen = new Uint8Array(DW*DW);
+}
+// ---------- Eingänge in der Welt: Betonportal im Hang (Hügel und Hindernisse stehen in game2.js)
+for (const cv of CAVES){
+  const B = bauer(cv.lvl*7 + 3), a = cv.art, bet = a === 'labor' ? 0xb4b6ac : 0x9a968a;
+  B.box('stein', 0, 3.45, 1.7, 6.6, 1.0, 1.5, bet); for (const s of [-1, 1]){ B.box('stein', s*2.75, 1.5, 1.7, 1.1, 3.0, 1.5, bauTon(bet, 0.94)); B.box('stein', s*4.0, 0.75, 2.5, 1.7, 1.5, 0.45, bauTon(bet, 0.86), 0, -s*0.5); } B.ivy(-3.3, 2.5, -1.4, 2.5, 3.6, 9); B.ivy(2.2, 2.5, 3.4, 2.5, 2.6, 8);
+  for (let k = 0; k < 5; k++) B.box('stein', 0, 0.1 - k*0.02, 3.4 - k*0.42, 4.2, 0.16, 0.4, bauTon(0x8d897e, 1 - k*0.13));
+  if (a === 'ubahn'){ for (const s of [-1, 1]){ B.cyl('blech', s*2.0, 0.95, 3.1, 0.045, 1.9, 0x5d7468, 1.25, 0, 0, 6); B.cyl('blech', s*2.0, 0.55, 3.9, 0.045, 1.1, 0x5d7468, 0, 0, 0, 6); } B.cyl('blech', 4.6, 1.8, 3.9, 0.07, 3.6, 0x6a7074, 0, 0, 0, 8); B.box('blech', 4.6, 3.8, 3.9, 1.0, 1.0, 0.16, 0x27476a); for (const s of [-1, 1]) B.box('putz', 4.6 + s*0.22, 3.86, 4.0, 0.14, 0.52, 0.04, 0xe6e2d2); B.box('putz', 4.6, 3.58, 4.0, 0.5, 0.14, 0.04, 0xe6e2d2); }
+  else if (a === 'bunker'){ B.box('blech', -2.0, 1.45, 3.3, 0.24, 2.8, 2.1, 0x55604f, 0, 0.35); for (const y of [0.7, 1.5, 2.3]) B.box('blech', -1.86, y, 3.3, 0.1, 0.16, 1.9, 0x3c4539, 0, 0.35); B.ring('blech', -1.75, 1.5, 3.5, 0.3, 0x8a7a4a, 0, Math.PI/2 + 0.35, 0); for (let i = 0; i < 8; i++) B.box('putz', -1.95 + i*0.55, 2.86, 2.48, 0.3, 0.16, 0.03, i % 2 ? 0x2a2a26 : 0xb09a4c); for (let r = 0; r < 3; r++) for (let i = 0; i < 4 - r; i++) B.ball('stoff', 3.5 + i*0.62 + r*0.3, 0.18 + r*0.28, 3.9, 0.36, 0.18, 0.26, 0x8a7f62); }
+  else { for (const s of [-1, 1]){ B.box('blech', s*1.98, 1.4, 2.35, 0.1, 2.7, 0.1, 0x6f8577); B.box('scherbe', s*1.35, 1.0, 2.35, 1.15, 1.8, 0.04, 0x9cb4aa); } B.box('blech', 0, 2.75, 2.35, 4.1, 0.12, 0.12, 0x6f8577); B.cyl('blech', 3.9, 2.2, 0.8, 0.32, 3.4, 0x7d8a80, 0, 0, 0, 12); B.cyl('blech', 3.9, 4.0, 1.0, 0.34, 0.7, 0x7d8a80, 1.2, 0, 0, 12); }
+  const g = B.done(cv.x, cv.z, 0, terrH(cv.x, cv.z) - 0.05), loch = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 3.0), new THREE.MeshBasicMaterial({color:0x0b0c0c})); loch.position.set(0, 1.5, 1.4); g.add(loch);
+  const sch = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 0.81), new THREE.MeshLambertMaterial({map:tiefSchild(a, cv.name, TIEF_N[a])})); sch.position.set(0, 3.45, 2.48); g.add(sch);
 }
 // ============================================================ Innenräume: Gilde (2 Etagen) und Rathaus
 const intGroup = new THREE.Group(); intGroup.visible = false; scene.add(intGroup);
 let inside = null, drunkT = 0, chatT = 3;
 const RANKS = ['F','E','D','C','B','A','S'], RANK_PTS = [0,2,5,9,14,20,28];
 const HALL_CHAT = ['Wie lange dauert das denn noch?','Ich will nur meinen Stempel …','Die Steuern sind wieder gestiegen!','Mein Zaun steht auf dem Grund des Nachbarn – sagt er.','Ruhe in der Halle!','Nächster!','Hat jemand meine Kuh gesehen?','Ich bringe Holz für die Stadtkasse.','Der Bürgermeister hört heute nur bis Sonnenuntergang zu.','Mein Neffe schläft seit gestern. Wo melde ich das?'];
-const CHATTER = ['Prost!','Noch ein Schnaps!','Habt ihr von der Höhle der Tiefen gehört?','Ein Golem soll da unten hausen …','Hicks!','Mein Schwert ist größer als deins.','Die Fünfkopfkuh hat mich erwischt …','Auf die Gilde!','Wer zahlt die nächste Runde?','Im Glutschlund ist es heiß wie in einer Esse.'];
+const CHATTER = ['Prost!','Noch ein Schnaps!','Wart ihr schon im U-Bahnhof Waldrand?','Ein Golem soll da unten hausen …','Hicks!','Mein Schwert ist größer als deins.','Ein Orgelrücken hat mich erwischt …','Auf die Gilde!','Wer zahlt die nächste Runde?','Im alten Depot fahren keine Bahnen mehr. Da wohnt jetzt was anderes.'];
 function intResolve(p, r){
   const b = inside.bounds;
   p.x = Math.max(b[0]+r, Math.min(b[1]-r, p.x)); p.z = Math.max(b[2]+r, Math.min(b[3]-r, p.z));
   for (const o of inside.obs) pushOut(p, o, r);
 }
-function ib(geo, c, x, y, z, rot, m){ const o = new THREE.Mesh(geo, m || mat(c)); o.position.set(x, y, z); if (rot) o.rotation.y = rot; o.castShadow = true; o.receiveShadow = true; intGroup.add(o); return o; }
+function ib(geo, c, x, y, z, rot, m){ if (m && innenArt() && FACADES.includes(m)){ m = innenWand(); wandUV(geo); } const o = new THREE.Mesh(geo, m || (innenArt() ? altMat(c) : mat(c))); o.position.set(x, y, z); if (rot) o.rotation.y = rot; o.castShadow = true; o.receiveShadow = true; intGroup.add(o); return o; }
 function room(W, D, floorTex, wallMat, doorSouth){
+  if (floorTex === plankTex || inside.kind === 'smithy') floorTex = innenBoden() || floorTex;
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshLambertMaterial({map:floorTex}));
   floorTex.repeat.set(W/5, D/5); fl.rotation.x = -Math.PI/2; fl.receiveShadow = true; intGroup.add(fl);
   const wh = 2.8, t = 0.5;
@@ -7493,8 +7550,8 @@ function buildInn(floor){
   } else {
     // Obergeschoss: langer Flur, links und rechts je 4 Zimmer
     const FW = 3, RW = 4.2, RD = 4.4, N = 4, LEN = N*RW;
-    const fl = new THREE.Mesh(new THREE.PlaneGeometry(FW + RD*2 + 1, LEN + 4), new THREE.MeshLambertMaterial({map:plankTex})); fl.rotation.x = -Math.PI/2; intGroup.add(fl);
-    ib(new THREE.BoxGeometry(FW - 0.4, 0.02, LEN + 2), 0x8a1a2a, 0, 0.02, 0);   // Teppich im Flur
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(FW + RD*2 + 1, LEN + 4), new THREE.MeshLambertMaterial({map:innenBoden() || plankTex})); fl.material.map.repeat.set((FW + RD*2 + 1)/5, (LEN + 4)/5); fl.rotation.x = -Math.PI/2; intGroup.add(fl);
+    ib(new THREE.BoxGeometry(FW - 0.4, 0.02, LEN + 2), 0x4a6052, 0, 0.02, 0);   // Teppich im Flur
     const wallM = FACADES[2], wh = 2.8, zs = -LEN/2;
     for (const s of [-1,1]){
       ib(new THREE.BoxGeometry(0.4, wh, LEN + 4), 0, s*(FW/2 + RD + 0.5), wh/2, 0, 0, wallM);           // Außenwand
@@ -7569,7 +7626,7 @@ function buildSmithy(){
   ib(new THREE.BoxGeometry(5, 2.2, 0.15), 0x5a3a1e, 3.2, 1.4, -4.85);
   for (let i=0;i<5;i++){ ib(new THREE.BoxGeometry(0.09, 1.3, 0.04), 0xc8ccd4, 1.2 + i*0.9, 1.5, -4.72); ib(new THREE.BoxGeometry(0.35, 0.07, 0.06), 0x8a6a2a, 1.2 + i*0.9, 0.88, -4.72); }
   for (const [sx, c] of [[-6.6, 0x8a2a2a],[-6.6, 0x2a4a8a]]) 0;
-  for (let i=0;i<3;i++){ const sh = ib(cyl(0.45,0.45,0.08,12), [0x8a2a2a,0x2a4a8a,0x6a6a2a][i], -6.65, 1.5, -2 + i*1.6); sh.rotation.z = Math.PI/2; ib(cyl(0.12,0.12,0.1,8), 0xd8b048, -6.6, 1.5, -2 + i*1.6).rotation.z = Math.PI/2; }
+  for (let i=0;i<3;i++){ const sh = ib(cyl(0.45,0.45,0.08,12), [0xb04030,0x2a5a9a,0xc8a040][i], -6.65, 1.5, -2 + i*1.6); sh.rotation.z = Math.PI/2; ib(cyl(0.12,0.12,0.1,8), 0xe0dcc8, -6.6, 1.5, -2 + i*1.6).rotation.z = Math.PI/2; }
   // Rüstungsständer
   for (const sx of [5.2, 6.2]){ ib(cyl(0.05,0.05,1.2,5), 0x5a3a1e, sx, 0.6, 1.5); ib(cyl(0.3,0.38,0.8,8), 0x9aa3ad, sx, 1.45, 1.5); ib(sph(0.2,8,6), 0x9aa3ad, sx, 2.05, 1.5); inside.obs.push({x:sx, z:1.5, r:0.45}); }
   // Fässer, Amboss
@@ -7590,19 +7647,19 @@ function buildLab(){
   for (const tz of [-1.8, 1.4]){
     ib(new THREE.BoxGeometry(5, 0.9, 1.1), 0x6a4426, -2.6, 0.45, tz); ib(new THREE.BoxGeometry(5.2, 0.08, 1.3), 0x3a3a3a, -2.6, 0.94, tz);
     inside.obs.push({x:-2.6, z:tz, r:0, box:true, hw:2.6, hd:0.65, c:1, s:0});
-    for (let i=0;i<6;i++){ const c = [0x5aff8a,0xff5a8a,0x5ab0ff,0xffd84a,0xb070ff,0x6affe0][(i + (tz > 0 ? 3 : 0))%6]; const f = ib(i%2 ? sph(0.18,8,6) : cyl(0.08,0.14,0.36,8), 0, -4.6 + i*0.8, 1.15, tz, 0, new THREE.MeshLambertMaterial({color:c, emissive:c, emissiveIntensity:0.6, transparent:true, opacity:0.85})); if (i%2) inside.fx.push(f); }
+    for (let i=0;i<6;i++){ const c = [0x8ab890,0xb87a84,0x84a4b8,0xc0ac68,0x9b8ab8,0x8cb8ac][(i + (tz > 0 ? 3 : 0))%6]; const f = ib(i%2 ? sph(0.18,8,6) : cyl(0.08,0.14,0.36,8), 0, -4.6 + i*0.8, 1.15, tz, 0, new THREE.MeshLambertMaterial({color:c, emissive:c, emissiveIntensity:0.1, transparent:true, opacity:0.75})); if (i%2) inside.fx.push(f); }
   }
   // Destille: Glaskugel + Rohr
-  ib(sph(0.4,10,8), 0, 3.6, 1.4, -3.8, 0, new THREE.MeshLambertMaterial({color:0x9affd0, emissive:0x2a8a5a, transparent:true, opacity:0.6})); ib(cyl(0.05,0.05,1.6,5), 0xd8f0ff, 4.4, 1.7, -3.8).rotation.z = -1.0;
+  ib(sph(0.4,10,8), 0, 3.6, 1.4, -3.8, 0, new THREE.MeshLambertMaterial({color:0xa8c0b4, emissive:0x1a2a22, transparent:true, opacity:0.6})); ib(cyl(0.05,0.05,1.6,5), 0xd8f0ff, 4.4, 1.7, -3.8).rotation.z = -1.0;
   ib(new THREE.BoxGeometry(1.6, 1.0, 1.0), 0x6a4426, 4.0, 0.5, -3.8); inside.obs.push({x:4.0, z:-3.8, r:0, box:true, hw:0.9, hd:0.6, c:1, s:0});
   // Regale mit Flaschen und Büchern
-  for (const sx of [-W/2 + 0.35, W/2 - 0.35]){ ib(new THREE.BoxGeometry(0.5, 2.4, 4), 0x5a3a1e, sx, 1.2, 1); for (let r=0;r<4;r++) for (let i=0;i<6;i++){ const c = r % 2 ? [0x8a2a2a,0x2a4a8a,0x6a6a2a,0x2a6a3a][i%4] : [0x5aff8a,0xff5a8a,0x5ab0ff,0xffd84a][i%4]; ib(r % 2 ? new THREE.BoxGeometry(0.3, 0.38, 0.12) : cyl(0.07,0.09,0.3,6), 0, sx + (sx < 0 ? 0.2 : -0.2), 0.35 + r*0.58, -0.7 + i*0.6, 0, r % 2 ? mat(c) : new THREE.MeshLambertMaterial({color:c, emissive:c, emissiveIntensity:0.5})); } inside.obs.push({x:sx, z:1, r:0, box:true, hw:0.3, hd:2, c:1, s:0}); }
+  for (const sx of [-W/2 + 0.35, W/2 - 0.35]){ ib(new THREE.BoxGeometry(0.5, 2.4, 4), 0x5a3a1e, sx, 1.2, 1); for (let r=0;r<4;r++) for (let i=0;i<6;i++){ const c = r % 2 ? [0x8a2a2a,0x2a4a8a,0x6a6a2a,0x2a6a3a][i%4] : [0x8ab890,0xb87a84,0x84a4b8,0xc0ac68][i%4]; ib(r % 2 ? new THREE.BoxGeometry(0.3, 0.38, 0.12) : cyl(0.07,0.09,0.3,6), 0, sx + (sx < 0 ? 0.2 : -0.2), 0.35 + r*0.58, -0.7 + i*0.6, 0, r % 2 ? mat(c) : new THREE.MeshLambertMaterial({color:c, emissive:c, emissiveIntensity:0.1})); } inside.obs.push({x:sx, z:1, r:0, box:true, hw:0.3, hd:2, c:1, s:0}); }
   // Kessel mit grünem Gebräu und Licht
-  ib(cyl(0.7,0.55,0.8,12), 0x2a2a2a, 3.6, 0.4, 2.6); const brew = ib(cyl(0.64,0.64,0.05,12), 0, 3.6, 0.82, 2.6, 0, new THREE.MeshLambertMaterial({color:0x6aff4a, emissive:0x3aaa2a, emissiveIntensity:1.2})); inside.fx.push(brew);
+  ib(cyl(0.7,0.55,0.8,12), 0x2a2a2a, 3.6, 0.4, 2.6); const brew = ib(cyl(0.64,0.64,0.05,12), 0, 3.6, 0.82, 2.6, 0, new THREE.MeshLambertMaterial({color:0x8aa05a, emissive:0x2a4a20, emissiveIntensity:0.4})); inside.fx.push(brew);
   inside.obs.push({x:3.6, z:2.6, r:0.8});
-  const l = new THREE.PointLight(0x7affa0, 1.2, 12); l.position.set(3.6, 1.8, 2.6); intGroup.add(l); inside.fx.push(l); l.isLight = true;
-  // Kristallkugel, Kräuterbündel unter der Decke
-  ib(cyl(0.15,0.25,0.9,6), 0x5a3a1e, 0, 0.45, -3.9); ib(sph(0.3,10,8), 0, 0, 1.15, -3.9, 0, new THREE.MeshLambertMaterial({color:0xb0b8ff, emissive:0x4a50c0, transparent:true, opacity:0.8}));
+  const l = new THREE.PointLight(0xffd8a0, 0.9, 16); l.position.set(3.6, 1.8, 2.6); intGroup.add(l); inside.fx.push(l); l.isLight = true;
+  // Mikroskop, Kräuterbündel unter der Decke
+  ib(new THREE.BoxGeometry(0.8,0.9,0.5), 0x5a3a1e, 0, 0.45, -4.4); ib(new THREE.BoxGeometry(0.24,0.04,0.3), 0x2c3230, 0, 0.92, -4.4); ib(new THREE.BoxGeometry(0.07,0.42,0.08), 0x2c3230, 0, 1.12, -4.52); ib(cyl(0.045,0.055,0.32,8), 0x7a8078, 0, 1.24, -4.36).rotation.x = 0.35;
   for (let i=0;i<6;i++) ib(new THREE.ConeGeometry(0.15,0.5,5), [0x4a8a3a,0x8a6a3a,0x6a9a4a][i%3], -4 + i*1.6, 2.4, -4.6).rotation.x = Math.PI;
   const alch = intPerson(0, -2.9, 0xf4f4f0, 0, false, 'alch');
   ib(new THREE.BoxGeometry(3, 1.0, 0.8), 0x6a4426, 0, 0.5, -2.0); inside.obs.push({x:0, z:-2.0, r:0, box:true, hw:1.5, hd:0.4, c:1, s:0});
@@ -7615,7 +7672,7 @@ function buildLab(){
 function buildHall(){
   const t = inside.t;
   room(22, 14, stoneFloorTex, FACADES[9], true);
-  ib(new THREE.BoxGeometry(3, 0.03, 12), 0x8a1a2a, 0, 0.02, 0.5);
+  ib(new THREE.BoxGeometry(3, 0.03, 12), 0x4a6052, 0, 0.02, 0.5);
   for (const sx of [-5, 5]) for (const sz of [-3, 2]){ ib(cyl(0.45,0.5,2.8,8), 0xd8d0c0, sx, 1.4, sz); inside.obs.push({x:sx, z:sz, r:0.55}); }
   ib(new THREE.BoxGeometry(5, 1.1, 1.4), 0x5a3a22, 0, 0.55, -4.6); ib(new THREE.BoxGeometry(5.2, 0.1, 1.6), 0x7a4e2a, 0, 1.12, -4.6);
   inside.obs.push({x:0, z:-4.6, r:0, box:true, hw:2.6, hd:0.8, c:1, s:0});
@@ -7646,11 +7703,11 @@ function homeTalk(seed){
   const cave = CAVES.filter(c => !discovered.caves[c.id]).sort((a,b) => Math.hypot(a.x-t.x,a.z-t.z) - Math.hypot(b.x-t.x,b.z-t.z))[0];
   const town = TOWNS.filter(o => o !== t).sort((a,b) => Math.hypot(a.x-t.x,a.z-t.z) - Math.hypot(b.x-t.x,b.z-t.z))[0];
   const lines = [
-    cave ? `Man erzählt sich von der ${cave.name}. Sie soll im ${dirTo(cave.x-t.x, cave.z-t.z)} liegen, am Fuß der ${cave.R.name}.` : 'Du hast alle Höhlen gefunden? Respekt!',
+    cave ? `Kennst du „${cave.name}“? Der Eingang soll im ${dirTo(cave.x-t.x, cave.z-t.z)} liegen, am Fuß der ${cave.R.name}.` : 'Du hast alle alten Anlagen gefunden? Respekt!',
     `Nach ${town.name} geht es Richtung ${dirTo(town.x-t.x, town.z-t.z)}. Folg einfach der Straße.`,
-    'Draußen auf den Wiesen grasen Fünfkopfkühe. Lass sie in Ruhe, dann lassen sie dich in Ruhe.',
+    'Draußen auf den Wiesen grasen Orgelrücken. Lass sie in Ruhe, dann lassen sie dich in Ruhe.',
     'In der Gilde gibt es Aufträge am Aushängebrett. Melde dich vorher an der Rezeption an!',
-    'Vor ein paar Tagen hat eine Sonnensau unseren Garten umgegraben … mit allen zwölf Füßen.',
+    'Vor ein paar Tagen hat ein Glimmsack unseren Garten umgegraben … der ganze Kohl ist hin.',
     'Der Schmied sagt, mit Glück wird ein Schwert sogar episch. Ich glaube, das ist Aberglaube.',
   ];
   openOverlay('talk'); sfx('talk');
@@ -7694,6 +7751,7 @@ function buildInteriorFloor(floor){
   intGroup.clear(); inside.obs = []; inside.spots = []; inside.fx = []; inside.patrons = []; inside.floor = floor;
   inside.walkers = null; for (const b of bubbles) b.el.remove(); bubbles.length = 0;
   if (inside.kind === 'guild'){ buildGuild(floor); if (floor === 1) spawnWalkers(); } else if (inside.kind === 'home' && inside.door.inn) buildInn(floor); else if (inside.kind === 'home') buildHome(inside.door.seed); else if (inside.kind === 'smithy') buildSmithy(); else if (inside.kind === 'lab') buildLab(); else if (inside.kind === 'schlaf') buildSchlaf(); else buildHall();
+  innenDeko();
   if (inside.greet && inside.patrons[0]) setTimeout(() => { if (inside && inside.greet) say(inside.patrons[0], inside.greet[Math.floor(Math.random()*inside.greet.length)], 3, 1.7); }, 500);
   player.pos.set(inside.start[0], 0, inside.start[1]); player.face.set(0,0,-1); camSnap = true; sfx('stairs');
 }
@@ -7874,7 +7932,7 @@ function openTrophies(t){
   const rivals = RIVALS.map((n, i) => ({n, lvl:Math.max(3, Math.round(12 + ((seed + i*37) % 50) + G.day*0.15 - i*3)), me:false}));
   rivals.push({n:(G.look.name || 'Du') + ' (du)', lvl:G.level, me:true}); rivals.sort((a, b) => b.lvl - a.lvl);
   const myRank = rivals.findIndex(r => r.me) + 1;
-  civDialog(`Trophäenwand · Gilde von ${t.name}`, `<p>${tro.length ? `An der Wand hängen ${tro.length} Plaketten mit deinem Namen. Die anderen Abenteurer bleiben oft davor stehen.` : 'Die Wand ist noch leer. Besiege einen Wächter in einem Dungeon, dann hängt hier deine erste Plakette.'}</p>
+  civDialog(`Trophäenwand · Gilde von ${t.name}`, `<p>${tro.length ? `An der Wand hängen ${tro.length} Plaketten mit deinem Namen. Die anderen Abenteurer bleiben oft davor stehen.` : 'Die Wand ist noch leer. Besiege einen Wächter unter der Erde, dann hängt hier deine erste Plakette.'}</p>
     ${tro.length ? `<div class="wgrid">${tro.map(x => `<div class="wc"><div class="wi">🏆</div><div class="wn">${esc(x.n)}</div><div class="wd">${esc(x.cave)} · Ebene ${x.floor}</div></div>`).join('')}</div>` : ''}
     <h3>Bestenliste der Gilde</h3><div class="dim">Du stehst auf Platz <b>${myRank}</b> von ${rivals.length}.</div>
     <div style="display:grid;grid-template-columns:auto 1fr auto;gap:3px 14px;margin-top:8px;font-size:14px">${rivals.map((r, i) => `<span>${i + 1}.</span><span${r.me ? ' style="color:#ffd84a;font-weight:700"' : ''}>${esc(r.n)}</span><span>Lv ${r.lvl}</span>`).join('')}</div>`, {});
@@ -7896,7 +7954,7 @@ function openClerk(t, tab = 'news'){
     const cave = CAVES.filter(c => !discovered.caves[c.id]).sort((a, b) => Math.hypot(a.x-t.x, a.z-t.z) - Math.hypot(b.x-t.x, b.z-t.z))[0];
     const news = [
       [0,1,2].some(k => isBloodDay(G.day + k)) ? '⚠ Die Sterndeuter warnen: In den nächsten Nächten färbt sich der Mond rot. Bleibt nachts in den Häusern!' : 'Die Nächte sind ruhig – doch die Wachen bleiben wachsam.',
-      cave ? `Händler berichten von einer Höhle im ${dirTo(cave.x - t.x, cave.z - t.z)}: „${cave.name}“. Niemand traut sich hinein.` : 'Alle bekannten Höhlen wurden erkundet. Die Gilde ist stolz auf dich.',
+      cave ? `Händler berichten von einer alten Anlage im ${dirTo(cave.x - t.x, cave.z - t.z)}: „${cave.name}“. Niemand traut sich hinein.` : 'Alle bekannten Anlagen wurden erkundet. Die Gilde ist stolz auf dich.',
       'Bauern klagen, dass die Monster in der Wildnis stärker werden, je bekannter du wirst.',
       'Gelehrte der Bibliothek suchen Arkane Splitter – sie tauschen dafür Zauberbücher.',
       'Alte Sagen erzählen von einem Himmelsreich, das einst über der Welt schwebte …',
@@ -7921,6 +7979,53 @@ function addRep(t, v){
   const before = repRank(townRep(t)); G.rep[t.id] = townRep(t) + v; const after = repRank(G.rep[t.id]);
   if (after > before){ sys(`Dein Ansehen in ${t.name} steigt: ${REP_STEPS[after][1]}!`); sfx('level'); if (after === 3) unlockTitle(`Ehrenbürger von ${t.name}`, 'Kostenlos im Gasthaus schlafen'); }
   saveGame(false);
+}
+// ============================================================ Innenräume: geflickte Zimmer der alten Welt (Wände, Böden, Wandschmuck)
+// Hütte und Schlafhalle behalten ihre Holzwände. innenArt() liefert null, wenn nichts ersetzt werden soll.
+const innenArt = () => { if (!inside || inside.kind === 'schlaf' || inside.door && inside.door.hut) return null; if (inside.kind === 'home') return inside.door.inn ? 'inn' : 'home' + ((inside.door.seed || 0) % 3); return inside.kind; };
+const INNEN = {   // obere Wand, Sockel, Muster, Boden
+  guild:['#a8a58f','#4f6656','platte','parkett'], inn:['#b3a184','#6b5644','streifen','parkett'], smithy:['#8c8a82','#6a6258','ziegel','beton'], lab:['#b9beb2','#6f8577','kachel','lino'], hall:['#b8b09a','#5c5546','platte','stein'],
+  home0:['#aab09a','#6c7a66','streifen','parkett'], home1:['#b5a58c','#7a6550','blumen','lino'], home2:['#9fabac','#5f6e72','platte','parkett']};
+const innenCache = {};
+function innenWand(){ const a = innenArt(), k = 'w' + a; if (innenCache[k]) return innenCache[k]; const [ob, so, mu] = INNEN[a]; const t = canvasTex(512, 358, (x, W, H) => { noiseFill(x, W, H, ob, 0.05);
+    if (mu === 'streifen'){ x.fillStyle = 'rgba(70,56,40,.13)'; for (let i = 0; i < 16; i++) x.fillRect(i*W/16, 0, W/32, H); }
+    if (mu === 'blumen'){ x.fillStyle = 'rgba(110,80,58,.26)'; for (let r = 0; r < 9; r++) for (let c = 0; c < 14; c++){ x.beginPath(); x.arc((c + (r % 2)/2)*W/14, r*H/12 + 8, 5, 0, 7); x.fill(); } }
+    if (mu === 'platte'){ x.fillStyle = 'rgba(50,46,38,.4)'; for (const c of [0, 0.5]) x.fillRect(c*W, 0, 2, H); x.fillRect(0, H*0.34, W, 2); }
+    if (mu === 'ziegel' || mu !== 'kachel') for (let i = 0; i < (mu === 'ziegel' ? 1 : 2); i++){ const zw = mu === 'ziegel' ? W : 60 + Math.random()*70, zh = mu === 'ziegel' ? H : 40 + Math.random()*50, zx = mu === 'ziegel' ? 0 : Math.random()*(W - zw), zy = mu === 'ziegel' ? 0 : 20 + Math.random()*(H*0.5 - zh); for (let r = 0; r*13 < zh; r++) for (let c = -1; c*30 < zw; c++){ if (mu !== 'ziegel' && Math.hypot((c*30 + 15 - zw/2)/zw, (r*13 - zh/2)/zh) > 0.46) continue; x.fillStyle = ['#8a6250','#7d5848','#946c58','#75564a'][Math.floor(Math.random()*4)]; x.fillRect(zx + c*30 + (r % 2)*15, zy + r*13, 28, 11); } }
+    if (mu === 'kachel'){ for (let r = 0; r < 14; r++) for (let c = 0; c < 20; c++){ if (Math.random() < 0.03) continue; x.fillStyle = ['#c3c8bb','#bbc1b4','#cacec1'][Math.floor(Math.random()*3)]; x.fillRect(c*W/20 + 1, r*H/14 + 1, W/20 - 2, H/14 - 2); } }
+    x.fillStyle = so; x.fillRect(0, H*0.66, W, H*0.34); x.fillStyle = 'rgba(20,18,14,.35)'; x.fillRect(0, H*0.65, W, 4); x.fillRect(0, H*0.94, W, H*0.06); tiefFleck(x, W, H, 9, 0.16); tiefRiss(x, W, H, 2, 'rgba(40,36,30,.4)'); }, true);
+  const m = new THREE.MeshLambertMaterial({map:t}), top = new THREE.MeshLambertMaterial({color:0x4a453c}); return innenCache[k] = [m, m, top, top, m, m]; }
+function innenBoden(){ const a = innenArt(); if (!a) return null; const bo = INNEN[a][3], k = 'b' + bo; if (bo === 'stein') return null; if (innenCache[k]) return innenCache[k];
+  return innenCache[k] = canvasTex(256, 256, (x, W, H) => {
+    if (bo === 'parkett'){ noiseFill(x, W, H, '#5a4c3c', 0.05); const F = ['#7d6a53','#87735a','#74624d','#8f7b61','#7a6a58']; for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) for (let i = 0; i < 4; i++){ x.fillStyle = F[Math.floor(Math.random()*5)]; const s = W/8, q = s/4; (r + c) % 2 ? x.fillRect(c*s, r*s + i*q, s - 1, q - 1) : x.fillRect(c*s + i*q, r*s, q - 1, s - 1); } }
+    else if (bo === 'lino'){ for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++){ x.fillStyle = Math.random() < 0.05 ? '#6c6558' : (r + c) % 2 ? '#8b9184' : '#a8a797'; x.fillRect(c*32, r*32, 31, 31); } }
+    else { noiseFill(x, W, H, '#77736a', 0.1); x.strokeStyle = 'rgba(40,38,34,.5)'; x.lineWidth = 2; x.strokeRect(0, 0, W, H); tiefRiss(x, W, H, 3); }
+    tiefFleck(x, W, H, 5, 0.1); }, true); }
+// Farben der Möbel: verwittert statt frisch gebeizt
+const altCache = {}, altC = new THREE.Color(), altH = {};
+function altMat(c){ if (altCache[c]) return altCache[c]; altC.setHex(c).getHSL(altH); const holz = altH.h > 0.03 && altH.h < 0.14 && altH.s > 0.2; altC.setHSL(altH.h, altH.s*(holz ? 0.58 : 0.66), holz ? Math.min(0.5, altH.l*1.12) : altH.l); const m = new THREE.MeshLambertMaterial({color:altC.getHex(), flatShading:true}); if (holz) m.defines = {HOLZ:1}; return altCache[c] = m; }
+// Kasten mit Wandbild: Bild alle 4 m wiederholen, unabhängig von der Wandlänge
+function wandUV(geo){ const p = geo.parameters, u = geo.attributes.uv; if (!p || !p.width) return; for (let i = 0; i < u.count; i++){ const f = Math.floor(i/4); if (f !== 2 && f !== 3) u.setXY(i, u.getX(i)*(f < 2 ? p.depth : p.width)/4, u.getY(i)*p.height/2.8); } }
+const WAND_TEIL = {   // Ursprung an der Wand, Raum nach +z
+  fenster(B, r){ B.fenster(0, 1.6, 0.03, 1.15, 1.15, {k:'holz', rahmen:0x8a8674, glas:0x93a3a0}); if (r() < 0.5) for (const y of [1.35, 1.8]) B.box('holz', 0.05, y, 0.17, 1.5, 0.17, 0.04, 0x7a6a54, 0, 0, r(-0.12, 0.12)); },
+  schild(B, r){ const c = [0x9a3f32, 0x35597a, 0xb0964c][Math.floor(r(0, 3))]; B.cyl('blech', 0, 1.75, 0.06, 0.42, 0.04, c, Math.PI/2, 0, 0, c === 0xb0964c ? 4 : 18); B.cyl('blech', 0, 1.75, 0.09, 0.3, 0.03, 0xc9c5b4, Math.PI/2, 0, 0, c === 0xb0964c ? 4 : 18); B.box('blech', 0, 1.75, 0.115, 0.36, 0.09, 0.02, 0x2e3230); },
+  karte(B, r){ B.box('putz', 0, 1.65, 0.04, 1.5, 1.0, 0.03, 0xc2b892); for (let i = 0; i < 9; i++) B.box('putz', r(-0.55, 0.55), r(1.3, 2.0), 0.065, r(0.2, 0.6), 0.03, 0.01, [0x8a5a44, 0x5a7480, 0x66785a][i % 3], 0, 0, r(-1, 1)); },
+  regal(B, r){ for (const y of [1.25, 1.75]){ B.box('blech', 0, y, 0.2, 1.5, 0.04, 0.34, 0x747a74); for (let i = 0; i < 5; i++) if (r() < 0.8) r() < 0.6 ? B.cyl('blech', -0.58 + i*0.29, y + 0.13, 0.2, 0.08, 0.22, [0x8a5a48, 0x6a7a68, 0xa09064, 0x5e6e7a][Math.floor(r(0, 4))], 0, 0, 0, 8) : B.box('stoff', -0.58 + i*0.29, y + 0.14, 0.2, 0.2, 0.24, 0.2, 0x8a7c62); } },
+  reifen(B){ for (const [u, y] of [[-0.42, 1.5], [0.42, 1.5]]){ B.ring('stoff', u, y, 0.14, 0.33, 0x2c2d2c, 0, 0, 0, 0.32); } B.box('blech', 0, 1.98, 0.08, 1.4, 0.06, 0.14, 0x5a605e); },
+  werkzeug(B, r){ B.box('holz', 0, 1.6, 0.04, 1.6, 1.0, 0.05, 0x7a6a54); for (let i = 0; i < 6; i++){ const u = -0.62 + i*0.25; B.box('blech', u, 1.55, 0.09, 0.05, r(0.35, 0.65), 0.03, 0x8a8e8c); B.box('blech', u, 1.85, 0.09, 0.16, 0.09, 0.05, 0x5a5f5e); } },
+  bild(B, r){ B.box('holz', 0, 1.7, 0.04, 0.9, 0.7, 0.05, 0x5f5140); B.box('putz', 0, 1.7, 0.07, 0.76, 0.56, 0.02, 0xb9b59c); B.box('putz', 0, 1.56, 0.083, 0.76, 0.28, 0.01, 0x6f8064); B.box('putz', r(-0.2, 0.2), 1.72, 0.087, 0.2, 0.22, 0.01, 0x7d6a5a); }};
+const WAND_PLAN = {guild:['fenster','schild','karte','reifen'], inn:['fenster','bild','regal'], smithy:['werkzeug','reifen','schild','fenster'], lab:['fenster','karte','regal'], hall:['fenster','karte','fenster','bild'], home0:['fenster','bild','regal'], home1:['fenster','regal','schild'], home2:['fenster','karte','bild']};
+function innenDeko(){
+  const a = innenArt(); if (!a || a === 'inn' && inside.floor === 2) return; const [x0, x1, z0, z1] = inside.bounds, B = bauer(Math.round(Math.abs(inside.door.x || 0)) + 7), r = B.r, P = WAND_PLAN[a], bel = [], p = new THREE.Box3();
+  intGroup.updateMatrixWorld(true); for (const o of intGroup.children) if (o.isMesh && o.geometry){ p.setFromObject(o); if (p.max.y > 0.95 && p.max.x - p.min.x < (x1 - x0) - 0.2 && p.max.z - p.min.z < (z1 - z0) - 0.6) bel.push([p.min.x, p.max.x, p.min.z, p.max.z]); }
+  const frei = (x, z, dx, dz) => !bel.some(b => b[0] < x + dx && b[1] > x - dx && b[2] < z + dz && b[3] > z - dz); let n = 0;
+  const setz = (x, z, ry, laengs) => { if (!frei(x, z, laengs ? 0.95 : 0.6, laengs ? 0.6 : 0.95)) return; B.frame(x, 0, z, ry); WAND_TEIL[P[n++ % P.length]](B, r); B.end(); };
+  for (let x = x0 + 1.4; x < x1 - 1; x += 2.5) setz(x, z0, 0, true);
+  for (let z = z0 + 1.6; z < z1 - 1.2; z += 2.5){ setz(x0, z, Math.PI/2, false); setz(x1, z, -Math.PI/2, false); }
+  // Rohr unter der Decke, Kisten und Kanister in den vorderen Ecken
+  B.cyl('blech', (x0 + x1)/2, 2.62, z0 + 0.12, 0.06, x1 - x0, 0x7a6a5a, 0, 0, Math.PI/2, 8); for (let x = x0 + 1; x < x1; x += 3) B.box('blech', x, 2.62, z0 + 0.08, 0.08, 0.2, 0.16, 0x55524a);
+  for (const s of [-1, 1]){ const x = s < 0 ? x0 + 0.75 : x1 - 0.75, z = z1 - 1.1; if (!frei(x, z, 0.8, 0.8) || inside.obs.some(o => Math.abs(o.x - x) < (o.hw || o.r) + 0.9 && Math.abs(o.z - z) < (o.hd || o.r) + 0.9) || inside.spots.some(o => Math.hypot(o.x - x, o.z - z) < 1.8)) continue; if (s < 0){ B.kiste(x, 0, z, 0.7, 0x6d6a50, 0.2); B.kiste(x - 0.1, 0.68, z - 0.05, 0.45, 0x77664e, -0.3); } else { B.fass(x, 0, z, 0.32, 0.88, 0x5a6a62); B.box('blech', x - 0.55, 0.24, z + 0.1, 0.2, 0.46, 0.34, 0x8a4a3a); } inside.obs.push({x, z, r:0.55}); }
+  B.done(0, 0, 0, 0, intGroup);
 }
 // ============================================================ Die eigene Holzhütte im Wald: Startpunkt, Bett, Truhe
 // Blockhütte aus Rundhölzern auf einer Lichtung im Heimwald. Die Tür zeigt zum Waldweg nach Morgenrot.
@@ -8389,8 +8494,8 @@ function stableHint(){
 function goldTip(){
   openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc;
   talkEl.innerHTML = `<div class="who">Tipp: Gold und Handel <span class="dim">· Du hast ${G.gold} Gold</span></div>
-    <p><b>Wofür?</b> Mit Gold bezahlst du Heiltränke, bessere Waffen und Rüstung, Reisen mit der Kutsche und später ein eigenes Pferd.</p>
-    <p><b>Woher?</b> Belohnungen für Aufträge, besiegte Gegner und Truhen. Außerdem lässt sich fast alles verkaufen, was du sammelst: Beute, Holz, Erz.</p>
+    <p><b>Wofür?</b> Mit Gold bezahlst du Heiltränke, bessere Waffen und Rüstung, Reisen mit dem Pferdewagen und später ein eigenes Pferd.</p>
+    <p><b>Woher?</b> Belohnungen für Aufträge, besiegte Gegner und Vorratskisten. Außerdem lässt sich fast alles verkaufen, was du sammelst: Beute, Holz, Erz.</p>
     <p><b>So handelst du:</b> Geh in einem Ort zum <b>Händler</b> und sprich ihn an (${settings.touch ? 'Knopf „Aktion“' : 'Taste F'}). Oben kaufst du, unten bei „Verkaufen“ machst du deine Sachen zu Gold. Händler zahlen den halben Wert. Sammlerstücke bringen in Städten den vollen Preis, heb sie dafür auf.</p>
     <p class="dim">Verkaufe nicht alles: Schmied und Alchemist brauchen Material, wenn sie dir etwas herstellen sollen.</p>
     <div class="menu row"><button class="btn" id="tipMap">Karte öffnen</button><button class="btn" data-bye>Verstanden</button></div>`;
@@ -8570,7 +8675,8 @@ function filmTon(){ if (!AC) return null; const bus = AC.createGain(); bus.gain.
   const drum = (at, v) => { const o = AC.createOscillator(), g = AC.createGain(), T = t0 + at; o.frequency.setValueAtTime(92, T); o.frequency.exponentialRampToValueAtTime(38, T + 0.22); g.gain.setValueAtTime(0.0001, T); g.gain.linearRampToValueAtTime(v, T + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, T + 0.5); o.connect(g); g.connect(bus); o.start(T); o.stop(T + 0.6); N.push(o); };
   const noise = (at, dur, vol, f0, f1) => { const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(), T = t0 + at; s.buffer = noiseBuf; s.loop = true; f.type = 'bandpass'; f.Q.value = 0.7; f.frequency.setValueAtTime(f0, T); f.frequency.linearRampToValueAtTime(f1, T + dur); g.gain.setValueAtTime(0.0001, T); g.gain.linearRampToValueAtTime(vol, T + dur*0.45); g.gain.linearRampToValueAtTime(0.0001, T + dur); s.connect(f); f.connect(g); g.connect(bus); s.start(T); s.stop(T + dur + 0.1); N.push(s); };
   return {bus, nodes:N, voice, bell, drum, noise}; }
-function openingMusik(){ const M = filmTon(); if (!M) return null; const {voice, bell, drum, noise} = M;
+function openingMusik(){ const M = filmTon(); if (!M) return null; const nach = at => at >= 48 ? at + FILM_AUGL : at, voice = (y, m, at, ...a) => M.voice(y, m, nach(at), ...a), bell = (m, at, v) => M.bell(m, nach(at), v), drum = M.drum, noise = (at, ...a) => M.noise(nach(at), ...a);
+  for (const [m, a] of [[45, 47.9], [57, 48.8], [64, 50.4], [69, 52.4]]) M.voice('triangle', m, a, 58.6 - a, 0.03, 2, 900, 1.6); [[64, 50.6], [69, 51.8], [72, 53.2], [71, 55.2], [76, 56.6], [72, 58]].forEach(([m, a]) => M.bell(m, a, 0.045));   // Augen-Szene
   noise(0, 11, 0.05, 420, 260); for (const [m, a] of [[57, 0], [60, 0.4], [64, 0.8]]) voice('triangle', m, a, 9, 0.028, 2); [[76, 1], [72, 3], [69, 5], [64, 7.6]].forEach(([m, a]) => bell(m, a, 0.05));
   voice('sawtooth', 33, 10.5, 28, 0.06, 3, 170, 2); voice('sine', 45, 12, 26, 0.05, 4);
   for (let at = 12, iv = 1.5; at < 37.6; at += iv, iv = Math.max(0.42, iv*0.965)){ drum(at, 0.2 + (at - 12)*0.009); drum(at + 0.17, 0.1 + (at - 12)*0.006); }
@@ -8580,25 +8686,51 @@ function openingMusik(){ const M = filmTon(); if (!M) return null; const {voice,
   for (const [ms, a, d] of [[[45, 57, 64, 69], 56.5, 3.6], [[41, 53, 60, 69], 60.4, 3.8], [[48, 55, 64, 67], 64.6, 4], [[43, 55, 62, 71], 68.8, 1.8], [[45, 57, 61, 64, 69], 70.8, 2.2]]) for (const m of ms){ voice('triangle', m, a, d, 0.032, 1.1, 1500, 1.2); voice('sawtooth', m, a, d, 0.007, 1.4, 700, 1.2); }
   [[69, 57.5], [72, 58.6], [76, 59.7], [77, 61], [76, 62.4], [72, 65], [74, 66.6], [76, 68], [81, 71]].forEach(([m, a]) => bell(m, a, 0.045)); return M; }
 
+// ---------- Die Überlebenden: drei Augen, drei Farben, in allen derselbe rote Rand
+function buildAuge(){
+  const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, innerWidth/innerHeight, 0.05, 20); cam.position.z = 3; sc.background = new THREE.Color(0x0c0a09);
+  const m = new THREE.ShaderMaterial({uniforms:{uT:{value:0}, uA:{value:0}, uR:{value:0}, uI:{value:new THREE.Color()}, uH:{value:new THREE.Color()}}, vertexShader:'varying vec2 vU; void main(){ vU = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.0); }',
+    fragmentShader:`varying vec2 vU; uniform float uT, uA, uR; uniform vec3 uI, uH;
+    float h1(float n){ return fract(sin(n*91.7)*4375.5); } float n1(float x){ float i = floor(x), f = fract(x); return mix(h1(i), h1(i + 1.0), f*f*(3.0 - 2.0*f)); }
+    void main(){ vec2 p = vU; float x = p.x/1.12, b = max(0.0, 1.0 - x*x), up = 0.37*uA*pow(b, 0.66) - 0.06*(1.0 - uA)*b, lo = -0.27*uA*pow(b, 0.9) - 0.06*(1.0 - uA)*b;
+      float d = min(up - p.y, p.y - lo), in1 = smoothstep(-0.004, 0.01, d)*step(abs(x), 1.0)*smoothstep(0.0, 0.03, uA);
+      vec3 skin = uH*(0.62 + 0.3*smoothstep(-1.3, 0.9, p.y) - 0.16*smoothstep(0.5, 1.6, abs(p.x)));
+      skin *= 1.0 - 0.42*exp(-pow((p.y - up - 0.16)*13.0, 2.0))*b - 0.25*exp(-pow((p.y - lo + 0.1)*11.0, 2.0))*b;
+      float ln = p.y - up; skin = mix(skin, vec3(0.05, 0.035, 0.03), smoothstep(0.045, 0.01, abs(ln - 0.012))*step(abs(x), 1.0)*smoothstep(1.0, 0.86, abs(x))*0.95);
+      float by = 0.92 - 0.22*p.x*p.x, br = smoothstep(0.1, 0.03, abs(p.y - by)*(1.0 + abs(p.x)*0.5))*smoothstep(1.25, 0.95, abs(p.x)); skin = mix(skin, vec3(0.09, 0.065, 0.05), br*(0.6 + 0.4*n1(p.x*46.0 + p.y*30.0)));
+      vec2 q = p - vec2(sin(uT*0.7)*0.02, 0.04); float r = length(q), a = atan(q.y, q.x), R = 0.36;
+      vec3 e = vec3(0.86, 0.82, 0.76)*(1.0 - 0.45*pow(abs(x), 3.0));
+      float fib = 0.62 + 0.5*n1(a*22.0 + 70.0)*n1(a*9.0 + r*14.0 + 40.0) + 0.25*smoothstep(0.3, 0.12, r); vec3 ir = uI*fib*(1.0 - 0.55*smoothstep(0.27, R, r));
+      float ring = exp(-pow((r - 0.325)*29.0, 2.0)); ir = mix(ir, vec3(0.74, 0.2, 0.13)*(0.75 + 0.35*n1(a*26.0 + 60.0)), ring*uR*0.8);
+      e = mix(e, ir, smoothstep(R + 0.008, R - 0.012, r)); e += vec3(0.75, 0.14, 0.06)*uR*0.08*exp(-pow((r - 0.35)*9.0, 2.0));
+      float pu = 0.135 + 0.008*sin(uT*2.1); e = mix(e, vec3(0.015), smoothstep(pu + 0.012, pu - 0.008, r));
+      e += vec3(1.0, 0.86, 0.66)*(smoothstep(0.052, 0.036, length(q - vec2(-0.12, 0.13))) + 0.35*smoothstep(0.03, 0.016, length(q - vec2(0.12, -0.12))));
+      e *= 0.55 + 0.45*smoothstep(0.0, 0.17, up - p.y); vec3 c = mix(skin, e, in1); c *= 1.0 - 0.55*smoothstep(0.7, 2.3, length(p*vec2(0.8, 1.1))); gl_FragColor = vec4(c, 1.0); }`});
+  sc.add(new THREE.Mesh(new THREE.PlaneGeometry(14, 9), m)); const W = [[0x7a4a24, 0xc08a64], [0x55794a, 0x7c4e34], [0x4f7f9c, 0xe0b090]], S = {scene:sc, cam};
+  S.set = t => { const i = t < 3.7 ? 0 : t < 7.4 ? 1 : 2, u = t - i*3.7, U = m.uniforms; U.uT.value = t; U.uI.value.setHex(W[i][0]); U.uH.value.setHex(W[i][1]); U.uA.value = i ? csm(cseg(u, 0.02, 0.35)) : csm(cseg(t, 0.6, 1.8)); if (i < 2) U.uA.value *= 1 - csm(cseg(u, 3.4, 3.68)); U.uR.value = i ? 1 : csm(cseg(t, 2.0, 3.2)); cam.position.z = 3.1 - t*0.05; };
+  S.set(0); return S;
+}
+
 // ---------- Film 1: Opening. Zahlen: UN-Prognose für 2050 (World Population Prospects 2024), rund 9,66 Milliarden Menschen
 // FILM_TAGE = Tage nach dem ersten: Tag 1 ist der 14. März, Tag 78 der 30. Mai
 const FILM_START = [2050, 2, 14], FILM_TAGE = 77, FILM_MENSCH = 9660e6, FILM_TOT = 0.8, FILM_MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-const OPEN_TXT = [[1, 4.6, 'März 2050. Ein ganz normaler Abend.'], [5.2, 10.3, 'Zuerst dachten alle, sie seien nur müde.'], [12, 15.2, 'Es begann in Soltara.'], [15.6, 19.6, 'Sie nannten es Somnis. Wer einschlief, wachte nicht mehr auf.'], [23.4, 27, 'Wer es bemerkte, schlief ein, bevor er andere warnen konnte.'], [27.8, 31.2, 'Dann schwiegen auch die Nachrichten.'], [31.8, 36.4, 'Und die Ärzte. Niemand blieb, um zu helfen.'], [46.4, 49.2, 'Nur jeder Fünfte blieb wach.'], [50.2, 52.6, '80 Jahre später.'], [53.2, 57, 'Die Nachkommen der Überlebenden nennt man die Roten.'], [58, 64, 'In kleinen Dörfern fangen sie neu an.'], [65.8, 70, 'Doch nicht jedes ihrer Kinder bleibt wach.']];
-const FILM_D0 = 11.8, FILM_D1 = 37;   // so lange läuft das Datum
+const OPEN_TXT = [[1, 4.6, 'März 2050. Ein ganz normaler Abend.'], [5.2, 10.3, 'Zuerst dachten alle, sie seien nur müde.'], [12, 15.2, 'Es begann in Soltara.'], [15.6, 19.6, 'Sie nannten es Somnis. Wer einschlief, wachte nicht mehr auf.'], [23.4, 27, 'Wer es bemerkte, schlief ein, bevor er andere warnen konnte.'], [27.8, 31.2, 'Dann schwiegen auch die Nachrichten.'], [31.8, 36.4, 'Und die Ärzte. Niemand blieb, um zu helfen.'], [40.4, 45.6, 'Wer schlief, konnte nicht essen und nicht trinken. Milliarden starben.'], [46.4, 49.2, 'Nur jeder Fünfte überlebte.'], [50.2, 54.8, 'Die Überlebenden trugen ein seltenes Gen. Es hielt sie wach.'], [55.4, 60, 'Man erkennt sie am roten Schimmer in den Augen.'], [61.2, 63.6, '80 Jahre später.'], [64.2, 68, 'Ihre Nachkommen nennt man die Roten.'], [69, 75, 'In kleinen Dörfern fangen sie neu an.'], [76.8, 81, 'Doch nicht jedes ihrer Kinder erbt das Gen.']];
+const FILM_D0 = 11.8, FILM_D1 = 37, FILM_AUGE = 49.4, FILM_AUGL = 11;   // so lange läuft das Datum
 function buildOpening(){
-  const S = {len:74.5}, parts = {}, get = (k, f) => parts[k] || (parts[k] = f());
-  get('str', buildStrasse); const T = TOWNS[0], cuts = [11, 20, 27.2, 49.4, 57.3, 65.2]; S.parts = parts; S.warm = [[4, 'glo', buildGlobus], [10.9, 'new', buildStudioNews], [49.3, 'hal', () => buildHalle()]];
+  const S = {len:74.5 + FILM_AUGL}, parts = {}, get = (k, f) => parts[k] || (parts[k] = f());
+  get('str', buildStrasse); const T = TOWNS[0], cuts = [11, 20, 27.2, 49.4, 60.4, 68.3, 76.2]; S.parts = parts; S.warm = [[4, 'glo', buildGlobus], [10.9, 'new', buildStudioNews], [40, 'aug', buildAuge], [60.3, 'hal', () => buildHalle()]];
   S.at = {x:T.x, z:T.z}; S.clock = DAYLEN*0.12; S.score = openingMusik;
-  S.update = (t, dt) => { csText(t, OPEN_TXT); let st = null; const glob = t >= 11 && t < 49.4;
+  S.update = (z, dt) => { csText(z, OPEN_TXT); const auge = z >= FILM_AUGE && z < FILM_AUGE + FILM_AUGL, t = z < FILM_AUGE ? z : Math.max(FILM_AUGE, z - FILM_AUGL); let st = null; const glob = t >= 11 && t < 49.4;
     if (glob) openingZahlen(t); else { $('fDate').style.opacity = 0; $('fNum').style.opacity = 0; } newsText(t - 20);
-    if (t < 11){ const q = parts.str; q.abend(t, dt); st = q; }
+    if (auge){ const q = get('aug', buildAuge); q.set(z - FILM_AUGE); st = q; }
+    else if (t < 11){ const q = parts.str; q.abend(t, dt); st = q; }
     else if (t >= 20 && t < 27.2){ const q = get('new', buildStudioNews); q.set(t - 20); st = q; }
     else if (glob){ const q = get('glo', buildGlobus); q.set((t < 20 ? t : t - 5) - 11, Math.pow(cseg(t, FILM_D0, FILM_D1), 1.3), csm(cseg(t, 37, 40))); st = q; }
     else if (t < 57.3){ const q = parts.str; q.spaeter(t - 49.4); st = q; }
     else if (t < 65.2){ const u = t - 57, k = csm(u/9), a = 2.2 + u*0.045, R = 66 - k*20, y = terrH(T.x, T.z); camera.position.set(T.x + Math.cos(a)*R, y + 30 - k*13, T.z + Math.sin(a)*R); camera.lookAt(T.x, y + 2, T.z); }
     else { const q = get('hal', () => buildHalle()); q.set(t - 65.2); st = q; }
     const tl = $('csTitle'); if (!S.tt){ S.tt = true; tl.textContent = 'SOMNIS'; } tl.style.opacity = csm(cseg(t, 70.2, 71.6)) - csm(cseg(t, 73.3, 74.2));
-    let f = Math.max(1 - csm(cseg(t, 0, 1.2)), csm(cseg(t, 73, 74.3)), csm(cseg(t, 69.8, 71.2))*0.45); for (const c of cuts) f = Math.max(f, 1 - csm(Math.abs(t - c)/0.7)); $('csFade').style.opacity = f; return st; };
+    let f = Math.max(1 - csm(cseg(t, 0, 1.2)), csm(cseg(t, 73, 74.3)), csm(cseg(t, 69.8, 71.2))*0.45); for (const c of cuts) f = Math.max(f, 1 - csm(Math.abs(z - c)/0.7)); $('csFade').style.opacity = f; return st; };
   return S;
 }
 function openingZahlen(t){
@@ -9054,7 +9186,7 @@ function resetFog(){ revealed.fill(0); fogCtx.clearRect(0,0,RV,RV); fogCtx.fillS
 resetFog();
 const discovered = {towns:{}, caves:{}, bld:{}};
 const BLD_ICON = {schlaf:['bed','#d8d0b9'], guild:['guild','#c0392b'], hall:['hall','#4a7ac0'], inn:['mug','#e8b040'], smith:['hammer','#9aa3ad'], tailor:['spool','#e8dfc8'], bowyer:['bow','#8a5a2a'], alch:['potion','#5ec45e'], labor:['potion','#e8c56e'], mage:['staff','#9ab0ff'], shop:['coin','#ffd84a'], cook:['steak','#d0564a'], coach:['coach','#c8a060'], temple:['sun','#ffe08a'], library:['book','#c8d8ff'], jewel:['gem','#9ae8ff'], bank:['chest','#e8c890'], stable:['horseshoe','#d8b080'], barracks:['swords','#ffb0a0'], arena:['swords','#ff9a6a'], thieves:['mask','#b0a0c8'], house:['key','#c8f0a0']};
-const BLD_NAME = {schlaf:'Schlafhalle', guild:'Gilde', hall:'Rathaus', inn:'Gasthaus', coach:'Kutschstation', temple:'Tempel', library:'Bibliothek', jewel:'Juwelier', bank:'Lagerhaus', stable:'Stall', barracks:'Kaserne', arena:'Arena', thieves:'Diebesgilde', house:'Haus', labor:'Labor'};
+const BLD_NAME = {schlaf:'Schlafhalle', guild:'Gilde', hall:'Rathaus', inn:'Gasthaus', coach:'Wagenstation', temple:'Tempel', library:'Bibliothek', jewel:'Juwelier', bank:'Lagerhaus', stable:'Stall', barracks:'Kaserne', arena:'Arena', thieves:'Diebesgilde', house:'Haus', labor:'Labor'};
 const bldImg = {};
 for (const k in BLD_ICON){ const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${IC[BLD_ICON[k][0]](BLD_ICON[k][1])}</svg>`); bldImg[k] = im; }
 // Ankunft in einem Ort: alle wichtigen Gebäude kommen sofort auf die Karte
@@ -9101,7 +9233,7 @@ function drawIcons(c, toX, toY, big){
     const known = discovered.caves[cv.id];
     if (!known && !big) continue;
     const x = toX(cv.x), y = toY(cv.z);
-    if (!known){ c.globalAlpha = 0.55; c.fillStyle = '#87977b'; c.beginPath(); c.moveTo(x, y-6); c.lineTo(x+6, y+5); c.lineTo(x-6, y+5); c.closePath(); c.fill(); c.font = '700 12px Inter, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#cdd4b8'; c.fillText('Höhle?', x, y-10); c.globalAlpha = 1; continue; }
+    if (!known){ c.globalAlpha = 0.55; c.fillStyle = '#87977b'; c.beginPath(); c.moveTo(x, y-6); c.lineTo(x+6, y+5); c.lineTo(x-6, y+5); c.closePath(); c.fill(); c.font = '700 12px Inter, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#cdd4b8'; c.fillText('Eingang?', x, y-10); c.globalAlpha = 1; continue; }
     c.fillStyle = '#87977b'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y-7); c.lineTo(x+7, y+6); c.lineTo(x-7, y+6); c.closePath(); c.fill(); c.stroke();
     if (big){ c.font = '700 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; const n = `${cv.name} (Lv ${cv.lvl})`; c.strokeText(n, x, y-12); c.fillStyle = '#cdd4b8'; c.fillText(n, x, y-12); }
   }
@@ -9537,7 +9669,6 @@ function updateWorld(dt){
     if (d > 0.2){ c.g.position.x += dx/d*c.sp*dt; c.g.position.z += dz/d*c.sp*dt; c.g.rotation.y = Math.atan2(-dx,-dz); c.g.position.y = Math.abs(Math.sin(worldT*10 + c.cx))*0.05; }
   }
   for (const {t, s} of townLabels) s.visible = Math.hypot(t.x-player.pos.x, t.z-player.pos.z) < t.r + 60;
-  for (const f of caveFx){ if (f.isLight) f.intensity = 1.1 + Math.sin(worldT*13)*0.25 + Math.sin(worldT*7.3)*0.15; else f.scale.y = 1 + Math.sin(worldT*15 + f.position.x)*0.2; }
   for (const n of npcs){
     if (Math.abs(n.t.x-player.pos.x) > n.t.r + 70 || Math.abs(n.t.z-player.pos.z) > n.t.r + 70) continue;
     n.w -= dt;
