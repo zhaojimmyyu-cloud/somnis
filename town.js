@@ -1,4 +1,7 @@
 // ============================================================ Städte & Dörfer
+// Feuerschein am Boden. Ein echtes Punktlicht würde in JEDEM Bildpunkt der ganzen Welt mitgerechnet, auch weit weg
+const fireGlow = (() => { let tex; return (x, z, col, r) => { if (!tex){ const c = document.createElement('canvas'); c.width = c.height = 64; const k = c.getContext('2d'), gr = k.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.4, 'rgba(255,255,255,.42)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); k.fillStyle = gr; k.fillRect(0, 0, 64, 64); tex = new THREE.CanvasTexture(c); }
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(r*2, r*2), new THREE.MeshBasicMaterial({map:tex, color:col, transparent:true, opacity:0.34, blending:THREE.AdditiveBlending, depthWrite:false})); m.rotation.x = -Math.PI/2; m.position.set(x, 0.09, z); m.renderOrder = 2; return m; }; })();
 const npcs = [], townLabels = [], houses = [], interact = [], windmills = [], critters = [];
 function label(text, color, x, y, z, w=4){
   const c = document.createElement('canvas'), ctx = c.getContext('2d'); c.width = 512; c.height = 128;
@@ -197,7 +200,7 @@ function station(t, x, z, kind, rot){
     addOb(...P(1.9, 3.9), 0.6);
     A(cyl(0.4,0.4,0.8,8), 0x6a4426, 3.1, 0.4, 0.8); A(cyl(0.36,0.36,0.05,8), 0x3a6aa0, 3.1, 0.78, 0.8);
     A(box(2.2,1.6,0.1), 0x5a3a1e, 1.6, 1.6, 0.05); for (let i=0;i<4;i++){ A(box(0.08,1.1,0.03), 0xc8ccd4, 0.9 + i*0.45, 1.6, 0.14); A(box(0.3,0.06,0.04), 0x8a6a2a, 0.9 + i*0.45, 1.05, 0.14); }
-    if (t.city || t.id === 'gruenau'){ const l = new THREE.PointLight(0xff8c33, 1.1, 8); l.position.set(-2.2, 1.6, 1.4); g.add(l); }
+    if (t.city || t.id === 'gruenau'){ g.add(fireGlow(-2.2, 1.4, 0xff8c33, 3.4)); }
     wsSmoke.push({x:P(-2.2,-0.1)[0], z:P(-2.2,-0.1)[1], y:4.4, c:0x6a6a6a, t:0});
   }
   if (kind === 'alch'){
@@ -271,7 +274,7 @@ function smithy(t, x, z, rot, P){
   A(box(2.2,1.5,0.1), 0x5a3a1e, 2.2, 1.3, -0.1); for (let i=0;i<4;i++){ A(box(0.07,1.1,0.03), 0xc8ccd4, 1.4 + i*0.5, 1.35, 0.0); A(box(0.3,0.06,0.04), 0x8a6a2a, 1.4 + i*0.5, 0.82, 0.0); }
   // Lehrling hämmert am Amboss
   const [ax, az] = P(1.0, 3.3), ap = person(ax, az, 0x5a3a2a, null, workerOutfit('smith')); ap.rotation.y = rot + Math.PI; workers.push({g:ap, kind:'smith', ph:Math.random()*6});
-  if (t.city || t.id === 'gruenau'){ const l = new THREE.PointLight(0xff7a2a, 1.3, 9); l.position.set(-2.8, 1.4, 3.0); g.add(l); }
+  if (t.city || t.id === 'gruenau'){ g.add(fireGlow(-2.8, 3.0, 0xff7a2a, 3.8)); }
   wsSmoke.push({x:P(-3.0, 1.0)[0], z:P(-3.0, 1.0)[1], y:5.6, c:0x5a5a5a, t:0});
   label(STATIONS.smith.n, STATIONS.smith.c, ...[P(0, -3.0)[0]], 9, P(0, -3.0)[1], 3.4);
 }

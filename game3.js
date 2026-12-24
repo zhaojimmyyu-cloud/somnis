@@ -46,7 +46,7 @@ function buildWeapon(){
   weapon.visible = weaponL.visible = !(G.hide || {}).weapon;
 }
 function buildGearLook(){ buildBody(); }
-const slashMat = new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:0, side:THREE.DoubleSide, depthWrite:false});
+const slashMat = new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:0, side:THREE.DoubleSide, forceSinglePass:true, depthWrite:false});
 const slash = new THREE.Mesh(fanGeo(2,90), slashMat); slash.position.y = 0.15; yaw.add(slash);
 
 function useSt(n){ if (player.st < n){ message('Nicht genug Ausdauer!', '#ffd84d'); return false; } player.st -= n; player.stDelay = 0.6; return true; }

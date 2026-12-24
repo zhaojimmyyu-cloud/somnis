@@ -67,7 +67,7 @@ function bolt(g, a, b, col = 0xcfe4ff, seed = 1){ const pts = [a]; for (let k=1;
 const spineGeo = (c0, c1, c2) => { const g = new THREE.ConeGeometry(0.024, 1, 6, 4); g.translate(0, 0.5, 0); const p = g.attributes.position, col = []; for (let i=0;i<p.count;i++){ const y = p.getY(i), c = y < 0.5 ? mix(c0, c1, y/0.5) : mix(c1, c2, (y - 0.5)/0.5); col.push(c.r, c.g, c.b); } g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return g; };
 function spike(g, geo, base, dir, len, mat){ const m = new THREE.Mesh(geo, mat || VC()); m.position.copy(base); m.quaternion.setFromUnitVectors(V3(0, 1, 0), dir.clone().normalize()); m.scale.set(1, len, 1); m.castShadow = true; g.add(m); return m; }
 const veins = (amp, sc = 5) => (q, n) => Math.pow(1 - Math.abs(noise3(q.x*sc, q.y*sc, q.z*sc) - 0.5)*2, 10)*amp;
-const ghost = (col, op) => new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:op, depthWrite:false, side:THREE.DoubleSide});
+const ghost = (col, op) => new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:op, depthWrite:false, side:THREE.DoubleSide, forceSinglePass:true});
 
 const nos = m => m, groundRing = () => {}, dust = () => {}, streaks = () => {};
 function slime(scale = 1, mood = 0){
@@ -167,7 +167,7 @@ function wicht(burrow = false){
   M(new THREE.CylinderGeometry(0.014, 0.02, 0.07, 8), lam(0xf0e0c0), [-0.13, 0.86, 0.06], [0, 0, 0.2], [1,1,1], body); M(relief(new THREE.SphereGeometry(0.045, 14, 8, 0, TAU, 0, Math.PI/2), q => 0), lam(0xc84a3a), [-0.14, 0.895, 0.06], [0, 0, 0.2], [1, 0.65, 1], body);
   if (burrow){
     const mound = relief(new THREE.SphereGeometry(0.55, 32, 16, 0, TAU, 0, Math.PI/2), q => (fbm(q.x*8, q.y*8, q.z*8) - 0.5)*0.12); paint(mound, (q, n, c) => c.copy(mix(0x5a4430, 0x8a6a48, fbm(q.x*12, 0, q.z*12)))); M(mound, VC(), [0, -0.02, 0], [0,0,0], [1, 0.4, 1], g);
-    const tx = 1.7, tz = 0.95; M(new THREE.RingGeometry(0.7, 0.86, 48), new THREE.MeshBasicMaterial({color:0xff5a3a, transparent:true, opacity:0.75, side:THREE.DoubleSide}), [tx, 0.03, tz], [-Math.PI/2, 0, 0], [1,1,1], g);
+    const tx = 1.7, tz = 0.95; M(new THREE.RingGeometry(0.7, 0.86, 48), new THREE.MeshBasicMaterial({color:0xff5a3a, transparent:true, opacity:0.75, side:THREE.DoubleSide, forceSinglePass:true}), [tx, 0.03, tz], [-Math.PI/2, 0, 0], [1,1,1], g);
     for (let k=0;k<9;k++){ const a = k/9*TAU, d = 0.12 + (k % 3)*0.17, h = 0.55 + (k % 3)*0.3; M(sweep([[tx + Math.cos(a)*d, -0.05, tz + Math.sin(a)*d], [tx + Math.cos(a)*(d + 0.05), h*0.5, tz + Math.sin(a)*(d + 0.05)], [tx + Math.cos(a)*(d + 0.15), h, tz + Math.sin(a)*(d + 0.15)]], t => 0.07*(1 - t), 16, 8, 0.5), lam(k % 2 ? 0x6a4a2a : 0x4a321c), [0,0,0], [0,0,0], [1,1,1], g); }
     for (let k=0;k<6;k++){ const a = k*1.05; M(new THREE.BoxGeometry(0.5, 0.008, 0.035), lam(0x2a1a0a), [Math.cos(a)*0.58, 0.012, Math.sin(a)*0.58], [0, -a, 0], [1,1,1], g); }
     M(sweep([[0.45, 0.0, 0.2], [0.85, 0.02, 0.4], [1.25, 0.0, 0.72]], 0.035, 16, 8, 0.6), lam(0x4a321c), [0,0,0], [0,0,0], [1,1,1], g);
@@ -201,7 +201,7 @@ function pilz(spores = false){
     M(new THREE.CylinderGeometry(0.02, 0.028, 0.09, 10), lam(0xf6ecd8), [0, 0.04, 0], [0,0,0], [1,1,1], b); M(new THREE.SphereGeometry(0.065, 16, 10, 0, TAU, 0, Math.PI/2), lam(0xd8402e), [0, 0.085, 0], [0,0,0], [1, 0.7, 1], b); M(new THREE.SphereGeometry(0.012, 6, 4), lam(0xfff4e4), [0.03, 0.12, 0.02], [0,0,0], [1, 0.4, 1], b); }
   if (spores){
     M(new THREE.SphereGeometry(1.6, 28, 18), new THREE.MeshLambertMaterial({color:0xd8e060, transparent:true, opacity:0.14, depthWrite:false, emissive:0x505010}), [0, 0.7, 0], [0,0,0], [1, 0.55, 1], g);
-    M(new THREE.RingGeometry(1.5, 1.62, 64), new THREE.MeshBasicMaterial({color:0xd8e060, transparent:true, opacity:0.6, side:THREE.DoubleSide}), [0, 0.03, 0], [-Math.PI/2, 0, 0], [1,1,1], g);
+    M(new THREE.RingGeometry(1.5, 1.62, 64), new THREE.MeshBasicMaterial({color:0xd8e060, transparent:true, opacity:0.6, side:THREE.DoubleSide, forceSinglePass:true}), [0, 0.03, 0], [-Math.PI/2, 0, 0], [1,1,1], g);
     for (let k=0;k<12;k++){ const a = k*0.52, r = 0.4 + (k % 4)*0.3; M(new THREE.SphereGeometry(0.18 + (k % 3)*0.08, 12, 8), new THREE.MeshLambertMaterial({color:0xe8e890, transparent:true, opacity:0.22, depthWrite:false, emissive:0x606020}), [Math.cos(a)*r, 0.4 + (k % 5)*0.18, Math.sin(a)*r], [0,0,0], [1,1,1], g); }
     for (let k=0;k<110;k++){ const a = Math.random()*TAU, d = Math.sqrt(Math.random())*1.5, y = 0.1 + Math.random()*1.3; M(new THREE.SphereGeometry(0.012 + Math.random()*0.02, 6, 4), glow(0xf0f080, 0xc8c840, 0.9), [Math.cos(a)*d, y, Math.sin(a)*d], [0,0,0], [1,1,1], g); }
   }
