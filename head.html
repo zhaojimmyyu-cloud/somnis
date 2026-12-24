@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Somnis Prototyp v73</title>
-<meta name="claude:search" content="Somnis (früher Forgebound) ist ein deutsches Low-Poly-Abenteuer-RPG im Browser. Man erkundet eine offene 3D-Welt mit Dörfern, verlassenen Städten, Autobahnen und Höhlen, kämpft, sammelt, stellt Ausrüstung her und forscht im Labor. Action-Rollenspiel, Open World, 3D-Spiel.">
+<meta name="claude:search" content="Somnis ist ein deutsches Low-Poly-Abenteuer-RPG im Browser. Man erkundet eine offene 3D-Welt mit Dörfern, verlassenen Städten, Autobahnen und Höhlen, kämpft, sammelt, stellt Ausrüstung her und forscht im Labor. Action-Rollenspiel, Open World, 3D-Spiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -39,14 +39,17 @@ body.title #tut{display:none!important}
 button.wc.ench-w{text-align:left;cursor:pointer;font:inherit;color:inherit}button.wc.ench-w.on{outline:3px solid #b08aff;box-shadow:0 0 14px rgba(176,138,255,.6)}
 .eqw{position:relative;display:inline-block}.eqw .eye{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;padding:3px;border:1.5px solid #8a5f32;background:#f4e8cc;color:#4a2e14;cursor:pointer;z-index:2;display:grid;place-items:center}
 .eqw .eye svg{width:16px;height:16px}.eqw .eye.off{background:#5a3a22;color:#f0d0a0}.eq.hid{opacity:.55;filter:grayscale(.6)}
-#cut{position:fixed;inset:0;z-index:50;display:none;pointer-events:auto;cursor:pointer}
-#cut .cb{position:absolute;left:0;right:0;height:11vh;background:#000;animation:cbIn .9s ease-out both}#cut .top{top:0}#cut .bot{bottom:0}
-@keyframes cbIn{from{height:0}to{height:11vh}}
-#cut .csub{position:absolute;left:50%;bottom:13vh;transform:translateX(-50%);max-width:min(80vw,760px);text-align:center;color:#fff8ec;font:italic 600 19px/1.4 Georgia,serif;text-shadow:0 1px 2px #000,0 0 6px #000;background:rgba(14,12,22,.78);padding:9px 22px;border-radius:10px;box-shadow:0 0 0 1px rgba(232,197,110,.25);opacity:0;transition:opacity .6s}
-#cut .ctitle{position:absolute;left:0;right:0;top:40%;text-align:center;color:#ffe9b0;font:700 clamp(24px,4.2vw,46px) Georgia,serif;letter-spacing:.04em;text-shadow:0 0 24px rgba(200,150,255,.8),0 3px 10px #000;opacity:0}
-#cut .ctitle small{display:block;font-size:.45em;letter-spacing:.3em;text-transform:uppercase;color:#d8c0ff;margin-bottom:8px}
-#cut .cflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-#cut .cskip{position:absolute;right:14px;bottom:calc(11vh + 8px);color:rgba(255,255,255,.55);font:600 12px Inter,sans-serif}
+#cut{position:fixed;inset:0;z-index:50;display:none;pointer-events:auto;font-family:Inter,sans-serif;color:#efe9da}
+#cut .cb{position:absolute;left:0;right:0;height:9vh;background:#000;animation:cbIn .9s ease-out both}#cut .top{top:0}#cut .bot{bottom:0}
+@keyframes cbIn{from{height:0}to{height:9vh}}
+#cut .cfade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+#cut .csub{position:absolute;left:0;right:0;bottom:calc(9vh + 18px);margin:auto;width:fit-content;max-width:min(86vw,820px);text-align:center;font:600 clamp(17px,2.5vw,25px)/1.4 Inter,sans-serif;color:#fff;text-shadow:0 1px 3px #000,0 0 12px #000,0 0 22px #000;opacity:0;transition:opacity .5s;z-index:2}
+#cut .ctitle{position:absolute;left:0;right:0;top:36%;text-align:center;font:600 clamp(44px,10vw,112px) Georgia,serif;letter-spacing:.26em;text-indent:.26em;color:#efe9da;text-shadow:0 0 40px rgba(155,138,184,.65),0 4px 18px #000;opacity:0;z-index:2}
+#cut .fdate{position:absolute;left:0;right:0;top:calc(9vh + 14px);text-align:center;opacity:0;text-shadow:0 1px 6px #000;z-index:1}#cut .fdate b{display:block;font-size:clamp(22px,4vw,40px);font-variant-numeric:tabular-nums}#cut .fdate span{font-size:clamp(13px,1.8vw,18px);color:#d8d0b9}#cut .fdate i{display:block;width:min(50vw,340px);height:4px;margin:8px auto 0;border-radius:3px;background:rgba(216,208,185,.25);overflow:hidden}#cut .fdate u{display:block;height:100%;width:0;background:#e2503c}
+#cut .fnum{position:absolute;left:0;right:0;top:41%;text-align:center;opacity:0;text-shadow:0 2px 12px #000,0 0 26px #000;z-index:1}#cut .fnum small{display:block;font-size:clamp(14px,2.1vw,21px);color:#e6dfcc}#cut .fnum b{display:block;font-size:clamp(32px,7.4vw,84px);line-height:1.15;font-variant-numeric:tabular-nums}#cut .fnum em{display:block;min-height:1.2em;font:700 clamp(22px,4vw,44px) Inter,sans-serif;color:#ff5a45}#cut .fnum.rot b{color:#ff5a45}
+#cut .fnews{position:absolute;left:6vw;right:6vw;bottom:calc(9vh + 84px);display:flex;opacity:0;box-shadow:0 6px 22px rgba(0,0,0,.5);z-index:1}#cut .fnews b{flex:none;padding:10px 14px;background:#a8382c;color:#fff;font-size:clamp(14px,1.9vw,19px)}#cut .fnews span{flex:1;padding:10px 14px;background:#efe9da;color:#20282b;font-weight:600;font-size:clamp(14px,1.9vw,19px);min-height:1.3em}
+#cut .cskip{position:absolute;right:12px;top:calc(9vh + 10px);min-width:48px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(216,208,185,.45);background:rgba(32,40,43,.72);color:#efe9da;font:600 14px Inter,sans-serif;cursor:pointer;z-index:3}
+@media(max-width:620px){#cut .fdate{top:calc(9vh + 60px)}}
 body.cutting #hud,body.cutting #side,body.cutting #touch,body.cutting #clock,body.cutting #tut,body.cutting .lbl{visibility:hidden!important}
 .tool .ti{display:inline-flex;vertical-align:-3px;margin-right:5px}.tool .ti:empty{display:none}.tool .ti svg{width:15px;height:15px}svg.pic{overflow:hidden}#tools .tool{white-space:nowrap}.tc #tools .tool .ti{margin-right:3px}.tc #tools .tool .ti svg{width:12px;height:12px}.tc #tools .tool{padding:0 3px!important}#stb{height:15px!important}#stb b{line-height:1;font-size:10px}.lab .l-samples{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}.lab .l-smp>div:nth-child(2){min-width:0;flex:1}.lab .l-smp{flex-wrap:nowrap}.lab .l-smp .l-eff,.lab .l-smp .l-nm{min-width:0;flex-wrap:wrap}.lab .l-smp .btn{padding:5px 8px;font-size:11px}.lab .l-smp .btn{flex:none}
 .ipop{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(10,14,14,.62)}
@@ -377,7 +380,7 @@ svg{display:block;width:100%;height:100%}
     <button class="btn" id="mSave">Spiel speichern</button>
     <button class="btn" id="mMusic">Musik: an</button>
     <button class="btn" id="mSfx">Effekte: an</button>
-    <button class="btn" id="mCut">🎬 Szenen-Galerie</button>
+    <button class="btn" id="mCut">🎬 Filmarchiv</button>
     <button class="btn" id="mTitle">Zum Hauptmenü</button>
   </div>
 </div></div>

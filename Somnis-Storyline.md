@@ -1,4 +1,4 @@
-# Somnis – Storyline (Entwurf 4, passend zu Version 80)
+# Somnis – Storyline (Entwurf 5, passend zu Version 80)
 
 Ersetzt „Forgebound v80 – Storyline und neues Opening“. Abgestimmt am 24.12.2026. **[NEU]** markiert Einzelheiten, die Claude ergänzt hat und die sich noch leicht ändern lassen.
 
@@ -28,7 +28,7 @@ Ersetzt „Forgebound v80 – Storyline und neues Opening“. Abgestimmt am 24.1
 
 ## 2. Die Geschichte in drei Sätzen
 
-Vor 80 Jahren ließ die Schlafkrankheit Somnis fast alle Menschen einschlafen, und wer nicht gepflegt wurde, starb. Nur wer ein seltenes Gen trug, blieb wach, und die Nachkommen leben heute in kleinen Dörfern zwischen leeren Städten. Als dein jüngeres Geschwister Jona einschläft und immer schwächer wird, suchst du das Heilmittel, das auch die Menschheit retten kann.
+Vor 80 Jahren ließ die Schlafkrankheit Somnis vier von fünf Menschen einschlafen, und wer nicht gepflegt wurde, starb. Nur wer ein seltenes Gen trug, blieb wach, und die Nachkommen leben heute in kleinen Dörfern zwischen leeren Städten. Als dein jüngeres Geschwister Jona einschläft und immer schwächer wird, suchst du das Heilmittel, das auch die Menschheit retten kann.
 
 ## 3. Die Welt und ihre Regeln
 
@@ -36,7 +36,10 @@ Vor 80 Jahren ließ die Schlafkrankheit Somnis fast alle Menschen einschlafen, u
 - **Überall:** Der Blütenstaub hat die ganze Welt erreicht. Es gibt keinen sicheren Ort, auch die Dörfer nicht.
 - **Schläfer altern ganz normal.** Sie können nicht selbst essen und trinken. Ohne Pflege sterben sie nach wenigen Tagen.
 - **Mit Pflege** überleben sie länger, werden aber Woche für Woche schwächer. Dafür gibt es die Schlafhalle in Morgenrot.
-- **Damals** schliefen so viele so schnell ein, dass niemand mehr da war, der sie pflegen konnte. Fast die ganze Menschheit starb.
+- **Damals** schliefen so viele so schnell ein, dass niemand mehr da war, der sie pflegen konnte. Vier von fünf Menschen starben.
+- **Zeitraum:** Ausbruch am 14. März 2050, nach 78 Tagen war die ganze Welt betroffen. Das Spiel beginnt 2130.
+- **Zahlen:** 2050 lebten rund 9,66 Milliarden Menschen (UN-Prognose). 80 % starben, 1,93 Milliarden überlebten. **[NEU]** In den harten Jahren danach starben viele weitere, deshalb gibt es heute nur kleine Dörfer.
+- **Niemand konnte warnen:** Wer etwas bemerkte, schlief ein, bevor er es weitersagen konnte. Sogar die Nachrichten brachen mitten im Satz ab.
 - **Die Ärzte und Forscher** schliefen mit ein. Ihr Wissen liegt noch in den Bunkern, Laboren und Krankenhäusern. In den Dörfern gibt es nur Hausmittel und Kräuter.
 - **Die Roten:** Sie tragen ein Gen, das ein Leben lang immun macht. Erkennungszeichen ist ein feiner roter Schimmer am Rand der Iris, unabhängig von der gewählten Augenfarbe.
 - **Nicht jeder erbt das Gen.** Auch zwei Rote können ein Kind ohne Schutz bekommen. Dieses Kind hat keinen roten Schimmer und schläft irgendwann ein. Niemand weiß, wann. Viele Familien trauen sich deshalb keine Kinder mehr zu.
@@ -128,32 +131,36 @@ Du erwachst in deiner Hütte. Das zweite Bett ist leer, darauf liegt Jonas Schal
 ### Nach dem Finale
 Das Spiel geht frei weiter: Heilmittel und Schutzmittel in alle Dörfer bringen, erste Kinder werden geboren, eine alte Stadt wird Stück für Stück wieder bewohnt.
 
-## 6. Opening „Somnis“ (Film 1, etwa 60 Sekunden)
+## 6. Opening „Somnis“ (Film 1, 74 Sekunden, fertig in Version 81)
 
-Startet nach der Charaktererstellung, danach geht es wie bisher in der Hütte weiter. Gekürzt von 75 auf 60 Sekunden, weil vor dem ersten Spielen niemand lange warten will.
+Startet nach der Charaktererstellung, danach geht es in der Hütte weiter.
 
-| Zeit | Bild | Untertitel | Ton |
-|---|---|---|---|
-| 0–10 s | Eine Stadt am Abend von oben, warme Lichter, Autos fahren | „Vor 80 Jahren.“ | leises Stadtrauschen |
-| 10–20 s | Eine Straße. Eine violette Blüte in einem Riss im Asphalt gibt Staub ab. Ein Mensch setzt sich auf die Bank und schläft ein | „Zuerst dachten alle, sie seien nur müde.“ | das Rauschen wird dünner |
-| 20–34 s | Die Erdkugel bei Nacht. Von Soltara laufen violette Adern los, die Lichter gehen nacheinander aus | „Es begann in Soltara.“ · „Sie nannten es Somnis.“ | Puls, dann Stille |
-| 34–42 s | Dieselbe Straße, dunkel und leer | „Auch die Ärzte schliefen ein. Niemand blieb, um zu helfen.“ | nur Wind |
-| 42–54 s | Überblende: dieselbe Straße überwachsen. Flug über den Wald nach Morgenrot, Rauch über den Dächern | „Einige blieben wach. Man nennt sie die Roten.“ | warmer Akkord, Vögel |
-| 54–60 s | Die Schlafhalle, Jonas Hand auf der Decke. Dann der Titel **SOMNIS** | „Doch nicht jedes ihrer Kinder bleibt wach.“ | ein Atemzug |
+| Zeit | Bild | Untertitel |
+|---|---|---|
+| 0–11 s | Straße am Abend. Eine Frau schläft auf der Bank ein, neben ihr blüht die erste violette Blume | „März 2050. Ein ganz normaler Abend.“ · „Zuerst dachten alle, sie seien nur müde.“ |
+| 11–20 s | Globus mit laufendem Datum. Rot breitet sich von Soltara aus, Flugrouten tragen es weiter | „Es begann in Soltara.“ · „Sie nannten es Somnis. Wer einschlief, wachte nicht mehr auf.“ |
+| 20–27 s | Nachrichtenstudio. Der Sprecher schläft mitten in der Eilmeldung ein, die Bildwand fällt aus | „Wer es bemerkte, schlief ein, bevor er andere warnen konnte.“ |
+| 27–37 s | Globus, am 31. Mai 2050 ist die ganze Welt rot | „Dann schwiegen auch die Nachrichten.“ · „Und die Ärzte. Niemand blieb, um zu helfen.“ |
+| 37–49 s | 9.660.000.000 Menschen fallen in roten Zahlen um 80 % auf 1.932.000.000 Überlebende | „Nur jeder Fünfte blieb wach.“ |
+| 49–57 s | Dieselbe Straße überwachsen | „80 Jahre später.“ · „Die Nachkommen der Überlebenden nennt man die Roten.“ |
+| 57–65 s | Flug über Morgenrot | „In kleinen Dörfern fangen sie neu an.“ |
+| 65–74 s | Jona im Bett in der Schlafhalle, dann der Titel **SOMNIS** | „Doch nicht jedes ihrer Kinder bleibt wach.“ |
 
-**Warum anders als vorher:** Der Film beginnt bei einem Menschen statt beim Globus und endet mit deinem Grund loszugehen.
+**Soltara** ist erfunden und liegt auf dem Globus als Insel im Nordatlantik, damit kein echtes Land der Ursprung ist.
 
-**Regeln:** Esc oder „Überspringen“ beendet alles sofort. HUD aus. Untertitel weiß mit dunklem Schatten. Läuft nur einmal von selbst. Auf dem Tablet reicht für die Straße eine kleine Kulisse mit wenigen Häusern, keine ganze Stadt.
+**Rot auf dem Globus** ist die Farbe der Warnkarte. In der Spielwelt bleibt Violett die Farbe der Krankheit.
+
+**Regeln:** „Überspringen“, Esc, Leertaste oder Enter beendet den Film. HUD aus. Läuft nur einmal von selbst, danach im Filmarchiv.
 
 ## 7. Alle Filme
 
 | Nr | Name | Auslöser | Länge |
 |---|---|---|---|
-| 1 | Somnis | Charaktererstellung fertig | 60 s |
+| 1 | Somnis (fertig) | Charaktererstellung fertig | 74 s |
 | 2 | Ankunft in Morgenrot | Morgenrot zum ersten Mal betreten | 10 s |
 | 3 | Die Schlafhalle | Akt 1, Aufgabe 2 | 20 s |
 | 4 | Der erste Atemzug | Linderung abgeholt | 15 s |
-| 5 | Die Schlafzone | erste alte Stadt betreten | 12 s |
+| 5 | Die Schlafzone (fertig) | erste alte Stadt betreten | 12 s |
 | 6 | Das erste Erwachen | Weckmittel in der Schlafhalle benutzt | 25 s |
 | 7 | Erinnerung des Funkers | Gespräch mit dem Funker | 20 s |
 | 8 | Der Funkspruch | Funkgerät auf dem Fernsehturm repariert | 15 s |
@@ -164,17 +171,16 @@ Im Film ist man unverwundbar, Gegner stehen still. Kein Film startet im Kampf (G
 ## 8. Technik
 
 - **Spielstand:** Schlüssel `forgebound_save_v6` und die interne Kennung `gruenau` nie ändern. `G.story` nicht umbauen, dort liegen alte Daten.
-- **Neue Felder:** `G.film = {}` (gesehene Filme) und `G.akt = {n, schritt, wahl}`. Fehlen sie, beim Laden anlegen.
+- **Neue Felder:** `G.film = {}` (gesehene Filme, seit Version 81) und ab Version 82 `G.akt = {n, schritt, wahl}`. Fehlen sie, beim Laden anlegen.
 - **Alte Spielstände:** Level 1–7 → Akt 1, 8–15 → Akt 2, ab 16 → Akt 2 „Der Bunker von Kronfall“. Schon erforschte Mittel aus `G.lab.done` zählen als geschafft und überspringen ihre Aufgabe. Das Opening gilt als gesehen und liegt im Filmarchiv, eine Meldung weist darauf hin.
-- **Wächter:** prüft alle 0,5 s die Auslöser. `storyTick` in `cutscene.js` ist eine Vorlage, wird zurzeit aber nirgends aufgerufen.
-- **Filmarchiv:** `openSceneGallery()` umbauen, nur gesehene Filme zeigen.
+- **Wächter:** `filmTick` in `film.js` prüft alle 0,5 s die Auslöser. Neue Filme kommen in die Liste `FILME`, mit `when` starten sie von selbst.
+- **Filmarchiv:** `openFilmarchiv` in `film.js`, zeigt nur gesehene Filme.
 - **Schlafhalle:** Bisher nur ein Gebäude von außen. Für die Filme 3, 4, 6 und 9 braucht sie einen Innenraum mit Betten. Jonas Aussehen ändert sich je Akt leicht (blasser, schmaler).
 - **Labor-Wartezeiten:** Heute dauert das Weckmittel 1 Stunde, das Schutzmittel 4 und das Heilmittel 12, dazu kann ein Versuch scheitern. Das bremst die Geschichte. **[NEU]** Der erste Versuch je Mittel gelingt immer und dauert höchstens 5, 15, 30 und 60 Minuten. Danach gelten die normalen Zeiten. Auch die Ausbaustufen des Labors müssen dazu passen.
-- **Schläfer in den Städten:** Die liegenden Figuren (`oldPut`, Art `sl` in `oldworld.js`) durch zurückgelassene Dinge und violette Blüten ersetzen.
+- **Städte:** Statt Schläfern liegen dort Koffer, Schuhe und Blüten (erledigt).
 - **Weckmittel im Labor:** Nach Nele bringen Dörfer ab und zu frisch Eingeschlafene, die man wecken kann. Der Zähler der 3 Schläfer (`L.sleepers`) bleibt in alten Spielständen gültig.
-- **Götter-Code:** Szenen in `cutscene.js` und `gods.js` entfernen, Kamera, Untertitel und Klänge behalten.
 
-## 9. Neues Weltwissen (ersetzt „Aldmoor“)
+## 9. Neues Weltwissen (in der Bibliothek, ersetzt „Aldmoor“)
 
 - **Somnis:** „Es tut nicht weh, sagen die Alten. Man wird müde, legt sich hin und wacht nicht mehr auf.“
 - **Die Schläfer:** „Sie essen nicht, sie trinken nicht. Sie leben nur, solange jemand an ihrem Bett sitzt.“
@@ -192,10 +198,11 @@ Im Film ist man unverwundbar, Gegner stehen still. Kein Film startet im Kampf (G
 5. **Version 85:** Akt 4, Finale und freies Spiel
 
 ### Version 81 ist fertig, wenn …
-- [ ] Neues Spiel → Charaktererstellung → Opening → Hütte → Tutorial ohne Bruch läuft
-- [ ] „Überspringen“ auf Tablet und PC sofort wirkt
-- [ ] das Filmarchiv nur gesehene Filme zeigt
-- [ ] ein alter Spielstand (Level 23) ohne Opening und mit allem Fortschritt lädt
-- [ ] nirgends mehr „Forgebound“, „Aldmoor“ oder Götter zu lesen sind
-- [ ] in den alten Städten niemand mehr liegt
-- [ ] keine Fehler auftreten und der Film auf dem Tablet flüssig läuft
+- [x] Neues Spiel → Charaktererstellung → Opening → Hütte → Tutorial ohne Bruch läuft
+- [x] „Überspringen“ auf Tablet und PC sofort wirkt
+- [x] das Filmarchiv nur gesehene Filme zeigt
+- [x] ein alter Spielstand (Level 23) ohne Opening und mit allem Fortschritt lädt
+- [x] nirgends mehr „Forgebound“, „Aldmoor“ oder Götter zu lesen sind
+- [x] in den alten Städten niemand mehr liegt
+- [x] keine Fehler auftreten
+- [ ] der Film auf dem echten Tablet flüssig läuft

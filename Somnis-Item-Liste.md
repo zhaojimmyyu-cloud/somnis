@@ -262,7 +262,7 @@ Tränke: kleine Glasflaschen mit Korken, jede mit eigener Flaschenform, nicht nu
 | 5 | Amethyst | Material | Violetter Kristall aus Erzadern. | #9a5ad8 | item_amethyst.png |
 | 6 | Saphir | Material | Blauer Edelstein aus dem Hochgebirge. | #3a6ae0 | item_saphir.png |
 | 7 | Sternsplitter | Material | Splitter eines Sterns. Tiefe Dungeons. | #d8e8ff | item_sternsplitter.png |
-| 8 | Götterträne | Material | Eine erstarrte Träne der Götter. Nur bei Wächtern. | #fff0b0 | item_goettertraene.png |
+| 8 | Somnisträne | Material | Eine erstarrte Träne der Götter. Nur bei Wächtern. | #fff0b0 | item_goettertraene.png |
 
 ## Material: Leder (12)
 

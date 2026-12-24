@@ -4,6 +4,13 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## Neu in v81: Opening und Filmarchiv
+- `film.js` ersetzt `cutscene.js` und `gods.js`. Liste `FILME`; `when` startet einen Film von selbst (Wächter `filmTick`), nie im Kampf, beim Reiten oder in einem Fenster. `playFilm(id, danach)`, Archiv `openFilmarchiv`.
+- Jeder Film gibt in `update(t)` eine eigene Bühne `{scene, cam}` zurück (wird direkt gezeichnet, ohne Spielwelt und ohne `render.js`-Bildstufe) oder `null` für die echte Welt mit frei gesetzter Kamera. `CUT.at` lädt die Welt um einen anderen Ort, `CUT.clock` setzt die Uhrzeit nur fürs Bild. `S.warm` baut die nächste Bühne vor.
+- Gesehene Filme stehen in `G.film`. Alte Spielstände bekommen das Opening ins Archiv. Wer es beim ersten Start abbricht, sieht es beim nächsten Laden noch einmal.
+- `karte.js`: Kontinente für den Globus (Natural Earth, gemeinfrei), nicht von Hand ändern. Ausbreitung in `globusTexturen`, Zahlen bei `FILM_START`, `FILM_TAGE`, `FILM_MENSCH`, `FILM_TOT`.
+- `zu:1` im Aussehen einer Figur schließt die Augen. Kopf neigen nur mit `filmNicken`, sonst löst er sich vom Hals.
+
 ## Version 80 (Standbild, Ruckler, Tempo)
 - Standbild bei Irrlichtern: `look.js` und `game3.js` hatten beide eine Funktion `shoot`. Alle Dateien landen in einem gemeinsamen Block, die spätere gewinnt ohne Warnung. Dadurch brach jeder Schuss (Gegner, Bogen, Stab) mit einem Fehler ab. Die im Editor heißt jetzt `shootPic`. Vor neuen Funktionsnamen auf oberster Ebene immer nachsehen, ob es den Namen schon gibt.
 - `updateHazards`: Liste kann sich beim Durchlaufen leeren, daher `if (!h) continue`.
@@ -69,11 +76,10 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 7. Kommunikation: Deutsch, kurz, mit Bild, direkte Empfehlungen.
 
 ## Offene Punkte
-- 4 offene Fragen im Storyline-Dokument beantworten, dann Opening, Story-System mit Filmarchiv und Akt 1 bauen
+- Version 82 nach `Somnis-Storyline.md`: Schlafhalle innen, Jona, Akt 1
 - Innenräume im alten Holzstil; alte Begriffe („Met“, „Kutsche“)
-- Höhlen zu U-Bahn/Bunker/Labor; Schlafhalle in Grünau; kleine Lager in Ruinenstädten
+- Höhlen zu U-Bahn/Bunker/Labor; kleine Lager in Ruinenstädten
 - Ausdauer beim Schwimmen; Gegner meiden Flüsse noch nicht
-- Ungenutzten Götter-Code in `cutscene.js`/`gods.js` entfernen
 - Vorschlag: Bushaltestellen, Telefonzellen
 
 ## Neu in Version 74

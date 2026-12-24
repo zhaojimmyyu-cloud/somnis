@@ -395,6 +395,7 @@ function loadGame(d){
   for (const t of TOWNS) if (discovered.towns[t.id]) markTownAll(t);
   revealed.fill(0);
   if (d.fog) for (let n=0;n<d.fog.length;n++){ let v = d.fog.charCodeAt(n)-48; for (let b=5;b>=0;b--){ const k = n*6+b; if (k < RV*RV) revealed[k] = v & 1; v >>= 1; } }
+  if (!G.film){ G.film = {somnis:1}; if (redZone(player.pos.x, player.pos.z) > 0.3) G.film.schlafzone = 1; setTimeout(() => sys('Neu: Das Opening liegt im Filmarchiv (Menü).'), 4200); }   // alte Spielstände: nicht von selbst abspielen
   redrawFog(); buildBody(); buildWeapon(); buildGearLook(); updateMarks(); player.safe = null; player.mounted = false; buildMount(); updateMountBtn();
 }
 // Alter Spielstand aus der früheren Welt: Fortschritt bleibt, Orte haben sich verschoben → vor die eigene Hütte, Ortsbezogenes bereinigen
@@ -470,7 +471,7 @@ $('cYes').onclick = () => { $('confirm').style.display = 'none'; newGame(); begi
 $('cNo').onclick = () => { $('confirm').style.display = 'none'; overlay = 'start'; };
 $('mResume').onclick = () => closeOverlay();
 $('mSave').onclick = () => { saveGame(true); closeOverlay(); };
-$('mCut').onclick = () => { closeOverlay(); openSceneGallery(); };
+$('mCut').onclick = () => { closeOverlay(); openFilmarchiv(); };
 $('mTitle').onclick = () => { saveGame(true); closeOverlay(); if (mode === 'dun') leaveDungeon(); if (mode === 'int') leaveBuilding(); started = false; playMusic('title'); overlay = 'start'; $('start').style.display = 'grid'; document.body.classList.add('title'); buildStart(); };
 $('bQuit').onclick = () => { closeGear(); $('mTitle').onclick(); message('Spiel gespeichert.', '#9ad0a0'); };
 let beginning = false;
@@ -499,12 +500,13 @@ function begin2(fresh){
   $('start').style.display = 'none'; $('confirm').style.display = 'none'; document.body.classList.remove('title'); overlay = null; started = true; camSnap = true; last = performance.now();
   musicMode = null; playMusic('over');
   if (fresh){ lookFirst = true; openOverlay('look'); }
+  else if (G.film && !G.film.somnis) playFilm('somnis', welcome);   // im Opening geschlossen: noch einmal von vorn
   else { showControls(); sys(`Willkommen zurück${G.look.name ? ', ' + G.look.name : ''}.`); if (G._respec){ delete G._respec; setTimeout(() => sys(`Neu: Es gibt keine Klassen mehr. Alle Werte stehen bei 1, du hast ${G.pts} Punkte zum Verteilen (Status).`), 1200); } }
 }
 function welcome(){
   showControls();
-  if (!G.hutWoke && G.level === 1 && !G.xp && mode === 'over'){ G.hutWoke = true; wakeInHut(); setTimeout(() => sys('Du erwachst in deiner kleinen Holzhütte im Wald.'), 400); setTimeout(() => sys(`Willkommen, ${G.look.name || 'Abenteurer'}. Das System wurde aktiviert.`), 1600); setTimeout(() => sys('Quest-Hinweis: Folge dem Waldweg nach Morgenrot – Dorfälteste Mira wartet am Brunnen.'), 2900); saveGame(false); return; }
-  setTimeout(() => sys(`Willkommen, ${G.look.name || 'Abenteurer'}. Das System wurde aktiviert.`), 300);
+  if (!G.hutWoke && G.level === 1 && !G.xp && mode === 'over'){ G.hutWoke = true; wakeInHut(); setTimeout(() => sys('Du erwachst in deiner kleinen Holzhütte im Wald.'), 400); setTimeout(() => sys(`Willkommen, ${G.look.name || 'Wanderer'}.`), 1600); setTimeout(() => sys('Quest-Hinweis: Folge dem Waldweg nach Morgenrot – Dorfälteste Mira wartet am Brunnen.'), 2900); saveGame(false); return; }
+  setTimeout(() => sys(`Willkommen, ${G.look.name || 'Wanderer'}.`), 300);
   setTimeout(() => sys('Quest-Hinweis: Sprich mit Dorfälteste Mira am Brunnen (gelbes !).'), 1700);
 }
 buildBody(); buildWeapon(); buildGearLook(); updateMarks(); buildStart();
