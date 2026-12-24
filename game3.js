@@ -212,7 +212,7 @@ function damagePlayer(amount, src){
   if (player.hp <= 0){
     player.hp = 0; player.dead = true; sfx('death'); jingle('ende', 0.3);
     const bed = G.bed && townById(G.bed.t), t = bed || townById(player.respawn);
-    sys(mode === 'dun' ? 'Du bist gefallen. Du wirst vor den Eingang getragen …' : bed && G.bed.hut ? 'Du bist gefallen. Du erwachst gleich in deiner Hütte im Wald …' : bed ? `Du bist gefallen. Du erwachst gleich in deinem Bett im Gasthaus von ${t.name} …` : `Du bist gefallen. Du erwachst gleich in ${t.name} …`);
+    sys(mode === 'dun' ? 'Du bist gefallen. Du wirst vor den Eingang getragen …' : bed && G.bed.lager ? `Du bist gefallen. Du erwachst gleich an deinem Lager in ${G.bed.lager} …` : bed && G.bed.hut ? 'Du bist gefallen. Du erwachst gleich in deiner Hütte im Wald …' : bed ? `Du bist gefallen. Du erwachst gleich in deinem Bett im Gasthaus von ${t.name} …` : `Du bist gefallen. Du erwachst gleich in ${t.name} …`);
     setTimeout(() => {
       if (mode === 'dun') leaveDungeon(true); else if (mode === 'int'){ leaveBuilding(); if (bed) player.pos.set(G.bed.x, 0, G.bed.z); else player.pos.set(t.x, 0, t.z+8); } else if (bed) player.pos.set(G.bed.x, 0, G.bed.z); else player.pos.set(t.x, 0, t.z+8);
       player.vx = player.vz = 0; player.hp = maxHp(); player.st = maxSt(); player.inv = 1.5; player.dead = false; body.rotation.z = 0; camSnap = true;

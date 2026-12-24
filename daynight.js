@@ -92,7 +92,7 @@ function newDay(){
 }
 const NIGHT_KINDS = ['wiedergaenger','wiedergaenger','nachtmahr','skelett','fledermaus','irrlicht'];
 function nightSpawns(dt){
-  if (mode !== 'over' || !isNight() || player.safe || player.dead || riding || overlay) return;
+  if (mode !== 'over' || !isNight() || player.safe || player.dead || riding || overlay || lagerNah()) return;
   nightSpawnT -= dt; if (nightSpawnT > 0) return;
   const blood = isBlood(), full = moonPhase() === 2;
   nightSpawnT = blood ? 7 : full ? 14 : 22;
@@ -116,7 +116,7 @@ function rentRoom(t, door){
   const where = `Gasthaus in ${esc(t.name)}`;
   let text = canSleep ? `Ein Zimmer für die Nacht kostet <b>${p} Gold</b>. Frühstück inklusive! Du wachst morgens ausgeruht auf, und wenn dir draußen etwas zustößt, bringt man dich hierher zurück.`
     : `Ein Zimmer kostet <b>${p} Gold</b> – aber zum Schlafen ist es noch zu früh (ab 18 Uhr). Ich kann dir das Bett aber schon reservieren: Wenn dir draußen etwas zustößt, bringt man dich hierher.`;
-  if (G.bed && G.bed.t === t.id) text += `<div class="dim" style="margin-top:6px">Dein Bett steht bereits hier.</div>`;
+  if (G.bed && G.bed.t === t.id && !G.bed.lager && !G.bed.hut) text += `<div class="dim" style="margin-top:6px">Dein Bett steht bereits hier.</div>`;
   talkNpc = null; talkEl.innerHTML = `<div class="who">Wirtin · <span class="dim">${where}</span></div><div>${text}</div><div class="btns">${canSleep ? `<button class="btn" data-sleep ${G.gold >= p ? '' : 'disabled'}>Schlafen (${p} Gold)</button>` : `<button class="btn" data-reserve ${G.gold >= 5 ? '' : 'disabled'}>Bett reservieren (5 Gold)</button>`}<button class="btn" data-bye>Nein danke</button></div>`;
   talkEl.querySelector('[data-bye]').onclick = () => closeOverlay();
   const setBed = () => { G.bed = {t:t.id, x:door.x, z:door.z}; };

@@ -1,4 +1,4 @@
-# Somnis – Storyline (Entwurf 5, passend zu Version 85)
+# Somnis – Storyline (Entwurf 5, passend zu Version 86)
 
 Ersetzt „Forgebound v80 – Storyline und neues Opening“. Abgestimmt am 24.12.2026. **[NEU]** markiert Einzelheiten, die Claude ergänzt hat und die sich noch leicht ändern lassen.
 
@@ -162,7 +162,7 @@ Startet nach der Charaktererstellung, danach geht es in der Hütte weiter.
 | 3 | Die Schlafhalle | Akt 1, Aufgabe 2 | 20 s |
 | 4 | Der erste Atemzug | Linderung abgeholt | 15 s |
 | 5 | Die Schlafzone (fertig) | erste alte Stadt betreten | 12 s |
-| 6 | Das erste Erwachen | Weckmittel in der Schlafhalle benutzt | 25 s |
+| 6 | Das erste Erwachen (fertig) | Weckmittel in der Schlafhalle benutzt | 27 s |
 | 7 | Erinnerung des Funkers | Gespräch mit dem Funker | 20 s |
 | 8 | Der Funkspruch | Funkgerät auf dem Fernsehturm repariert | 15 s |
 | 9 | Der Morgen | Heilmittel in der Schlafhalle benutzt | 60 s |
@@ -197,7 +197,7 @@ Im Film ist man unverwundbar, Gegner stehen still. Kein Film startet im Kampf (G
 3. **Version 83 (fertig):** Höhlen zu U-Bahn, Bunker und Labor, neue Innenräume, Gegner am Ufer, Schwimmen kostet Ausdauer
 4. **Version 84 (fertig):** Opening erklärt, wer überlebt hat und warum
 5. **Version 85 (fertig):** Einschlafen im Opening, 91 %, Karte dreht sich mit. Der Erzähler folgt, sobald die Stimme passt
-6. **Version 86:** Akt 2 mit Bunker und Lagern
+6. **Version 86 (fertig):** Akt 2 mit Bunker unter Kronfall, Lagern in allen alten Städten und Film 6
 7. **Version 87:** Akt 3 mit Fernsehturm
 8. **Version 88:** Akt 4, Finale und freies Spiel
 

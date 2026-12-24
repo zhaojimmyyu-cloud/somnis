@@ -139,6 +139,7 @@ function schalLegen(par, x, z){ const g = new THREE.Group(), m = new THREE.MeshL
 function schlafLieg(par, figs, x, z, o, kopf){ const p = filmFigur(Object.assign({zu:1}, o), {figs}), g = new THREE.Group(); p.root.rotation.y = Math.PI; g.add(p.root); g.rotation.x = -Math.PI/2; const s = p.root.scale.y; g.position.set(x, 0.66, z - 0.72 + 1.55*s); par.add(g); filmNicken(p, -0.1, kopf); p.legs.forEach(l => l.visible = false); p.arms.forEach((a, i) => { a.rotation.set(-0.12, 0, i ? 0.03 : -0.03); p.elbows[i].rotation.x = 0; }); return p; }
 // Jona wird von Akt zu Akt blasser und schmaler
 const jonaLook = n => ({sex:'m', top:'#d8d0b9', bottom:'#6a6256', hair:'wild', hairC:'#6a4226', skin:['#e8c6a8', '#e4c8b0', '#dfc8b6', '#dac8ba'][Math.min(4, n) - 1], size:'klein', bw:[1, 0.96, 0.92, 0.88][Math.min(4, n) - 1]});
+const NELE_LOOK = {sex:'w', top:'#c8a45a', bottom:'#5a6a72', hair:'wellig', hairC:'#9a5a32', skin:'#f0c8a4'};
 const SCHLAEFER = [{sex:'w', top:'#c8c0aa', bottom:'#6a6256', hair:'lang', hairC:'#a89a88', skin:'#d8b090'}, {sex:'m', top:'#b8b49c', bottom:'#6a6256', hair:'kurz', hairC:'#3a2a20', skin:'#b98560', beard:'voll'}, {sex:'w', top:'#d8d0b9', bottom:'#6a6256', hair:'zopf', hairC:'#7a4a2a', skin:'#f0ccb0'}, {sex:'m', top:'#c8c0aa', bottom:'#6a6256', hair:'zurueck', hairC:'#8f8a84', skin:'#e2bc98', beard:'schnauz'}, {sex:'w', top:'#c8c0aa', bottom:'#6a6256', hair:'bob', hairC:'#2a2320', skin:'#8a5a3c'}];
 // Figur auf einem Hocker, Blick nach rot; hy = Sitzhöhe
 const filmSitz = (p, x, z, rot, hy = 0.5) => { p.root.rotation.y = rot; p.root.position.set(x, hy + 0.1 - p.hipY*p.root.scale.y, z); p.legs.forEach(l => { l.rotation.x = Math.PI/2 - 0.08; }); p.knees.forEach(k => k.rotation.x = -Math.PI/2 + 0.08); };
@@ -151,7 +152,7 @@ function buildHalle(o = {}){
   const win = new THREE.MeshBasicMaterial({color:0xe8c08a}); for (let i = 0; i < 4; i++){ box(0.06, 1.3, 0.9, win, 4.78, 2.1, 0.4 - i*2.9); box(0.08, 1.3, 0.05, dark, 4.74, 2.1, 0.4 - i*2.9); box(0.08, 0.05, 0.9, dark, 4.74, 2.15, 0.4 - i*2.9); }
   const bett = (x, z, bl) => schlafBett(sc, x, z, bl), lieg = (x, z, o) => schlafLieg(sc, S.figs, x, z, o, x ? -0.1 : 0.28);
   S.decke = bett(0, 0, wool); S.jona = lieg(0, 0, jonaLook(1));
-  bett(-2.1, -0.4, wool2); lieg(-2.1, -0.4, SCHLAEFER[0]); bett(0, -4, wool2); if (o.besuch){ lieg(0, -4, SCHLAEFER[1]); lieg(-2.1, -4.4, SCHLAEFER[2]); } bett(-2.1, -4.4, wool); bett(2.6, -4.2, wool); bett(0, -7.4, wool);
+  bett(-2.1, -0.4, wool2); S.nele = o.nele ? [1, 0.66, 0.36, 0.1].map((l, i) => lieg(-2.1, -0.4, Object.assign({}, NELE_LOOK, i ? {zu:0, lid:l} : {}))) : null; if (!o.nele) lieg(-2.1, -0.4, SCHLAEFER[0]); bett(0, -4, wool2); if (o.besuch){ lieg(0, -4, SCHLAEFER[1]); lieg(-2.1, -4.4, SCHLAEFER[2]); } bett(-2.1, -4.4, wool); bett(2.6, -4.2, wool); bett(0, -7.4, wool);
   box(0.42, 0.62, 0.42, wood, 1.0, 0.31, -0.75); const wax = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.04, 0.16, 10), new THREE.MeshLambertMaterial({color:0xefe4c4, emissive:0x6a5230})); wax.position.set(1.0, 0.7, -0.75); sc.add(wax); const fl = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 8), new THREE.MeshBasicMaterial({color:0xffd27a})); fl.scale.y = 1.9; fl.position.set(1.0, 0.83, -0.75); sc.add(fl); S.schal = schalLegen(sc, 0, 0.7); S.schal.visible = false;   // Kerze; Jonas roter Schal kommt erst mit dir
   const licht = t => { const f = 1 + Math.sin(t*9)*0.05 + Math.sin(t*23)*0.03; cl.intensity = 0.9*f; fl.scale.set(1, 1.9*f, 1); };
   if (o.besuch) halleBesuch(S, sc, L, box, licht);
@@ -279,16 +280,28 @@ function buildFilmAtem(){ const h = buildHalle({besuch:1}); h.schal.visible = tr
     h.licht(t); h.atem(t, t > 6); h.fuettern(0); const k = csm(cseg(t, 1.2, 2.6)) - csm(cseg(t, 4.4, 5.4)); h.du(k); h.flasche(t < 5.9, k); filmNicken(h.jona, -0.1, 0.28 - csm(cseg(t, 7, 9.5))*0.16);
     if (t < 5.6) h.sicht([-0.75, 1.5, 0.85, 0.3, 0.98, -0.35], [-0.6, 1.4, 0.6, 0.24, 0.96, -0.4], csm(cseg(t, 0, 5.8))); else h.sicht([1.15, 1.62, 1.0, 0, 0.66, -0.35], [0.8, 1.85, 0.75, 0, 0.62, -0.42], csm(cseg(t, 5.4, 15)));
     h.duF.root.visible = h.pf.root.visible = t < 5.6; filmFade(t, 15, [5.6]); return h; }}; }
+// ---------- Film 6: das erste Erwachen. Bei Jona wirkt das Mittel nicht mehr, bei Nele schon
+function buildFilmErwachen(){ const h = buildHalle({besuch:1, nele:1}); h.schal.visible = true; h.setzen(0.8, -0.1, 1.2); h.schale(false); h.mi.root.position.set(-0.2, 0, -2.0); let beiNele = false; return {len:27, parts:{h}, score:leiseMusik([[64, 0.8], [65, 2.6], [64, 4.6], [60, 7.2], [57, 9.6], [64, 13], [67, 15.2], [69, 17.6], [72, 20.4], [76, 21.6], [79, 22.8], [81, 24.2]], 27),
+  update(t){ csText(t, [[0.8, 4.6, 'Fünf Tropfen, so steht es bei Dr. Brandt.'], [5.8, 8.6, 'Nichts geschieht.'], [9.2, 12.4, 'Jona schläft schon zu lange.'], [13.4, 17.4, 'Ein Rest ist übrig. Nele ist erst gestern eingeschlafen.'], [23, 26.2, 'Nele: „… Habe ich etwas verpasst?“']]);
+    if (t > 12.8 && !beiNele){ beiNele = true; h.setzen(-1.08, 0.2, Math.PI/2 - 0.25); h.pf.root.visible = false; }
+    h.licht(t); h.atem(t, true); const k = t < 12.8 ? csm(cseg(t, 1.2, 2.6)) - csm(cseg(t, 4.2, 5.2)) : csm(cseg(t, 14, 15.4)) - csm(cseg(t, 17, 18)); h.du(k); h.flasche(t < 5.4 || t > 12.8 && t < 18.2, k); if (t > 8.8 && t < 12.8) filmNicken(h.duF, -0.3 - csm(cseg(t, 8.8, 10.4))*0.28);
+    const auf = t < 20.2 ? 0 : t < 20.6 ? 1 : t < 21 ? 0 : t < 21.5 ? 1 : t < 22.1 ? 2 : t < 22.3 ? 1 : t < 22.8 ? 2 : (t % 3.1) < 0.12 ? 0 : 3; h.nele.forEach((p, i) => { p.root.visible = i === auf; filmNicken(p, -0.1, -0.1 - csm(cseg(t, 21.4, 23))*0.3); });
+    if (t < 5.4) h.sicht([-0.75, 1.5, 0.85, 0.3, 0.98, -0.35], [-0.6, 1.4, 0.6, 0.24, 0.96, -0.4], csm(cseg(t, 0, 5.6))); else if (t < 8.8) h.sicht([1.05, 1.6, 0.7, 0, 0.66, -0.4], [0.85, 1.7, 0.6, 0, 0.64, -0.42], csm(cseg(t, 5.2, 9))); else if (t < 12.8) h.sicht([-1.75, 1.95, 3.1, 0.25, 0.98, -0.3], [-1.5, 1.8, 2.7, 0.25, 0.98, -0.4], csm(cseg(t, 8.6, 13)));
+    else if (t < 18.6) h.sicht([-3.4, 1.75, 1.35, -1.6, 0.95, -0.4], [-3.1, 1.6, 1.0, -1.7, 0.9, -0.5], csm(cseg(t, 12.6, 18.8))); else h.sicht([-1.15, 1.65, 0.3, -2.1, 0.72, -0.85], [-1.45, 1.4, -0.1, -2.1, 0.74, -0.95], csm(cseg(t, 18.4, 25)));
+    h.duF.root.visible = t < 5.4 || t > 8.8 && t < 18.6; h.pf.root.visible = t < 5.4 || t > 8.8 && t < 12.8; h.mi.root.visible = t > 8.8 && t < 12.8; filmFade(t, 27, [5.4, 8.8, 12.8, 18.6]); return h; }}; }
+
 const FILME_AKT1 = [
   {id:'ankunft', n:'Ankunft in Morgenrot', d:'Das erste Dorf', build:buildAnkunft, when:() => Math.hypot(player.pos.x - TOWNS[0].x, player.pos.z - TOWNS[0].z) < TOWNS[0].r - 3},
   {id:'schlafhalle', n:'Die Schlafhalle', d:'Bei Jona am Bett', build:buildFilmHalle, innen:1},
   {id:'atemzug', n:'Der erste Atemzug', d:'Die Linderung wirkt', build:buildFilmAtem, innen:1},
 ];
+const FILME_AKT2 = [{id:'erwachen', n:'Das erste Erwachen', d:'Das Weckmittel', build:buildFilmErwachen, innen:1}];
 // Alle Filme in der Reihenfolge der Geschichte. innen = eigene Bühne, läuft auch in Gebäuden. when = startet von selbst, sobald es zutrifft (einmal)
 const FILME = [
   {id:'somnis', n:'Somnis', d:'Wie die Welt einschlief', build:buildOpening},
   ...FILME_AKT1,
   {id:'schlafzone', n:'Die Schlafzone', d:'Die erste alte Stadt', build:buildSchlafzone, when:() => redZone(player.pos.x, player.pos.z) > 0.3},
+  ...FILME_AKT2,
 ];
 const filmSeen = id => !!(G.film && G.film[id]);
 function playFilm(id, after){

@@ -4,6 +4,13 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## Neu in Version 86: Akt 2
+- **`src/kronfall.js`** (nach unten.js): `altPlatz` sucht freie Plätze in den alten Städten. `KRON` ist der Bunker unter Kronfall (Ebene 1 bis 3, `tief:3`, eigener Boss `KRON.boss`, Archiv statt Treppe). Er steht **nicht** in `CAVES`, damit Dorfaufträge und Spielstände gleich bleiben; Karte und Entdeckung nutzen `TIEFEN`. `tiefBoss(cave, floor)` ersetzt den direkten Zugriff auf `BOSSES`.
+- **Lager:** je alte Stadt ein Platz (`LAGER`), gespeichert in `G.lager = {Stadtname:1}`. Kostet 3 Hartholz und 2 Bruchstein. Rasten heilt, `G.bed.lager` ist der Rückkehrpunkt (`G.bed.t` bleibt ein echtes Dorf). In der Nähe erscheinen nachts keine Gegner.
+- **`akt.js`:** `AKT2`, `aktSchritt2`, `aktTick2`, `aktArchiv`. Felder in `G.akt`: `m2` (Mira hat das Gold gegeben), `nele` (liegt in der Halle), `wach` (geweckt), `merk` (Stand von Akt 2, während Akt 1 nachgeholt wird). Alte Spielstände ab Level 16 beginnen beim Bunker.
+- **Film 6** `erwachen` in film.js. Nach Akt 2 steht `G.akt = {n:3, schritt:0}`.
+- Das Weckmittel für die Geschichte kann im Labor nicht aus Versehen verbraucht werden (`aktBrauchtWeck`).
+
 ## Neu in Version 85
 - **Erzähler im Opening (vorbereitet, noch ohne Aufnahme):** Die erste Aufnahme (Flash v2.5) klang eintönig und wurde verworfen. Für die neue `STIMME.f` (Datei in `music/`) und `STIMME.teile` (je Zeile von `OPEN_TXT` Anfang und Länge) in `film.js` eintragen, dann erscheint auch der Regler in den Optionen. Modell v4 mit Regieanweisungen verwenden.
 - **91 %:** `FILM_TOT`, es bleiben 869.400.000 Menschen, „Nur jeder Elfte überlebte“.
@@ -105,8 +112,8 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 7. Kommunikation: Deutsch, kurz, mit Bild, direkte Empfehlungen.
 
 ## Offene Punkte
-- Version 86 nach `Somnis-Storyline.md`: Akt 2 mit Bunker unter Kronfall und Lagern
-- Kleine Lager in Ruinenstädten
+- Version 87 nach `Somnis-Storyline.md`: Akt 3 mit dem Funker und dem Fernsehturm in Astravia
+- Neue Erzählstimme fürs Opening (Modell v4, siehe Version 85)
 - Vorschlag: Bushaltestellen, Telefonzellen
 
 ## Neu in Version 74

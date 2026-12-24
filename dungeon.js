@@ -44,8 +44,8 @@ function spawnDungeonFoes(){
   const camp = {x:0, z:0, leash:80, list:[], tier};
   dun.camp = camp;
   if (dun.boss){
-    const r = dun.rooms[1], B = BOSSES[dun.floor];
-    new Enemy(B.k, lvl + 2, cellC(r.x + (r.w>>1)), cellC(r.z + (r.h>>1)), camp, B.n);
+    const r = dun.rooms[1], B = tiefBoss(dun.cave, dun.floor);
+    new Enemy(B.k, lvl + (dun.cave.tief ? 1 : 2), cellC(r.x + (r.w>>1)), cellC(r.z + (r.h>>1)), camp, B.n);
     for (let k=0;k<2;k++) new Enemy(pool[Math.floor(Math.random()*pool.length)], lvl, cellC(r.x+2+k*10), cellC(r.z+r.h-3), camp);
   } else {
     dun.rooms.slice(1).forEach(r => {
@@ -60,7 +60,7 @@ function clearEnemies(){ for (const e of [...enemies]) e.remove(); for (const s 
 function enterDungeon(cave, floor=1){
   if (floor === 1 && G.level < cave.lvl - 2){ message(`${cave.name} ist gefährlich (empfohlen ab Level ${cave.lvl}). Du gehst trotzdem hinein …`, '#ffb08a'); }
   clearEnemies();
-  const boss = !!BOSSES[floor];
+  const boss = !!tiefBoss(cave, floor);
   dun = Object.assign(genDungeon(floor, boss), {cave, floor, boss, bossDead:false});
   buildDungeon(); spawnDungeonFoes();
   mode = 'dun'; world.visible = false; dunGroup.visible = true;
@@ -81,7 +81,7 @@ function leaveDungeon(){
 function onBossKilled(e){
   if (mode !== 'dun' || !dun) return;
   dun.bossDead = true; fightT = 0; fightKind = ''; jingle('sieg', 0.2); { const d0 = dun; setTimeout(() => { if (dun === d0 && mode === 'dun') jingle('seele'); }, 13500); } if (dun.deckel) dun.deckel.visible = false; dun.glow.intensity = 0.9;
-  sys(`Abkürzung frei: ${dun.cave.name}. Am Eingang kannst du dich ab jetzt durch den alten Schacht direkt zu Ebene ${dun.floor + 1} abseilen.`);
+  if (dun.cave.tief) sys('Der Weg ist frei. Hinten im Raum stehen ein Schreibtisch und alte Aktenschränke.'); else sys(`Abkürzung frei: ${dun.cave.name}. Am Eingang kannst du dich ab jetzt durch den alten Schacht direkt zu Ebene ${dun.floor + 1} abseilen.`);
   G.depth = G.depth || {}; G.depth[dun.cave.id] = Math.max(G.depth[dun.cave.id] || 0, dun.floor + 1);
   G.titles.includes('Wächterbrecher') || unlockTitle('Wächterbrecher', '+5 % Schaden gegen Bosse');
   addItem('stahl', 2);
@@ -91,6 +91,7 @@ function dunNear(){
   for (const c of dunChests) if (!c.open && Math.hypot(player.pos.x-c.x, player.pos.z-c.z) < 1.9) return {label:'Vorratskiste öffnen', fn:() => openChest(c)};
   if (Math.hypot(player.pos.x-dun.exit.x, player.pos.z-dun.exit.z) < 2.2) return {label:'Nach oben', fn:() => leaveDungeon()};
   if (Math.hypot(player.pos.x-dun.stairs.x, player.pos.z-dun.stairs.z) < 2.2){
+    if (dun.cave.tief === dun.floor) return {label:dun.bossDead ? 'Brandts Aufzeichnungen lesen' : 'Erst den Wächter besiegen', fn:() => dun.bossDead ? aktArchiv() : message('Solange der Wächter lebt, kommst du nicht in Ruhe an die Akten.', '#ffb08a')};
     if (dun.boss && !dun.bossDead) return {label:'Versperrt – besiege den Wächter', fn:() => message('Eine Stahlplatte versperrt die Treppe. Erst muss der Wächter besiegt sein.', '#ffb08a')};
     return {label:`Tiefer: Ebene ${dun.floor+1}`, fn:() => enterDungeon(dun.cave, dun.floor+1)};
   }
@@ -117,13 +118,13 @@ function drawDunMap(c, W, local){
 }
 
 // ---------- Schacht: nach jedem besiegten Wächter kann man direkt zur Ebene dahinter springen
-function caveWarps(cave){ const d = (G.depth || {})[cave.id] || 0; return Object.keys(BOSSES).map(Number).filter(f => d > f).map(f => ({floor:f + 1, boss:BOSSES[f].n})); }
+function caveWarps(cave){ const d = (G.depth || {})[cave.id] || 0; if (cave.tief) return d >= cave.tief ? [{floor:cave.tief, text:'Archiv'}] : []; return Object.keys(BOSSES).map(Number).filter(f => d > f).map(f => ({floor:f + 1, boss:BOSSES[f].n})); }
 function caveGate(cave){
   const W = caveWarps(cave);
   if (!W.length) return enterDungeon(cave);
   openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc;
   talkEl.innerHTML = `<div class="who">Alter Schacht <span class="dim">· ${esc(cave.name)}</span></div>
-    <p>Neben der Treppe führt ein Schacht mit Seil in die Tiefe. Wie weit willst du hinab? Jeder besiegte Wächter macht den Weg zur Ebene dahinter frei.</p>
-    <div class="menu row" style="flex-wrap:wrap"><button class="btn" data-warp="1">Eingang · Ebene 1</button>${W.map(w => `<button class="btn" data-warp="${w.floor}">Ebene ${w.floor} <small style="opacity:.75">(nach ${esc(w.boss)})</small></button>`).join('')}<button class="btn ghost" data-bye>Abbrechen</button></div>`;
+    <p>Neben der Treppe führt ein Schacht mit Seil in die Tiefe. Wie weit willst du hinab?${cave.tief ? '' : ' Jeder besiegte Wächter macht den Weg zur Ebene dahinter frei.'}</p>
+    <div class="menu row" style="flex-wrap:wrap"><button class="btn" data-warp="1">Eingang · Ebene 1</button>${W.map(w => `<button class="btn" data-warp="${w.floor}">Ebene ${w.floor} <small style="opacity:.75">(${esc(w.text || 'nach ' + w.boss)})</small></button>`).join('')}<button class="btn ghost" data-bye>Abbrechen</button></div>`;
   talkEl.querySelectorAll('[data-warp]').forEach(b => b.onclick = e => { e.stopPropagation(); const f = +b.dataset.warp; closeOverlay(); if (f > 1){ sfx('stairs'); message(`Du seilst dich bis Ebene ${f} ab.`, '#d8d0b9'); } enterDungeon(cave, f); });
 }
