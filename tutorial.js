@@ -161,8 +161,8 @@ function stableHint(){
 function goldTip(){
   openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc;
   talkEl.innerHTML = `<div class="who">Tipp: Gold und Handel <span class="dim">· Du hast ${G.gold} Gold</span></div>
-    <p><b>Wofür?</b> Mit Gold bezahlst du Heiltränke, bessere Waffen und Rüstung, Reisen mit der Kutsche und später ein eigenes Pferd.</p>
-    <p><b>Woher?</b> Belohnungen für Aufträge, besiegte Gegner und Truhen. Außerdem lässt sich fast alles verkaufen, was du sammelst: Beute, Holz, Erz.</p>
+    <p><b>Wofür?</b> Mit Gold bezahlst du Heiltränke, bessere Waffen und Rüstung, Reisen mit dem Pferdewagen und später ein eigenes Pferd.</p>
+    <p><b>Woher?</b> Belohnungen für Aufträge, besiegte Gegner und Vorratskisten. Außerdem lässt sich fast alles verkaufen, was du sammelst: Beute, Holz, Erz.</p>
     <p><b>So handelst du:</b> Geh in einem Ort zum <b>Händler</b> und sprich ihn an (${settings.touch ? 'Knopf „Aktion“' : 'Taste F'}). Oben kaufst du, unten bei „Verkaufen“ machst du deine Sachen zu Gold. Händler zahlen den halben Wert. Sammlerstücke bringen in Städten den vollen Preis, heb sie dafür auf.</p>
     <p class="dim">Verkaufe nicht alles: Schmied und Alchemist brauchen Material, wenn sie dir etwas herstellen sollen.</p>
     <div class="menu row"><button class="btn" id="tipMap">Karte öffnen</button><button class="btn" data-bye>Verstanden</button></div>`;

@@ -56,7 +56,7 @@ function addXp(n){
   while (G.xp >= xpNext()){
     if (G.level >= 100){ G.xp = 0; break; }
     G.xp -= xpNext(); G.level++; G.pts += 1;
-    if (G.level % 10 === 0) setTimeout(() => { sys(`Die Wildnis wird gefährlicher! Monster außerhalb von Dungeons sind jetzt um bis zu ${G.level} Stufen stärker (Wildnis-Stufe ${G.level/10}) – dafür bringen sie mehr Erfahrung und Gold.`); message('⚠ Die Monster der Wildnis werden stärker', '#ffb08a'); }, 600);
+    if (G.level % 10 === 0) setTimeout(() => { sys(`Die Wildnis wird gefährlicher! Monster an der Oberfläche sind jetzt um bis zu ${G.level} Stufen stärker (Wildnis-Stufe ${G.level/10}) – dafür bringen sie mehr Erfahrung und Gold.`); message('⚠ Die Monster der Wildnis werden stärker', '#ffb08a'); }, 600);
     sys(`Level aufgestiegen! Du bist jetzt Level ${G.level}.`);
     message('Du hast einen Statuspunkt erhalten. Öffne das Inventar → Status.', '#cfe8ff');
     player.hp = maxHp(); player.st = maxSt(); popup(player.pos, 2.4, 'LEVEL UP!', '#d8d0b9', 34); jingle('level');
@@ -264,10 +264,10 @@ function terrH(x, z){
 }
 for (const t of TOWNS) FLAT.push({x:t.x, z:t.z, r:t.r + 25, fall:90});
 FLAT.push({x:HOME.x, z:HOME.z, r:24, fall:40});
-// Höhlen am Südrand jedes Massivs (Eingang zeigt zur Kamera). Die nächste Höhle zur Hütte ist die leichteste; Kennungen bleiben fest (Spielstand)
+// Eingänge zu U-Bahn, Bunkern und Laboren (CAVES) am Südrand jedes Massivs (Eingang zeigt zur Kamera). Die nächste Höhle zur Hütte ist die leichteste; Kennungen bleiben fest (Spielstand)
 const CAVES = [];
 {
-  const NAMES = [['Höhle der Tiefen',1,'cave0'],['Moosgrotte',4,'cave8'],['Glutschlund',6,'cave1'],['Zyklopenstollen',9,'cave6'],['Frostgrotte',11,'cave2'],['Nebelloch',12,'cave10'],['Titanengruft',14,'cave7'],['Kristallschlund',16,'cave3'],['Sternenschacht',19,'cave9'],['Abgrund von Nyx',21,'cave4'],['Drachenhort',27,'cave5']];
+  const NAMES = [['U-Bahnhof Waldrand',1,'cave0','ubahn'],['Bunker Moosgrund',4,'cave8','bunker'],['Depot der Linie 6',6,'cave1','ubahn'],['Labor am Steinbruch',9,'cave6','labor'],['Bunker Frostberg',11,'cave2','bunker'],['U-Bahnhof Nebeltal',12,'cave10','ubahn'],['Bunker Eisentor',14,'cave7','bunker'],['Labor Kristallberg',16,'cave3','labor'],['Tiefbahnhof Sternplatz',19,'cave9','ubahn'],['Labor Nordwand',21,'cave4','labor'],['Regierungsbunker',27,'cave5','bunker']];
   for (const R of RANGES){
     for (const th of [Math.PI/2, Math.PI/2 - 0.35, Math.PI/2 + 0.35, Math.PI/2 - 0.7, Math.PI/2 + 0.7, Math.PI/2 - 1.05, Math.PI/2 + 1.05]){
       const x = R.x + Math.cos(th)*R.rx*0.9, z = R.z + Math.sin(th)*R.rz*0.9;
@@ -277,7 +277,7 @@ const CAVES = [];
     }
   }
   CAVES.sort((a,b) => Math.hypot(a.x-HOME.x,a.z-HOME.z) - Math.hypot(b.x-HOME.x,b.z-HOME.z)); CAVES.splice(NAMES.length);
-  CAVES.forEach((c,i) => { [c.name, c.lvl, c.id] = NAMES[i]; });
+  CAVES.forEach((c,i) => { [c.name, c.lvl, c.id, c.art] = NAMES[i]; });
 }
 const LAKES = [];
 {

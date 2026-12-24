@@ -145,7 +145,7 @@ function resetFog(){ revealed.fill(0); fogCtx.clearRect(0,0,RV,RV); fogCtx.fillS
 resetFog();
 const discovered = {towns:{}, caves:{}, bld:{}};
 const BLD_ICON = {schlaf:['bed','#d8d0b9'], guild:['guild','#c0392b'], hall:['hall','#4a7ac0'], inn:['mug','#e8b040'], smith:['hammer','#9aa3ad'], tailor:['spool','#e8dfc8'], bowyer:['bow','#8a5a2a'], alch:['potion','#5ec45e'], labor:['potion','#e8c56e'], mage:['staff','#9ab0ff'], shop:['coin','#ffd84a'], cook:['steak','#d0564a'], coach:['coach','#c8a060'], temple:['sun','#ffe08a'], library:['book','#c8d8ff'], jewel:['gem','#9ae8ff'], bank:['chest','#e8c890'], stable:['horseshoe','#d8b080'], barracks:['swords','#ffb0a0'], arena:['swords','#ff9a6a'], thieves:['mask','#b0a0c8'], house:['key','#c8f0a0']};
-const BLD_NAME = {schlaf:'Schlafhalle', guild:'Gilde', hall:'Rathaus', inn:'Gasthaus', coach:'Kutschstation', temple:'Tempel', library:'Bibliothek', jewel:'Juwelier', bank:'Lagerhaus', stable:'Stall', barracks:'Kaserne', arena:'Arena', thieves:'Diebesgilde', house:'Haus', labor:'Labor'};
+const BLD_NAME = {schlaf:'Schlafhalle', guild:'Gilde', hall:'Rathaus', inn:'Gasthaus', coach:'Wagenstation', temple:'Tempel', library:'Bibliothek', jewel:'Juwelier', bank:'Lagerhaus', stable:'Stall', barracks:'Kaserne', arena:'Arena', thieves:'Diebesgilde', house:'Haus', labor:'Labor'};
 const bldImg = {};
 for (const k in BLD_ICON){ const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${IC[BLD_ICON[k][0]](BLD_ICON[k][1])}</svg>`); bldImg[k] = im; }
 // Ankunft in einem Ort: alle wichtigen Gebäude kommen sofort auf die Karte
@@ -192,7 +192,7 @@ function drawIcons(c, toX, toY, big){
     const known = discovered.caves[cv.id];
     if (!known && !big) continue;
     const x = toX(cv.x), y = toY(cv.z);
-    if (!known){ c.globalAlpha = 0.55; c.fillStyle = '#87977b'; c.beginPath(); c.moveTo(x, y-6); c.lineTo(x+6, y+5); c.lineTo(x-6, y+5); c.closePath(); c.fill(); c.font = '700 12px Inter, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#cdd4b8'; c.fillText('Höhle?', x, y-10); c.globalAlpha = 1; continue; }
+    if (!known){ c.globalAlpha = 0.55; c.fillStyle = '#87977b'; c.beginPath(); c.moveTo(x, y-6); c.lineTo(x+6, y+5); c.lineTo(x-6, y+5); c.closePath(); c.fill(); c.font = '700 12px Inter, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#cdd4b8'; c.fillText('Eingang?', x, y-10); c.globalAlpha = 1; continue; }
     c.fillStyle = '#87977b'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y-7); c.lineTo(x+7, y+6); c.lineTo(x-7, y+6); c.closePath(); c.fill(); c.stroke();
     if (big){ c.font = '700 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; const n = `${cv.name} (Lv ${cv.lvl})`; c.strokeText(n, x, y-12); c.fillStyle = '#cdd4b8'; c.fillText(n, x, y-12); }
   }

@@ -314,7 +314,7 @@ const caveFx = [];
 const crysMat = new THREE.MeshLambertMaterial({color:0xb266ff, emissive:0x5a1aa0, flatShading:true});
 for (const cv of CAVES){
   const {x, z} = cv;
-  // ---- Höhleneingang in 3D: Felshügel, Steinbogen mit Rune, Tunnel mit Stufen in die Tiefe
+  // ---- Eingang in 3D: Felshügel und dunkler Tunnel (das Portal baut unten.js)
   const gy = terrH(x, z), rockM = Object.assign(new THREE.MeshLambertMaterial({color:0x6e675e, flatShading:true}), {defines:{STEIN:1}}), rockD = Object.assign(new THREE.MeshLambertMaterial({color:0x6a635a, flatShading:true}), {defines:{STEIN:1}});
   { // Hügel (unregelmäßig)
     const g = new THREE.SphereGeometry(6.6, 14, 9, 0, Math.PI*2, 0, Math.PI/2), p = g.attributes.position;
@@ -330,25 +330,12 @@ for (const cv of CAVES){
     const tubeIn = new THREE.Mesh(tg.clone(), new THREE.MeshLambertMaterial({color:0x3a3036, side:THREE.BackSide})); tubeIn.scale.set(0.985, 0.985, 1); tubeIn.position.copy(tube.position); world.add(tubeIn);
     for (let k=0;k<4;k++){ const st = new THREE.Mesh(new THREE.BoxGeometry(3.7 - k*0.15, 0.3, 0.7), rockD); st.position.set(x, gy + 0.1 - k*0.07, z + 3.0 - k*0.55); world.add(st); }
     { // dunkler Schlund mit Tiefenverlauf direkt im Bogen
-      const c = document.createElement('canvas'); c.width = 64; c.height = 64; const g2 = c.getContext('2d'), gr = g2.createRadialGradient(32, 64, 4, 32, 64, 64); gr.addColorStop(0, '#2a0f45'); gr.addColorStop(0.35, '#0c0614'); gr.addColorStop(1, '#030205'); g2.fillStyle = gr; g2.fillRect(0, 0, 64, 64);
+      const c = document.createElement('canvas'); c.width = 64; c.height = 64; const g2 = c.getContext('2d'), gr = g2.createRadialGradient(32, 64, 4, 32, 64, 64); gr.addColorStop(0, '#1c1d1c'); gr.addColorStop(0.35, '#0c0d0d'); gr.addColorStop(1, '#030303'); g2.fillStyle = gr; g2.fillRect(0, 0, 64, 64);
       const mouth = new THREE.Mesh(new THREE.CircleGeometry(2.3, 20, 0, Math.PI), new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)})); mouth.position.set(x, gy + 0.02, z + 1.2); world.add(mouth);
-      const mg = new THREE.Mesh(new THREE.CircleGeometry(1.1, 16, 0, Math.PI), new THREE.MeshBasicMaterial({color:0x8a3aff, transparent:true, opacity:0.35, blending:THREE.AdditiveBlending, depthWrite:false})); mg.position.set(x, gy + 0.02, z + 1.22); world.add(mg); caveFx.push(mg);
     }
     const back = new THREE.Mesh(new THREE.CircleGeometry(2.4, 16, 0, Math.PI), new THREE.MeshBasicMaterial({color:0x07040c})); back.position.set(x, gy - 1.6, z - 5.9); world.add(back);
-    const glow = new THREE.Mesh(new THREE.CircleGeometry(1.8, 16, 0, Math.PI), new THREE.MeshBasicMaterial({color:0x8a3aff, transparent:true, opacity:0.55, blending:THREE.AdditiveBlending, depthWrite:false})); glow.position.set(x, gy - 1.55, z - 5.85); world.add(glow); caveFx.push(glow);
-  }
-  { // Steinbogen aus Quadern, Schlussstein mit leuchtender Rune
-    for (let i=0;i<=10;i++){ const a = i/10*Math.PI, bx = Math.cos(a)*2.75, by = Math.sin(a)*2.9; const blk = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.9, 1.3), i % 2 ? rockM : rockD); blk.position.set(x + bx, gy + by + 0.05, z + 1.55); blk.rotation.z = a - Math.PI/2; blk.castShadow = true; world.add(blk); }
-    for (const sx of [-1, 1]){ const pil = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.4, 1.4), rockD); pil.position.set(x + sx*2.85, gy + 0.2, z + 1.55); world.add(pil); }
-    const key = new THREE.Mesh(new THREE.BoxGeometry(1.25, 1.15, 1.45), new THREE.MeshLambertMaterial({color:0x4a4250, emissive:0x2a0a50, flatShading:true})); key.position.set(x, gy + 3.05, z + 1.6); world.add(key);
-    const rune = new THREE.Mesh(new THREE.RingGeometry(0.22, 0.36, 6), new THREE.MeshBasicMaterial({color:0xd8a0ff, transparent:true, opacity:0.9, side:THREE.DoubleSide, forceSinglePass:true})); rune.position.set(x, gy + 3.05, z + 2.34); world.add(rune); caveFx.push(rune);
   }
   addOb(x, z - 5.6, 5.8); addOb(x - 3.1, z + 1.5, 0.95); addOb(x + 3.1, z + 1.5, 0.95);
   addOb(x - 5.8, z - 1.5, 1.6); addOb(x + 5.9, z - 1.8, 1.8);
-  for (const [dx,dz,h,rot] of [[-3.9,2.6,1.3,0.3],[-4.6,3.1,0.8,-0.4],[4.0,2.8,1.5,-0.25],[4.7,2.3,0.9,0.5],[-4.3,0.6,0.7,0.1]]){ const c = new THREE.Mesh(new THREE.ConeGeometry(0.28, h, 5), crysMat); c.position.set(x+dx, gy + h/2, z+dz); c.rotation.z = rot; c.castShadow = true; world.add(c); }
-  for (const dx of [-2.2, 2.2]){
-    const post = mesh(cyl(0.08,0.1,1.6,5), 0x4d2e1a); post.position.set(x+dx*1.75, gy + 0.8, z+2.8); world.add(post);
-    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.18,0.45,5), new THREE.MeshBasicMaterial({color:0xffa040})); flame.position.set(x+dx*1.75, gy + 1.8, z+2.8); world.add(flame); caveFx.push(flame);
-  }
-  cv.label = label(`${cv.name}\nab Level ${cv.lvl}`, '#e3ccff', x, 5.5, z, 4.5); cv.label.visible = false;
+  cv.label = label(`${cv.name}\nab Level ${cv.lvl}`, '#d8d0b9', x, 5.5, z, 4.5); cv.label.visible = false;
 }

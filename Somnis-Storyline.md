@@ -1,4 +1,4 @@
-# Somnis – Storyline (Entwurf 5, passend zu Version 82)
+# Somnis – Storyline (Entwurf 5, passend zu Version 83)
 
 Ersetzt „Forgebound v80 – Storyline und neues Opening“. Abgestimmt am 24.12.2026. **[NEU]** markiert Einzelheiten, die Claude ergänzt hat und die sich noch leicht ändern lassen.
 
@@ -22,7 +22,7 @@ Ersetzt „Forgebound v80 – Storyline und neues Opening“. Abgestimmt am 24.1
 - Das Weltwissen erzählt von „Aldmoor“, Zwergen und vergessener Magie.
 - Götter-Szenen, „Ein Turm erhebt sich“ und die „Götterträne“.
 - „Das System wurde aktiviert“ beim Aufwachen.
-- Höhlennamen wie „Drachenhort“ und Bosse wie „Minotaurenfürst Askar“.
+- Höhlennamen wie „Drachenhort“ und Bosse wie „Minotaurenfürst Askar“. (In Version 83 erledigt.)
 - In den alten Städten liegen noch Schläfer. Nach 80 Jahren ohne Pflege kann dort niemand mehr leben.
 - „Försterin Ilka“ in Glimmermoor heißt wie Dr. Ilka Brandt. Das wird unten genutzt.
 
@@ -193,9 +193,10 @@ Im Film ist man unverwundbar, Gegner stehen still. Kein Film startet im Kampf (G
 
 1. **Version 81:** Opening, Filmarchiv, Story-Wächter, neues Weltwissen, Götter raus, Städte ohne liegende Schläfer
 2. **Version 82 (fertig):** Schlafhalle innen, Jona und Akt 1 komplett. Alte Spielstände ab Level 8 stehen bei Akt 2 und können Akt 1 im Quest-Reiter nachholen.
-3. **Version 83:** Akt 2 mit Bunker und Lagern
-4. **Version 84:** Akt 3 mit Fernsehturm
-5. **Version 85:** Akt 4, Finale und freies Spiel
+3. **Version 83 (fertig):** Höhlen zu U-Bahn, Bunker und Labor, neue Innenräume, Gegner am Ufer, Schwimmen kostet Ausdauer
+4. **Version 84:** Akt 2 mit Bunker und Lagern
+5. **Version 85:** Akt 3 mit Fernsehturm
+6. **Version 86:** Akt 4, Finale und freies Spiel
 
 ### Version 81 ist fertig, wenn …
 - [x] Neues Spiel → Charaktererstellung → Opening → Hütte → Tutorial ohne Bruch läuft

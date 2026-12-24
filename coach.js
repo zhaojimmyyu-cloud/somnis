@@ -42,7 +42,7 @@ function setupCoaches(){
     const sign = new THREE.Group(); const post = mesh(cyl(0.06,0.07,2.2,5), 0x5a3a1e); post.position.y = 1.1; sign.add(post);
     const board = mesh(box(1.1,0.5,0.06), 0xc8a060); board.position.y = 1.9; sign.add(board);
     sign.position.set(sx - ox*3.5 + px*2.2, 0, sz - oz*3.5 + pz*2.2); world.add(sign);
-    const lab = label('Kutsche', '#ffe3a3', sign.position.x, 2.9, sign.position.z, 3); lab.visible = true;
+    const lab = label('Pferdewagen', '#ffe3a3', sign.position.x, 2.9, sign.position.z, 3); lab.visible = true;
     addOb(sx - ox*1.2, sz - oz*1.2, 1.2);
     const W = (lx, lz) => { const v = new THREE.Vector3(lx, 0, lz).applyAxisAngle(new THREE.Vector3(0,1,0), c.g.rotation.y); return [sx + v.x, sz + v.z]; };
     c.driver.visible = false;
@@ -59,13 +59,13 @@ function coachmanTalk(st){
   openOverlay('talk'); sfx('talk'); talkNpc = null;
   const dests = COACH.filter(o => o !== st && discovered.towns[o.t.id]).sort((a,b) => Math.hypot(a.t.x-st.t.x, a.t.z-st.t.z) - Math.hypot(b.t.x-st.t.x, b.t.z-st.t.z)).slice(0, 6);
   const list = dests.length ? dests.map(o => `${esc(o.t.name)} (${ruf(Math.hypot(o.t.x-st.t.x, o.t.z-st.t.z))} Ruf) – ${coachPrice(st.t, o.t)} Gold`).join('<br>') : 'Noch nirgendwohin – erst musst du die anderen Orte selbst entdecken.';
-  talkEl.innerHTML = `<div class="who">Kutscher · <span class="dim">${esc(st.t.name)}</span></div><div>Hoho, die Pferde sind ausgeruht! Steig hinten in die Kutsche, dann bringe ich dich, wohin du willst. Bezahlt wird drinnen.<div class="qbox" style="display:block;margin-top:8px">${list}</div></div><div class="btns"><button class="btn" data-board>Einsteigen</button><button class="btn" data-bye>Danke</button></div>`;
+  talkEl.innerHTML = `<div class="who">Fuhrmann · <span class="dim">${esc(st.t.name)}</span></div><div>Hoho, die Pferde sind ausgeruht! Steig hinten auf den Wagen, dann bringe ich dich, wohin du willst. Bezahlt wird drinnen.<div class="qbox" style="display:block;margin-top:8px">${list}</div></div><div class="btns"><button class="btn" data-board>Einsteigen</button><button class="btn" data-bye>Danke</button></div>`;
   talkEl.querySelector('[data-bye]').onclick = () => closeOverlay();
   talkEl.querySelector('[data-board]').onclick = () => { closeOverlay(); boardCoach(st); };
 }
 function boardCoach(st){
   player.inCoach = st; yaw.visible = false; player.pos.set(st.x, 0, st.z); player.vx = player.vz = 0; sfx('stairs');
-  message('Du sitzt in der Kutsche.', '#ffe3a3');
+  message('Du sitzt auf dem Pferdewagen.', '#ffe3a3');
   openCoach(st);
 }
 function leaveCoach(){
@@ -78,10 +78,10 @@ function openCoach(st){
   const dests = COACH.filter(o => o !== st && discovered.towns[o.t.id]).sort((a,b) => Math.hypot(a.t.x-st.t.x, a.t.z-st.t.z) - Math.hypot(b.t.x-st.t.x, b.t.z-st.t.z));
   const list = dests.map(o => { const p = coachPrice(st.t, o.t), km = ruf(Math.hypot(o.t.x-st.t.x, o.t.z-st.t.z)) + ' Ruf';
     return `<div class="rc row2"><span class="rci s">${svgWrap(IC[o.t.city ? 'hall' : 'guild']('#c8a060'))}</span><span><b>${esc(o.t.name)}</b> <span class="dim">${o.t.city ? 'Großstadt' : 'Dorf'} · ${km}</span></span><span>${p} Gold</span><button class="btn" data-ride="${o.t.id}" ${G.gold >= p ? '' : 'disabled'}>Fahren</button></div>`; }).join('');
-  craftEl.innerHTML = `<button class="btn x" data-close aria-label="Aussteigen">✕</button><h2>In der Kutsche · ${esc(st.t.name)}</h2>
+  craftEl.innerHTML = `<button class="btn x" data-close aria-label="Aussteigen">✕</button><h2>Pferdewagen · ${esc(st.t.name)}</h2>
     <div class="gold">Dein Gold: <b>${G.gold}</b></div>
-    <div class="dim" style="margin:6px 0 10px">Der Kutscher ruft nach hinten: „Wohin soll's gehen? Ich fahre nur zu Orten, die du schon kennst.“</div>
-    <div class="list">${list || '<div class="dim">Du kennst noch keinen anderen Ort. Erkunde die Welt zu Fuß – danach fährt dich die Kutsche hin.</div>'}</div>
+    <div class="dim" style="margin:6px 0 10px">Der Fuhrmann ruft nach hinten: „Wohin soll's gehen? Ich fahre nur zu Orten, die du schon kennst.“</div>
+    <div class="list">${list || '<div class="dim">Du kennst noch keinen anderen Ort. Erkunde die Welt zu Fuß – danach fährt dich der Pferdewagen hin.</div>'}</div>
     <div style="text-align:center;margin-top:10px"><button class="btn" data-exit>Aussteigen</button></div>`;
   craftEl.querySelector('[data-exit]').onclick = () => closeOverlay();
   craftEl.querySelector('[data-close]').onclick = () => closeOverlay();
@@ -99,7 +99,7 @@ function startRide(from, to){
   riding = {from, to, c, phase:'depart', t:0, path:[[from.x, from.z], from.rp(16), from.rp(80)], seg:0, spd:0};
   riding.c.g.position.set(from.x, terrH(from.x, from.z), from.z);
   yaw.visible = false; attackHeld = false;
-  message(`Die Kutsche fährt los – nach ${to.t.name}.`, '#ffe3a3');
+  message(`Der Pferdewagen fährt los – nach ${to.t.name}.`, '#ffe3a3');
 }
 function followPath(r, dt, vmax, decel){
   const [tx, tz] = r.path[r.seg + 1], g = r.c.g, dx = tx - g.position.x, dz = tz - g.position.z, d = Math.hypot(dx, dz);

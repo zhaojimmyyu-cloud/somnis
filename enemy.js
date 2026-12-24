@@ -77,6 +77,15 @@ function spikeFx(x, z, col){ const g = new THREE.Group(), m = new THREE.MeshLamb
 // Glimmsack: greller Lichtblitz vor dem Ansturm
 function lightFlash(en){ if (Math.hypot(player.pos.x - en.pos.x, player.pos.z - en.pos.z) > 14) return; let d = document.getElementById('lflash'); if (!d){ d = document.createElement('div'); d.id = 'lflash'; d.style.cssText = 'position:fixed;inset:0;background:#fff6d0;pointer-events:none;z-index:5;opacity:0;transition:opacity .6s'; document.body.appendChild(d); } d.style.transition = 'none'; d.style.opacity = '0.85'; requestAnimationFrame(() => { d.style.transition = 'opacity .9s'; d.style.opacity = '0'; }); message(`${en.name} blendet dich!`, '#ffe08a'); }
 class Enemy {
+  // Landtiere bleiben am Ufer stehen. Wer die Beute drüben nicht erreicht, kehrt nach 3 Sekunden um
+  ufer(dt){
+    if (!inWater(this.pos.x, this.pos.z)){ this.land = [this.pos.x, this.pos.z]; this.uferT = Math.max(0, (this.uferT || 0) - dt*0.5); return; }
+    if (this.state === 'return' && (this.uferT || 0) > 4){ this.uferT += dt; return; }   // Rückweg versperrt: dann waten, statt am Ufer festzuhängen
+    if (!this.land || this.state === 'leap') return; const [lx, lz] = this.land, d = Math.hypot(lx - this.pos.x, lz - this.pos.z);
+    if (d < 1.2){ if (!inWater(this.pos.x, lz)) this.pos.z = lz; else if (!inWater(lx, this.pos.z)) this.pos.x = lx; else { this.pos.x = lx; this.pos.z = lz; } } else { const k = Math.min(1, 9*dt/d); this.pos.x += (lx - this.pos.x)*k; this.pos.z += (lz - this.pos.z)*k; }
+    if (this.state === 'dash'){ this.state = 'recover'; this.t = this.cur.rec; } if (this.state === 'idle') this.wt = 0;
+    this.uferT = (this.uferT || 0) + dt; if (this.uferT > 3 && this.state === 'chase'){ this.state = 'return'; this.uferT = 0; }
+  }
   constructor(kind, lvl, x, z, camp, boss){
     const D = MON[kind];
     this.loot2 = D.drop2; this.loot3 = D.drop3;
@@ -223,6 +232,7 @@ class Enemy {
     resolve(this.pos, this.r, true);
     // Sicherheitsnetz: steckt der Gegner in einer Wand fest, zurück zur letzten freien Stelle
     { const q = {x:this.pos.x, z:this.pos.z}; resolve(q, this.r, true); if (Math.hypot(q.x-this.pos.x, q.z-this.pos.z) > 0.05){ this.stuckT = (this.stuckT || 0) + dt; if (this.stuckT > 0.3 && this.lastFree){ this.pos.x = this.lastFree[0]; this.pos.z = this.lastFree[1]; this.stuckT = 0; } } else { this.stuckT = 0; if (this.state !== 'leap' && !(this.state === 'cast' && this.v.position.y > 0.1)) this.lastFree = [this.pos.x, this.pos.z]; } }
+    if (mode === 'over' && !this.fly && this.kind !== 'kroete' && this.kind !== 'hydra') this.ufer(dt);
     this.pos.y = mode === 'over' ? terrH(this.pos.x, this.pos.z) : 0;
     if (this.state === 'dash' && Math.hypot(this.pos.x-bx, this.pos.z-bz) > 0.05){ this.state = 'stunned'; this.t = 1.2; sfx('thud'); }
     for (const o of enemies){ if (o !== this && !o.dead){ const ex = this.pos.x-o.pos.x, ez = this.pos.z-o.pos.z, d = Math.hypot(ex,ez), m = this.r+o.r; if (d < m && d > 1e-4){ const pu = (m-d)/2; this.pos.x += ex/d*pu; this.pos.z += ez/d*pu; } } }

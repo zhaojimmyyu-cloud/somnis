@@ -3,14 +3,15 @@ const intGroup = new THREE.Group(); intGroup.visible = false; scene.add(intGroup
 let inside = null, drunkT = 0, chatT = 3;
 const RANKS = ['F','E','D','C','B','A','S'], RANK_PTS = [0,2,5,9,14,20,28];
 const HALL_CHAT = ['Wie lange dauert das denn noch?','Ich will nur meinen Stempel …','Die Steuern sind wieder gestiegen!','Mein Zaun steht auf dem Grund des Nachbarn – sagt er.','Ruhe in der Halle!','Nächster!','Hat jemand meine Kuh gesehen?','Ich bringe Holz für die Stadtkasse.','Der Bürgermeister hört heute nur bis Sonnenuntergang zu.','Mein Neffe schläft seit gestern. Wo melde ich das?'];
-const CHATTER = ['Prost!','Noch ein Schnaps!','Habt ihr von der Höhle der Tiefen gehört?','Ein Golem soll da unten hausen …','Hicks!','Mein Schwert ist größer als deins.','Die Fünfkopfkuh hat mich erwischt …','Auf die Gilde!','Wer zahlt die nächste Runde?','Im Glutschlund ist es heiß wie in einer Esse.'];
+const CHATTER = ['Prost!','Noch ein Schnaps!','Wart ihr schon im U-Bahnhof Waldrand?','Ein Golem soll da unten hausen …','Hicks!','Mein Schwert ist größer als deins.','Ein Orgelrücken hat mich erwischt …','Auf die Gilde!','Wer zahlt die nächste Runde?','Im alten Depot fahren keine Bahnen mehr. Da wohnt jetzt was anderes.'];
 function intResolve(p, r){
   const b = inside.bounds;
   p.x = Math.max(b[0]+r, Math.min(b[1]-r, p.x)); p.z = Math.max(b[2]+r, Math.min(b[3]-r, p.z));
   for (const o of inside.obs) pushOut(p, o, r);
 }
-function ib(geo, c, x, y, z, rot, m){ const o = new THREE.Mesh(geo, m || mat(c)); o.position.set(x, y, z); if (rot) o.rotation.y = rot; o.castShadow = true; o.receiveShadow = true; intGroup.add(o); return o; }
+function ib(geo, c, x, y, z, rot, m){ if (m && innenArt() && FACADES.includes(m)){ m = innenWand(); wandUV(geo); } const o = new THREE.Mesh(geo, m || (innenArt() ? altMat(c) : mat(c))); o.position.set(x, y, z); if (rot) o.rotation.y = rot; o.castShadow = true; o.receiveShadow = true; intGroup.add(o); return o; }
 function room(W, D, floorTex, wallMat, doorSouth){
+  if (floorTex === plankTex || inside.kind === 'smithy') floorTex = innenBoden() || floorTex;
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshLambertMaterial({map:floorTex}));
   floorTex.repeat.set(W/5, D/5); fl.rotation.x = -Math.PI/2; fl.receiveShadow = true; intGroup.add(fl);
   const wh = 2.8, t = 0.5;
@@ -126,8 +127,8 @@ function buildInn(floor){
   } else {
     // Obergeschoss: langer Flur, links und rechts je 4 Zimmer
     const FW = 3, RW = 4.2, RD = 4.4, N = 4, LEN = N*RW;
-    const fl = new THREE.Mesh(new THREE.PlaneGeometry(FW + RD*2 + 1, LEN + 4), new THREE.MeshLambertMaterial({map:plankTex})); fl.rotation.x = -Math.PI/2; intGroup.add(fl);
-    ib(new THREE.BoxGeometry(FW - 0.4, 0.02, LEN + 2), 0x8a1a2a, 0, 0.02, 0);   // Teppich im Flur
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(FW + RD*2 + 1, LEN + 4), new THREE.MeshLambertMaterial({map:innenBoden() || plankTex})); fl.rotation.x = -Math.PI/2; intGroup.add(fl);
+    ib(new THREE.BoxGeometry(FW - 0.4, 0.02, LEN + 2), 0x4a6052, 0, 0.02, 0);   // Teppich im Flur
     const wallM = FACADES[2], wh = 2.8, zs = -LEN/2;
     for (const s of [-1,1]){
       ib(new THREE.BoxGeometry(0.4, wh, LEN + 4), 0, s*(FW/2 + RD + 0.5), wh/2, 0, 0, wallM);           // Außenwand
@@ -202,7 +203,7 @@ function buildSmithy(){
   ib(new THREE.BoxGeometry(5, 2.2, 0.15), 0x5a3a1e, 3.2, 1.4, -4.85);
   for (let i=0;i<5;i++){ ib(new THREE.BoxGeometry(0.09, 1.3, 0.04), 0xc8ccd4, 1.2 + i*0.9, 1.5, -4.72); ib(new THREE.BoxGeometry(0.35, 0.07, 0.06), 0x8a6a2a, 1.2 + i*0.9, 0.88, -4.72); }
   for (const [sx, c] of [[-6.6, 0x8a2a2a],[-6.6, 0x2a4a8a]]) 0;
-  for (let i=0;i<3;i++){ const sh = ib(cyl(0.45,0.45,0.08,12), [0x8a2a2a,0x2a4a8a,0x6a6a2a][i], -6.65, 1.5, -2 + i*1.6); sh.rotation.z = Math.PI/2; ib(cyl(0.12,0.12,0.1,8), 0xd8b048, -6.6, 1.5, -2 + i*1.6).rotation.z = Math.PI/2; }
+  for (let i=0;i<3;i++){ const sh = ib(cyl(0.45,0.45,0.08,12), [0xb04030,0x2a5a9a,0xc8a040][i], -6.65, 1.5, -2 + i*1.6); sh.rotation.z = Math.PI/2; ib(cyl(0.12,0.12,0.1,8), 0xe0dcc8, -6.6, 1.5, -2 + i*1.6).rotation.z = Math.PI/2; }
   // Rüstungsständer
   for (const sx of [5.2, 6.2]){ ib(cyl(0.05,0.05,1.2,5), 0x5a3a1e, sx, 0.6, 1.5); ib(cyl(0.3,0.38,0.8,8), 0x9aa3ad, sx, 1.45, 1.5); ib(sph(0.2,8,6), 0x9aa3ad, sx, 2.05, 1.5); inside.obs.push({x:sx, z:1.5, r:0.45}); }
   // Fässer, Amboss
@@ -223,19 +224,19 @@ function buildLab(){
   for (const tz of [-1.8, 1.4]){
     ib(new THREE.BoxGeometry(5, 0.9, 1.1), 0x6a4426, -2.6, 0.45, tz); ib(new THREE.BoxGeometry(5.2, 0.08, 1.3), 0x3a3a3a, -2.6, 0.94, tz);
     inside.obs.push({x:-2.6, z:tz, r:0, box:true, hw:2.6, hd:0.65, c:1, s:0});
-    for (let i=0;i<6;i++){ const c = [0x5aff8a,0xff5a8a,0x5ab0ff,0xffd84a,0xb070ff,0x6affe0][(i + (tz > 0 ? 3 : 0))%6]; const f = ib(i%2 ? sph(0.18,8,6) : cyl(0.08,0.14,0.36,8), 0, -4.6 + i*0.8, 1.15, tz, 0, new THREE.MeshLambertMaterial({color:c, emissive:c, emissiveIntensity:0.6, transparent:true, opacity:0.85})); if (i%2) inside.fx.push(f); }
+    for (let i=0;i<6;i++){ const c = [0x8ab890,0xb87a84,0x84a4b8,0xc0ac68,0x9b8ab8,0x8cb8ac][(i + (tz > 0 ? 3 : 0))%6]; const f = ib(i%2 ? sph(0.18,8,6) : cyl(0.08,0.14,0.36,8), 0, -4.6 + i*0.8, 1.15, tz, 0, new THREE.MeshLambertMaterial({color:c, emissive:c, emissiveIntensity:0.1, transparent:true, opacity:0.75})); if (i%2) inside.fx.push(f); }
   }
   // Destille: Glaskugel + Rohr
-  ib(sph(0.4,10,8), 0, 3.6, 1.4, -3.8, 0, new THREE.MeshLambertMaterial({color:0x9affd0, emissive:0x2a8a5a, transparent:true, opacity:0.6})); ib(cyl(0.05,0.05,1.6,5), 0xd8f0ff, 4.4, 1.7, -3.8).rotation.z = -1.0;
+  ib(sph(0.4,10,8), 0, 3.6, 1.4, -3.8, 0, new THREE.MeshLambertMaterial({color:0xa8c0b4, emissive:0x1a2a22, transparent:true, opacity:0.6})); ib(cyl(0.05,0.05,1.6,5), 0xd8f0ff, 4.4, 1.7, -3.8).rotation.z = -1.0;
   ib(new THREE.BoxGeometry(1.6, 1.0, 1.0), 0x6a4426, 4.0, 0.5, -3.8); inside.obs.push({x:4.0, z:-3.8, r:0, box:true, hw:0.9, hd:0.6, c:1, s:0});
   // Regale mit Flaschen und Büchern
-  for (const sx of [-W/2 + 0.35, W/2 - 0.35]){ ib(new THREE.BoxGeometry(0.5, 2.4, 4), 0x5a3a1e, sx, 1.2, 1); for (let r=0;r<4;r++) for (let i=0;i<6;i++){ const c = r % 2 ? [0x8a2a2a,0x2a4a8a,0x6a6a2a,0x2a6a3a][i%4] : [0x5aff8a,0xff5a8a,0x5ab0ff,0xffd84a][i%4]; ib(r % 2 ? new THREE.BoxGeometry(0.3, 0.38, 0.12) : cyl(0.07,0.09,0.3,6), 0, sx + (sx < 0 ? 0.2 : -0.2), 0.35 + r*0.58, -0.7 + i*0.6, 0, r % 2 ? mat(c) : new THREE.MeshLambertMaterial({color:c, emissive:c, emissiveIntensity:0.5})); } inside.obs.push({x:sx, z:1, r:0, box:true, hw:0.3, hd:2, c:1, s:0}); }
+  for (const sx of [-W/2 + 0.35, W/2 - 0.35]){ ib(new THREE.BoxGeometry(0.5, 2.4, 4), 0x5a3a1e, sx, 1.2, 1); for (let r=0;r<4;r++) for (let i=0;i<6;i++){ const c = r % 2 ? [0x8a2a2a,0x2a4a8a,0x6a6a2a,0x2a6a3a][i%4] : [0x8ab890,0xb87a84,0x84a4b8,0xc0ac68][i%4]; ib(r % 2 ? new THREE.BoxGeometry(0.3, 0.38, 0.12) : cyl(0.07,0.09,0.3,6), 0, sx + (sx < 0 ? 0.2 : -0.2), 0.35 + r*0.58, -0.7 + i*0.6, 0, r % 2 ? mat(c) : new THREE.MeshLambertMaterial({color:c, emissive:c, emissiveIntensity:0.1})); } inside.obs.push({x:sx, z:1, r:0, box:true, hw:0.3, hd:2, c:1, s:0}); }
   // Kessel mit grünem Gebräu und Licht
-  ib(cyl(0.7,0.55,0.8,12), 0x2a2a2a, 3.6, 0.4, 2.6); const brew = ib(cyl(0.64,0.64,0.05,12), 0, 3.6, 0.82, 2.6, 0, new THREE.MeshLambertMaterial({color:0x6aff4a, emissive:0x3aaa2a, emissiveIntensity:1.2})); inside.fx.push(brew);
+  ib(cyl(0.7,0.55,0.8,12), 0x2a2a2a, 3.6, 0.4, 2.6); const brew = ib(cyl(0.64,0.64,0.05,12), 0, 3.6, 0.82, 2.6, 0, new THREE.MeshLambertMaterial({color:0x8aa05a, emissive:0x2a4a20, emissiveIntensity:0.4})); inside.fx.push(brew);
   inside.obs.push({x:3.6, z:2.6, r:0.8});
-  const l = new THREE.PointLight(0x7affa0, 1.2, 12); l.position.set(3.6, 1.8, 2.6); intGroup.add(l); inside.fx.push(l); l.isLight = true;
-  // Kristallkugel, Kräuterbündel unter der Decke
-  ib(cyl(0.15,0.25,0.9,6), 0x5a3a1e, 0, 0.45, -3.9); ib(sph(0.3,10,8), 0, 0, 1.15, -3.9, 0, new THREE.MeshLambertMaterial({color:0xb0b8ff, emissive:0x4a50c0, transparent:true, opacity:0.8}));
+  const l = new THREE.PointLight(0xffd8a0, 0.9, 16); l.position.set(3.6, 1.8, 2.6); intGroup.add(l); inside.fx.push(l); l.isLight = true;
+  // Mikroskop, Kräuterbündel unter der Decke
+  ib(new THREE.BoxGeometry(0.8,0.9,0.5), 0x5a3a1e, 0, 0.45, -4.4); ib(new THREE.BoxGeometry(0.24,0.04,0.3), 0x2c3230, 0, 0.92, -4.4); ib(new THREE.BoxGeometry(0.07,0.42,0.08), 0x2c3230, 0, 1.12, -4.52); ib(cyl(0.045,0.055,0.32,8), 0x7a8078, 0, 1.24, -4.36).rotation.x = 0.35;
   for (let i=0;i<6;i++) ib(new THREE.ConeGeometry(0.15,0.5,5), [0x4a8a3a,0x8a6a3a,0x6a9a4a][i%3], -4 + i*1.6, 2.4, -4.6).rotation.x = Math.PI;
   const alch = intPerson(0, -2.9, 0xf4f4f0, 0, false, 'alch');
   ib(new THREE.BoxGeometry(3, 1.0, 0.8), 0x6a4426, 0, 0.5, -2.0); inside.obs.push({x:0, z:-2.0, r:0, box:true, hw:1.5, hd:0.4, c:1, s:0});
@@ -248,7 +249,7 @@ function buildLab(){
 function buildHall(){
   const t = inside.t;
   room(22, 14, stoneFloorTex, FACADES[9], true);
-  ib(new THREE.BoxGeometry(3, 0.03, 12), 0x8a1a2a, 0, 0.02, 0.5);
+  ib(new THREE.BoxGeometry(3, 0.03, 12), 0x4a6052, 0, 0.02, 0.5);
   for (const sx of [-5, 5]) for (const sz of [-3, 2]){ ib(cyl(0.45,0.5,2.8,8), 0xd8d0c0, sx, 1.4, sz); inside.obs.push({x:sx, z:sz, r:0.55}); }
   ib(new THREE.BoxGeometry(5, 1.1, 1.4), 0x5a3a22, 0, 0.55, -4.6); ib(new THREE.BoxGeometry(5.2, 0.1, 1.6), 0x7a4e2a, 0, 1.12, -4.6);
   inside.obs.push({x:0, z:-4.6, r:0, box:true, hw:2.6, hd:0.8, c:1, s:0});
@@ -279,11 +280,11 @@ function homeTalk(seed){
   const cave = CAVES.filter(c => !discovered.caves[c.id]).sort((a,b) => Math.hypot(a.x-t.x,a.z-t.z) - Math.hypot(b.x-t.x,b.z-t.z))[0];
   const town = TOWNS.filter(o => o !== t).sort((a,b) => Math.hypot(a.x-t.x,a.z-t.z) - Math.hypot(b.x-t.x,b.z-t.z))[0];
   const lines = [
-    cave ? `Man erzählt sich von der ${cave.name}. Sie soll im ${dirTo(cave.x-t.x, cave.z-t.z)} liegen, am Fuß der ${cave.R.name}.` : 'Du hast alle Höhlen gefunden? Respekt!',
+    cave ? `Kennst du „${cave.name}“? Der Eingang soll im ${dirTo(cave.x-t.x, cave.z-t.z)} liegen, am Fuß der ${cave.R.name}.` : 'Du hast alle alten Anlagen gefunden? Respekt!',
     `Nach ${town.name} geht es Richtung ${dirTo(town.x-t.x, town.z-t.z)}. Folg einfach der Straße.`,
-    'Draußen auf den Wiesen grasen Fünfkopfkühe. Lass sie in Ruhe, dann lassen sie dich in Ruhe.',
+    'Draußen auf den Wiesen grasen Orgelrücken. Lass sie in Ruhe, dann lassen sie dich in Ruhe.',
     'In der Gilde gibt es Aufträge am Aushängebrett. Melde dich vorher an der Rezeption an!',
-    'Vor ein paar Tagen hat eine Sonnensau unseren Garten umgegraben … mit allen zwölf Füßen.',
+    'Vor ein paar Tagen hat ein Glimmsack unseren Garten umgegraben … der ganze Kohl ist hin.',
     'Der Schmied sagt, mit Glück wird ein Schwert sogar episch. Ich glaube, das ist Aberglaube.',
   ];
   openOverlay('talk'); sfx('talk');
@@ -327,6 +328,7 @@ function buildInteriorFloor(floor){
   intGroup.clear(); inside.obs = []; inside.spots = []; inside.fx = []; inside.patrons = []; inside.floor = floor;
   inside.walkers = null; for (const b of bubbles) b.el.remove(); bubbles.length = 0;
   if (inside.kind === 'guild'){ buildGuild(floor); if (floor === 1) spawnWalkers(); } else if (inside.kind === 'home' && inside.door.inn) buildInn(floor); else if (inside.kind === 'home') buildHome(inside.door.seed); else if (inside.kind === 'smithy') buildSmithy(); else if (inside.kind === 'lab') buildLab(); else if (inside.kind === 'schlaf') buildSchlaf(); else buildHall();
+  innenDeko();
   if (inside.greet && inside.patrons[0]) setTimeout(() => { if (inside && inside.greet) say(inside.patrons[0], inside.greet[Math.floor(Math.random()*inside.greet.length)], 3, 1.7); }, 500);
   player.pos.set(inside.start[0], 0, inside.start[1]); player.face.set(0,0,-1); camSnap = true; sfx('stairs');
 }
@@ -507,7 +509,7 @@ function openTrophies(t){
   const rivals = RIVALS.map((n, i) => ({n, lvl:Math.max(3, Math.round(12 + ((seed + i*37) % 50) + G.day*0.15 - i*3)), me:false}));
   rivals.push({n:(G.look.name || 'Du') + ' (du)', lvl:G.level, me:true}); rivals.sort((a, b) => b.lvl - a.lvl);
   const myRank = rivals.findIndex(r => r.me) + 1;
-  civDialog(`Trophäenwand · Gilde von ${t.name}`, `<p>${tro.length ? `An der Wand hängen ${tro.length} Plaketten mit deinem Namen. Die anderen Abenteurer bleiben oft davor stehen.` : 'Die Wand ist noch leer. Besiege einen Wächter in einem Dungeon, dann hängt hier deine erste Plakette.'}</p>
+  civDialog(`Trophäenwand · Gilde von ${t.name}`, `<p>${tro.length ? `An der Wand hängen ${tro.length} Plaketten mit deinem Namen. Die anderen Abenteurer bleiben oft davor stehen.` : 'Die Wand ist noch leer. Besiege einen Wächter unter der Erde, dann hängt hier deine erste Plakette.'}</p>
     ${tro.length ? `<div class="wgrid">${tro.map(x => `<div class="wc"><div class="wi">🏆</div><div class="wn">${esc(x.n)}</div><div class="wd">${esc(x.cave)} · Ebene ${x.floor}</div></div>`).join('')}</div>` : ''}
     <h3>Bestenliste der Gilde</h3><div class="dim">Du stehst auf Platz <b>${myRank}</b> von ${rivals.length}.</div>
     <div style="display:grid;grid-template-columns:auto 1fr auto;gap:3px 14px;margin-top:8px;font-size:14px">${rivals.map((r, i) => `<span>${i + 1}.</span><span${r.me ? ' style="color:#ffd84a;font-weight:700"' : ''}>${esc(r.n)}</span><span>Lv ${r.lvl}</span>`).join('')}</div>`, {});
@@ -529,7 +531,7 @@ function openClerk(t, tab = 'news'){
     const cave = CAVES.filter(c => !discovered.caves[c.id]).sort((a, b) => Math.hypot(a.x-t.x, a.z-t.z) - Math.hypot(b.x-t.x, b.z-t.z))[0];
     const news = [
       [0,1,2].some(k => isBloodDay(G.day + k)) ? '⚠ Die Sterndeuter warnen: In den nächsten Nächten färbt sich der Mond rot. Bleibt nachts in den Häusern!' : 'Die Nächte sind ruhig – doch die Wachen bleiben wachsam.',
-      cave ? `Händler berichten von einer Höhle im ${dirTo(cave.x - t.x, cave.z - t.z)}: „${cave.name}“. Niemand traut sich hinein.` : 'Alle bekannten Höhlen wurden erkundet. Die Gilde ist stolz auf dich.',
+      cave ? `Händler berichten von einer alten Anlage im ${dirTo(cave.x - t.x, cave.z - t.z)}: „${cave.name}“. Niemand traut sich hinein.` : 'Alle bekannten Anlagen wurden erkundet. Die Gilde ist stolz auf dich.',
       'Bauern klagen, dass die Monster in der Wildnis stärker werden, je bekannter du wirst.',
       'Gelehrte der Bibliothek suchen Arkane Splitter – sie tauschen dafür Zauberbücher.',
       'Alte Sagen erzählen von einem Himmelsreich, das einst über der Welt schwebte …',

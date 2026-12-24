@@ -13,8 +13,8 @@ const ITEMS = {
   harz:{n:'Baumharz', c:'#e8a030', p:5, d:'Tropft aus Bäumen – bindet Griffe und Pfeile. Dunkle Wälder geben mehr.'},
   stein:{n:'Bruchstein', c:'#9a968c', p:1, d:'Aus Felsen geschlagen. Für Wetzsteine.'},
   eisenerz:{n:'Eisenerz', c:'#c0703a', p:5, d:'Aus Felsen und Erzadern. In der Schmiede zu Barren schmelzen.'},
-  silbererz:{n:'Silbererz', c:'#dfe6f0', p:14, d:'Nur hoch im Gebirge oder tief im Dungeon. Für Stahl.'},
-  mondkristall:{n:'Mondkristall', c:'#8ad8ff', p:28, d:'Wächst auf Gipfeln und in Höhlen. Magisch aufgeladen.'},
+  silbererz:{n:'Silbererz', c:'#dfe6f0', p:14, d:'Nur hoch im Gebirge oder tief unter der Erde. Für Stahl.'},
+  mondkristall:{n:'Mondkristall', c:'#8ad8ff', p:28, d:'Wächst auf Gipfeln und tief unter der Erde.'},
   wetzstein:{n:'Wetzstein', c:'#8a8a9a', p:10, use:'power', d:'Schärft die Klinge: +25 % Schaden für 45 Sekunden.'},
   forelle:{n:'Forelle', c:'#8ab8d8', p:6, use:'food', d:'Frisch gefangen. Heilt 15 %.'}, karpfen:{n:'Karpfen', c:'#b8a070', p:9, use:'food', d:'Ein dicker Fisch. Heilt 15 %.'},
   goldbarsch:{n:'Goldbarsch', c:'#ffd84a', p:60, d:'Selten und begehrt – Sammler zahlen gut.'}, stiefel:{n:'Alter Stiefel', c:'#7a6a5a', p:1, d:'Nass und nutzlos.'},
@@ -196,7 +196,7 @@ const MON = {
     parts:[['s',[0.35,7,5],'B',[0,0,0],null,[0.7,0.9,1.6]],['k',[0.35,0.5,4],0x2a8ab0,[0,0,0.7],[1.57,0,0]],['b',[0.8,0.04,0.35],0x9ae8ff,[-0.45,0.1,-0.05],[0,0,0.4]],['b',[0.8,0.04,0.35],0x9ae8ff,[0.45,0.1,-0.05],[0,0,-0.4]],['s',[0.08,4,3],0xffffff,[-0.15,0.1,-0.42]],['s',[0.08,4,3],0xffffff,[0.15,0.1,-0.42]],['s',[0.04,4,2],0x111111,[-0.17,0.1,-0.48]],['s',[0.04,4,2],0x111111,[0.17,0.1,-0.48]]],
     atk:[{t:'p', range:10, wind:0.6, rec:1.3, spd:12}]},
   // Dungeon
-  spinne:{n:'Höhlenspinne', hp:30, dmg:10, spd:5.0, xp:18, r:0.6, h:1.4, col:0x2a2a30, drop:'spinnenseide', bio:['dun'], lv:[1,30], grp:[3,5],
+  spinne:{n:'Schachtspinne', hp:30, dmg:10, spd:5.0, xp:18, r:0.6, h:1.4, col:0x2a2a30, drop:'spinnenseide', bio:['dun'], lv:[1,30], grp:[3,5],
     parts:[['s',[0.45,6,4],'B',[0,0.55,0.3],null,[1,0.8,1.2]],['s',[0.28,6,4],'B',[0,0.5,-0.3]],['b',[0.05,0.05,0.04],0xff2020,[-0.08,0.6,-0.55]],['b',[0.05,0.05,0.04],0xff2020,[0.08,0.6,-0.55]],['b',[0.05,0.05,0.04],0xff2020,[-0.15,0.55,-0.52]],['b',[0.05,0.05,0.04],0xff2020,[0.15,0.55,-0.52]],
       ['b',[1.4,0.06,0.06],0x1a1a20,[0,0.45,-0.1],[0,0.4,0.3]],['b',[1.4,0.06,0.06],0x1a1a20,[0,0.45,0.1],[0,-0.4,0.3]],['b',[1.5,0.06,0.06],0x1a1a20,[0,0.45,0.3],[0,0.15,0.3]],['b',[1.5,0.06,0.06],0x1a1a20,[0,0.45,0.5],[0,-0.15,0.3]]],
     atk:[{t:'m', range:1.6, rad:1.0, off:0.9, wind:0.45, rec:0.7}]},
@@ -252,4 +252,4 @@ const MON = {
     parts:[['b',[0.45,0.5,1.1],'B',[0,1.0,0]],['b',[0.2,0.55,0.2],'B',[0,1.45,-0.5],[-0.4,0,0]],['b',[0.22,0.22,0.42],'B',[0,1.72,-0.7]],['k',[0.03,0.45,3],0xd8c8a0,[-0.12,2.0,-0.62],[0,0,0.4]],['k',[0.03,0.45,3],0xd8c8a0,[0.12,2.0,-0.62],[0,0,-0.4]],['c',[0.04,0.035,0.75,4],'B',[-0.15,0.38,-0.4]],['c',[0.04,0.035,0.75,4],'B',[0.15,0.38,-0.4]],['c',[0.04,0.035,0.75,4],'B',[-0.15,0.38,0.4]],['c',[0.04,0.035,0.75,4],'B',[0.15,0.38,0.4]],['s',[0.1,5,3],0xf4f0e6,[0,1.1,0.56]],['b',[0.05,0.05,0.03],0x111111,[-0.09,1.78,-0.91]],['b',[0.05,0.05,0.03],0x111111,[0.09,1.78,-0.91]]],
     atk:[]},
 };
-const BOSSES = {5:{k:'golem', n:'Uralter Golemwächter'}, 10:{k:'minotaurus', n:'Minotaurenfürst Askar'}, 15:{k:'troll', n:'Höhlenkönig Grumm'}, 20:{k:'hydra', n:'Nyx-Hydra'}};
+const BOSSES = {5:{k:'golem', n:'Der Steinwächter'}, 10:{k:'minotaurus', n:'Askar der Gehörnte'}, 15:{k:'troll', n:'Grumm aus der Tiefe'}, 20:{k:'hydra', n:'Die Vielköpfige'}};
