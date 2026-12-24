@@ -116,7 +116,7 @@ const hudText = (el, v) => { v = String(v); if (el.textContent !== v) el.textCon
 function updateHud(){
   hudText($('lvl'), `Lv ${G.level}` + (G.pts > 0 ? `  (+${G.pts})` : ''));
   hudText($('ttl'), `${G.gold} Gold` + (G.title && !settings.touch ? ` · »${G.title}«` : ''));
-  hudText($('zone'), mode === 'int' ? `${inside.kind === 'guild' ? 'Abenteurergilde' : inside.kind === 'hall' ? 'Rathaus' : inside.door.inn ? 'Gasthaus' : inside.door.hut ? 'Deine Hütte' : 'Wohnhaus'}${inside.door.hut ? '' : ' · ' + inside.t.name}${G.rank !== undefined ? ' · Rang ' + RANKS[G.rank] : ''}` : mode === 'dun' ? `${dun.cave.name} · Ebene ${dun.floor}` : player.safe ? `${player.safe.name} · sicherer Ort` : (powerT > 0 ? `Kraft ${Math.ceil(powerT)} s` : ''));
+  hudText($('zone'), mode === 'int' ? `${inside.kind === 'guild' ? 'Abenteurergilde' : inside.kind === 'hall' ? 'Rathaus' : inside.kind === 'schlaf' ? 'Schlafhalle' : inside.door.inn ? 'Gasthaus' : inside.door.hut ? 'Deine Hütte' : 'Wohnhaus'}${inside.door.hut ? '' : ' · ' + inside.t.name}${G.rank !== undefined ? ' · Rang ' + RANKS[G.rank] : ''}` : mode === 'dun' ? `${dun.cave.name} · Ebene ${dun.floor}` : player.safe ? `${player.safe.name} · sicherer Ort` : (powerT > 0 ? `Kraft ${Math.ceil(powerT)} s` : ''));
   const mh = maxHp(), ms = maxSt();
   $('hpb').firstElementChild.style.width = (player.hp/mh*100)+'%'; hudText($('hpb').lastElementChild, `${Math.ceil(player.hp)} / ${mh}`);
   $('stb').firstElementChild.style.width = (player.st/ms*100)+'%'; hudText($('stb').lastElementChild, `Ausdauer ${Math.floor(player.st)}`);
@@ -144,8 +144,8 @@ const FOG = 'rgba(27,36,37,.9)';
 function resetFog(){ revealed.fill(0); fogCtx.clearRect(0,0,RV,RV); fogCtx.fillStyle = FOG; fogCtx.fillRect(0,0,RV,RV); }
 resetFog();
 const discovered = {towns:{}, caves:{}, bld:{}};
-const BLD_ICON = {guild:['guild','#c0392b'], hall:['hall','#4a7ac0'], inn:['mug','#e8b040'], smith:['hammer','#9aa3ad'], tailor:['spool','#e8dfc8'], bowyer:['bow','#8a5a2a'], alch:['potion','#5ec45e'], labor:['potion','#e8c56e'], mage:['staff','#9ab0ff'], shop:['coin','#ffd84a'], cook:['steak','#d0564a'], coach:['coach','#c8a060'], temple:['sun','#ffe08a'], library:['book','#c8d8ff'], jewel:['gem','#9ae8ff'], bank:['chest','#e8c890'], stable:['horseshoe','#d8b080'], barracks:['swords','#ffb0a0'], arena:['swords','#ff9a6a'], thieves:['mask','#b0a0c8'], house:['key','#c8f0a0']};
-const BLD_NAME = {guild:'Gilde', hall:'Rathaus', inn:'Gasthaus', coach:'Kutschstation', temple:'Tempel', library:'Bibliothek', jewel:'Juwelier', bank:'Lagerhaus', stable:'Stall', barracks:'Kaserne', arena:'Arena', thieves:'Diebesgilde', house:'Haus', labor:'Labor'};
+const BLD_ICON = {schlaf:['bed','#d8d0b9'], guild:['guild','#c0392b'], hall:['hall','#4a7ac0'], inn:['mug','#e8b040'], smith:['hammer','#9aa3ad'], tailor:['spool','#e8dfc8'], bowyer:['bow','#8a5a2a'], alch:['potion','#5ec45e'], labor:['potion','#e8c56e'], mage:['staff','#9ab0ff'], shop:['coin','#ffd84a'], cook:['steak','#d0564a'], coach:['coach','#c8a060'], temple:['sun','#ffe08a'], library:['book','#c8d8ff'], jewel:['gem','#9ae8ff'], bank:['chest','#e8c890'], stable:['horseshoe','#d8b080'], barracks:['swords','#ffb0a0'], arena:['swords','#ff9a6a'], thieves:['mask','#b0a0c8'], house:['key','#c8f0a0']};
+const BLD_NAME = {schlaf:'Schlafhalle', guild:'Gilde', hall:'Rathaus', inn:'Gasthaus', coach:'Kutschstation', temple:'Tempel', library:'Bibliothek', jewel:'Juwelier', bank:'Lagerhaus', stable:'Stall', barracks:'Kaserne', arena:'Arena', thieves:'Diebesgilde', house:'Haus', labor:'Labor'};
 const bldImg = {};
 for (const k in BLD_ICON){ const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${IC[BLD_ICON[k][0]](BLD_ICON[k][1])}</svg>`); bldImg[k] = im; }
 // Ankunft in einem Ort: alle wichtigen Gebäude kommen sofort auf die Karte
@@ -252,7 +252,7 @@ function questPoint(q, from){
   }
   return p;
 }
-function questTargets(){ const from = mode === 'int' ? {x:inside.door.x, z:inside.door.z} : player.pos, out = []; for (const q of Object.values(G.quests)){ const p = questPoint(q, from); if (p) out.push({x:p.x, z:p.z, q}); } return out; }
+function questTargets(){ const from = mode === 'int' ? {x:inside.door.x, z:inside.door.z} : player.pos, out = []; for (const q of Object.values(G.quests)){ const p = questPoint(q, from); if (p) out.push({x:p.x, z:p.z, q}); } { const a = aktPunkt(from); if (a) out.push(a); } return out; }
 function questTarget(){
   let best = null, bd = 1e9;
   for (const p of questTargets()){ const d = Math.hypot(p.x-player.pos.x, p.z-player.pos.z); if (d < bd){ bd = d; best = p; } }
@@ -396,6 +396,7 @@ function loadGame(d){
   revealed.fill(0);
   if (d.fog) for (let n=0;n<d.fog.length;n++){ let v = d.fog.charCodeAt(n)-48; for (let b=5;b>=0;b--){ const k = n*6+b; if (k < RV*RV) revealed[k] = v & 1; v >>= 1; } }
   if (!G.film){ G.film = {somnis:1}; if (redZone(player.pos.x, player.pos.z) > 0.3) G.film.schlafzone = 1; setTimeout(() => sys('Neu: Das Opening liegt im Filmarchiv (Menü).'), 4200); }   // alte Spielstände: nicht von selbst abspielen
+  aktLaden(d.G.akt);
   redrawFog(); buildBody(); buildWeapon(); buildGearLook(); updateMarks(); player.safe = null; player.mounted = false; buildMount(); updateMountBtn();
 }
 // Alter Spielstand aus der früheren Welt: Fortschritt bleibt, Orte haben sich verschoben → vor die eigene Hütte, Ortsbezogenes bereinigen

@@ -43,7 +43,7 @@ let invTab = 'inv', sel = null, invCat = 'all';
 // Inventar-Kategorien
 const INV_CATS = [['all','Alle'],['waffe','Waffen'],['ruest','Rüstung'],['kleid','Kleidung'],['werk','Werkzeug'],['essen','Essen & Tränke'],['mat','Material']];
 function gearCat(g){ const T = GEAR[g.t]; if (!T) return 'mat'; if (T.slot === 'weapon') return 'waffe'; if (T.st === 'smith' && T.slot !== 'ring' && T.slot !== 'amulet') return 'ruest'; return 'kleid'; }
-function itemCat(k){ const it = ITEMS[k]; if (!it) return 'mat'; if (k.startsWith('zb_')) return 'buch'; if (it.tool || k === 'wetzstein' || k === 'pfeil' || k === 'schatzkarte' || it.use === 'gear' || it.use === 'map' || it.grp === 'ausr') return 'werk'; if (it.use) return 'essen'; return 'mat'; }
+function itemCat(k){ const it = ITEMS[k]; if (!it) return 'mat'; if (k.startsWith('zb_') || k === 'notizbuch') return 'buch'; if (it.tool || k === 'wetzstein' || k === 'pfeil' || k === 'schatzkarte' || it.use === 'gear' || it.use === 'map' || it.grp === 'ausr') return 'werk'; if (it.use) return 'essen'; return 'mat'; }
 const invEl = $('invc');
 function refreshInv(){ if (overlay === 'inv') renderInv(); }
 const FIGURE = `<svg viewBox="0 0 60 110" class="fig" aria-hidden="true"><circle cx="30" cy="16" r="10" fill="#2a3550"/><path d="M16 30h28l4 34h-8l-2-22-2 62h-8l-2-36-2 36h-8l-2-62-2 22h-8z" fill="#2a3550"/></svg>`;
@@ -65,7 +65,7 @@ function popHtml(){
   if (sel.kind === 'item'){
     const it = ITEMS[sel.id]; if (!it || !have(sel.id)) return ''; const k = sel.id, pr = sampleProps(k), kn = G.lab && G.lab.known && G.lab.known[k], us = usedIn(k), CAT = {waffe:'Waffe', werk:'Werkzeug', essen:it.use && /food|beer|drink/.test(it.use) ? 'Essen & Trinken' : 'Trank', mat:it.wert ? 'Wertsache' : 'Material', buch:'Buch'};
     ic = itemIcon(k); name = it.n; col = 'var(--mt)'; sub = [it.med ? 'Medizin' : GRP[it.grp] || CAT[itemCat(k)], it.t ? '★'.repeat(it.t) : ''].filter(Boolean).join(' · '); desc = it.d || 'Material. Wird für Rezepte gebraucht.';
-    rows = ipRow('Im Besitz', '×' + have(k)) + ipRow('Wert', it.p + ' Gold') + (pr ? ipRow('Wirkstoffe', kn ? Object.entries(pr).map(([w, n]) => `<i class="ipw" style="--c:${WIRK[w][1]}">${WIRK[w][0]} ${n}</i>`).join('') : 'im Labor untersuchen') : '') + (us.length ? ipRow('Gebraucht für', esc(us.slice(0, 4).join(', ')) + (us.length > 4 ? ` und ${us.length - 4} weitere` : '')) : '') + ipRow('Zu finden', esc(it.use && !it.t && POTION_RECIPES[k] ? 'Herstellen: ' + STATIONS[POTION_RECIPES[k].st].n : sourceOf(k)));
+    rows = ipRow('Im Besitz', '×' + have(k)) + (it.fest ? '' : ipRow('Wert', it.p + ' Gold')) + (pr ? ipRow('Wirkstoffe', kn ? Object.entries(pr).map(([w, n]) => `<i class="ipw" style="--c:${WIRK[w][1]}">${WIRK[w][0]} ${n}</i>`).join('') : 'im Labor untersuchen') : '') + (us.length ? ipRow('Gebraucht für', esc(us.slice(0, 4).join(', ')) + (us.length > 4 ? ` und ${us.length - 4} weitere` : '')) : '') + ipRow('Zu finden', esc(it.use && !it.t && POTION_RECIPES[k] ? 'Herstellen: ' + STATIONS[POTION_RECIPES[k].st].n : sourceOf(k)));
     if (it.use) btn = `<button class="btn ipm" data-use="${k}">Benutzen</button>`;
   } else {
     const g = gearById(sel.uid); if (!g) return ''; const T = GEAR[g.t], alt = T.slot === 'weapon' && g.uid === G.altW, eq = isEquipped(g), cur = eq ? null : gearById(G.equip[T.slot]), a = gearStats(g), b = cur ? gearStats(cur) : {}, w = T.wt ? WT[T.wt] : null, pct = q => q === 'spd' || q === 'crit', sh = (q, v) => pct(q) ? Math.round(v*100) + ' %' : Math.round(v);
@@ -99,7 +99,7 @@ function renderInv(){
       `<h3>Besiegte Gegner</h3><div class="dim">${Object.entries(G.killsBy).map(([k,v]) => `${esc(MON[k].n)} ×${v}`).join(' · ') || 'Noch keine'}</div>`;
   } else if (invTab === 'quests'){
     const qs = Object.values(G.quests);
-    body = qs.length ? qs.map(q => `<div class="quest">${qIcon(q)}<div><b>${esc(q.title)}</b><div class="dim">${esc(q.giver)} · ${esc(townById(q.town).name)}</div><div>${questText(q)}</div><div class="${questDone(q) ? 'ok' : 'dim'}">${questDone(q) ? 'Erledigt – zurück zu ' + esc(q.giver) : 'Fortschritt: ' + questProgText(q)}</div>${rewardLine(q)}</div></div>`).join('') : '<div class="dim">Keine aktiven Quests. Sprich Leute mit einem gelben ! über dem Kopf an.</div>';
+    body = aktKarte() + (qs.length ? qs.map(q => `<div class="quest">${qIcon(q)}<div><b>${esc(q.title)}</b><div class="dim">${esc(q.giver)} · ${esc(townById(q.town).name)}</div><div>${questText(q)}</div><div class="${questDone(q) ? 'ok' : 'dim'}">${questDone(q) ? 'Erledigt – zurück zu ' + esc(q.giver) : 'Fortschritt: ' + questProgText(q)}</div>${rewardLine(q)}</div></div>`).join('') : '<div class="dim">Keine aktiven Quests. Sprich Leute mit einem gelben ! über dem Kopf an.</div>');
   } else {
     const groups = Object.keys(STATIONS).filter(s => s !== 'shop').map(s => {
       const rec = Object.entries(GEAR).filter(([id,g]) => g.st === s).map(([id,g]) => recipeCard(id, g, false)).concat(Object.entries(POTION_RECIPES).filter(([id,r]) => r.st === s).map(([id,r]) => potionCard(id, r, false)));
@@ -134,7 +134,7 @@ invEl.addEventListener('click', e => {
   if (b.dataset.slot === 'weapon2'){ const g = gearById(G.altW); if (!g){ invCat = 'waffe'; sel = null; sfx('click'); message('Tippe eine Waffe an und wähle »Als Zweitwaffe«: Bogen, zweites Schwert oder gar keine.', '#ffe0a0'); return renderInv(); } sel = {kind:'gear', uid:g.uid}; sfx('click'); return renderInv(); }
   if (b.dataset.slot){ const g = gearById(G.equip[b.dataset.slot]); if (!g) return; if (dbl('s'+g.uid) && b.dataset.slot !== 'weapon') return unequip(b.dataset.slot); sel = {kind:'gear', uid:g.uid}; sfx('click'); return renderInv(); }
   if (b.dataset.item){ const id = b.dataset.item; if (dbl('i'+id) && ITEMS[id].use){ act.potion(id); return renderInv(); } sel = {kind:'item', id}; sfx('click'); return renderInv(); }
-  if (b.dataset.use){ const u = ITEMS[b.dataset.use].use; if (u === 'gear' || u === 'map') useSpecial(b.dataset.use); else act.potion(b.dataset.use); return renderInv(); }
+  if (b.dataset.use){ const u = ITEMS[b.dataset.use].use; if (u === 'buch') return notizbuchLesen(); if (u === 'gear' || u === 'map') useSpecial(b.dataset.use); else act.potion(b.dataset.use); return renderInv(); }
   if (b.dataset.alt){ G.altW = +b.dataset.alt; G.noAlt = false; sfx('equip'); hudT = 0; buildWeapon(); return renderInv(); }
   if (b.dataset.noalt){ G.altW = null; G.noAlt = true; hudT = 0; sfx('click'); buildWeapon(); return renderInv(); }
   if (b.dataset.equip){ sel = null; return equip(+b.dataset.equip); }
@@ -288,6 +288,7 @@ function questProgress(){
   }
 }
 function npcQuest(npc){
+  if (npc.story) return null;   // nur Figuren der Geschichte
   const list = questsFor(npc);
   const active = list.find(q => G.quests[q.id]);
   if (active) return {q:G.quests[active.id], state:'active'};
@@ -301,6 +302,7 @@ const QICON = {hunt:['sword','#c9ced8'], fetch:['pelt','#c49a6c'], craft:['hamme
 const qIcon = q => { const [k,c] = QICON[q.type] || ['coin','#ffd84a']; return `<span class="qi">${svgWrap(IC[k](c))}</span>`; };
 const rewardLine = q => `<div class="rew"><span>${pic('ui_gold') || svgWrap(IC.coin('#ffd84a'))}${q.gold}</span><span class="xp">✦ ${q.xp} XP</span>${q.reward ? `<span>${itemIcon(q.reward)}${esc(ITEMS[q.reward].n)}</span>` : ''}</div>`;
 function talkTo(npc){
+  if (aktRedet(npc)) return;
   talkNpc = npc; const info = npcQuest(npc); openOverlay('talk'); sfx('talk');
   let text, btns;
   if (!info){ text = 'Danke für alles, Abenteurer! Im Moment habe ich keine Aufgabe für dich. Schau in anderen Orten vorbei.'; btns = `<button class="btn" data-bye>Auf Wiedersehen</button>`; }
@@ -323,7 +325,7 @@ talkEl.addEventListener('click', e => {
     closeOverlay(); updateMarks(); saveGame(false);
   } else closeOverlay();
 });
-function updateMarks(){ for (const n of interact) if (n.type === 'npc'){ const info = npcQuest(n); n.mark.visible = !!info && (info.state === 'new' || questDone(info.q)); n.mark.material.color.setHex(info && info.state === 'active' ? 0x9dffb0 : 0xffffff); } }
+function updateMarks(){ for (const n of interact) if (n.type === 'npc'){ const info = npcQuest(n); n.mark.visible = aktMarke(n) || !!info && (info.state === 'new' || questDone(info.q)); n.mark.material.color.setHex(info && info.state === 'active' ? 0x9dffb0 : 0xffffff); } }
 // ---------- Interaktion in der Nähe
 let nearInt = null;
 function findInteract(){
@@ -348,7 +350,7 @@ function doInteract(){
   else if (n.type === 'ruin') openRuinChest(n.ruin);
   else if (n.type === 'enter'){ if (n.kind !== 'home' || n.inn) markBuilding(n.st || (n.inn ? 'inn' : n.kind), n.t, n.x, n.z); enterBuilding(n); }
 }
-const intLabel = n => n.type === 'labor' ? 'Labor öffnen' : n.hut ? 'Deine Hütte betreten' : n.type === 'ruin' ? 'Alte Vorräte durchsuchen' : n.kind === 'civic' ? `${CIV[n.civ].n} betreten` : n.type === 'fish' ? 'Angeln' : n.kind === 'smithy' ? 'Schmiede betreten' : n.kind === 'lab' ? 'Alchemielabor betreten' : n.type === 'coach' ? 'In die Kutsche einsteigen' : n.type === 'coachman' ? 'Mit dem Kutscher reden' : n.type === 'enter' ? (n.kind === 'guild' ? 'Gilde betreten' : n.kind === 'hall' ? 'Rathaus betreten' : n.inn ? 'Gasthaus betreten' : 'Haus betreten') : n.type === 'npc' ? `Mit ${n.name} reden` : n.type === 'station' ? `${STATIONS[n.st].n} öffnen` : `${n.cave.name} betreten (ab Lv ${n.cave.lvl})`;
+const intLabel = n => n.type === 'labor' ? 'Labor öffnen' : n.hut ? 'Deine Hütte betreten' : n.type === 'ruin' ? 'Alte Vorräte durchsuchen' : n.kind === 'civic' ? `${CIV[n.civ].n} betreten` : n.type === 'fish' ? 'Angeln' : n.kind === 'smithy' ? 'Schmiede betreten' : n.kind === 'lab' ? 'Alchemielabor betreten' : n.type === 'coach' ? 'In die Kutsche einsteigen' : n.type === 'coachman' ? 'Mit dem Kutscher reden' : n.type === 'enter' ? (n.kind === 'guild' ? 'Gilde betreten' : n.kind === 'hall' ? 'Rathaus betreten' : n.kind === 'schlaf' ? 'Schlafhalle betreten' : n.inn ? 'Gasthaus betreten' : 'Haus betreten') : n.type === 'npc' ? `Mit ${n.name} reden` : n.type === 'station' ? `${STATIONS[n.st].n} öffnen` : `${n.cave.name} betreten (ab Lv ${n.cave.lvl})`;
 
 // Besondere Beute benutzen: Masken anlegen, alte Waffe auspacken, Schatzkarte lesen
 function useSpecial(k){

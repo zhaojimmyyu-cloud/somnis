@@ -19,10 +19,10 @@ const MEDS = [   // Weg zum Heilmittel
 ];
 for (const m of MEDS) ITEMS[m.id] = {n:m.n, d:m.d, c:['#b8d8a8', '#e8c56e', '#8ac07a', '#f4e08a'][MEDS.indexOf(m)], p:m.p, grp:'ausr', med:true};
 if (typeof ITEM_ICON !== 'undefined') for (const m of MEDS) ITEM_ICON[m.id] = 'potion';
-const LAB_UP = [null, null,   // Kosten für Ausbau auf Stufe 2..5
-  {gold:300, items:{'@knochen1':3}, dur:20*60}, {gold:600, items:{'@panzer2':4, '@licht1':3}, dur:2*3600},
-  {gold:1500, items:{'@kristall3':4, '@alch3':6}, dur:6*3600}, {gold:4000, items:{'@kristall4':4, '@panzer4':4}, dur:12*3600}];
-const RS_NAMES = ['Mira', 'Bruno', 'Lio', 'Tessa', 'Jaro', 'Nele', 'Oskar', 'Wenke', 'Ilja', 'Runa', 'Fiete', 'Alma'];
+const LAB_UP = [null, null,   // Kosten für Ausbau auf Stufe 2..5. Kurz genug, dass die Geschichte nicht wartet
+  {gold:300, items:{'@knochen1':3}, dur:5*60}, {gold:600, items:{'@panzer2':4, '@licht1':3}, dur:10*60},
+  {gold:1500, items:{'@kristall3':4, '@alch3':6}, dur:30*60}, {gold:4000, items:{'@kristall4':4, '@panzer4':4}, dur:60*60}];
+const RS_NAMES = ['Mira', 'Bruno', 'Lio', 'Tessa', 'Jaro', 'Nora', 'Oskar', 'Wenke', 'Ilja', 'Runa', 'Fiete', 'Alma'];
 const RS_SKILL = {analyse:['Analyse', 'untersucht schneller'], brauen:['Brauen', 'höhere Erfolgschance'], garten:['Garten', 'zieht Pflanzenproben']};
 const RS_COL = ['#e8b86a', '#b88ae0', '#8ac07a', '#78b4e0', '#e8707a', '#f4e08a'];
 function lab(){
@@ -38,8 +38,10 @@ const staffAt = job => lab().staff.filter(s => s.job === job);
 const starsOf = (job, skill) => staffAt(job).filter(s => s.skill === skill).reduce((a, s) => a + s.st, 0);
 function expTimeFactor(){ return Math.max(0.4, 1 - 0.15*staffAt('labor').length); }
 function scanTime(k){ return Math.round(60*((ITEMS[k] && ITEMS[k].t) || 1)*Math.max(0.3, 1 - 0.15*starsOf('labor', 'analyse'))); }
-function medChance(m){ const L = lab(); if (L.done[m.id]) return 95; return Math.min(95, 65 + 8*starsOf('labor', 'brauen') + 10*(L.fails[m.id] || 0)); }
-function medTime(m){ return Math.round(m.dur*(lab().done[m.id] ? 0.5 : 1)*expTimeFactor()); }
+// Der erste Versuch je Mittel gelingt immer und dauert höchstens 5, 15, 30 oder 60 Minuten, damit die Geschichte weitergeht. Danach gelten die normalen Regeln
+const MED_ERST = {linderung:300, weckmittel:900, schutzmittel:1800, heilmittel:3600};
+function medChance(m){ return lab().done[m.id] ? Math.min(99, 95 + starsOf('labor', 'brauen')) : 100; }
+function medTime(m){ return Math.round((lab().done[m.id] ? m.dur*0.5 : Math.min(m.dur, MED_ERST[m.id]))*expTimeFactor()); }
 const fmtT = s => { s = Math.max(0, Math.ceil(s)); const h = Math.floor(s/3600), m = Math.floor(s % 3600/60), x = s % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; };
 const fmtDur = s => s >= 3600 ? `${+(s/3600).toFixed(1)} Std` : `${Math.max(1, Math.round(s/60))} Min`;
 const nowS = () => Date.now()/1000;
@@ -54,8 +56,8 @@ function labFinish(s){
   if (s.kind === 'scan'){ L.known[s.item] = true; sys(`Labor: ${ITEMS[s.item].n} untersucht – ${Object.entries(sampleProps(s.item) || {}).map(([w, n]) => WIRK[w][0] + ' ' + n).join(', ')}.`); }
   if (s.kind === 'up'){ L.lvl = s.to; sys(`Labor auf Stufe ${s.to} ausgebaut!`); sfx('level'); }
   if (s.kind === 'exp'){ const m = MEDS.find(x => x.id === s.med);
-    if (s.ok){ addItem(m.id, 1, true); if (!L.done[m.id]){ L.done[m.id] = true; sys(`Durchbruch! Du hast ${m.n} erforscht.`); sfx('level'); } else sys(`Labor: ${m.n} hergestellt.`); }
-    else { L.fails[m.id] = (L.fails[m.id] || 0) + 1; sys(`Labor: Der Versuch für ${m.n} ist gescheitert. Ihr habt daraus gelernt (+10 % beim nächsten Mal).`, '#ffb08a'); } }
+    if (s.ok){ const zwei = m.id === 'linderung' && !L.done.linderung; addItem(m.id, zwei ? 2 : 1, true); if (zwei) sys('Es reicht für zwei Dosen Linderung.'); if (!L.done[m.id]){ L.done[m.id] = true; sys(`Durchbruch! Du hast ${m.n} erforscht.`); sfx('level'); } else sys(`Labor: ${m.n} hergestellt.`); }
+    else { L.fails[m.id] = (L.fails[m.id] || 0) + 1; sys(`Labor: Der Versuch für ${m.n} ist gescheitert.`, '#ffb08a'); } }
 }
 let labTickT = 0;
 function labTick(dt){

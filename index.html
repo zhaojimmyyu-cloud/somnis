@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Somnis Prototyp v81</title>
+<title>Somnis Prototyp v82</title>
 <meta name="claude:search" content="Somnis ist ein deutsches Low-Poly-Abenteuer-RPG im Browser. Man erkundet eine offene 3D-Welt mit Dörfern, verlassenen Städten, Autobahnen und Höhlen, kämpft, sammelt, stellt Ausrüstung her und forscht im Labor. Action-Rollenspiel, Open World, 3D-Spiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -374,7 +374,7 @@ svg{display:block;width:100%;height:100%}
 </div></div>
 <div class="ov" id="menu"><div class="card" style="text-align:center">
   <h2>Menü</h2>
-  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">81</b></div>
+  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">82</b></div>
   <div class="menu">
     <button class="btn" id="mResume">Weiterspielen</button>
     <button class="btn" id="mSave">Spiel speichern</button>
@@ -706,7 +706,7 @@ body.title #ctl,body.cutting #ctl{display:none!important}
   <div class="menu" id="startMenu"></div>
   <div class="sopt" id="startOpt" style="display:none"></div>
   <div class="foot" id="loading">Lade 3D-Engine …</div>
-  <div class="ver">Prototyp · Version <b class="vnum">81</b></div>
+  <div class="ver">Prototyp · Version <b class="vnum">82</b></div>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
@@ -1140,6 +1140,7 @@ const IC = {
   fish:(c) => `<path d="M4 16c5-7 15-7 20 0-5 7-15 7-20 0z" fill="${c}" stroke="#1a3a4a" stroke-width="1.3"/><path d="M24 16l5-5v10z" fill="${c}" stroke="#1a3a4a"/><circle cx="9" cy="15" r="1.3" fill="#111"/>`,
   s_ring:() => `<circle cx="16" cy="18" r="8" fill="none" stroke="#7a8aa0" stroke-width="1.6" stroke-dasharray="2 2"/>`,
   s_amulet:() => `<path d="M8 4c0 8 4 12 8 12s8-4 8-12M16 15l6 6-6 8-6-8z" fill="none" stroke="#7a8aa0" stroke-width="1.6" stroke-dasharray="2 2"/>`,
+  bed:(c) => `<path d="M4 7v19M28 16v10" stroke="#6a4426" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="17" width="24" height="6" rx="1.5" fill="${c}" stroke="#2a332c" stroke-width="1.3"/><rect x="6" y="12.5" width="8" height="5" rx="2" fill="#f4ecd8" stroke="#2a332c" stroke-width="1.2"/><path d="M14 17c2-3 12-3 14 0z" fill="#526b52" stroke="#2a332c" stroke-width="1.2"/>`,
   hall:(c) => `<path d="M4 14L16 4l12 10v14H4z" fill="${c}" stroke="#1a2a4a" stroke-width="1.5"/><circle cx="16" cy="13" r="3.4" fill="#fff" stroke="#1a2a4a"/><path d="M16 11v2.2l1.6 1" stroke="#1a2a4a" stroke-width="1"/><rect x="13" y="20" width="6" height="8" fill="#5a3418"/>`,
   guild:(c) => `<path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z" fill="${c}" stroke="#3a0a0a" stroke-width="1.5"/><path d="M10 21l12-12M22 21L10 9" stroke="#f4ecd8" stroke-width="2.4" stroke-linecap="round"/>`,
   mug:(c) => `<rect x="6" y="9" width="15" height="18" rx="2" fill="${c}" stroke="#4a2a10" stroke-width="1.4"/><path d="M21 13h3a3 3 0 0 1 0 8h-3" fill="none" stroke="#4a2a10" stroke-width="2"/><path d="M6 9c1-4 14-4 15 0" fill="#fff" stroke="#ccc"/>`,
@@ -1154,7 +1155,7 @@ const IC = {
   s_feet:() => `<path d="M7 7h6v12l5 3v4H7zM19 7h6v19h-6" fill="none" stroke="#7a8aa0" stroke-width="1.6" stroke-dasharray="2 2"/>`,
   s_weapon:() => `<path d="M24 4h4v4L14 22l-4-4zM8 18l6 6M9 23l-4 4" fill="none" stroke="#7a8aa0" stroke-width="1.6" stroke-dasharray="2 2"/>`,
 };
-const ITEM_ICON = {forelle:'fish', karpfen:'fish', goldbarsch:'fish', stiefel:'boots', hasenfell:'pelt', rehfell:'pelt', baerenfell:'pelt', hauer:'horn', zyklopenauge:'eye', titankern:'core', harz:'drop', stein:'stone', eisenerz:'ore', silbererz:'ore', mondkristall:'crystal', wetzstein:'stone', eisen:'ingot', stahl:'ingot', holz:'log', leinen:'cloth', faden:'spool', kraut:'leaf', flasche:'flask', schleimgel:'blob', wolfsfell:'pelt', brecherhorn:'horn', kuhleder:'pelt', sporen:'spores', stachel:'spikes', kroetenhaut:'pelt', feder:'feather', wurzel:'root', kaeferpanzer:'crystal', hydraschuppe:'scale', steinschale:'shell', augenlinse:'eye', glutschuppe:'flame', trollhaar:'tuft', golemkern:'core', stierhorn:'horn', spinnenseide:'web', knochen:'bone', schattenfluegel:'wing', glutkern:'orb', heiltrank:'potion', ausdauertrank:'potion', krafttrank:'potion', pfeil:'arrow', wolle:'wool', fleisch:'steak', steak:'steak', eintopf:'bowl'};
+const ITEM_ICON = {notizbuch:'book', forelle:'fish', karpfen:'fish', goldbarsch:'fish', stiefel:'boots', hasenfell:'pelt', rehfell:'pelt', baerenfell:'pelt', hauer:'horn', zyklopenauge:'eye', titankern:'core', harz:'drop', stein:'stone', eisenerz:'ore', silbererz:'ore', mondkristall:'crystal', wetzstein:'stone', eisen:'ingot', stahl:'ingot', holz:'log', leinen:'cloth', faden:'spool', kraut:'leaf', flasche:'flask', schleimgel:'blob', wolfsfell:'pelt', brecherhorn:'horn', kuhleder:'pelt', sporen:'spores', stachel:'spikes', kroetenhaut:'pelt', feder:'feather', wurzel:'root', kaeferpanzer:'crystal', hydraschuppe:'scale', steinschale:'shell', augenlinse:'eye', glutschuppe:'flame', trollhaar:'tuft', golemkern:'core', stierhorn:'horn', spinnenseide:'web', knochen:'bone', schattenfluegel:'wing', glutkern:'orb', heiltrank:'potion', ausdauertrank:'potion', krafttrank:'potion', pfeil:'arrow', wolle:'wool', fleisch:'steak', steak:'steak', eintopf:'bowl'};
 const WT_ICON = {schwert:'sword', lang:'longsword', krumm:'saber', axt:'axe', speer:'spear', dolch:'dagger', bogen:'bow', stab:'staff'};
 const GEAR_ICON = {silberring:'ring', rubinring:'ring', falkenring:'ring', lebensamulett:'amulet', mondamulett:'amulet', lederkappe:'cap', eisenhelm:'helm', federhut:'hat', lederwams:'tunic', kettenhemd:'mail', kristallpanzer:'mail', leinenhose:'pants', wollhose:'pants', beinschienen:'pants', lederstiefel:'boots', windlaeufer:'boots', reiseumhang:'cape', wolfsumhang:'cape', schattenmantel:'cape', wollumhang:'cape', ledergurt:'belt', hydragurt:'belt'};
 const GEAR_COL = {rost:'#a08070', eisenhelm:'#9aa3ad', kettenhemd:'#9aa3ad', kristallpanzer:'#8ae0ff', beinschienen:'#9aa3ad', lederkappe:'#9a6a3a', lederwams:'#9a6a3a', lederstiefel:'#7a4a2a', windlaeufer:'#7a9a4a', federhut:'#3a4a8a', leinenhose:'#d8ccb0', wollhose:'#e8e0d0', reiseumhang:'#a83a2a', wolfsumhang:'#8a8f96', schattenmantel:'#4a2a6a', wollumhang:'#e8e0d0', ledergurt:'#7a4a2a', hydragurt:'#2a9a7a', jagdbogen:'#8a5a2a', sturmbogen:'#4a5ab0', eichenstab:'#9ab0ff', augenstab:'#ff8ad0'};
@@ -1933,7 +1934,7 @@ if (!window.THREE){ $('loading').textContent = '3D-Engine konnte nicht geladen w
 // ============================================================ Spielzustand
 const RARITIES = [['Gewöhnlich','#a69cba'],['Ungewöhnlich','#8ac07a'],['Selten','#78b4e0'],['Episch','#b88ae0'],['Legendär','#e8b86a'],['Mythisch','#e8707a'],['Einzigartig','#f4e08a']];
 const STAT_NAMES = {STR:'Stärke',DEX:'Geschick',VIT:'Ausdauer',LUK:'Glück'};
-const freshState = () => ({gid:Date.now().toString(36) + Math.random().toString(36).slice(2,6), tut:0, level:1,xp:0,pts:0,stats:{STR:1,DEX:1,INT:1,VIT:1,LUK:1}, statV:2, cls:'frei',gold:30,items:{heiltrank:2},gear:[{uid:1,t:'rost',r:0,b:{}}],equip:{weapon:1},nextUid:2,quests:{},done:{},killsBy:{},titles:[],title:'',kills:0,pdodge:0,crafted:0,clock:120,day:1,look:Object.assign({}, LOOK_DEFAULT, {hair:'strubbel', hairC:'#2a2422', eyes:'#6f8f6a', style:'rolli', top:'#2b2e31', top2:'auto', sleeve:'lang', jacket:'wander', jackC:'#4a5f4e', jack2:'#cfc4ab', pstyle:'eng', bottom:'#34363a', shoe:'stiefel', shoes:'#3d2f28', trim:'#a89a78', gloves:'finger', extra:'kein'})});
+const freshState = () => ({akt:{n:1, schritt:0, wahl:null}, gid:Date.now().toString(36) + Math.random().toString(36).slice(2,6), tut:0, level:1,xp:0,pts:0,stats:{STR:1,DEX:1,INT:1,VIT:1,LUK:1}, statV:2, cls:'frei',gold:30,items:{heiltrank:2},gear:[{uid:1,t:'rost',r:0,b:{}}],equip:{weapon:1},nextUid:2,quests:{},done:{},killsBy:{},titles:[],title:'',kills:0,pdodge:0,crafted:0,clock:120,day:1,look:Object.assign({}, LOOK_DEFAULT, {hair:'strubbel', hairC:'#2a2422', eyes:'#6f8f6a', style:'rolli', top:'#2b2e31', top2:'auto', sleeve:'lang', jacket:'wander', jackC:'#4a5f4e', jack2:'#cfc4ab', pstyle:'eng', bottom:'#34363a', shoe:'stiefel', shoes:'#3d2f28', trim:'#a89a78', gloves:'finger', extra:'kein'})});
 let G = freshState();
 const rand = (a,b) => a + Math.random()*(b-a);
 const toward = (v,t,s) => Math.abs(t-v) <= s ? t : v + Math.sign(t-v)*s;
@@ -4160,6 +4161,14 @@ function cityLayout(t, ti){
   t.npcSpots = Array.from({length:6}, (_,i) => land(i*1.05 + 0.3, 17));
   return streets.slice(0, t.gates.length).map(S => [S.pts[0][0], S.pts[0][1], S.pts[1][0], S.pts[1][1]]).concat([[t.x - 16, t.z + 16, t.x + 16, t.z - 16]]);
 }
+// Schlafhalle von Morgenrot: Tür, Laternen, Bank und Schild an der alten Scheune
+function schlafHalle(t, x, z, rot, w, d){
+  const [ex, ez] = rotP(x, z, rot, 0, d/2 + 1.3); interact.push({type:'enter', kind:'schlaf', t, x:ex, z:ez, rot});
+  const B = bauer(82), F = d/2, wd = 0x4a3324; for (const s of [-1, 1]){ B.box('holz', s*1.15, 2.2, F + 0.35, 0.09, 0.09, 0.6, wd); B.box('blech', s*1.15, 1.95, F + 0.6, 0.24, 0.05, 0.24, 0x34373a); B.ball('licht', s*1.15, 1.75, F + 0.6, 0.11, 0.15, 0.11, 0xffc070); B.box('blech', s*1.15, 1.55, F + 0.6, 0.24, 0.05, 0.24, 0x34373a); }
+  B.box('holz', 0, 2.95, F + 0.16, 2.5, 0.62, 0.1, 0x5a4430); B.box('stoff', -0.35, 2.92, F + 0.23, 1.0, 0.16, 0.03, 0xd8d0b9); B.box('holz', -0.82, 2.96, F + 0.23, 0.08, 0.4, 0.04, wd); B.box('stoff', -0.62, 3.05, F + 0.24, 0.3, 0.12, 0.03, 0xf0ead8); B.box('holz', 0.18, 2.9, F + 0.23, 0.08, 0.26, 0.04, wd);   // Schild: ein Bett
+  B.frame(-3.0, 0, F + 0.55); B.box('holz', 0, 0.45, 0, 1.7, 0.08, 0.42, 0x7a5638); for (const s of [-1, 1]) B.box('holz', s*0.65, 0.22, 0, 0.1, 0.44, 0.36, wd); B.end(); B.fass(2.6, 0, F + 0.5); for (let i = 0; i < 5; i++) B.leaf(3.3 + (i % 3)*0.22, 0.12 + (i % 2)*0.12, F + 0.45, 0.2, [0x6b8a4a, 0xd8d0b9, 0x87977b][i % 3]);
+  B.done(x, z, rot); bauOb(x, z, rot, -3.0, F + 0.55, 0.7); bauOb(x, z, rot, 2.6, F + 0.5, 0.4); label('Schlafhalle', '#d8d0b9', x, 9.6, z, 4);
+}
 // ---------- Dorf: geschwungene Hauptstraße mit Häusern zu beiden Seiten, Dorfplatz, Gärten
 function villageLayout(t, ti){
   opCircle(t.x, t.z, t.r - 1, '#8fae5c');
@@ -4241,7 +4250,8 @@ function villageLayout(t, ti){
   // Scheune und Tiergehege: nur dort, wo wirklich Platz ist (sonst weglassen)
   { const findSpot = (a0, hw, hd, R) => { for (let s=0; s<42; s++){ const a = a0 + s*0.15; for (const r of R){ const x = t.x + Math.cos(a)*r, z = t.z + Math.sin(a)*r, rot = -a + Math.PI/2; if (inside(x, z, Math.max(hw, hd)) && rectClear(x, z, rot, hw + 0.6, hd + 0.6, marks) && fpFree(t, x, z, rot, hw, hd, 1) && free(x, z, 1)) return [x, z, rot, a]; } } return null; };
     const B = findSpot(ti*2.1 + 0.7, 4.5, 3.5, [26, 31, 21]);
-    if (B){ const [x, z, rot] = B; addHouse(x, z, rot, 9, 7, 4.5, 0x9a3a2a, 0x5a3a2a, {noEnter:true}); placed.push([x, z, 6]); FOOTS.push([t, x, z, rot, 4.5, 3.5, 'Scheune']);
+    if (B){ const x = B[0], z = B[1], halle = t.id === 'gruenau', rot = B[2] + (halle ? Math.PI : 0); addHouse(x, z, rot, 9, 7, 4.5, 0x9a3a2a, 0x5a3a2a, {noEnter:true}); placed.push([x, z, 6]);
+      if (halle) schlafHalle(t, x, z, rot, 9, 7);   // Morgenrot: Die Scheune ist heute die Schlafhalle, die Tür zeigt zum Dorfplatz FOOTS.push([t, x, z, rot, 4.5, 3.5, 'Scheune']);
       for (let i=0;i<4;i++){ const [hx, hz] = rotP(x, z, rot, -3 + i*2, -5.2); if (rectClear(hx, hz, 0, 0.7, 0.7, marks)) deco('hay', hx, 0.5, hz, 1.2, 1.0, 1.2, 0xd8b850, i); } }
     const Pn = findSpot(ti*2.1 + 1.4, 4.5, 3.5, [24, 30, 19]);
     if (Pn){ const [px, pz, prot] = Pn; pen(px, pz, prot, ['sonnensau','sonnensau','huhn','ziege','huhn']); placed.push([px, pz, 5.5]); FOOTS.push([t, px, pz, prot, 4.5, 3.5, 'Gehege']); } }
@@ -4272,6 +4282,7 @@ const QUEST_NPCS = {
 };
 const VILLAGE_STATIONS = {gruenau:['smith','alch','shop','cook'], kleeheim:['tailor','shop','cook'], birkenfeld:['bowyer','shop'], fuchsau:['tailor','alch','cook'], steinbach:['smith','shop'], moorhain:['alch','shop','cook'], seewinkel:['bowyer','alch','cook'], dornhag:['smith','tailor'], eichtal:['shop','bowyer','cook'], rabenstein:['smith','mage']};
 const VILLAGER_NAMES = ['Bauer Tomas','Jägerin Lysa','Fischer Ewald','Holzfäller Bren','Hirtin Maren','Müller Gerd','Wirtin Hanne','Schäfer Odo','Försterin Ilka','Bote Jannik'];
+const STORY_SPEC = {'Dorfälteste Mira':'mira', 'Müller Gerd':'gerd', 'Försterin Ilka':'ilka'};
 function questMark(x, z){
   const mc = document.createElement('canvas'); mc.width = mc.height = 128; const c = mc.getContext('2d');
   c.fillStyle = '#ffd84a'; c.strokeStyle = '#3a2a00'; c.lineWidth = 8; c.beginPath(); c.arc(64,64,52,0,Math.PI*2); c.fill(); c.stroke();
@@ -4285,7 +4296,7 @@ function questMark(x, z){
     const qn = QUEST_NPCS[t.id] || [[VILLAGER_NAMES[ti % VILLAGER_NAMES.length], 0x6a5a3a]];
     qn.forEach(([name, c], i) => {
       const [x, z] = t.npcSpots[(i + ti) % t.npcSpots.length];
-      const g = person(x, z, c, null, 'quest');
+      const g = person(x, z, c, null, STORY_SPEC[name] || 'quest');
       g.rotation.y = Math.atan2(t.x-x, t.z-z) + Math.PI;
       interact.push({type:'npc', id:`${t.id}_${i}`, name, x, z, t, mark:questMark(x, z)});
     });
@@ -4749,6 +4760,8 @@ const FOLK_T = new Map(), FOLK_SPEC = {
   alch:{style:'hemd', top:'#c9cfc4', jacket:'kittel', jackC:'#e4e1d6', pstyle:'lang', bottom:'#4a5058', shoe:'halb', shoes:'#3a2f28', acc:'rund', hair:'seite', gloves:'hand', extra:'kein', hat:'kein'},
   cook:{style:'traeger', top:'#e0d8c4', jacket:'kein', pstyle:'lang', bottom:'#5a4a3c', shoe:'halb', shoes:'#4a3528', hat:'kappe', extra:'kein', bw:1.2, gloves:'kein'}, tailor:{sex:'w', style:'kimono', top:'#8a6a94', top2:'#d8c49a', jacket:'kein', pstyle:'rock', bottom:'#5a4a66', shoe:'leicht', hair:'knoten', extra:'schal', hat:'kein'},
   bowyer:{style:'schnuer', top:'#6a7a52', jacket:'weste', jackC:'#5a4230', pstyle:'eng', bottom:'#4a4234', shoe:'hoch', shoes:'#4a3222', hat:'kapuze', extra:'rolle', gloves:'finger'}, shop:{style:'hemd', top:'#c4a86a', jacket:'weste', jackC:'#6a3a34', pstyle:'lang', bottom:'#443c36', shoe:'halb', hat:'stroh', extra:'tasche', beard:'schnauz'},
+  mira:{sex:'w', style:'tunika', top:'#7a4a6a', jacket:'mantel', jackC:'#5a4a5e', pstyle:'rock', bottom:'#4a3e4a', shoe:'halb', shoes:'#3a2f28', hair:'knoten', hairC:'#b8b2aa', extra:'schal', hat:'kein'}, gerd:{style:'hemd', top:'#d8d0bc', jacket:'weste', jackC:'#6a5a46', pstyle:'lang', bottom:'#5a5246', shoe:'halb', beard:'voll', hairC:'#8a7a68', hat:'kappe', extra:'kein', bw:1.18}, ilka:{sex:'w', style:'schnuer', top:'#5a6a48', jacket:'feldjacke', jackC:'#4f5f42', pstyle:'cargo', bottom:'#4a4234', shoe:'hoch', shoes:'#3f3024', hair:'zopf', hairC:'#8a8078', extra:'tasche', hat:'kein'},
+  nele:{sex:'w', face:2, style:'schnuer', top:'#c8a45a', jacket:'kein', pstyle:'knoechel', bottom:'#5a6a72', shoe:'leicht', hair:'wellig', hairC:'#9a5a32', skin:'#f0c8a4', extra:'kein', hat:'kein'}, pfleg:{sex:'w', style:'tunika', top:'#87977b', jacket:'kein', pstyle:'lang', bottom:'#6a6256', shoe:'halb', hair:'knoten', hairC:'#4a3426', extra:'kein', hat:'kein'}, pfleger:{sex:'m', style:'hemd', top:'#c8c0a8', jacket:'weste', jackC:'#526b52', pstyle:'lang', bottom:'#4a4438', shoe:'halb', hair:'kurz', beard:'stoppel', extra:'kein', hat:'kein'},
   quest:{style:'rolli', jacket:'feldjacke', jackC:'#5f6a4c', pstyle:'cargo', bottom:'#4a4438', shoe:'wander', hat:'muetze', extra:'rucksack'}, kutscher:{style:'hemd', top:'#b0a488', jacket:'jacke', jackC:'#3f5a48', pstyle:'lang', bottom:'#4c4034', shoe:'hoch', hat:'stroh', beard:'schnauz', extra:'kein'},
   wache:{style:'rolli', top:'#4a4e54', jacket:'kein', pstyle:'lang', bottom:'#3c4046', shoe:'stiefel', extra:'kein', hat:'kein', eq:{head:'eisenhelm', chest:'kettenhemd', legs:'beinschienen', feet:'lederstiefel'}, wp:'speer'}, abenteurer:{style:'schnuer', top:'#9a8a6a', jacket:'kein', extra:'rucksack', hat:'kein', eq:{chest:'lederwams', feet:'lederstiefel', belt:'ledergurt'}, wp:'langschwert'},
   meister:{style:'rolli', top:'#5a3430', jacket:'mantel', jackC:'#6a2f2a', beard:'voll', hairC:'#8a8680', pstyle:'lang', bottom:'#3a3430', shoe:'hoch', extra:'kein', hat:'kein', mus:1.3}, buerger:{style:'hemd', top:'#d8d0bc', jacket:'jacke', jackC:'#3a4260', pstyle:'lang', bottom:'#3a3a44', shoe:'halb', beard:'schnauz', extra:'schal', hat:'kein', hairC:'#a8a29a'}, dame:{sex:'w', style:'tunika', top:'#7a5a94', jacket:'kein', pstyle:'eng', bottom:'#4a3e5a', shoe:'leicht', hair:'wellig', extra:'kein', hat:'kein'}};
@@ -6111,7 +6124,7 @@ let invTab = 'inv', sel = null, invCat = 'all';
 // Inventar-Kategorien
 const INV_CATS = [['all','Alle'],['waffe','Waffen'],['ruest','Rüstung'],['kleid','Kleidung'],['werk','Werkzeug'],['essen','Essen & Tränke'],['mat','Material']];
 function gearCat(g){ const T = GEAR[g.t]; if (!T) return 'mat'; if (T.slot === 'weapon') return 'waffe'; if (T.st === 'smith' && T.slot !== 'ring' && T.slot !== 'amulet') return 'ruest'; return 'kleid'; }
-function itemCat(k){ const it = ITEMS[k]; if (!it) return 'mat'; if (k.startsWith('zb_')) return 'buch'; if (it.tool || k === 'wetzstein' || k === 'pfeil' || k === 'schatzkarte' || it.use === 'gear' || it.use === 'map' || it.grp === 'ausr') return 'werk'; if (it.use) return 'essen'; return 'mat'; }
+function itemCat(k){ const it = ITEMS[k]; if (!it) return 'mat'; if (k.startsWith('zb_') || k === 'notizbuch') return 'buch'; if (it.tool || k === 'wetzstein' || k === 'pfeil' || k === 'schatzkarte' || it.use === 'gear' || it.use === 'map' || it.grp === 'ausr') return 'werk'; if (it.use) return 'essen'; return 'mat'; }
 const invEl = $('invc');
 function refreshInv(){ if (overlay === 'inv') renderInv(); }
 const FIGURE = `<svg viewBox="0 0 60 110" class="fig" aria-hidden="true"><circle cx="30" cy="16" r="10" fill="#2a3550"/><path d="M16 30h28l4 34h-8l-2-22-2 62h-8l-2-36-2 36h-8l-2-62-2 22h-8z" fill="#2a3550"/></svg>`;
@@ -6133,7 +6146,7 @@ function popHtml(){
   if (sel.kind === 'item'){
     const it = ITEMS[sel.id]; if (!it || !have(sel.id)) return ''; const k = sel.id, pr = sampleProps(k), kn = G.lab && G.lab.known && G.lab.known[k], us = usedIn(k), CAT = {waffe:'Waffe', werk:'Werkzeug', essen:it.use && /food|beer|drink/.test(it.use) ? 'Essen & Trinken' : 'Trank', mat:it.wert ? 'Wertsache' : 'Material', buch:'Buch'};
     ic = itemIcon(k); name = it.n; col = 'var(--mt)'; sub = [it.med ? 'Medizin' : GRP[it.grp] || CAT[itemCat(k)], it.t ? '★'.repeat(it.t) : ''].filter(Boolean).join(' · '); desc = it.d || 'Material. Wird für Rezepte gebraucht.';
-    rows = ipRow('Im Besitz', '×' + have(k)) + ipRow('Wert', it.p + ' Gold') + (pr ? ipRow('Wirkstoffe', kn ? Object.entries(pr).map(([w, n]) => `<i class="ipw" style="--c:${WIRK[w][1]}">${WIRK[w][0]} ${n}</i>`).join('') : 'im Labor untersuchen') : '') + (us.length ? ipRow('Gebraucht für', esc(us.slice(0, 4).join(', ')) + (us.length > 4 ? ` und ${us.length - 4} weitere` : '')) : '') + ipRow('Zu finden', esc(it.use && !it.t && POTION_RECIPES[k] ? 'Herstellen: ' + STATIONS[POTION_RECIPES[k].st].n : sourceOf(k)));
+    rows = ipRow('Im Besitz', '×' + have(k)) + (it.fest ? '' : ipRow('Wert', it.p + ' Gold')) + (pr ? ipRow('Wirkstoffe', kn ? Object.entries(pr).map(([w, n]) => `<i class="ipw" style="--c:${WIRK[w][1]}">${WIRK[w][0]} ${n}</i>`).join('') : 'im Labor untersuchen') : '') + (us.length ? ipRow('Gebraucht für', esc(us.slice(0, 4).join(', ')) + (us.length > 4 ? ` und ${us.length - 4} weitere` : '')) : '') + ipRow('Zu finden', esc(it.use && !it.t && POTION_RECIPES[k] ? 'Herstellen: ' + STATIONS[POTION_RECIPES[k].st].n : sourceOf(k)));
     if (it.use) btn = `<button class="btn ipm" data-use="${k}">Benutzen</button>`;
   } else {
     const g = gearById(sel.uid); if (!g) return ''; const T = GEAR[g.t], alt = T.slot === 'weapon' && g.uid === G.altW, eq = isEquipped(g), cur = eq ? null : gearById(G.equip[T.slot]), a = gearStats(g), b = cur ? gearStats(cur) : {}, w = T.wt ? WT[T.wt] : null, pct = q => q === 'spd' || q === 'crit', sh = (q, v) => pct(q) ? Math.round(v*100) + ' %' : Math.round(v);
@@ -6167,7 +6180,7 @@ function renderInv(){
       `<h3>Besiegte Gegner</h3><div class="dim">${Object.entries(G.killsBy).map(([k,v]) => `${esc(MON[k].n)} ×${v}`).join(' · ') || 'Noch keine'}</div>`;
   } else if (invTab === 'quests'){
     const qs = Object.values(G.quests);
-    body = qs.length ? qs.map(q => `<div class="quest">${qIcon(q)}<div><b>${esc(q.title)}</b><div class="dim">${esc(q.giver)} · ${esc(townById(q.town).name)}</div><div>${questText(q)}</div><div class="${questDone(q) ? 'ok' : 'dim'}">${questDone(q) ? 'Erledigt – zurück zu ' + esc(q.giver) : 'Fortschritt: ' + questProgText(q)}</div>${rewardLine(q)}</div></div>`).join('') : '<div class="dim">Keine aktiven Quests. Sprich Leute mit einem gelben ! über dem Kopf an.</div>';
+    body = aktKarte() + (qs.length ? qs.map(q => `<div class="quest">${qIcon(q)}<div><b>${esc(q.title)}</b><div class="dim">${esc(q.giver)} · ${esc(townById(q.town).name)}</div><div>${questText(q)}</div><div class="${questDone(q) ? 'ok' : 'dim'}">${questDone(q) ? 'Erledigt – zurück zu ' + esc(q.giver) : 'Fortschritt: ' + questProgText(q)}</div>${rewardLine(q)}</div></div>`).join('') : '<div class="dim">Keine aktiven Quests. Sprich Leute mit einem gelben ! über dem Kopf an.</div>');
   } else {
     const groups = Object.keys(STATIONS).filter(s => s !== 'shop').map(s => {
       const rec = Object.entries(GEAR).filter(([id,g]) => g.st === s).map(([id,g]) => recipeCard(id, g, false)).concat(Object.entries(POTION_RECIPES).filter(([id,r]) => r.st === s).map(([id,r]) => potionCard(id, r, false)));
@@ -6202,7 +6215,7 @@ invEl.addEventListener('click', e => {
   if (b.dataset.slot === 'weapon2'){ const g = gearById(G.altW); if (!g){ invCat = 'waffe'; sel = null; sfx('click'); message('Tippe eine Waffe an und wähle »Als Zweitwaffe«: Bogen, zweites Schwert oder gar keine.', '#ffe0a0'); return renderInv(); } sel = {kind:'gear', uid:g.uid}; sfx('click'); return renderInv(); }
   if (b.dataset.slot){ const g = gearById(G.equip[b.dataset.slot]); if (!g) return; if (dbl('s'+g.uid) && b.dataset.slot !== 'weapon') return unequip(b.dataset.slot); sel = {kind:'gear', uid:g.uid}; sfx('click'); return renderInv(); }
   if (b.dataset.item){ const id = b.dataset.item; if (dbl('i'+id) && ITEMS[id].use){ act.potion(id); return renderInv(); } sel = {kind:'item', id}; sfx('click'); return renderInv(); }
-  if (b.dataset.use){ const u = ITEMS[b.dataset.use].use; if (u === 'gear' || u === 'map') useSpecial(b.dataset.use); else act.potion(b.dataset.use); return renderInv(); }
+  if (b.dataset.use){ const u = ITEMS[b.dataset.use].use; if (u === 'buch') return notizbuchLesen(); if (u === 'gear' || u === 'map') useSpecial(b.dataset.use); else act.potion(b.dataset.use); return renderInv(); }
   if (b.dataset.alt){ G.altW = +b.dataset.alt; G.noAlt = false; sfx('equip'); hudT = 0; buildWeapon(); return renderInv(); }
   if (b.dataset.noalt){ G.altW = null; G.noAlt = true; hudT = 0; sfx('click'); buildWeapon(); return renderInv(); }
   if (b.dataset.equip){ sel = null; return equip(+b.dataset.equip); }
@@ -6356,6 +6369,7 @@ function questProgress(){
   }
 }
 function npcQuest(npc){
+  if (npc.story) return null;   // nur Figuren der Geschichte
   const list = questsFor(npc);
   const active = list.find(q => G.quests[q.id]);
   if (active) return {q:G.quests[active.id], state:'active'};
@@ -6369,6 +6383,7 @@ const QICON = {hunt:['sword','#c9ced8'], fetch:['pelt','#c49a6c'], craft:['hamme
 const qIcon = q => { const [k,c] = QICON[q.type] || ['coin','#ffd84a']; return `<span class="qi">${svgWrap(IC[k](c))}</span>`; };
 const rewardLine = q => `<div class="rew"><span>${pic('ui_gold') || svgWrap(IC.coin('#ffd84a'))}${q.gold}</span><span class="xp">✦ ${q.xp} XP</span>${q.reward ? `<span>${itemIcon(q.reward)}${esc(ITEMS[q.reward].n)}</span>` : ''}</div>`;
 function talkTo(npc){
+  if (aktRedet(npc)) return;
   talkNpc = npc; const info = npcQuest(npc); openOverlay('talk'); sfx('talk');
   let text, btns;
   if (!info){ text = 'Danke für alles, Abenteurer! Im Moment habe ich keine Aufgabe für dich. Schau in anderen Orten vorbei.'; btns = `<button class="btn" data-bye>Auf Wiedersehen</button>`; }
@@ -6391,7 +6406,7 @@ talkEl.addEventListener('click', e => {
     closeOverlay(); updateMarks(); saveGame(false);
   } else closeOverlay();
 });
-function updateMarks(){ for (const n of interact) if (n.type === 'npc'){ const info = npcQuest(n); n.mark.visible = !!info && (info.state === 'new' || questDone(info.q)); n.mark.material.color.setHex(info && info.state === 'active' ? 0x9dffb0 : 0xffffff); } }
+function updateMarks(){ for (const n of interact) if (n.type === 'npc'){ const info = npcQuest(n); n.mark.visible = aktMarke(n) || !!info && (info.state === 'new' || questDone(info.q)); n.mark.material.color.setHex(info && info.state === 'active' ? 0x9dffb0 : 0xffffff); } }
 // ---------- Interaktion in der Nähe
 let nearInt = null;
 function findInteract(){
@@ -6416,7 +6431,7 @@ function doInteract(){
   else if (n.type === 'ruin') openRuinChest(n.ruin);
   else if (n.type === 'enter'){ if (n.kind !== 'home' || n.inn) markBuilding(n.st || (n.inn ? 'inn' : n.kind), n.t, n.x, n.z); enterBuilding(n); }
 }
-const intLabel = n => n.type === 'labor' ? 'Labor öffnen' : n.hut ? 'Deine Hütte betreten' : n.type === 'ruin' ? 'Alte Vorräte durchsuchen' : n.kind === 'civic' ? `${CIV[n.civ].n} betreten` : n.type === 'fish' ? 'Angeln' : n.kind === 'smithy' ? 'Schmiede betreten' : n.kind === 'lab' ? 'Alchemielabor betreten' : n.type === 'coach' ? 'In die Kutsche einsteigen' : n.type === 'coachman' ? 'Mit dem Kutscher reden' : n.type === 'enter' ? (n.kind === 'guild' ? 'Gilde betreten' : n.kind === 'hall' ? 'Rathaus betreten' : n.inn ? 'Gasthaus betreten' : 'Haus betreten') : n.type === 'npc' ? `Mit ${n.name} reden` : n.type === 'station' ? `${STATIONS[n.st].n} öffnen` : `${n.cave.name} betreten (ab Lv ${n.cave.lvl})`;
+const intLabel = n => n.type === 'labor' ? 'Labor öffnen' : n.hut ? 'Deine Hütte betreten' : n.type === 'ruin' ? 'Alte Vorräte durchsuchen' : n.kind === 'civic' ? `${CIV[n.civ].n} betreten` : n.type === 'fish' ? 'Angeln' : n.kind === 'smithy' ? 'Schmiede betreten' : n.kind === 'lab' ? 'Alchemielabor betreten' : n.type === 'coach' ? 'In die Kutsche einsteigen' : n.type === 'coachman' ? 'Mit dem Kutscher reden' : n.type === 'enter' ? (n.kind === 'guild' ? 'Gilde betreten' : n.kind === 'hall' ? 'Rathaus betreten' : n.kind === 'schlaf' ? 'Schlafhalle betreten' : n.inn ? 'Gasthaus betreten' : 'Haus betreten') : n.type === 'npc' ? `Mit ${n.name} reden` : n.type === 'station' ? `${STATIONS[n.st].n} öffnen` : `${n.cave.name} betreten (ab Lv ${n.cave.lvl})`;
 
 // Besondere Beute benutzen: Masken anlegen, alte Waffe auspacken, Schatzkarte lesen
 function useSpecial(k){
@@ -7353,7 +7368,7 @@ function caveGate(cave){
 const intGroup = new THREE.Group(); intGroup.visible = false; scene.add(intGroup);
 let inside = null, drunkT = 0, chatT = 3;
 const RANKS = ['F','E','D','C','B','A','S'], RANK_PTS = [0,2,5,9,14,20,28];
-const HALL_CHAT = ['Wie lange dauert das denn noch?','Ich will nur meinen Stempel …','Die Steuern sind wieder gestiegen!','Mein Zaun steht auf dem Grund des Nachbarn – sagt er.','Ruhe in der Halle!','Nächster!','Hat jemand meine Kuh gesehen?','Ich bringe Holz für die Stadtkasse.','Der Bürgermeister hört heute nur bis Sonnenuntergang zu.','Angeblich steigt bald ein Turm aus der Erde …'];
+const HALL_CHAT = ['Wie lange dauert das denn noch?','Ich will nur meinen Stempel …','Die Steuern sind wieder gestiegen!','Mein Zaun steht auf dem Grund des Nachbarn – sagt er.','Ruhe in der Halle!','Nächster!','Hat jemand meine Kuh gesehen?','Ich bringe Holz für die Stadtkasse.','Der Bürgermeister hört heute nur bis Sonnenuntergang zu.','Mein Neffe schläft seit gestern. Wo melde ich das?'];
 const CHATTER = ['Prost!','Noch ein Schnaps!','Habt ihr von der Höhle der Tiefen gehört?','Ein Golem soll da unten hausen …','Hicks!','Mein Schwert ist größer als deins.','Die Fünfkopfkuh hat mich erwischt …','Auf die Gilde!','Wer zahlt die nächste Runde?','Im Glutschlund ist es heiß wie in einer Esse.'];
 function intResolve(p, r){
   const b = inside.bounds;
@@ -7643,10 +7658,11 @@ function homeTalk(seed){
   talkEl.dataset.npc = '';
   if (gift){ G.done['gift_' + seed] = true; addItem('brotzeit', 1); }
 }
+function logWand(){ if (!buildHome.logMat){ const lt = canvasTex(256, 256, (x, W2, H2) => { for (let r=0;r<10;r++){ x.fillStyle = ['#7a4e2a','#8a5a33','#6e4424','#835530'][r%4]; x.fillRect(0, r*H2/10, W2, H2/10); x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(0, (r + 1)*H2/10 - 3, W2, 3); x.fillStyle = 'rgba(255,220,170,.12)'; x.fillRect(0, r*H2/10 + 2, W2, 3); } }); lt.repeat.set(3, 1); buildHome.logMat = new THREE.MeshLambertMaterial({map:lt}); } return buildHome.logMat; }
 function buildHome(seed){
   const R = mulberry(seed), inn = inside.door.inn;
   const W = inn ? 16 : 10, D = inn ? 11 : 8;
-  if (!buildHome.logMat){ const lt = canvasTex(256, 256, (x, W2, H2) => { for (let r=0;r<10;r++){ x.fillStyle = ['#7a4e2a','#8a5a33','#6e4424','#835530'][r%4]; x.fillRect(0, r*H2/10, W2, H2/10); x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(0, (r + 1)*H2/10 - 3, W2, 3); x.fillStyle = 'rgba(255,220,170,.12)'; x.fillRect(0, r*H2/10 + 2, W2, 3); } }); lt.repeat.set(3, 1); buildHome.logMat = new THREE.MeshLambertMaterial({map:lt}); }
+  logWand();
   room(W, D, plankTex, inside.door.hut ? buildHome.logMat : FACADES[seed % FACADES.length], true);   // Hütte: Rundholzwände
   ib(new THREE.BoxGeometry(W*0.5, 0.03, D*0.4), [0x8a2a2a,0x2a5a8a,0x6a4a2a][seed % 3], 0, 0.02, 0.5);
   // Bett
@@ -7676,7 +7692,7 @@ function buildHome(seed){
 function buildInteriorFloor(floor){
   intGroup.clear(); inside.obs = []; inside.spots = []; inside.fx = []; inside.patrons = []; inside.floor = floor;
   inside.walkers = null; for (const b of bubbles) b.el.remove(); bubbles.length = 0;
-  if (inside.kind === 'guild'){ buildGuild(floor); if (floor === 1) spawnWalkers(); } else if (inside.kind === 'home' && inside.door.inn) buildInn(floor); else if (inside.kind === 'home') buildHome(inside.door.seed); else if (inside.kind === 'smithy') buildSmithy(); else if (inside.kind === 'lab') buildLab(); else buildHall();
+  if (inside.kind === 'guild'){ buildGuild(floor); if (floor === 1) spawnWalkers(); } else if (inside.kind === 'home' && inside.door.inn) buildInn(floor); else if (inside.kind === 'home') buildHome(inside.door.seed); else if (inside.kind === 'smithy') buildSmithy(); else if (inside.kind === 'lab') buildLab(); else if (inside.kind === 'schlaf') buildSchlaf(); else buildHall();
   if (inside.greet && inside.patrons[0]) setTimeout(() => { if (inside && inside.greet) say(inside.patrons[0], inside.greet[Math.floor(Math.random()*inside.greet.length)], 3, 1.7); }, 500);
   player.pos.set(inside.start[0], 0, inside.start[1]); player.face.set(0,0,-1); camSnap = true; sfx('stairs');
 }
@@ -7688,6 +7704,7 @@ function enterBuilding(n){
   hemi.intensity = 0.5; sun.intensity = 0.35;
   buildInteriorFloor(1); player.safe = n.t;
   if (n.kind === 'guild'){ sys(`Abenteurergilde von ${n.t.name}`); if (G.rank === undefined) message('Tipp: Melde dich an der Rezeption an, um Gildenaufträge anzunehmen.', '#ffe0a0'); playMusic('tavern'); }
+  else if (n.kind === 'schlaf'){ sys(`Schlafhalle von ${n.t.name}`); playMusic('town'); }
   else if (n.kind === 'hall'){ sys(`Rathaus von ${n.t.name}`); playMusic('town'); }
   else if (n.kind === 'smithy'){ sys(`Schmiede von ${n.t.name}`); playMusic('town'); }
   else if (n.kind === 'lab'){ sys(`Alchemielabor von ${n.t.name}`); playMusic('town'); }
@@ -7917,6 +7934,7 @@ function enterHut(n){
   inside.spots.push({x:-2.5, z:-2.2, label:'Im eigenen Bett schlafen', fn:() => { const h = hourOf(G.clock); if (!(isNight() || h >= 18)) return message('Schlafen kannst du ab 18 Uhr.', '#ffe0a0'); G.bed = {t:'gruenau', x:HUT_DOOR.x, z:HUT_DOOR.z, hut:true}; goSleep(TOWNS[0]); }});
   inside.spots.push({x:2.5, z:-2.2, label:'Truhe öffnen', fn:() => openBank('Deine Truhe')});
   ib(new THREE.BoxGeometry(1.0, 0.6, 0.7), 0x7a4a22, 2.5, 0.3, -3.0); ib(new THREE.BoxGeometry(1.05, 0.1, 0.75), 0xd8b048, 2.5, 0.62, -3.0);
+  jonasBett();
   playMusic('over');
 }
 // Neues Spiel: in der Hütte aufwachen
@@ -8029,10 +8047,10 @@ const MEDS = [   // Weg zum Heilmittel
 ];
 for (const m of MEDS) ITEMS[m.id] = {n:m.n, d:m.d, c:['#b8d8a8', '#e8c56e', '#8ac07a', '#f4e08a'][MEDS.indexOf(m)], p:m.p, grp:'ausr', med:true};
 if (typeof ITEM_ICON !== 'undefined') for (const m of MEDS) ITEM_ICON[m.id] = 'potion';
-const LAB_UP = [null, null,   // Kosten für Ausbau auf Stufe 2..5
-  {gold:300, items:{'@knochen1':3}, dur:20*60}, {gold:600, items:{'@panzer2':4, '@licht1':3}, dur:2*3600},
-  {gold:1500, items:{'@kristall3':4, '@alch3':6}, dur:6*3600}, {gold:4000, items:{'@kristall4':4, '@panzer4':4}, dur:12*3600}];
-const RS_NAMES = ['Mira', 'Bruno', 'Lio', 'Tessa', 'Jaro', 'Nele', 'Oskar', 'Wenke', 'Ilja', 'Runa', 'Fiete', 'Alma'];
+const LAB_UP = [null, null,   // Kosten für Ausbau auf Stufe 2..5. Kurz genug, dass die Geschichte nicht wartet
+  {gold:300, items:{'@knochen1':3}, dur:5*60}, {gold:600, items:{'@panzer2':4, '@licht1':3}, dur:10*60},
+  {gold:1500, items:{'@kristall3':4, '@alch3':6}, dur:30*60}, {gold:4000, items:{'@kristall4':4, '@panzer4':4}, dur:60*60}];
+const RS_NAMES = ['Mira', 'Bruno', 'Lio', 'Tessa', 'Jaro', 'Nora', 'Oskar', 'Wenke', 'Ilja', 'Runa', 'Fiete', 'Alma'];
 const RS_SKILL = {analyse:['Analyse', 'untersucht schneller'], brauen:['Brauen', 'höhere Erfolgschance'], garten:['Garten', 'zieht Pflanzenproben']};
 const RS_COL = ['#e8b86a', '#b88ae0', '#8ac07a', '#78b4e0', '#e8707a', '#f4e08a'];
 function lab(){
@@ -8048,8 +8066,10 @@ const staffAt = job => lab().staff.filter(s => s.job === job);
 const starsOf = (job, skill) => staffAt(job).filter(s => s.skill === skill).reduce((a, s) => a + s.st, 0);
 function expTimeFactor(){ return Math.max(0.4, 1 - 0.15*staffAt('labor').length); }
 function scanTime(k){ return Math.round(60*((ITEMS[k] && ITEMS[k].t) || 1)*Math.max(0.3, 1 - 0.15*starsOf('labor', 'analyse'))); }
-function medChance(m){ const L = lab(); if (L.done[m.id]) return 95; return Math.min(95, 65 + 8*starsOf('labor', 'brauen') + 10*(L.fails[m.id] || 0)); }
-function medTime(m){ return Math.round(m.dur*(lab().done[m.id] ? 0.5 : 1)*expTimeFactor()); }
+// Der erste Versuch je Mittel gelingt immer und dauert höchstens 5, 15, 30 oder 60 Minuten, damit die Geschichte weitergeht. Danach gelten die normalen Regeln
+const MED_ERST = {linderung:300, weckmittel:900, schutzmittel:1800, heilmittel:3600};
+function medChance(m){ return lab().done[m.id] ? Math.min(99, 95 + starsOf('labor', 'brauen')) : 100; }
+function medTime(m){ return Math.round((lab().done[m.id] ? m.dur*0.5 : Math.min(m.dur, MED_ERST[m.id]))*expTimeFactor()); }
 const fmtT = s => { s = Math.max(0, Math.ceil(s)); const h = Math.floor(s/3600), m = Math.floor(s % 3600/60), x = s % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; };
 const fmtDur = s => s >= 3600 ? `${+(s/3600).toFixed(1)} Std` : `${Math.max(1, Math.round(s/60))} Min`;
 const nowS = () => Date.now()/1000;
@@ -8064,8 +8084,8 @@ function labFinish(s){
   if (s.kind === 'scan'){ L.known[s.item] = true; sys(`Labor: ${ITEMS[s.item].n} untersucht – ${Object.entries(sampleProps(s.item) || {}).map(([w, n]) => WIRK[w][0] + ' ' + n).join(', ')}.`); }
   if (s.kind === 'up'){ L.lvl = s.to; sys(`Labor auf Stufe ${s.to} ausgebaut!`); sfx('level'); }
   if (s.kind === 'exp'){ const m = MEDS.find(x => x.id === s.med);
-    if (s.ok){ addItem(m.id, 1, true); if (!L.done[m.id]){ L.done[m.id] = true; sys(`Durchbruch! Du hast ${m.n} erforscht.`); sfx('level'); } else sys(`Labor: ${m.n} hergestellt.`); }
-    else { L.fails[m.id] = (L.fails[m.id] || 0) + 1; sys(`Labor: Der Versuch für ${m.n} ist gescheitert. Ihr habt daraus gelernt (+10 % beim nächsten Mal).`, '#ffb08a'); } }
+    if (s.ok){ const zwei = m.id === 'linderung' && !L.done.linderung; addItem(m.id, zwei ? 2 : 1, true); if (zwei) sys('Es reicht für zwei Dosen Linderung.'); if (!L.done[m.id]){ L.done[m.id] = true; sys(`Durchbruch! Du hast ${m.n} erforscht.`); sfx('level'); } else sys(`Labor: ${m.n} hergestellt.`); }
+    else { L.fails[m.id] = (L.fails[m.id] || 0) + 1; sys(`Labor: Der Versuch für ${m.n} ist gescheitert.`, '#ffb08a'); } }
 }
 let labTickT = 0;
 function labTick(dt){
@@ -8285,6 +8305,7 @@ function tutStep(){
     }
     return {x:mira.x, z:mira.z, text:`Geschafft! Geh zurück zu <b>Mira</b> und hol dir deine Belohnung.`};
   }
+  if (G.akt && G.akt.n === 1 && G.akt.schritt === 1) return aktZiel();   // zuerst zu Jona, dann in die Gilde
   const door = tutGuildDoor(); if (!door) return null;
   const inGuild = mode === 'int' && inside && inside.kind === 'guild';
   const spot = lbl => inGuild && inside.spots.find(s => s.label.indexOf(lbl) === 0);
@@ -8305,11 +8326,11 @@ function updateTutorial(dt){
   tutT -= dt; tutPhase += dt;
   const el = $('tut');
   if (!started || player.dead){ el.style.display = 'none'; tutArrows.visible = tutBeam.visible = false; return; }
-  if (tutT <= 0){ tutT = 0.25; const s = tutStep(); updateTutorial.s = s;
+  if (tutT <= 0){ tutT = 0.25; const s = tutStep() || aktZiel(true); updateTutorial.s = s;
     if (s){ if (s.text !== tutLast){ $('tutT').innerHTML = s.text; tutLast = s.text; } el.style.display = 'flex'; } else el.style.display = 'none'; }
   if (tutEndPending && !overlay){ tutEndPending = false; tutEndWindow(); }
   const s = updateTutorial.s;
-  if (!s || overlay){ tutArrows.visible = tutBeam.visible = false; return; }
+  if (!s || overlay || s.fern || s.x === undefined){ tutArrows.visible = tutBeam.visible = false; return; }
   const pts = tutRoute(player.pos.x, player.pos.z, s.x, s.z);
   let total = 0; const segs = []; for (let i=0;i<pts.length-1;i++){ const L = Math.hypot(pts[i+1][0]-pts[i][0], pts[i+1][1]-pts[i][1]); segs.push(L); total += L; }
   const at = k => { let i = 0; while (i < segs.length - 1 && k > segs[i]){ k -= segs[i]; i++; } const L = segs[i] || 1, f = Math.min(1, k/L), a = pts[i], b = pts[i+1] || a; return [a[0] + (b[0]-a[0])*f, a[1] + (b[1]-a[1])*f, Math.atan2(b[0]-a[0], b[1]-a[1])]; };
@@ -8327,7 +8348,7 @@ function updateTutorial(dt){
   tutBeam.visible = d > 7 && mode === 'over';
   if (tutBeam.visible){ tutBeam.position.set(s.x, terrH(s.x, s.z) + 15, s.z); tutBeam.material.opacity = 0.16 + Math.sin(tutPhase*3)*0.06; }
 }
-$('tutX').onclick = () => { G.tut = 99; $('tut').style.display = 'none'; tutArrows.visible = tutBeam.visible = false; message('Tutorial ausgeblendet.', '#ffe0a0'); };
+$('tutX').onclick = () => { if (G.tut >= 99){ G.akt.zu = G.akt.schritt; tutT = 0; message('Du findest die Geschichte im Questbuch (Status → Quests).', '#ffe0a0'); return; } G.tut = 99; $('tut').style.display = 'none'; tutArrows.visible = tutBeam.visible = false; message('Tutorial ausgeblendet.', '#ffe0a0'); };
 
 // Steuerungshinweise beim Spielstart (Tasten, im Touch-Modus die Knöpfe): jede benutzte Taste wird abgehakt; weg, wenn alle benutzt sind oder nach 40 s Spielzeit
 const CTL_KEYS = {KeyW:'move', KeyA:'move', KeyS:'move', KeyD:'move', ArrowUp:'move', ArrowDown:'move', ArrowLeft:'move', ArrowRight:'move', KeyF:'act', Space:'roll', KeyX:'swap'};
@@ -8512,18 +8533,31 @@ function buildStudioNews(){
 }
 function newsText(t){ const el = $('fNews'), n = Math.floor(cseg(t, 0.4, 3.9)*NEWS_TXT.length); el.style.opacity = t > 0 && t < 7 ? csm(cseg(t, 0.2, 0.7)) - csm(cseg(t, 6.1, 6.7)) : 0; if (el.dataset.n !== String(n)){ el.dataset.n = n; el.children[1].textContent = NEWS_TXT.slice(0, n) + (n === NEWS_TXT.length ? ' …' : ''); } }
 
-// ---------- Schlafhalle: Jona im Bett, eine Kerze, Morgenlicht
-function buildHalle(){
+// ---------- Bett mit Decke und eine schlafende Figur (für die Filme und die begehbare Schlafhalle)
+function schlafBett(par, x, z, bl){ const L = c => new THREE.MeshLambertMaterial({color:c}), wood = L(0x6a4a30), dark = L(0x4a3626), box = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; par.add(o); };
+  box(1.04, 0.12, 2.1, wood, x, 0.36, z); for (const a of [-0.46, 0.46]) for (const b of [-0.98, 0.98]) box(0.08, b < 0 ? 0.95 : 0.6, 0.08, dark, x + a, b < 0 ? 0.47 : 0.3, z + b); box(1.0, 0.42, 0.05, wood, x, 0.68, z - 1.0); box(0.94, 0.14, 1.98, L(0xd8d0b9), x, 0.48, z); box(0.62, 0.12, 0.36, L(0xe6dfcc), x, 0.59, z - 0.74);
+  const g = new THREE.CylinderGeometry(0.5, 0.5, 1.32, 18, 6, true, -Math.PI/2, Math.PI), p = g.attributes.position, r = filmRng(Math.floor(Math.abs(x*17 + z*31)) + 5); for (let i = 0; i < p.count; i++){ p.setX(i, p.getX(i) + r(-0.012, 0.012)); p.setZ(i, p.getZ(i)*0.52 + r(-0.01, 0.01)); } g.computeVertexNormals(); const m = new THREE.Mesh(g, bl.clone()); m.material.side = THREE.DoubleSide; m.rotation.x = -Math.PI/2; m.position.set(x, 0.55, z + 0.32); par.add(m); return m; }
+// Jonas roter Schal, über das Fußende gelegt
+function schalLegen(par, x, z){ const g = new THREE.Group(), m = new THREE.MeshLambertMaterial({color:0x9a3a2e, side:THREE.DoubleSide}), r = filmRng(19), teil = (len, a0, b, rz) => { const c = new THREE.CylinderGeometry(0.525, 0.525, b, 20, 3, true, a0, len), p = c.attributes.position; for (let i = 0; i < p.count; i++){ p.setY(i, p.getY(i) + r(-0.012, 0.012)); p.setZ(i, p.getZ(i)*0.53 + r(-0.004, 0.012)); } c.computeVertexNormals(); const o = new THREE.Mesh(c, m); o.rotation.set(-Math.PI/2, 0, 0); o.rotation.z = rz; o.castShadow = true; g.add(o); }; teil(Math.PI*0.96, -Math.PI/2, 0.2, 0.05); teil(Math.PI*0.42, 0.12, 0.17, -0.3); g.position.set(x, 0.562, z); par.add(g); return g; }
+function schlafLieg(par, figs, x, z, o, kopf){ const p = filmFigur(Object.assign({zu:1}, o), {figs}), g = new THREE.Group(); p.root.rotation.y = Math.PI; g.add(p.root); g.rotation.x = -Math.PI/2; const s = p.root.scale.y; g.position.set(x, 0.66, z - 0.72 + 1.55*s); par.add(g); filmNicken(p, -0.1, kopf); p.legs.forEach(l => l.visible = false); p.arms.forEach((a, i) => { a.rotation.set(-0.12, 0, i ? 0.03 : -0.03); p.elbows[i].rotation.x = 0; }); return p; }
+// Jona wird von Akt zu Akt blasser und schmaler
+const jonaLook = n => ({sex:'m', top:'#d8d0b9', bottom:'#6a6256', hair:'wild', hairC:'#6a4226', skin:['#e8c6a8', '#e4c8b0', '#dfc8b6', '#dac8ba'][Math.min(4, n) - 1], size:'klein', bw:[1, 0.96, 0.92, 0.88][Math.min(4, n) - 1]});
+const SCHLAEFER = [{sex:'w', top:'#c8c0aa', bottom:'#6a6256', hair:'lang', hairC:'#a89a88', skin:'#d8b090'}, {sex:'m', top:'#b8b49c', bottom:'#6a6256', hair:'kurz', hairC:'#3a2a20', skin:'#b98560', beard:'voll'}, {sex:'w', top:'#d8d0b9', bottom:'#6a6256', hair:'zopf', hairC:'#7a4a2a', skin:'#f0ccb0'}, {sex:'m', top:'#c8c0aa', bottom:'#6a6256', hair:'zurueck', hairC:'#8f8a84', skin:'#e2bc98', beard:'schnauz'}, {sex:'w', top:'#c8c0aa', bottom:'#6a6256', hair:'bob', hairC:'#2a2320', skin:'#8a5a3c'}];
+// Figur auf einem Hocker, Blick nach rot; hy = Sitzhöhe
+const filmSitz = (p, x, z, rot, hy = 0.5) => { p.root.rotation.y = rot; p.root.position.set(x, hy + 0.1 - p.hipY*p.root.scale.y, z); p.legs.forEach(l => { l.rotation.x = Math.PI/2 - 0.08; }); p.knees.forEach(k => k.rotation.x = -Math.PI/2 + 0.08); };
+
+// ---------- Schlafhalle: Jona im Bett, eine Kerze, Morgenlicht. o.besuch: Pflegerin, Mira und du sind am Bett
+function buildHalle(o = {}){
   const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, innerWidth/innerHeight, 0.05, 60), S = {figs:[]}, L = c => new THREE.MeshLambertMaterial({color:c}), box = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); sc.add(o); return o; };
   sc.background = new THREE.Color(0x0f1312); sc.fog = new THREE.Fog(0x0f1312, 5, 17); sc.add(new THREE.HemisphereLight(0x9fb0b4, 0x2a221a, 0.5)); const d = new THREE.DirectionalLight(0xffc890, 0.5); d.position.set(4, 4, 1.5); sc.add(d); const cl = new THREE.PointLight(0xffa64a, 0.9, 5); cl.position.set(1.0, 1.25, -0.75); sc.add(cl);
   const wood = L(0x6a4a30), dark = L(0x4a3626), linen = L(0xd8d0b9), wool = L(0x526b52), wool2 = L(0x6d6256); for (let i = 0; i < 16; i++) box(0.62, 0.06, 18, L([0x4c3a2a, 0x54402e, 0x46352a][i % 3]), -5 + i*0.64, -0.03, -4); box(12, 4, 0.2, L(0x6f6a5c), 0, 2, -11); box(0.2, 4, 18, L(0x6a6557), 4.9, 2, -4);
   const win = new THREE.MeshBasicMaterial({color:0xe8c08a}); for (let i = 0; i < 4; i++){ box(0.06, 1.3, 0.9, win, 4.78, 2.1, 0.4 - i*2.9); box(0.08, 1.3, 0.05, dark, 4.74, 2.1, 0.4 - i*2.9); box(0.08, 0.05, 0.9, dark, 4.74, 2.15, 0.4 - i*2.9); }
-  const bett = (x, z, bl) => { box(1.04, 0.12, 2.1, wood, x, 0.36, z); for (const a of [-0.46, 0.46]) for (const b of [-0.98, 0.98]) box(0.08, b < 0 ? 0.95 : 0.6, 0.08, dark, x + a, b < 0 ? 0.47 : 0.3, z + b); box(1.0, 0.42, 0.05, wood, x, 0.68, z - 1.0); box(0.94, 0.14, 1.98, linen, x, 0.48, z); box(0.62, 0.12, 0.36, L(0xe6dfcc), x, 0.59, z - 0.74);
-    const g = new THREE.CylinderGeometry(0.5, 0.5, 1.32, 18, 6, true, -Math.PI/2, Math.PI), p = g.attributes.position, r = filmRng(Math.abs(x*17 + z*31) + 5); for (let i = 0; i < p.count; i++){ p.setX(i, p.getX(i) + r(-0.012, 0.012)); p.setZ(i, p.getZ(i)*0.52 + r(-0.01, 0.01)); } g.computeVertexNormals(); const m = new THREE.Mesh(g, bl.clone()); m.material.side = THREE.DoubleSide; m.rotation.x = -Math.PI/2; m.position.set(x, 0.55, z + 0.32); sc.add(m); return m; };
-  const lieg = (x, z, o) => { const p = filmFigur(Object.assign({zu:1}, o), S), g = new THREE.Group(); p.root.rotation.y = Math.PI; g.add(p.root); g.rotation.x = -Math.PI/2; const s = p.root.scale.y; g.position.set(x, 0.66, z - 0.72 + 1.55*s); sc.add(g); filmNicken(p, -0.1, x ? -0.1 : 0.28); p.legs.forEach(l => l.visible = false); p.arms.forEach((a, i) => { a.rotation.set(-0.12, 0, i ? 0.03 : -0.03); p.elbows[i].rotation.x = 0; }); return p; };
-  S.decke = bett(0, 0, wool); S.jona = lieg(0, 0, {sex:'m', top:'#d8d0b9', bottom:'#6a6256', hair:'wild', hairC:'#6a4226', skin:'#e8c6a8', size:'klein'});
-  bett(-2.1, -0.4, wool2); lieg(-2.1, -0.4, {sex:'w', top:'#c8c0aa', bottom:'#6a6256', hair:'lang', hairC:'#a89a88', skin:'#d8b090'}); bett(0, -4, wool2); bett(-2.1, -4.4, wool); bett(2.6, -4.2, wool); bett(0, -7.4, wool);
-  box(0.42, 0.62, 0.42, wood, 1.0, 0.31, -0.75); const wax = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.04, 0.16, 10), L(0xefe4c4)); wax.position.set(1.0, 0.7, -0.75); sc.add(wax); const fl = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 8), new THREE.MeshBasicMaterial({color:0xffd27a})); fl.scale.y = 1.9; fl.position.set(1.0, 0.83, -0.75); sc.add(fl); box(0.5, 0.05, 0.16, L(0x9a3a2e), 0.05, 0.66, 0.95);   // Kerze und Jonas roter Schal am Fußende
+  const bett = (x, z, bl) => schlafBett(sc, x, z, bl), lieg = (x, z, o) => schlafLieg(sc, S.figs, x, z, o, x ? -0.1 : 0.28);
+  S.decke = bett(0, 0, wool); S.jona = lieg(0, 0, jonaLook(1));
+  bett(-2.1, -0.4, wool2); lieg(-2.1, -0.4, SCHLAEFER[0]); bett(0, -4, wool2); if (o.besuch){ lieg(0, -4, SCHLAEFER[1]); lieg(-2.1, -4.4, SCHLAEFER[2]); } bett(-2.1, -4.4, wool); bett(2.6, -4.2, wool); bett(0, -7.4, wool);
+  box(0.42, 0.62, 0.42, wood, 1.0, 0.31, -0.75); const wax = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.04, 0.16, 10), new THREE.MeshLambertMaterial({color:0xefe4c4, emissive:0x6a5230})); wax.position.set(1.0, 0.7, -0.75); sc.add(wax); const fl = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 8), new THREE.MeshBasicMaterial({color:0xffd27a})); fl.scale.y = 1.9; fl.position.set(1.0, 0.83, -0.75); sc.add(fl); S.schal = schalLegen(sc, 0, 0.7); S.schal.visible = false;   // Kerze; Jonas roter Schal kommt erst mit dir
+  const licht = t => { const f = 1 + Math.sin(t*9)*0.05 + Math.sin(t*23)*0.03; cl.intensity = 0.9*f; fl.scale.set(1, 1.9*f, 1); };
+  if (o.besuch) halleBesuch(S, sc, L, box, licht);
   S.scene = sc; S.cam = cam; S.set = t => { const f = 1 + Math.sin(t*9)*0.05 + Math.sin(t*23)*0.03; cl.intensity = 0.9*f; fl.scale.set(1, 1.9*f, 1); S.decke.scale.z = 1 + Math.sin(t*1.5)*0.028; const k = csm(cseg(t, 0, 8)); cam.position.set(1.75 - k*0.55, 1.75 + k*0.1, 1.7 - k*1.15); cam.lookAt(0.05, 0.62, -0.4 - k*0.25); };
   return S;
 }
@@ -8552,7 +8586,7 @@ const OPEN_TXT = [[1, 4.6, 'März 2050. Ein ganz normaler Abend.'], [5.2, 10.3, 
 const FILM_D0 = 11.8, FILM_D1 = 37;   // so lange läuft das Datum
 function buildOpening(){
   const S = {len:74.5}, parts = {}, get = (k, f) => parts[k] || (parts[k] = f());
-  get('str', buildStrasse); const T = TOWNS[0], cuts = [11, 20, 27.2, 49.4, 57.3, 65.2]; S.parts = parts; S.warm = [[4, 'glo', buildGlobus], [10.9, 'new', buildStudioNews], [49.3, 'hal', buildHalle]];
+  get('str', buildStrasse); const T = TOWNS[0], cuts = [11, 20, 27.2, 49.4, 57.3, 65.2]; S.parts = parts; S.warm = [[4, 'glo', buildGlobus], [10.9, 'new', buildStudioNews], [49.3, 'hal', () => buildHalle()]];
   S.at = {x:T.x, z:T.z}; S.clock = DAYLEN*0.12; S.score = openingMusik;
   S.update = (t, dt) => { csText(t, OPEN_TXT); let st = null; const glob = t >= 11 && t < 49.4;
     if (glob) openingZahlen(t); else { $('fDate').style.opacity = 0; $('fNum').style.opacity = 0; } newsText(t - 20);
@@ -8561,7 +8595,7 @@ function buildOpening(){
     else if (glob){ const q = get('glo', buildGlobus); q.set((t < 20 ? t : t - 5) - 11, Math.pow(cseg(t, FILM_D0, FILM_D1), 1.3), csm(cseg(t, 37, 40))); st = q; }
     else if (t < 57.3){ const q = parts.str; q.spaeter(t - 49.4); st = q; }
     else if (t < 65.2){ const u = t - 57, k = csm(u/9), a = 2.2 + u*0.045, R = 66 - k*20, y = terrH(T.x, T.z); camera.position.set(T.x + Math.cos(a)*R, y + 30 - k*13, T.z + Math.sin(a)*R); camera.lookAt(T.x, y + 2, T.z); }
-    else { const q = get('hal', buildHalle); q.set(t - 65.2); st = q; }
+    else { const q = get('hal', () => buildHalle()); q.set(t - 65.2); st = q; }
     const tl = $('csTitle'); if (!S.tt){ S.tt = true; tl.textContent = 'SOMNIS'; } tl.style.opacity = csm(cseg(t, 70.2, 71.6)) - csm(cseg(t, 73.3, 74.2));
     let f = Math.max(1 - csm(cseg(t, 0, 1.2)), csm(cseg(t, 73, 74.3)), csm(cseg(t, 69.8, 71.2))*0.45); for (const c of cuts) f = Math.max(f, 1 - csm(Math.abs(t - c)/0.7)); $('csFade').style.opacity = f; return st; };
   return S;
@@ -8575,14 +8609,58 @@ function openingZahlen(t){
 function buildSchlafzone(){ const a0 = Math.atan2(camera.position.z - player.pos.z, camera.position.x - player.pos.x), P = player.pos; return {len:12, score(){ const M = filmTon(); if (!M) return null; M.voice('sawtooth', 33, 0, 9, 0.05, 2, 170, 2); M.noise(0, 11.5, 0.06, 600, 380); [[69, 1], [72, 3.4], [68, 6], [64, 8.4]].forEach(([m, a]) => M.bell(m, a, 0.045)); return M; },
   update(t){ csText(t, [[0.8, 5.4, 'Niemand hat hier aufgeräumt. Es war niemand mehr da.'], [6, 11, 'Der Blütenstaub ist hier am dichtesten. Bleib nicht zu lange.']]); const k = csm(cseg(t, 0, 11)), a = a0 + k*0.8, R = 9 + k*13, y = terrH(P.x, P.z); camera.position.set(P.x + Math.cos(a)*R, y + 5 + k*17, P.z + Math.sin(a)*R); camera.lookAt(P.x, y + 1.5 + k*2, P.z); $('csFade').style.opacity = Math.max(1 - csm(cseg(t, 0, 0.8)), csm(cseg(t, 11.2, 12))); return null; }}; }
 
-// Alle Filme in der Reihenfolge der Geschichte. when = startet von selbst, sobald es zutrifft (einmal)
+// ---------- Filme 3 und 4: Pflegerin, Mira und du am Bett von Jona
+function halleBesuch(S, sc, L, box, licht){
+  const pf = filmFigur({sex:'w', top:'#87977b', bottom:'#6a6256', hair:'knoten', hairC:'#4a3426'}, S), mi = filmFigur({sex:'w', style:'tunika', top:'#7a4a6a', jacket:'mantel', jackC:'#5a4a5e', pstyle:'rock', bottom:'#4a3e4a', hair:'knoten', hairC:'#b8b2aa', skin:'#e2bc98'}, S), du = makeCharacter(Object.assign({}, G.look), {}); du.settle && du.settle(20); S.figs.push(du.root);
+  for (const p of [pf, mi, du]) sc.add(p.root); const hock = (x, z) => { const T = [], b0 = box; { const box = (...a) => { const o = b0(...a); T.push(o); return o; }; box(0.42, 0.06, 0.42, L(0x7a5638), x, 0.47, z); for (const a of [-0.15, 0.15]) for (const b of [-0.15, 0.15]) box(0.05, 0.45, 0.05, L(0x4a3626), x + a, 0.23, z + b); } return T; };
+  hock(-1.02, -0.3); const hd2 = hock(1.05, 0.28); filmSitz(pf, -1.02, -0.3, -Math.PI/2 + 0.16); filmSitz(du, 1.05, 0.28, Math.PI/2 + 0.35); mi.root.rotation.y = Math.PI - 0.2; mi.root.position.set(0.5, 0, -1.6); filmNicken(mi, -0.28); mi.arms.forEach((a, i) => { a.rotation.set(0.45, 0, i ? -0.3 : 0.3); mi.elbows[i].rotation.x = 1.25; });
+  const cy = (R, r2, h, c) => new THREE.Mesh(new THREE.CylinderGeometry(R, r2, h, 14), L(c)), bowl = cy(0.105, 0.06, 0.08, 0x8a5a33), sup = cy(0.092, 0.092, 0.012, 0xc89a4a), spoon = new THREE.Group(), st = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.2, 6), L(0xb9a888)), hd = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), L(0xb9a888)); hd.scale.set(1.3, 0.45, 1); hd.position.x = 0.115; st.rotation.z = Math.PI/2; spoon.add(st, hd); sc.add(bowl, sup, spoon);
+  const fla = new THREE.Group(), glas = cy(0.034, 0.038, 0.1, 0xb8d8a8), kork = cy(0.016, 0.016, 0.03, 0x7a5638); glas.material.emissive.setHex(0x2a3a20); kork.position.y = 0.065; fla.add(glas, kork); fla.scale.setScalar(0.72); sc.add(fla);
+  const hand = (p, i, v) => p.elbows[i].localToWorld(v.set(0, -0.3, -0.02)), v = new THREE.Vector3();
+  // Arme der Pflegerin: links die Schale, rechts der Löffel; k = 0 über der Schale, 1 am Mund
+  S.fuettern = k => { pf.arms[0].rotation.set(0.62, 0, 0.05); pf.elbows[0].rotation.x = 1.0; pf.arms[1].rotation.set(0.72 + k*0.26, 0, -0.1 + k*0.1); pf.elbows[1].rotation.x = 1.05 - k*0.55; filmNicken(pf, -0.32 - k*0.1); pf.root.updateWorldMatrix(true, true); hand(pf, 0, v); bowl.position.copy(v); bowl.position.y += 0.03; sup.position.copy(bowl.position); sup.position.y += 0.036; hand(pf, 1, v); spoon.position.set(v.x + 0.1, v.y + 0.01, v.z); spoon.rotation.set(0, 0.25, -0.12 + k*0.1); };
+  S.du = k => { du.arms[0].rotation.set(0.8 + k*0.25, 0, -0.05); du.elbows[0].rotation.x = 0.55 - k*0.42; du.arms[1].rotation.set(0.55, 0, -0.05); du.elbows[1].rotation.x = 0.9; filmNicken(du, -0.3 - k*0.12); };
+  S.atem = (t, tief) => { S.decke.scale.z = 1 + (tief ? Math.sin(t*1.25)*0.05 : Math.sin(t*3.6)*0.014 + Math.sin(t*5.3)*0.006); S.jona.root.position.y = 0; };
+  S.setzen = (x, z, rot) => { for (const o of hd2){ o.position.x += x - 1.05; o.position.z += z - 0.28; } filmSitz(du, x, z, rot); };
+  S.licht = licht; S.flasche = (an, k = 0) => { fla.visible = an; du.root.updateWorldMatrix(true, true); hand(du, 0, v); fla.position.copy(v); fla.position.y += 0.05; fla.rotation.z = k*1.75; };
+  S.hoch = 1.8; S.sicht = (a, b, k) => { const L3 = i => a[i] + (b[i] - a[i])*k; S.cam.position.set(L3(0), L3(1), L3(2)); S.cam.lookAt(L3(3), L3(4), L3(5)); };
+  S.schale = an => { bowl.visible = sup.visible = spoon.visible = an; }; S.pf = pf; S.mi = mi; S.duF = du; S.flasche(false); S.fuettern(0); S.du(0);
+}
+const filmFade = (t, len, cuts) => { let f = Math.max(1 - csm(cseg(t, 0, 0.8)), csm(cseg(t, len - 0.9, len - 0.1))); for (const c of cuts) f = Math.max(f, 1 - csm(Math.abs(t - c)/0.55)); $('csFade').style.opacity = f; };
+const leiseMusik = (toene, len) => () => { const M = filmTon(); if (!M) return null; M.noise(0, len - 0.5, 0.03, 480, 320); for (const m of [45, 57]) M.voice('triangle', m, 0.2, len - 3, 0.026, 2.5, 900, 2); toene.forEach(([m, a]) => M.bell(m, a, 0.042)); return M; };
+// ---------- Film 2: Ankunft in Morgenrot (echte Welt)
+function buildAnkunft(){ const T = TOWNS[0], P = T.plaza, p0 = Math.atan2(player.pos.z - P[1], player.pos.x - P[0]), weg = (a0, u) => { const k = csm(u), a = a0 + 0.25 - k*0.5, R = 54 - k*33; return [P[0] + Math.cos(a)*R, 30 - k*17, P[1] + Math.sin(a)*R]; };
+  // Blickrichtung ohne Dach im Bild: Sichtlinie zum Brunnen gegen alle Hausgrundrisse prüfen
+  const F = FOOTS.filter(f => f[0] === T), zu = a0 => { let n = 0; for (const u of [0.35, 0.55, 0.75, 1]) for (let q = 0; q < 14; q++){ const c = weg(a0, u), v = q/14, x = c[0] + (P[0] - c[0])*v, y = c[1]*(1 - v) + 1.5*v, z = c[2] + (P[1] - c[2])*v; for (const [, fx, fz, rot, hw, hd, art] of F){ const dx = x - fx, dz = z - fz, lx = dx*Math.cos(rot) - dz*Math.sin(rot), lz = dx*Math.sin(rot) + dz*Math.cos(rot); if (Math.abs(lx) < hw + 1.2 && Math.abs(lz) < hd + 1.2 && y < (art === 'Haus' || art === 'Werkstatt' ? 9 : 15)) n += q ? 1 : 4; } } return n; };
+  let a0 = p0, best = 1e9; for (let i = 0; i < 24; i++){ const a = p0 + (i % 2 ? 1 : -1)*Math.ceil(i/2)*Math.PI/12, n = zu(a) + i*0.04; if (n < best){ best = n; a0 = a; } }
+  return {len:10, at:{x:T.x, z:T.z}, clock:DAYLEN*0.12, score:leiseMusik([[69, 1], [72, 2.2], [76, 3.4], [74, 5], [72, 6.2], [76, 7.6]], 10),
+  update(t){ csText(t, [[0.8, 5, 'Morgenrot. Dreißig Häuser, ein Brunnen und Menschen, die neu anfangen.'], [5.5, 9.2, 'Dorfälteste Mira wartet am Brunnen.']]); const y = terrH(P[0], P[1]), c = weg(a0, cseg(t, 0, 9.5)); camera.position.set(c[0], y + c[1], c[2]); camera.lookAt(P[0], y + 1.6, P[1]); filmFade(t, 10, []); return null; }}; }
+// ---------- Film 3: die Schlafhalle
+function buildFilmHalle(){ const h = buildHalle({besuch:1}); return {len:20, parts:{h}, score:leiseMusik([[69, 1.2], [64, 3.4], [67, 6], [65, 8.8], [64, 11.4], [69, 14], [72, 15.4], [71, 17]], 20),
+  update(t){ csText(t, [[0.8, 5.8, 'Die Schlafhalle von Morgenrot. Wer hier liegt, wacht nicht mehr auf.'], [6.6, 11.8, 'Löffelweise Brühe, Tag und Nacht. Für eine Weile reicht das.'], [12.8, 15.8, 'Jona. Neunzehn Jahre alt. Seit drei Wochen.'], [16.1, 19.2, 'Ihr wusstet beide, dass es passieren kann. Nur nicht, wann.']]);
+    h.licht(t); h.atem(t, false); h.schal.visible = t > 12.2; h.duF.root.visible = h.mi.root.visible = t > 12.2; h.flasche(false); const w = (t*0.42) % 1, k = csm(cseg(w, 0.12, 0.42)) - csm(cseg(w, 0.62, 0.9)); h.fuettern(k); h.du(csm(cseg(t, 13, 15)));
+    if (t < 6.2) h.sicht([3.9, 2.5, 3.6, -0.9, 0.7, -2.6], [2.6, 1.9, 2.6, -0.6, 0.65, -1.2], csm(cseg(t, 0, 6.6))); else if (t < 12.2) h.sicht([1.0, 1.7, 1.5, -0.5, 0.98, -0.4], [0.75, 1.55, 1.15, -0.42, 0.95, -0.44], csm(cseg(t, 5.8, 12.4))); else h.sicht([-1.75, 1.95, 3.1, 0.25, 0.98, -0.3], [-1.4, 1.75, 2.45, 0.22, 0.98, -0.4], csm(cseg(t, 12, 20)));
+    filmFade(t, 20, [6.2, 12.2]); return h; }}; }
+// ---------- Film 4: der erste ruhige Atemzug
+function buildFilmAtem(){ const h = buildHalle({besuch:1}); h.schal.visible = true; h.setzen(0.8, -0.1, 1.2); h.schale(false); h.mi.root.visible = false; return {len:15, parts:{h}, score:leiseMusik([[64, 0.8], [65, 2.4], [64, 4.2], [69, 7.4], [72, 8.6], [76, 9.8], [77, 11.2], [76, 12.4]], 15),
+  update(t){ csText(t, [[0.8, 4.4, 'Drei Tropfen Linderung.'], [6.6, 10, 'Zum ersten Mal seit Wochen atmet Jona ruhig.'], [10.5, 14.2, 'Es ist kein Erwachen. Aber es ist Zeit.']]);
+    h.licht(t); h.atem(t, t > 6); h.fuettern(0); const k = csm(cseg(t, 1.2, 2.6)) - csm(cseg(t, 4.4, 5.4)); h.du(k); h.flasche(t < 5.9, k); filmNicken(h.jona, -0.1, 0.28 - csm(cseg(t, 7, 9.5))*0.16);
+    if (t < 5.6) h.sicht([-0.75, 1.5, 0.85, 0.3, 0.98, -0.35], [-0.6, 1.4, 0.6, 0.24, 0.96, -0.4], csm(cseg(t, 0, 5.8))); else h.sicht([1.15, 1.62, 1.0, 0, 0.66, -0.35], [0.8, 1.85, 0.75, 0, 0.62, -0.42], csm(cseg(t, 5.4, 15)));
+    h.duF.root.visible = h.pf.root.visible = t < 5.6; filmFade(t, 15, [5.6]); return h; }}; }
+const FILME_AKT1 = [
+  {id:'ankunft', n:'Ankunft in Morgenrot', d:'Das erste Dorf', build:buildAnkunft, when:() => Math.hypot(player.pos.x - TOWNS[0].x, player.pos.z - TOWNS[0].z) < TOWNS[0].r - 3},
+  {id:'schlafhalle', n:'Die Schlafhalle', d:'Bei Jona am Bett', build:buildFilmHalle, innen:1},
+  {id:'atemzug', n:'Der erste Atemzug', d:'Die Linderung wirkt', build:buildFilmAtem, innen:1},
+];
+// Alle Filme in der Reihenfolge der Geschichte. innen = eigene Bühne, läuft auch in Gebäuden. when = startet von selbst, sobald es zutrifft (einmal)
 const FILME = [
   {id:'somnis', n:'Somnis', d:'Wie die Welt einschlief', build:buildOpening},
+  ...FILME_AKT1,
   {id:'schlafzone', n:'Die Schlafzone', d:'Die erste alte Stadt', build:buildSchlafzone, when:() => redZone(player.pos.x, player.pos.z) > 0.3},
 ];
 const filmSeen = id => !!(G.film && G.film[id]);
 function playFilm(id, after){
-  const F = FILME.find(f => f.id === id); if (!F || CUT.on || mode !== 'over'){ if (after) after(); return; }
+  const F = FILME.find(f => f.id === id); if (!F || CUT.on || !(mode === 'over' || F.innen && mode === 'int')){ if (after) after(); return; }
   closeOverlay(); audioInit(); csEl(); CUT.saved = {music:musicMode, pos:camera.position.clone()};
   let S; try { S = F.build(); } catch (e){ console.error(e); if (after) after(); return; }   // lieber ohne Film weiterspielen als hängen bleiben
   S.id = id; S.after = after; CUT.scene = S; CUT.t = 0; CUT.last = performance.now(); CUT.at = S.at || null; CUT.clock = S.clock; CUT.on = true; overlay = 'cut'; attackHeld = false;
@@ -8594,14 +8672,14 @@ function updateCutscene(){   // echte Zeit statt Spielzeit, damit Bild und Musik
   if (S.warm && S.warm.length && CUT.t > S.warm[0][0]){ const [, k, f] = S.warm.shift(); if (!S.parts[k]){ S.parts[k] = f(); renderer.compile(S.parts[k].scene, S.parts[k].cam); } CUT.last = performance.now(); }   // nächste Bühne vorbereiten, ohne dass die Zeit weiterläuft
   try { CUT.stage = S.update(CUT.t, dt); } catch (e){ console.error(e); csEnd(); return; }
   if (CUT.t >= S.len) csEnd(); }
-function drawFilm(){ const q = CUT.stage; if (!q) return false; const a = innerWidth/innerHeight; if (q.cam.aspect !== a){ q.cam.aspect = a; q.cam.fov = q.fov = (q.fov0 = q.fov0 || q.cam.fov)*(a < 1 ? 1.3 : 1); } q.cam.updateProjectionMatrix(); renderer.setRenderTarget(null); renderer.render(q.scene, q.cam); return true; }
+function drawFilm(){ const q = CUT.stage; if (!q) return false; const a = innerWidth/innerHeight; if (q.asp !== a){ q.asp = q.cam.aspect = a; q.cam.fov = q.fov = (q.fov0 = q.fov0 || q.cam.fov)*(a < 1 ? q.hoch || 1.3 : 1); } q.cam.updateProjectionMatrix(); renderer.setRenderTarget(null); renderer.render(q.scene, q.cam); return true; }
 function csSkip(){ if (CUT.on && CUT.t > 0.4) csEnd(); }
 function csEnd(){
   const S = CUT.scene; CUT.on = false; CUT.stage = null; CUT.at = null; CUT.clock = undefined; CUT.scene = null;
   for (const k in S.parts || {}){ const q = S.parts[k], own = new Set([OLDV.leaf, ...NAT.T.flatMap(t => [...t.wood, ...t.leaf])]), keep = new Set([VEG.white, NAT.wood, NAT.leaf, NAT.leafB, CAR_M]); for (const f of q.figs || []){ f.parent && f.parent.remove(f); freeFig(f); }
     q.scene.traverse(o => { if (o.geometry && !own.has(o.geometry)) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); for (const m of [].concat(o.material || [])) if (!keep.has(m)){ for (const u of ['map', 'emissiveMap']) if (m[u] && m[u] !== RDUST.material.map) m[u].dispose(); if (m.uniforms) for (const u in m.uniforms) if (m.uniforms[u].value && m.uniforms[u].value.isTexture) m.uniforms[u].value.dispose(); m.dispose(); } }); }
   if (CUT.score){ const sc = CUT.score; CUT.score = null; sc.bus.gain.cancelScheduledValues(AC.currentTime); sc.bus.gain.setTargetAtTime(0.0001, AC.currentTime, 0.25); setTimeout(() => { for (const n of sc.nodes) try { n.stop(); } catch (e){} sc.bus.disconnect(); }, 1500); }
-  if (musBus && AC){ const back = musicHoldMode || CUT.saved.music || 'over'; musicHold = false; theme = null; musicMode = null; setVolumes(); setTimeout(() => { if (!CUT.on) playMusic(mode === 'over' ? back : musicMode || 'over'); }, 900); }
+  if (musBus && AC){ const back = musicHoldMode || CUT.saved.music || 'over'; musicHold = false; theme = null; musicMode = null; setVolumes(); setTimeout(() => { if (!CUT.on) playMusic(mode === 'over' || mode === 'int' ? back : musicMode || 'over'); }, 900); }
   $('cut').style.display = 'none'; document.body.classList.remove('cutting'); overlay = null; camSnap = true; if (S.at) streamChunks(99);
   const neu = !filmSeen(S.id); G.film = G.film || {}; G.film[S.id] = 1; if (S.after) S.after(); else if (neu) message('Neu im Filmarchiv (Menü)', '#d8d0b9'); saveGame(false);
 }
@@ -8614,7 +8692,166 @@ function filmTick(dt){ filmT -= dt; if (filmT > 0) return; filmT = 0.5; if (!sta
   filmRuhe += 0.5; if (filmRuhe >= 1.5){ filmRuhe = 0; playFilm(F.id); } }
 function openFilmarchiv(){ openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc; const L = FILME.filter(f => filmSeen(f.id));
   talkEl.innerHTML = `<div class="who">🎬 Filmarchiv</div><p>${L.length ? 'Hier kannst du gesehene Szenen noch einmal ansehen.' : 'Noch keine Szenen gesehen.'} Weitere kommen mit der Geschichte dazu.</p><div class="menu row" style="flex-wrap:wrap">${L.map(f => `<button class="btn" data-film="${f.id}">${f.n}<br><small>${f.d}</small></button>`).join('')}<button class="btn ghost" data-bye>Schließen</button></div>`;
-  talkEl.querySelectorAll('[data-film]').forEach(b => b.onclick = e => { e.stopPropagation(); if (mode !== 'over' || riding || player.inCoach) return message('Filme kannst du nur draußen und zu Fuß ansehen.', '#ffd84d'); playFilm(b.dataset.film); }); }
+  talkEl.querySelectorAll('[data-film]').forEach(b => b.onclick = e => { e.stopPropagation(); const F = FILME.find(f => f.id === b.dataset.film); if (!(mode === 'over' || F.innen && mode === 'int') || riding || player.inCoach) return message('Diesen Film kannst du nur draußen und zu Fuß ansehen.', '#ffd84d'); playFilm(F.id); }); }
+// ============================================================ Geschichte: Akt 1 in Morgenrot, die begehbare Schlafhalle, Jona, Nele und das Notizbuch
+// G.akt = {n:Akt, schritt:Aufgabe im Akt, wahl:Entscheidung in Akt 3}. mira = Mira hat vom Weg erzählt, zu = Hinweis für diesen Schritt ausgeblendet
+ITEMS.notizbuch = {n:'Dr. Brandts Notizbuch', d:'Das Buch einer Ärztin aus dem Jahr 2050. Öffne es, um darin zu lesen.', c:'#7a4a3a', p:0, use:'buch', fest:true};
+const AKT1 = ['Erste Schritte', 'Die Schlafhalle', 'Was in ihnen steckt', 'Der erste Atemzug', 'Windherz', 'Das Notizbuch'];
+const AKT1_LOHN = [null, {xp:40}, {xp:60, gold:80}, {xp:120}, {xp:150, gold:60}, {xp:250, gold:120}];
+const aktNpc = (stadt, i = 0) => interact.find(n => n.type === 'npc' && n.id === `${stadt}_${i}`);
+const HALLE = interact.find(n => n.type === 'enter' && n.kind === 'schlaf');
+const akt1 = s => G.akt && G.akt.n === 1 && G.akt.schritt === s;
+const LIND = MEDS.find(m => m.id === 'linderung');
+const QUELLE = {wach:['sonnensau', 'Glimmkerne von <b>Glimmsäcken</b>'], klar:['schaf', 'Wolkenflaum von <b>Wolkenstelzern</b>'], stark:['kuh', 'rohes Fleisch von <b>Orgelrücken</b>']};
+// Was für die Linderung im Rucksack noch fehlt
+function aktFehlt(){ const o = {}; for (const [k, n] of Object.entries(G.items)){ const p = n > 0 && sampleProps(k); if (p) for (const w in p) o[w] = (o[w] || 0) + p[w]*n; } return Object.keys(LIND.need).filter(w => (o[w] || 0) < LIND.need[w]); }
+const aktProben = () => Math.min(3, Object.keys(lab().known).length);
+
+// ---------- Nele steht in Windherz am Dorfplatz, nicht weit von Müller Gerd
+{ const t = townById('birkenfeld'), gerd = aktNpc('birkenfeld'), frei = t.npcSpots.filter(p => Math.hypot(p[0] - gerd.x, p[1] - gerd.z) > 2).sort((a, b) => Math.hypot(a[0] - gerd.x, a[1] - gerd.z) - Math.hypot(b[0] - gerd.x, b[1] - gerd.z))[0], [x, z] = frei;
+  const g = person(x, z, 0xc8a45a, null, 'nele'); g.rotation.y = Math.atan2(t.x - x, t.z - z) + Math.PI; interact.push({type:'npc', id:'birkenfeld_nele', name:'Nele', x, z, t, story:true, mark:questMark(x, z)}); }
+
+// ---------- Gespräche: Seiten nacheinander, erst am Ende geht die Geschichte weiter
+function aktRede(wer, ort, seiten, ende, schluss = 'Gut'){
+  let i = 0; const zeig = () => { const last = i === seiten.length - 1, q = seiten[i], [name, text] = Array.isArray(q) ? q : [wer, q];
+    openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc;
+    talkEl.innerHTML = `<div class="who">${esc(name)} <span class="dim">· ${esc(ort)}</span></div><p>${text}</p><div class="menu row"><button class="btn" data-akt>${last ? schluss : 'Weiter'}</button></div>`;
+    talkEl.querySelector('[data-akt]').onclick = e => { e.stopPropagation(); if (!last){ i++; zeig(); return; } closeOverlay(); if (ende) ende(); }; };
+  sfx('talk'); zeig();
+}
+function aktWeiter(){
+  const A = G.akt, l = A.n === 1 && AKT1_LOHN[A.schritt], alt = AKT1[A.schritt]; A.schritt++; delete A.zu;
+  if (l){ if (l.gold) G.gold += l.gold; sys(`Geschichte: »${alt}« geschafft${l.gold ? ` (+${l.gold} Gold)` : ''}`); sfx('quest'); }
+  if (A.n === 1 && A.schritt >= AKT1.length){ A.n = 2; A.schritt = 0; }
+  if (l) addXp(l.xp); aktStart(); updateMarks(); tutT = 0; saveGame(false);
+}
+// Beim Beginn eines Schritts: wer die Linderung schon erforscht hat, braucht dafür nicht noch einmal ins Labor
+function aktStart(){
+  if (akt1(3) && lab().done.linderung && have('linderung') < 2){ addItem('linderung', 2 - have('linderung'), true); sys('Du hast die Linderung schon erforscht. Mira gibt dir zwei Dosen davon.'); }
+}
+function aktRedet(npc){
+  const A = G.akt; if (!A) return false;
+  if (npc.id === 'gruenau_0' && akt1(1) && !A.mira){
+    aktRede(npc.name, npc.t.name, ['Du hast gute Arbeit geleistet. Setz dich einen Moment. Es geht um Jona.', 'Drei Wochen schläft dein Geschwister jetzt. Wir haben Jona in die <b>Schlafhalle</b> gebracht, zu den anderen. Dort ist es warm, und es ist immer jemand da.', 'Die Halle war früher eine Scheune. Du erkennst sie am Schild mit dem Bett. Geh ruhig vor, ich komme nach.'], () => { A.mira = 1; updateMarks(); tutT = 0; saveGame(false); }, 'Ich gehe zu Jona'); return true; }
+  if (npc.id === 'birkenfeld_0' && akt1(4)){
+    if (!have('linderung')){ aktRede(npc.name, npc.t.name, ['Mira hat geschrieben, dass ihr ein Mittel habt. Meine Frau Hedda schläft oben in der Kammer, und ihr Atem wird jeden Tag flacher.', 'Du hast keine Linderung dabei? Dann bitte ich dich: Stell noch eine Dosis her und komm wieder.'], null, 'Ich komme wieder'); return true; }
+    aktRede(npc.name, npc.t.name, ['Mira hat geschrieben, dass ihr ein Mittel habt. Meine Frau Hedda schläft oben in der Kammer, seit dem Winter.', ['Du', 'Du gibst Gerd die Linderung. Er verschwindet im Haus. Nach einer Weile knarrt die Treppe.'], 'Sie atmet ruhig. Zum ersten Mal habe ich sie nicht zählen müssen, die Atemzüge. Danke.', 'Rede noch mit <b>Nele</b>, drüben am Brunnen. Sie hat keinen roten Schimmer in den Augen. Und trotzdem lacht hier keiner so viel wie sie.'], () => { if (!have('linderung')) return; takeItems({linderung:1}); A.gerd = 1; aktGerd(); }, 'Ich suche Nele'); return true; }
+  if (npc.id === 'birkenfeld_nele'){
+    if (akt1(4) && !A.gerd){ aktRede('Nele', npc.t.name, ['Du kommst aus Morgenrot, das sieht man an den Stiefeln. Gerd wartet auf dich. Er tut so, als würde er Mehl sieben.'], null, 'Bis gleich'); return true; }
+    if (akt1(4)){ aktRede('Nele', npc.t.name, ['Du schaust mir in die Augen. Das machen alle. Nein, da ist kein Rot. Ich kann morgen einschlafen oder in vierzig Jahren.', 'Früher hatte ich Angst davor. Dann habe ich gemerkt, dass ich die Tage zähle statt sie zu haben. Seitdem backe ich lieber.', 'Du suchst ein Mittel, stimmt’s? Dann geh nach <b>Glimmermoor</b> zur Försterin Ilka. Ihre Großmutter war Ärztin, als alles anfing. Ilka hat noch ein Buch von ihr.', 'Und wenn ihr es findet, weckt mich als Erste. Ich will nichts verpassen.'], aktWeiter, 'Versprochen'); return true; }
+    aktRede('Nele', npc.t.name, [G.akt.n > 1 || G.akt.schritt > 4 ? 'Na, hast du schon die Welt gerettet? Nein? Dann iss wenigstens ein Stück Brot.' : 'Hallo! Dich kenne ich noch nicht. Ich bin Nele. Wenn du Hunger hast, folge einfach dem Geruch.'], null, 'Bis bald'); return true; }
+  if (npc.id === 'moorhain_0' && akt1(5)){
+    aktRede(npc.name, npc.t.name, ['Nele schickt dich? Dann geht es um das Buch.', 'Meine Großmutter hieß wie ich, <b>Dr. Ilka Brandt</b>. Sie trug das Gen. Als in ihrem Krankenhaus alle Kollegen schliefen, hat sie allein weitergemacht, viele Jahre lang.', 'Ich kann Spuren lesen und Bäume zählen. Aber ihre Formeln verstehe ich nicht. Ich habe das Buch nur trocken gehalten.', 'Nimm es mit. Und lies die letzte Seite. Dort steht ein Ort, an den ich mich nie getraut habe.'], () => { if (!have('notizbuch')) addItem('notizbuch', 1, true); notizbuchLesen(aktWeiter); }, 'Das Buch öffnen'); return true; }
+  return false;
+}
+function aktGerd(){ updateMarks(); tutT = 0; saveGame(false); }
+// Gelbes Ausrufezeichen über den Figuren der Geschichte
+function aktMarke(n){ const A = G.akt; if (!A || A.n !== 1) return false; return n.id === 'gruenau_0' ? A.schritt === 1 && !A.mira : n.id === 'birkenfeld_0' ? A.schritt === 4 && !A.gerd : n.id === 'birkenfeld_nele' ? A.schritt === 4 && !!A.gerd : n.id === 'moorhain_0' ? A.schritt === 5 : false; }
+
+// ---------- Das Notizbuch
+const NOTIZEN = [
+  ['11. März 2050', 'Klinik Kronfall, Nachtdienst. Ein Mann, 34, schläft seit gestern Abend. Er lässt sich nicht wecken. Kein Fieber, keine Verletzung. An seinem Ärmel klebt violetter Blütenstaub. Ich habe es nicht gemeldet. Es war ein ruhiger Dienst.'],
+  ['29. März 2050', 'Heute hat niemand mehr den Dienst übernommen. Professor Lindt schläft im Pausenraum, die Schwestern auf den Gängen. Ich habe sie zugedeckt. Seit sechzig Stunden bin ich wach und nicht müde. Warum ich?'],
+  ['2. Juni 2050', 'In meinen Augen ist ein roter Rand. Bei dem Jungen am Funkgerät auch. Ich glaube, es liegt im Blut. Wer dieses Gen hat, schläft nicht ein. Alle anderen altern weiter, langsamer als wir, und trinken, wenn man ihnen etwas auf die Zunge gibt.'],
+  ['Letzte Seite', 'Ich nehme die Proben mit. Meine Aufzeichnungen bleiben im <b>Bunker unter Kronfall</b>, dort ist es trocken. Wer das hier liest, ist wach. Das ist schon die halbe Arbeit.<br><br><i>Dr. Ilka Brandt</i>'],
+];
+function notizbuchLesen(ende){ aktRede('Dr. Brandts Notizbuch', 'Kronfall, 2050', NOTIZEN.map(([d, t]) => ['Dr. Brandts Notizbuch', `<b>${d}</b><br>${t}`]), () => { if (G.akt && !G.akt.buch){ G.akt.buch = 1; sys('Der 11. März? Der erste bekannte Fall war am 14. März in Soltara, drei Tage später …'); } if (ende) ende(); }, 'Buch schließen'); }
+
+// ---------- Ziele: Hinweis oben (tut), Punkt auf der Karte, Pfeil auf der kleinen Karte
+function aktSchritt(){   // {n:Name, text, ziel:{x,z}} des laufenden Schritts oder null
+  const A = G.akt; if (!A || A.n !== 1) return null; const s = A.schritt, N = AKT1[s], npc = (id, i) => { const n = aktNpc(id, i); return n && {x:n.x, z:n.z, t:n.t}; };
+  if (s === 0) return {n:N, text:'Hilf <b>Dorfälteste Mira</b> und besiege 3 Schleimlinge.', ziel:npc('gruenau')};
+  if (s === 1) return A.mira ? {n:N, text:'Besuche <b>Jona</b> in der Schlafhalle von Morgenrot (Schild mit dem Bett).', ziel:HALLE, bett:true} : {n:N, text:'Sprich mit <b>Dorfälteste Mira</b> am Brunnen. Es geht um Jona.', ziel:npc('gruenau')};
+  const lager = w => { let b = null, bd = 1e9; const P = mode === 'int' ? inside.door : player.pos; for (const c of camps) if (c.comp.includes(QUELLE[w][0])){ const d = Math.hypot(c.x - P.x, c.z - P.z); if (d < bd){ bd = d; b = c; } } return b; };
+  if (s === 2){ const f = aktFehlt()[0]; return {n:N, text:`Sammle Proben und untersuche 3 davon im <b>Labor</b> (Knopf „Labor“ oder Taste L): ${aktProben()}/3.${f ? ` Gut sind ${QUELLE[f][1]}.` : ''}`, ziel:f && lager(f), fern:true}; }
+  if (s === 3){ if (have('linderung')) return {n:N, text:'Bring die <b>Linderung</b> zu Jona in die Schlafhalle.', ziel:HALLE, bett:true};
+    if (lab().slots.some(q => q.kind === 'exp' && q.med === 'linderung')) return {n:N, text:'Die <b>Linderung</b> entsteht im Labor. Das dauert ein paar Minuten.'};
+    const f = aktFehlt()[0]; return f ? {n:N, text:`Für die Linderung fehlt noch <b>${WIRK[f][0]}</b>: ${QUELLE[f][1]}.`, ziel:lager(f), fern:true} : {n:N, text:`Du hast genug Proben. Stelle im <b>Labor</b> die Linderung her (${LIND.gold} Gold). Neue Proben musst du erst untersuchen.`}; }
+  if (s === 4) return A.gerd ? {n:N, text:'Rede mit <b>Nele</b> am Brunnen von Windherz.', ziel:npc('birkenfeld', 'nele')} : have('linderung') ? {n:N, text:'Bring die zweite Dosis zu <b>Müller Gerd</b> nach Windherz.', ziel:npc('birkenfeld')} : {n:N, text:'Müller Gerd in Windherz braucht <b>Linderung</b>. Stelle im Labor noch eine Dosis her.'};
+  return {n:N, text:'Besuche <b>Försterin Ilka</b> in Glimmermoor und frage nach dem Buch.', ziel:npc('moorhain')};
+}
+function aktPunkt(from){ const s = aktSchritt(); return s && s.ziel && G.akt.schritt > 0 ? {x:s.ziel.x, z:s.ziel.z, q:{title:s.n}} : null; }
+// nurDanach: erst nach dem Tutorial zeigen. Pfeile am Boden nur in der Nähe des Ziels, sonst zeigt die kleine Karte die Richtung
+function aktZiel(nurDanach){
+  const A = G.akt; if (!A || A.n !== 1 || A.schritt === 0 || mode === 'dun' || nurDanach && (G.tut < 99 || A.zu === A.schritt || tutEndPending || riding)) return null;
+  const s = aktSchritt(), z = s.ziel, text = (nurDanach ? `<b>${s.n}:</b> ` : '') + s.text;
+  if (mode === 'int'){ if (s.bett && inside.kind === 'schlaf') return {x:0, z:-2.5, text:'Setz dich zu <b>Jona</b>, ganz hinten in der Mitte.'}; const ex = z && inside.spots.find(q => / verlassen$/.test(q.label)); return ex ? {x:ex.x, z:ex.z, text} : {text}; }
+  if (!z) return {text}; return {x:z.x, z:z.z, text, fern:s.fern || Math.hypot(z.x - player.pos.x, z.z - player.pos.z) > 120};
+}
+// Karte im Questbuch
+function aktKarte(){
+  const A = G.akt; if (!A) return ''; const box = (t, h) => `<div class="quest"><span class="qi">${svgWrap(IC.book('#c8a060'))}</span><div><b>${t}</b>${h}</div></div>`;
+  if (A.n === 1) return box('Geschichte · Akt 1: Morgenrot', `<div>${aktSchritt().text}</div><div style="margin-top:6px">${AKT1.map((n, i) => `<div class="${i < A.schritt ? 'ok' : i === A.schritt ? '' : 'dim'}">${i < A.schritt ? '✓' : i === A.schritt ? '➤' : '·'} ${n}</div>`).join('')}</div>`);
+  if (A.alt) return box('Geschichte · Akt 1: Morgenrot', `<div>Dein Spielstand ist schon weiter als der erste Akt. Du kannst ihn trotzdem spielen und Jona, Nele und das Notizbuch kennenlernen.</div><button class="btn" data-aktneu style="margin-top:8px">Akt 1 spielen</button>`);
+  return box('Geschichte · Akt 2: Die Schlafzone', '<div>Das Notizbuch nennt den Bunker unter Kronfall. Wie es dort weitergeht, erfährst du in einer der nächsten Versionen.</div>');
+}
+$('inv').addEventListener('click', e => { if (!e.target.closest('[data-aktneu]')) return; e.stopPropagation(); G.akt = {n:1, schritt:1, wahl:null}; closeOverlay(); updateMarks(); sys('Akt 1 beginnt: Sprich mit Dorfälteste Mira in Morgenrot.'); saveGame(false); }, true);
+
+// ---------- Prüft zweimal je Sekunde, ob ein Schritt von selbst fertig ist
+let aktT = 0;
+function aktTick(dt){
+  aktT -= dt; if (aktT > 0) return; aktT = 0.5; if (!started || CUT.on || overlay || player.dead || !G.akt || G.akt.n !== 1) return;
+  if (akt1(0) && G.done.gruenau_0_0) aktWeiter();
+  else if (akt1(2) && aktProben() >= 3){ aktWeiter(); setTimeout(() => sys('Mira gibt dir 80 Gold aus der Dorfkasse. Stelle damit im Labor die Linderung her.'), 900); }
+}
+// Laden: neue Felder anlegen. Alte Spielstände steigen passend zu ihrem Level ein
+function aktLaden(saved){
+  if (!saved){ const l = G.level || 1; G.akt = l < 8 ? {n:1, schritt:G.done.gruenau_0_0 || l >= 3 ? 1 : 0, wahl:null} : {n:2, schritt:0, wahl:null, alt:1}; setTimeout(() => sys(l < 8 ? 'Neu: Die Geschichte beginnt. Sprich mit Dorfälteste Mira in Morgenrot.' : 'Neu: Akt 1 der Geschichte. Du kannst ihn im Questbuch starten (Status → Quests).'), 5200); }
+  if (discovered.towns.gruenau) G.film.ankunft = 1;
+  const L = G.lab; if (!L) return; for (const s of L.staff || []) if (s.name === 'Nele' && !L.staff.some(q => q.name === 'Nora')) s.name = 'Nora';   // Nele gehört jetzt zur Geschichte
+  for (const s of L.slots || []){ if (s.kind === 'up' && LAB_UP[s.to]) s.end = Math.min(s.end, s.start + LAB_UP[s.to].dur); if (s.kind === 'exp' && !(L.done || {})[s.med]){ s.ok = true; s.ch = 100; s.end = Math.min(s.end, s.start + MED_ERST[s.med]); } }
+}
+
+// ============================================================ Die Schlafhalle von innen
+let halleCache = null;
+function halleBetten(){   // Betten und Schläfer einmal bauen und wiederverwenden
+  const n = Math.max(0, Math.min(5, lab().sleepers)), da = G.akt.n > 1 && !G.akt.alt || G.akt.schritt > 1, sig = [n, G.akt.n, da].join(); if (halleCache && halleCache.sig === sig) return halleCache;
+  if (halleCache){ for (const f of halleCache.figs){ f.parent && f.parent.remove(f); freeFig(f); } halleCache.g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
+  const g = new THREE.Group(), figs = [], L = c => new THREE.MeshLambertMaterial({color:c}), wool = [L(0x526b52), L(0x6d6256), L(0x5a6670)], decken = [];
+  const jd = schlafBett(g, 0, -4.2, wool[0]); schlafLieg(g, figs, 0, -4.2, jonaLook(G.akt.n), 0.28); decken.push([jd, G.akt.n > 1 || G.akt.schritt > 3 ? 1.25 : 3.2]);
+  HALLE_BETT.forEach(([x, z], i) => { const m = schlafBett(g, x, z, wool[(i + 1) % 3]); if (i < n){ schlafLieg(g, figs, x, z, SCHLAEFER[i], -0.1); decken.push([m, 1.3 + i*0.13]); } });
+  if (da)schalLegen(g, 0, -3.5);   // Jonas Schal
+  return halleCache = {sig, g, figs, decken};
+}
+const HALLE_BETT = [[-2.7, -4.2], [2.7, -4.2], [-5.4, -4.2], [5.4, -4.2], [-5.4, 1.0], [5.4, 1.0], [-2.9, 1.0]];
+function buildSchlaf(){
+  const W = 14, D = 12; room(W, D, plankTex, logWand(), true); const H = halleBetten(); intGroup.add(H.g); inside.decken = H.decken;
+  const ob = (x, z, hw, hd) => inside.obs.push({x, z, r:0, box:true, hw, hd, c:1, s:0}); ob(0, -4.2, 0.55, 1.1); for (const [x, z] of HALLE_BETT) ob(x, z, 0.55, 1.1);
+  for (const x of [-4.1, 4.1]) ib(new THREE.BoxGeometry(0.16, 2.8, 0.16), 0x4a3626, x, 1.4, -1.6);
+  // Läufer, Ofen, Regal mit Tüchern und Krügen, Schalen mit Kräutern
+  ib(new THREE.BoxGeometry(1.8, 0.03, 8.6), 0x526b52, 0, 0.02, 1.3); ib(new THREE.BoxGeometry(1.5, 0.035, 8.3), 0x6b8068, 0, 0.022, 1.3);
+  ib(cyl(0.5, 0.55, 1.3, 12), 0x3a3d40, 6.2, 0.65, -1.5); ib(cyl(0.12, 0.12, 1.5, 8), 0x3a3d40, 6.2, 2.0, -1.5); const gl = ib(new THREE.BoxGeometry(0.05, 0.28, 0.42), 0, 5.66, 0.5, -1.5, 0, new THREE.MeshBasicMaterial({color:0xff8a2a})); inside.fx.push(gl); ob(6.2, -1.5, 0.55, 0.55); ib(cyl(0.22, 0.18, 0.26, 12), 0x54585c, 6.2, 1.43, -1.5);
+  ib(new THREE.BoxGeometry(0.4, 1.9, 2.4), 0x5a3a1e, -6.7, 0.95, -1.6); for (let i = 0; i < 9; i++) ib(i % 3 ? new THREE.BoxGeometry(0.34, 0.14 + (i % 2)*0.08, 0.5) : cyl(0.1, 0.12, 0.26, 8), [0xd8d0b9, 0x87977b, 0xb9ad94][i % 3], -6.52, 0.72 + Math.floor(i/3)*0.56, -2.35 + (i % 3)*0.75); ob(-6.7, -1.6, 0.3, 1.2);
+  const kerze = (x, z) => { ib(new THREE.BoxGeometry(0.42, 0.62, 0.42), 0x6a4a30, x, 0.31, z); ib(cyl(0.035, 0.04, 0.16, 10), 0xefe4c4, x, 0.7, z); const f = ib(sph(0.03, 8, 6), 0, x, 0.83, z, 0, new THREE.MeshBasicMaterial({color:0xffd27a})); inside.fx.push(f); ob(x, z, 0.24, 0.24); };
+  kerze(0.95, -4.95); kerze(-3.65, -4.95); kerze(4.45, 0.3);
+  for (const [x, z, c, i] of [[0, -4.6, 0xffb060, 1.25], [-4.4, 0.6, 0xffc890, 0.55], [4.6, 0.6, 0xffc890, 0.55]]){ const l = new THREE.PointLight(c, i, 11); l.position.set(x, 2.1, z); intGroup.add(l); }
+  // Pflegerin am Nachbarbett, Pfleger am Ofen; Mira kommt beim ersten Besuch nach
+  ib(new THREE.BoxGeometry(0.42, 0.5, 0.42), 0x7a5638, -1.62, 0.25, -4.4); const ada = intPerson(-1.62, -4.4, 0x87977b, Math.PI/2, true, 'pfleg'), ko = intPerson(4.9, -1.2, 0x526b52, -Math.PI/2 + 0.01, false, 'pfleger'); ob(-1.62, -4.4, 0.3, 0.3); ob(4.9, -1.2, 0.3, 0.3);
+  { const b = ib(cyl(0.12, 0.07, 0.09, 12), 0x8a5a33, -1.98, 0.98, -4.42); b.castShadow = false; ib(cyl(0.1, 0.1, 0.012, 12), 0xc89a4a, -1.98, 1.02, -4.42); }
+  if (akt1(1)){ intPerson(1.5, -2.6, 0x7a4a6a, Math.atan2(-1.5, -1.4) + Math.PI, false, 'mira'); ob(1.5, -2.6, 0.3, 0.3); }
+  inside.spots.push({x:0, z:-2.5, label:'Zu Jona setzen', fn:aktJona}, {x:-1.7, z:-2.7, label:'Mit Pflegerin Adda reden', fn:() => aktRede('Pflegerin Adda', 'Schlafhalle', [G.akt.n > 1 || G.akt.schritt > 3 ? 'Seit der Linderung ist es hier nachts still. Kein Keuchen mehr. Du weißt nicht, was das für uns bedeutet.' : 'Ein Löffel Brühe, warten, bis geschluckt wird, noch ein Löffel. Alle zwei Stunden, bei jedem. Die Schläfer altern langsamer als wir. Aber sie werden trotzdem dünner.'], null, 'Danke, Adda')},
+    {x:4.2, z:-0.6, label:'Mit Pfleger Korbin reden', fn:() => aktRede('Pfleger Korbin', 'Schlafhalle', [lab().sleepers > 0 ? `${lab().sleepers === 1 ? 'Eine Person liegt' : lab().sleepers + ' Leute liegen'} hier außer Jona. Ich drehe sie jeden Morgen um und rede dabei mit ihnen. Mira sagt, das schadet nicht.` : 'Die anderen Betten sind leer. Du hast sie geweckt. Ich habe trotzdem alle frisch bezogen, man weiß ja nie.'], null, 'Bis später')},
+    {x:0, z:D/2 - 0.6, label:'Schlafhalle verlassen', fn:() => leaveBuilding()});
+  inside.start = [0, D/2 - 1.6];
+}
+function aktJona(){
+  const A = G.akt;
+  if (akt1(1)){ A.mira = 1; return playFilm('schlafhalle', () => aktRede('Dorfälteste Mira', 'Schlafhalle', ['Früher dachten wir, man müsste nur warten. Heute weiß ich: Die Brühe reicht nicht für immer. Aber wir sind nicht hilflos.', 'In den Tieren und Pflanzen da draußen steckt etwas, das der Krankheit widersteht. Sammle Proben und untersuche sie im <b>Labor</b>.', 'Drei verschiedene genügen für den Anfang. Nimm vor allem, was wach, klar und stark macht: <b>Glimmsäcke</b>, <b>Wolkenstelzer</b> und <b>Orgelrücken</b>.'], () => { aktWeiter(); halleNeu(); }, 'Ich fange an')); }
+  if (akt1(3) && have('linderung')) return playFilm('atemzug', () => { takeItems({linderung:1}); aktWeiter(); halleNeu(); aktRede('Dorfälteste Mira', 'Schlafhalle', ['Hörst du das? Nein? Genau. So ruhig war es hier noch nie.', 'Eine Dosis ist noch übrig. In <b>Windherz</b> schläft die Frau von Müller Gerd. Bringst du sie ihm?'], null, 'Ich mache mich auf den Weg'); });
+  if (!filmSeen('schlafhalle')) return playFilm('schlafhalle', () => {});
+  const ruhig = A.n > 1 || A.schritt > 3;
+  aktRede('Jona', 'Schlafhalle', [ruhig ? 'Jona atmet ruhig und gleichmäßig. Die Hand ist warm. Du erzählst von unterwegs, bis die Kerze ein Stück kürzer ist.' : 'Jonas Atem geht flach und schnell. Du ziehst die Decke höher. „Ich finde etwas“, sagst du. „Versprochen.“'], null, 'Aufstehen');
+}
+function halleNeu(){ if (!inside || inside.kind !== 'schlaf') return; const p = player.pos.clone(), f = player.face.clone(); buildInteriorFloor(1); player.pos.copy(p); player.face.copy(f); }
+function halleTick(){ if (mode === 'int' && inside && inside.decken) for (const [m, v] of inside.decken) m.scale.z = 1 + Math.sin(worldT*v + m.position.x)*(v > 2 ? 0.016 : 0.035); }
+
+// ---------- Die Hütte: Jonas leeres Bett mit dem roten Schal
+function jonasBett(){
+  const x = -3.6, z = 0.9, leer = G.akt.schritt > 1 || G.akt.n > 1 && !G.akt.alt; ib(new THREE.BoxGeometry(2.0, 0.5, 1.2), 0x6a4426, x, 0.25, z); ib(new THREE.BoxGeometry(1.8, 0.16, 1.1), 0x87977b, x + 0.1, 0.55, z); ib(new THREE.BoxGeometry(0.5, 0.18, 0.9), 0xe8e0cc, x - 0.65, 0.62, z);
+  if (!leer){ ib(new THREE.BoxGeometry(0.22, 0.05, 1.0), 0x9a3a2e, x + 0.35, 0.655, z, 0.12); ib(new THREE.BoxGeometry(0.2, 0.045, 0.5), 0x8a3228, x + 0.52, 0.65, z + 0.3, 0.7); }
+  inside.obs.push({x, z, r:0, box:true, hw:1.1, hd:0.7, c:1, s:0});
+  inside.spots.push({x:x + 1.5, z:z + 0.4, label:'Jonas leeres Bett', fn:() => aktRede('Jonas Bett', 'Deine Hütte', [leer ? 'Das Bett ist gemacht. Der Schal liegt jetzt in der Schlafhalle, bei Jona.' : 'Jonas roter Schal liegt noch auf der Decke. Seit drei Wochen hat ihn niemand angefasst. An dem Abend hatte Jona nur gesagt: „Ich lege mich kurz hin.“'], null, 'Weiter')});
+}
 // ============================================================ Sprachen (Deutsch / English)
 // Übersetzt Menüs, Knöpfe und Anzeigen automatisch im ganzen Dokument. Texte der Figuren folgen später.
 const LANGS = {de:'Deutsch', en:'English'};
@@ -8787,7 +9024,7 @@ const hudText = (el, v) => { v = String(v); if (el.textContent !== v) el.textCon
 function updateHud(){
   hudText($('lvl'), `Lv ${G.level}` + (G.pts > 0 ? `  (+${G.pts})` : ''));
   hudText($('ttl'), `${G.gold} Gold` + (G.title && !settings.touch ? ` · »${G.title}«` : ''));
-  hudText($('zone'), mode === 'int' ? `${inside.kind === 'guild' ? 'Abenteurergilde' : inside.kind === 'hall' ? 'Rathaus' : inside.door.inn ? 'Gasthaus' : inside.door.hut ? 'Deine Hütte' : 'Wohnhaus'}${inside.door.hut ? '' : ' · ' + inside.t.name}${G.rank !== undefined ? ' · Rang ' + RANKS[G.rank] : ''}` : mode === 'dun' ? `${dun.cave.name} · Ebene ${dun.floor}` : player.safe ? `${player.safe.name} · sicherer Ort` : (powerT > 0 ? `Kraft ${Math.ceil(powerT)} s` : ''));
+  hudText($('zone'), mode === 'int' ? `${inside.kind === 'guild' ? 'Abenteurergilde' : inside.kind === 'hall' ? 'Rathaus' : inside.kind === 'schlaf' ? 'Schlafhalle' : inside.door.inn ? 'Gasthaus' : inside.door.hut ? 'Deine Hütte' : 'Wohnhaus'}${inside.door.hut ? '' : ' · ' + inside.t.name}${G.rank !== undefined ? ' · Rang ' + RANKS[G.rank] : ''}` : mode === 'dun' ? `${dun.cave.name} · Ebene ${dun.floor}` : player.safe ? `${player.safe.name} · sicherer Ort` : (powerT > 0 ? `Kraft ${Math.ceil(powerT)} s` : ''));
   const mh = maxHp(), ms = maxSt();
   $('hpb').firstElementChild.style.width = (player.hp/mh*100)+'%'; hudText($('hpb').lastElementChild, `${Math.ceil(player.hp)} / ${mh}`);
   $('stb').firstElementChild.style.width = (player.st/ms*100)+'%'; hudText($('stb').lastElementChild, `Ausdauer ${Math.floor(player.st)}`);
@@ -8815,8 +9052,8 @@ const FOG = 'rgba(27,36,37,.9)';
 function resetFog(){ revealed.fill(0); fogCtx.clearRect(0,0,RV,RV); fogCtx.fillStyle = FOG; fogCtx.fillRect(0,0,RV,RV); }
 resetFog();
 const discovered = {towns:{}, caves:{}, bld:{}};
-const BLD_ICON = {guild:['guild','#c0392b'], hall:['hall','#4a7ac0'], inn:['mug','#e8b040'], smith:['hammer','#9aa3ad'], tailor:['spool','#e8dfc8'], bowyer:['bow','#8a5a2a'], alch:['potion','#5ec45e'], labor:['potion','#e8c56e'], mage:['staff','#9ab0ff'], shop:['coin','#ffd84a'], cook:['steak','#d0564a'], coach:['coach','#c8a060'], temple:['sun','#ffe08a'], library:['book','#c8d8ff'], jewel:['gem','#9ae8ff'], bank:['chest','#e8c890'], stable:['horseshoe','#d8b080'], barracks:['swords','#ffb0a0'], arena:['swords','#ff9a6a'], thieves:['mask','#b0a0c8'], house:['key','#c8f0a0']};
-const BLD_NAME = {guild:'Gilde', hall:'Rathaus', inn:'Gasthaus', coach:'Kutschstation', temple:'Tempel', library:'Bibliothek', jewel:'Juwelier', bank:'Lagerhaus', stable:'Stall', barracks:'Kaserne', arena:'Arena', thieves:'Diebesgilde', house:'Haus', labor:'Labor'};
+const BLD_ICON = {schlaf:['bed','#d8d0b9'], guild:['guild','#c0392b'], hall:['hall','#4a7ac0'], inn:['mug','#e8b040'], smith:['hammer','#9aa3ad'], tailor:['spool','#e8dfc8'], bowyer:['bow','#8a5a2a'], alch:['potion','#5ec45e'], labor:['potion','#e8c56e'], mage:['staff','#9ab0ff'], shop:['coin','#ffd84a'], cook:['steak','#d0564a'], coach:['coach','#c8a060'], temple:['sun','#ffe08a'], library:['book','#c8d8ff'], jewel:['gem','#9ae8ff'], bank:['chest','#e8c890'], stable:['horseshoe','#d8b080'], barracks:['swords','#ffb0a0'], arena:['swords','#ff9a6a'], thieves:['mask','#b0a0c8'], house:['key','#c8f0a0']};
+const BLD_NAME = {schlaf:'Schlafhalle', guild:'Gilde', hall:'Rathaus', inn:'Gasthaus', coach:'Kutschstation', temple:'Tempel', library:'Bibliothek', jewel:'Juwelier', bank:'Lagerhaus', stable:'Stall', barracks:'Kaserne', arena:'Arena', thieves:'Diebesgilde', house:'Haus', labor:'Labor'};
 const bldImg = {};
 for (const k in BLD_ICON){ const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${IC[BLD_ICON[k][0]](BLD_ICON[k][1])}</svg>`); bldImg[k] = im; }
 // Ankunft in einem Ort: alle wichtigen Gebäude kommen sofort auf die Karte
@@ -8923,7 +9160,7 @@ function questPoint(q, from){
   }
   return p;
 }
-function questTargets(){ const from = mode === 'int' ? {x:inside.door.x, z:inside.door.z} : player.pos, out = []; for (const q of Object.values(G.quests)){ const p = questPoint(q, from); if (p) out.push({x:p.x, z:p.z, q}); } return out; }
+function questTargets(){ const from = mode === 'int' ? {x:inside.door.x, z:inside.door.z} : player.pos, out = []; for (const q of Object.values(G.quests)){ const p = questPoint(q, from); if (p) out.push({x:p.x, z:p.z, q}); } { const a = aktPunkt(from); if (a) out.push(a); } return out; }
 function questTarget(){
   let best = null, bd = 1e9;
   for (const p of questTargets()){ const d = Math.hypot(p.x-player.pos.x, p.z-player.pos.z); if (d < bd){ bd = d; best = p; } }
@@ -9067,6 +9304,7 @@ function loadGame(d){
   revealed.fill(0);
   if (d.fog) for (let n=0;n<d.fog.length;n++){ let v = d.fog.charCodeAt(n)-48; for (let b=5;b>=0;b--){ const k = n*6+b; if (k < RV*RV) revealed[k] = v & 1; v >>= 1; } }
   if (!G.film){ G.film = {somnis:1}; if (redZone(player.pos.x, player.pos.z) > 0.3) G.film.schlafzone = 1; setTimeout(() => sys('Neu: Das Opening liegt im Filmarchiv (Menü).'), 4200); }   // alte Spielstände: nicht von selbst abspielen
+  aktLaden(d.G.akt);
   redrawFog(); buildBody(); buildWeapon(); buildGearLook(); updateMarks(); player.safe = null; player.mounted = false; buildMount(); updateMountBtn();
 }
 // Alter Spielstand aus der früheren Welt: Fortschritt bleibt, Orte haben sich verschoben → vor die eigene Hütte, Ortsbezogenes bereinigen
@@ -9355,7 +9593,7 @@ function frame(now){
   camera.position.x += (player.pos.x+off.x-camera.position.x)*k; camera.position.y += (ty-camera.position.y)*k; camera.position.z += (player.pos.z+off.z-camera.position.z)*k;
   camera.lookAt(camera.position.x - off.x, py + (zoom ? camera.position.y - py - LC.up : 0.8), camera.position.z - off.z);
   if (!started && !window.__camOv){ const a = performance.now()*0.00006; camera.position.set(player.pos.x + Math.cos(a)*60, player.pos.y + 34, player.pos.z + Math.sin(a)*60); camera.lookAt(player.pos.x, player.pos.y + 2, player.pos.z); }
-  if (CUT.on) updateCutscene(); else filmTick(dt);
+  if (CUT.on) updateCutscene(); else { filmTick(dt); aktTick(dt); halleTick(); }
   if (typeof labTick === 'function') labTick(dt);
   if (typeof oldTick === 'function') oldTick();
   if (window.__camLook){ const o = window.__camLook; camera.position.set(player.pos.x + o[0], player.pos.y + o[1], player.pos.z + o[2]); camera.lookAt(player.pos.x + (o[3] || 0), player.pos.y + 1.4 + (o[4] || 0), player.pos.z + (o[5] || 0)); }
@@ -9373,7 +9611,7 @@ function frame(now){
   mmT -= dt; if (mmT <= 0){ mmT = 0.1; drawMinimap(); }
 }
 requestAnimationFrame(frame);
-window.__fb = {weaponModel, limbs, body, dump:() => ({ITEMS, GEAR, WT, MEDS, POTION_RECIPES, STATIONS, ENCH, GRP, IC:Object.keys(IC), WT_ICON, SLOTS_EQ, INV_CATS}), LO:LOOK_OPTS, POST, RU, drawFrame, mus:() => ({cur:curTrack, vol:curNode && +curNode.g.gain.value.toFixed(2), mode:musicMode, h:+hourOf(G.clock).toFixed(1), ac:AC && AC.state}), camView, limbs, chunks, folk:{FOLK, FOLK_T, AIR, FISCH, DUST}, makeHorse, houses, get cullN(){ return cullN; }, get rushV(){ return rushV; }, set rushV(v){ rushV = v; }, get mountMesh(){ return mountMesh; }, buildBody, buildWeapon, paintOps, hazards, castPattern, PATTERNS, get G(){ return G; }, setMounted: typeof setMounted === 'function' ? setMounted : null, grid, tgrid, bigObs, GRID, scene, renderer, ITEMS, POTION_RECIPES, STATIONS, roadPath, inLake, segDist, resolve, film:{FILME, playFilm, openFilmarchiv, csEnd}, labx:{lab, openLab, labTick, sampleProps, MEDS}, oldw:{OLDC, OLDB, DECKS, oldBlockAt, ABSEG, RIVERS, inWater, LAKES, inRiver, oldDeckAt}, RUINS, mapCanvas, HOME, HALF, TOWNS, LAKES, openRuinChest, camps, get musicHold(){ return musicHold; }, get musicMode(){ return musicMode; }, openClerk, openTrophies, openLibrary, rollDamage, xpNext, maxHp, get camera(){ return camera; }, CUT, caveGate, buildBody, openEnchant, shots, rangedAttack, GOPS, FENCE_OBS, get TUT_CAMP(){ return TUT_CAMP; }, tutStep, questsFor, setMounted, buildMount, Enemy, applyStart, playMusic, audioInit, get AC(){ return AC; }, get theme(){ return theme; }, get master(){ return master; }, player, enemies, camps, act, damagePlayer, openOverlay, closeOverlay, saveGame, readSave, TOWNS, CAVES, MOUNTAINS, discovered, interact, enterDungeon, leaveDungeon, get dun(){ return dun; }, addItem, openStation, talkTo, doInteract, get overlay(){ return overlay; }, get mode(){ return mode; }, MON, Enemy, COACH, openCoach, startRide, get riding(){ return riding; }, get bat(){ return bat; }, harvestHit, tgrid, terrH, groundH, chunks, gkey, GRID, camera, RANGES, LAKES, TITAN, HOCH, rentRoom, newDay, applySky, enterBuilding, leaveBuilding, openCivic, setMounted, get DOCKS(){ return DOCKS; }, buildInteriorFloor, doInteract, coachmanTalk, get dunChests(){ return dunChests; }, openChest, nightSpawns, isNight, get overlay(){ return overlay; }, inTown, inLake, buildBody, setPv:(r,z)=>{ pvRot=r; pvZoom=z; pvIdle=-999; }, econ:{have, canPay, takeItems, ITEMS, GEAR, MON, POTION_RECIPES}};
+window.__fb = {weaponModel, limbs, body, dump:() => ({ITEMS, GEAR, WT, MEDS, POTION_RECIPES, STATIONS, ENCH, GRP, IC:Object.keys(IC), WT_ICON, SLOTS_EQ, INV_CATS}), LO:LOOK_OPTS, POST, RU, drawFrame, mus:() => ({cur:curTrack, vol:curNode && +curNode.g.gain.value.toFixed(2), mode:musicMode, h:+hourOf(G.clock).toFixed(1), ac:AC && AC.state}), camView, limbs, chunks, folk:{FOLK, FOLK_T, AIR, FISCH, DUST}, makeHorse, houses, get cullN(){ return cullN; }, get rushV(){ return rushV; }, set rushV(v){ rushV = v; }, get mountMesh(){ return mountMesh; }, buildBody, buildWeapon, paintOps, hazards, castPattern, PATTERNS, get G(){ return G; }, setMounted: typeof setMounted === 'function' ? setMounted : null, grid, tgrid, bigObs, GRID, scene, renderer, ITEMS, POTION_RECIPES, STATIONS, roadPath, inLake, segDist, resolve, film:{FILME, playFilm, openFilmarchiv, csEnd}, aktx:{aktSchritt, aktZiel, aktTick, aktRedet, aktJona, HALLE, AKT1, aktNpc}, get inside(){ return inside; }, labx:{lab, openLab, labTick, sampleProps, MEDS}, oldw:{OLDC, OLDB, DECKS, oldBlockAt, ABSEG, RIVERS, inWater, LAKES, inRiver, oldDeckAt}, RUINS, mapCanvas, HOME, HALF, TOWNS, LAKES, openRuinChest, camps, get musicHold(){ return musicHold; }, get musicMode(){ return musicMode; }, openClerk, openTrophies, openLibrary, rollDamage, xpNext, maxHp, get camera(){ return camera; }, CUT, caveGate, buildBody, openEnchant, shots, rangedAttack, GOPS, FENCE_OBS, get TUT_CAMP(){ return TUT_CAMP; }, tutStep, questsFor, setMounted, buildMount, Enemy, applyStart, playMusic, audioInit, get AC(){ return AC; }, get theme(){ return theme; }, get master(){ return master; }, player, enemies, camps, act, damagePlayer, openOverlay, closeOverlay, saveGame, readSave, TOWNS, CAVES, MOUNTAINS, discovered, interact, enterDungeon, leaveDungeon, get dun(){ return dun; }, addItem, openStation, talkTo, doInteract, get overlay(){ return overlay; }, get mode(){ return mode; }, MON, Enemy, COACH, openCoach, startRide, get riding(){ return riding; }, get bat(){ return bat; }, harvestHit, tgrid, terrH, groundH, chunks, gkey, GRID, camera, RANGES, LAKES, TITAN, HOCH, rentRoom, newDay, applySky, enterBuilding, leaveBuilding, openCivic, setMounted, get DOCKS(){ return DOCKS; }, buildInteriorFloor, doInteract, coachmanTalk, get dunChests(){ return dunChests; }, openChest, nightSpawns, isNight, get overlay(){ return overlay; }, inTown, inLake, buildBody, setPv:(r,z)=>{ pvRot=r; pvZoom=z; pvIdle=-999; }, econ:{have, canPay, takeItems, ITEMS, GEAR, MON, POTION_RECIPES}};
 // Prüfbogen: viele Figuren auf einmal (nur für Tests)
 window.__fb.sheet = (list, W = 1500, H = 1500, cols = 5) => { ensurePreview(); const sc = new THREE.Scene(); sc.background = new THREE.Color(0x6f8f78); sc.add(new THREE.HemisphereLight(0xcfe3ff, 0x4a5a3a, 0.58)); const d = new THREE.DirectionalLight(0xfff3df, 0.78); d.position.set(-2, 3, 3); sc.add(d); const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'), s = Math.floor(W/cols), cam = new THREE.PerspectiveCamera(24, 1, 0.1, 20); list = list || Array.from({length:cols*cols}, (_, i) => ({})); pvR.setPixelRatio(1); pvR.setSize(s, s, false); pvR._w = -1; list.forEach((o, i) => { const p = makeCharacter(Object.assign({}, LOOK_DEFAULT, o), o.eq || {}); p.root.rotation.y = Math.PI + (o.ry ?? 0.35); if (o.pose) o.pose(p); sc.add(p.root); const z = o.z || 0; cam.position.set(0, (o.cy ?? (z ? 1.75 : 0.98)) + 0.08, z || 5.2); cam.lookAt(0, o.cy ?? (z ? 1.75 : 0.98), 0); pvR.render(sc, cam); c.drawImage(pvR.domElement, (i % cols)*s, Math.floor(i/cols)*s); sc.remove(p.root); freeFig(p.root); }); pvR.setPixelRatio(Math.min(2, devicePixelRatio)); return cv.toDataURL(); };
 }

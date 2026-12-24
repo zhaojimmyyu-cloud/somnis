@@ -1,4 +1,4 @@
-# Somnis – Storyline (Entwurf 5, passend zu Version 80)
+# Somnis – Storyline (Entwurf 5, passend zu Version 82)
 
 Ersetzt „Forgebound v80 – Storyline und neues Opening“. Abgestimmt am 24.12.2026. **[NEU]** markiert Einzelheiten, die Claude ergänzt hat und die sich noch leicht ändern lassen.
 
@@ -103,7 +103,7 @@ Du erwachst in deiner Hütte. Das zweite Bett ist leer, darauf liegt Jonas Schal
 1. **Erste Schritte** (gibt es schon): 3 Schleimlinge besiegen.
 2. **Die Schlafhalle:** Mira führt dich zu Jona. Die Pfleger geben den Schläfern löffelweise Brühe, doch das reicht nicht für immer. *Film 3*
 3. **Was in ihnen steckt:** Proben von Tieren und Pflanzen sammeln und im Labor untersuchen.
-4. **Der erste Atemzug:** Linderung herstellen. Jona atmet ruhiger und gewinnt Zeit. *Film 4*
+4. **Der erste Atemzug:** Linderung herstellen. Du gibst sie Jona am Bett. Jona atmet ruhiger und gewinnt Zeit. *Film 4*
 5. **Windherz:** Linderung zu Müller Gerd bringen. Dort lernst du Nele kennen, die keinen roten Schimmer hat und trotzdem lacht.
 6. **Das Notizbuch:** Försterin Ilka in Glimmermoor gibt dir das Buch ihrer Großmutter. Die letzte Seite nennt einen Bunker in Kronfall.
 
@@ -176,7 +176,7 @@ Im Film ist man unverwundbar, Gegner stehen still. Kein Film startet im Kampf (G
 - **Wächter:** `filmTick` in `film.js` prüft alle 0,5 s die Auslöser. Neue Filme kommen in die Liste `FILME`, mit `when` starten sie von selbst.
 - **Filmarchiv:** `openFilmarchiv` in `film.js`, zeigt nur gesehene Filme.
 - **Schlafhalle:** Bisher nur ein Gebäude von außen. Für die Filme 3, 4, 6 und 9 braucht sie einen Innenraum mit Betten. Jonas Aussehen ändert sich je Akt leicht (blasser, schmaler).
-- **Labor-Wartezeiten:** Heute dauert das Weckmittel 1 Stunde, das Schutzmittel 4 und das Heilmittel 12, dazu kann ein Versuch scheitern. Das bremst die Geschichte. **[NEU]** Der erste Versuch je Mittel gelingt immer und dauert höchstens 5, 15, 30 und 60 Minuten. Danach gelten die normalen Zeiten. Auch die Ausbaustufen des Labors müssen dazu passen.
+- **Labor-Wartezeiten (umgesetzt in Version 82):** Vorher dauerte das Weckmittel 1 Stunde, das Schutzmittel 4 und das Heilmittel 12, dazu konnte ein Versuch scheitern. Das bremste die Geschichte. **[NEU]** Der erste Versuch je Mittel gelingt immer und dauert höchstens 5, 15, 30 und 60 Minuten. Danach gelten die normalen Zeiten. Auch die Ausbaustufen des Labors müssen dazu passen.
 - **Städte:** Statt Schläfern liegen dort Koffer, Schuhe und Blüten (erledigt).
 - **Weckmittel im Labor:** Nach Nele bringen Dörfer ab und zu frisch Eingeschlafene, die man wecken kann. Der Zähler der 3 Schläfer (`L.sleepers`) bleibt in alten Spielständen gültig.
 
@@ -192,7 +192,7 @@ Im Film ist man unverwundbar, Gegner stehen still. Kein Film startet im Kampf (G
 ## 10. Reihenfolge beim Bauen
 
 1. **Version 81:** Opening, Filmarchiv, Story-Wächter, neues Weltwissen, Götter raus, Städte ohne liegende Schläfer
-2. **Version 82:** Schlafhalle innen, Jona und Akt 1 komplett
+2. **Version 82 (fertig):** Schlafhalle innen, Jona und Akt 1 komplett. Alte Spielstände ab Level 8 stehen bei Akt 2 und können Akt 1 im Quest-Reiter nachholen.
 3. **Version 83:** Akt 2 mit Bunker und Lagern
 4. **Version 84:** Akt 3 mit Fernsehturm
 5. **Version 85:** Akt 4, Finale und freies Spiel

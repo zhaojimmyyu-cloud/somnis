@@ -2,7 +2,7 @@
 const intGroup = new THREE.Group(); intGroup.visible = false; scene.add(intGroup);
 let inside = null, drunkT = 0, chatT = 3;
 const RANKS = ['F','E','D','C','B','A','S'], RANK_PTS = [0,2,5,9,14,20,28];
-const HALL_CHAT = ['Wie lange dauert das denn noch?','Ich will nur meinen Stempel …','Die Steuern sind wieder gestiegen!','Mein Zaun steht auf dem Grund des Nachbarn – sagt er.','Ruhe in der Halle!','Nächster!','Hat jemand meine Kuh gesehen?','Ich bringe Holz für die Stadtkasse.','Der Bürgermeister hört heute nur bis Sonnenuntergang zu.','Angeblich steigt bald ein Turm aus der Erde …'];
+const HALL_CHAT = ['Wie lange dauert das denn noch?','Ich will nur meinen Stempel …','Die Steuern sind wieder gestiegen!','Mein Zaun steht auf dem Grund des Nachbarn – sagt er.','Ruhe in der Halle!','Nächster!','Hat jemand meine Kuh gesehen?','Ich bringe Holz für die Stadtkasse.','Der Bürgermeister hört heute nur bis Sonnenuntergang zu.','Mein Neffe schläft seit gestern. Wo melde ich das?'];
 const CHATTER = ['Prost!','Noch ein Schnaps!','Habt ihr von der Höhle der Tiefen gehört?','Ein Golem soll da unten hausen …','Hicks!','Mein Schwert ist größer als deins.','Die Fünfkopfkuh hat mich erwischt …','Auf die Gilde!','Wer zahlt die nächste Runde?','Im Glutschlund ist es heiß wie in einer Esse.'];
 function intResolve(p, r){
   const b = inside.bounds;
@@ -292,10 +292,11 @@ function homeTalk(seed){
   talkEl.dataset.npc = '';
   if (gift){ G.done['gift_' + seed] = true; addItem('brotzeit', 1); }
 }
+function logWand(){ if (!buildHome.logMat){ const lt = canvasTex(256, 256, (x, W2, H2) => { for (let r=0;r<10;r++){ x.fillStyle = ['#7a4e2a','#8a5a33','#6e4424','#835530'][r%4]; x.fillRect(0, r*H2/10, W2, H2/10); x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(0, (r + 1)*H2/10 - 3, W2, 3); x.fillStyle = 'rgba(255,220,170,.12)'; x.fillRect(0, r*H2/10 + 2, W2, 3); } }); lt.repeat.set(3, 1); buildHome.logMat = new THREE.MeshLambertMaterial({map:lt}); } return buildHome.logMat; }
 function buildHome(seed){
   const R = mulberry(seed), inn = inside.door.inn;
   const W = inn ? 16 : 10, D = inn ? 11 : 8;
-  if (!buildHome.logMat){ const lt = canvasTex(256, 256, (x, W2, H2) => { for (let r=0;r<10;r++){ x.fillStyle = ['#7a4e2a','#8a5a33','#6e4424','#835530'][r%4]; x.fillRect(0, r*H2/10, W2, H2/10); x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(0, (r + 1)*H2/10 - 3, W2, 3); x.fillStyle = 'rgba(255,220,170,.12)'; x.fillRect(0, r*H2/10 + 2, W2, 3); } }); lt.repeat.set(3, 1); buildHome.logMat = new THREE.MeshLambertMaterial({map:lt}); }
+  logWand();
   room(W, D, plankTex, inside.door.hut ? buildHome.logMat : FACADES[seed % FACADES.length], true);   // Hütte: Rundholzwände
   ib(new THREE.BoxGeometry(W*0.5, 0.03, D*0.4), [0x8a2a2a,0x2a5a8a,0x6a4a2a][seed % 3], 0, 0.02, 0.5);
   // Bett
@@ -325,7 +326,7 @@ function buildHome(seed){
 function buildInteriorFloor(floor){
   intGroup.clear(); inside.obs = []; inside.spots = []; inside.fx = []; inside.patrons = []; inside.floor = floor;
   inside.walkers = null; for (const b of bubbles) b.el.remove(); bubbles.length = 0;
-  if (inside.kind === 'guild'){ buildGuild(floor); if (floor === 1) spawnWalkers(); } else if (inside.kind === 'home' && inside.door.inn) buildInn(floor); else if (inside.kind === 'home') buildHome(inside.door.seed); else if (inside.kind === 'smithy') buildSmithy(); else if (inside.kind === 'lab') buildLab(); else buildHall();
+  if (inside.kind === 'guild'){ buildGuild(floor); if (floor === 1) spawnWalkers(); } else if (inside.kind === 'home' && inside.door.inn) buildInn(floor); else if (inside.kind === 'home') buildHome(inside.door.seed); else if (inside.kind === 'smithy') buildSmithy(); else if (inside.kind === 'lab') buildLab(); else if (inside.kind === 'schlaf') buildSchlaf(); else buildHall();
   if (inside.greet && inside.patrons[0]) setTimeout(() => { if (inside && inside.greet) say(inside.patrons[0], inside.greet[Math.floor(Math.random()*inside.greet.length)], 3, 1.7); }, 500);
   player.pos.set(inside.start[0], 0, inside.start[1]); player.face.set(0,0,-1); camSnap = true; sfx('stairs');
 }
@@ -337,6 +338,7 @@ function enterBuilding(n){
   hemi.intensity = 0.5; sun.intensity = 0.35;
   buildInteriorFloor(1); player.safe = n.t;
   if (n.kind === 'guild'){ sys(`Abenteurergilde von ${n.t.name}`); if (G.rank === undefined) message('Tipp: Melde dich an der Rezeption an, um Gildenaufträge anzunehmen.', '#ffe0a0'); playMusic('tavern'); }
+  else if (n.kind === 'schlaf'){ sys(`Schlafhalle von ${n.t.name}`); playMusic('town'); }
   else if (n.kind === 'hall'){ sys(`Rathaus von ${n.t.name}`); playMusic('town'); }
   else if (n.kind === 'smithy'){ sys(`Schmiede von ${n.t.name}`); playMusic('town'); }
   else if (n.kind === 'lab'){ sys(`Alchemielabor von ${n.t.name}`); playMusic('town'); }
