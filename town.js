@@ -28,7 +28,7 @@ function addHouse(x, z, rot, w, d, h, wallC, roofC, o={}){
   const [dx, dz] = rotP(x, z, rot, 0, d/2 + 0.07); add('door', dx, 1.0, dz, 1.15, 2.0, 0.1, [0x7a4418,0x3a6a3a,0x8a2a1a,0x2a4a7a][Math.floor(hash(Math.round(x),5)*4)]);
   const [kx, kz] = rotP(x, z, rot, 0.38, d/2 + 0.14); add('knob', kx, 1.0, kz, 0.1, 0.1, 0.06, 0xd8b040);
   const [sx2, sz2] = rotP(x, z, rot, 0, d/2 + 0.45); add('step', sx2, 0.1, sz2, 1.8, 0.2, 0.7, 0x8a847a);
-  if (o.t && !o.noEnter){ const [ex, ez] = rotP(x, z, rot, 0, d/2 + 1.3); interact.push({type:'enter', kind:'home', t:o.t, x:ex, z:ez, rot, seed:Math.round(x*7 + z*13), inn:!!o.inn}); }
+  if (o.t && !o.noEnter){ const [ex, ez] = rotP(x, z, rot, 0, d/2 + 1.3); interact.push({type:'enter', kind:'home', t:o.t, x:ex, z:ez, rot, seed:Math.abs(Math.round(x*7 + z*13)), inn:!!o.inn}); }
   if (floors === 2 && w > 5.5 && !o.flat) for (const s of (w > 7 ? [-1, 1] : [1])){
     const [gx, gz] = rotP(x, z, rot, s*w*0.2, 0);
     add('dorm', gx, h + rh*0.32, gz, 1.3, 1.1, 1.1, 0xf0e6d0, rot + Math.PI/2*s);

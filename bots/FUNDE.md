@@ -1,6 +1,11 @@
 # Funde der Testbots (Version 100)
 
-Die Bots haben das Spiel mit einer beschleunigten Uhr gespielt, zusammen mehrere Stunden Spielzeit. Repariert ist davon noch **nichts**. Bitte pro Punkt entscheiden.
+Die Bots haben das Spiel mit einer beschleunigten Uhr gespielt, zusammen mehrere Stunden Spielzeit. **Stand Version 101:** Behoben sind 1, 2, 3, 5 und 8. Offen sind 4, 6, 7 und 9.
+
+- 1: alle 948 Ziele in den Orten gehen wieder.
+- 2: 800 Rollen bei 20 bis 60 Bildern pro Sekunde, keine landete in der Wand (`rolle_wand.js`). Wer doch in den Fels gerät, wird sofort in den nächsten Gang gesetzt.
+- 3: Hinweis und Pfeil führen durch die Gänge zum Ausgang.
+- 5: Steinwächter mit einem Drittel weniger Leben, Kampf jetzt rund 110 bis 145 Sekunden. Das hilft auch bei 6: Regierungsbunker 4 von 4 Siegen, Depot der Linie 6 3 von 4, Bunker Moosgrund 1 von 4.
 
 ## A. Schwere Fehler
 
@@ -72,4 +77,4 @@ Empfehlung: so lassen, wenn er ein Schreck sein soll.
 ## Bots selbst starten
 
 `THREE_JS=<Pfad zu three.min.js r149> node bots/bot.cjs <Rolle> . <Teil> <Zufallszahl>`
-Rollen: `geschichte` (0 oder Akt.Schritt, z. B. 3.2), `wege` 0–3, `orte` 0–3, `hoehlen` 0–1 (Prüfung) und 2–15 (durchkämpfen), `waechter` 0–2, `kampf` 0–3, `klicker` 0–9.
+Rollen: `geschichte` (0 oder Akt.Schritt, z. B. 3.2), `wege` 0–3, `orte` 0–3, `hoehlen` 0–1 (Prüfung) und 2–15 (durchkämpfen), `waechter` 0–2, `kampf` 0–3, `klicker` 0–9, `wand` 0.
