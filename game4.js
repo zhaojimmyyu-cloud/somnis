@@ -523,7 +523,7 @@ function begin2(fresh){
   musicMode = null; playMusic('over');
   if (fresh){ lookFirst = true; openOverlay('look'); }
   else if (G.film && !G.film.somnis) playFilm('somnis', welcome);   // im Opening geschlossen: noch einmal von vorn
-  else { showControls(); sys(`Willkommen zurück${G.look.name ? ', ' + G.look.name : ''}.`); if (G._respec){ delete G._respec; setTimeout(() => sys(`Neu: Es gibt keine Klassen mehr. Alle Werte stehen bei 1, du hast ${G.pts} Punkte zum Verteilen (Status).`), 1200); } }
+  else { sys(`Willkommen zurück${G.look.name ? ', ' + G.look.name : ''}.`); if (G._respec){ delete G._respec; setTimeout(() => sys(`Neu: Es gibt keine Klassen mehr. Alle Werte stehen bei 1, du hast ${G.pts} Punkte zum Verteilen (Status).`), 1200); } }
 }
 function welcome(){
   showControls();
