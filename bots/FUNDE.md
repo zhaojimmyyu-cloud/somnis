@@ -1,6 +1,10 @@
 # Funde der Testbots (Version 100)
 
-Die Bots haben das Spiel mit einer beschleunigten Uhr gespielt, zusammen mehrere Stunden Spielzeit. **Stand Version 101:** Behoben sind 1, 2, 3, 5 und 8. Offen sind 4, 6, 7 und 9.
+Die Bots haben das Spiel mit einer beschleunigten Uhr gespielt, zusammen mehrere Stunden Spielzeit. **Stand Version 102:** Alles behoben außer 7. Der Moostitan bleibt absichtlich stark.
+
+- 4: Wer nach einem Schritt der Geschichte unter dem passenden Level liegt, bekommt die fehlende Erfahrung dazu. Der Bot beginnt Akt 2 jetzt mit Level 8 statt 5 und Akt 3 mit 15 statt 12. Vor Akt 4 sind es 25.
+- 6: Am Eingang, beim Entdecken und beim Betreten steht, ab welchem Level der Wächter etwa zu schaffen ist. Die Werte für die Ebenen 5 und 10 sind gemessen (`rolle_stufen.js`), ab Ebene 15 größtenteils geschätzt.
+- 9: Namen auf der Karte rücken auseinander.
 
 - 1: alle 948 Ziele in den Orten gehen wieder.
 - 2: 800 Rollen bei 20 bis 60 Bildern pro Sekunde, keine landete in der Wand (`rolle_wand.js`). Wer doch in den Fels gerät, wird sofort in den nächsten Gang gesetzt.
@@ -77,4 +81,4 @@ Empfehlung: so lassen, wenn er ein Schreck sein soll.
 ## Bots selbst starten
 
 `THREE_JS=<Pfad zu three.min.js r149> node bots/bot.cjs <Rolle> . <Teil> <Zufallszahl>`
-Rollen: `geschichte` (0 oder Akt.Schritt, z. B. 3.2), `wege` 0–3, `orte` 0–3, `hoehlen` 0–1 (Prüfung) und 2–15 (durchkämpfen), `waechter` 0–2, `kampf` 0–3, `klicker` 0–9, `wand` 0.
+Rollen: `geschichte` (0 oder Akt.Schritt, z. B. 3.2), `wege` 0–3, `orte` 0–3, `hoehlen` 0–1 (Prüfung) und 2–15 (durchkämpfen), `waechter` 0–2, `kampf` 0–3, `klicker` 0–9, `wand` 0, `stufen` 5, 10, 15.0, 20.0.

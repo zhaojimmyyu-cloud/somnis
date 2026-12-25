@@ -78,6 +78,7 @@ function enterDungeon(cave, floor=1){
   player.pos.set(dun.exit.x + 2, 0, dun.exit.z + 2); player.safe = null; camSnap = true;
   G.depth = G.depth || {}; G.depth[cave.id] = Math.max(G.depth[cave.id] || 0, floor);
   sys(`${cave.name} · ${ebText(cave, floor)}${boss ? ' · Ein mächtiger Wächter erwartet dich!' : ''}`);
+  { const b = naechsterBoss(cave, floor); if (b && (floor === 1 || G.level < b.lvl && b.f - floor < 2)) message(b.f === floor ? `Der Wächter hier ist etwa ab Level ${b.lvl} zu schaffen. Du hast Level ${G.level}.` : `Nächster Wächter: ${ebText(cave, b.f)}, etwa ab Level ${b.lvl}.`, G.level < b.lvl ? '#ffb08a' : '#d8d0b9'); }
   playMusic('dun'); sfx('stairs');
 }
 function leaveDungeon(){

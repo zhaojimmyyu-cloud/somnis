@@ -4,6 +4,12 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## v102: Erfahrung, Wächter-Hinweis, Karte
+- `AKT_ZIEL` (`akt.js`): Mindestlevel nach jedem Schritt der Geschichte, `aktXp` füllt fehlende Erfahrung auf. Wer weiter ist, bekommt den normalen Lohn.
+- `bossLevel`, `waechterAb` (`data.js`), `naechsterBoss` (`kronfall.js`): empfohlenes Level für Wächter. Nach Änderungen an Kampfwerten mit `bots/rolle_stufen.js` neu messen.
+- Karte: Namen in `drawIcons` nie direkt zeichnen, sondern über `schrift(...)` mit Rang (0 = wichtigster). Doppelungen rücken zur Seite, unwichtige fallen weg.
+- Nach dem Wegschieben durch Gegner läuft in Höhlen noch einmal `resolve`, sonst drückt ein großer Wächter die Figur in die Wand.
+
 ## v101: Reparaturen aus der Bot-Fundliste
 - Hausnummer (`seed`) an Türen ist nie negativ (`town.js`), sonst findet `innenArt()` kein Zimmer. Zeile 38 (Fassade) bleibt wie sie war, damit Häuser gleich aussehen.
 - `player` bewegt sich in Teilschritten von höchstens 0,3 m (`game3.js`). `dunResolve` setzt alles, was im Fels steckt, über `dunFrei` ins nächste freie Feld.
