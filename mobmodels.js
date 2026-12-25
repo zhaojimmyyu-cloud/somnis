@@ -25,7 +25,7 @@ function loft(f, n = 48, seg = 40, shape){ n = q(n, 8); seg = q(seg, 8);
       const lx = ca*s.w*k, ly = sa*h*k;
       if (s.axis === 'y') pos.push(s.c[0] + lx, s.c[1], s.c[2] + ly); else pos.push(s.c[0] + lx, s.c[1] + ly, s.c[2]); } }
   for (let j=0;j<n;j++) for (let i=0;i<seg;i++){ const a = j*(seg + 1) + i, b = a + seg + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.parameters = {widthSegments:seg, heightSegments:n}; g.computeVertexNormals(); naht(g); return g;
 }
 // Röhre entlang einer Kurve mit veränderlicher Dicke r(t) (Beine, Schwänze, Wurzeln, Borsten)
 function sweep(points, r, n = 32, seg = 12, rn = 0){ n = q(n, 4); seg = Math.max(4, Math.round(seg*0.6));
@@ -35,8 +35,9 @@ function sweep(points, r, n = 32, seg = 12, rn = 0){ n = q(n, 4); seg = Math.max
   for (let j=0;j<n;j++) for (let i=0;i<seg;i++){ const a = j*(seg + 1) + i, b = a + seg + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
-// Relief entlang der Normalen und Farbe je Punkt
-function relief(g, fn){ g.computeVertexNormals(); const p = g.attributes.position, nn = g.attributes.normal, v = V3(), n = V3(); for (let i=0;i<p.count;i++){ v.fromBufferAttribute(p, i); n.fromBufferAttribute(nn, i); const d = fn(v, n); p.setXYZ(i, v.x + n.x*d, v.y + n.y*d, v.z + n.z*d); } g.computeVertexNormals(); return g; }
+// Relief entlang der Normalen und Farbe je Punkt. naht: an der Nahtstelle von Kugeln und Körpern dieselbe Normale, sonst reißt die Haut dort auf
+function naht(g){ const P = g.parameters || {}, w = P.widthSegments, h = P.heightSegments; if (!w || !h || (P.phiLength && P.phiLength < 6.28)) return; const n = g.attributes.normal; if (n.count !== (w + 1)*(h + 1)) return; for (let y = 0; y <= h; y++){ const a = y*(w + 1), b = a + w, x = n.getX(a) + n.getX(b), k = n.getY(a) + n.getY(b), z = n.getZ(a) + n.getZ(b), l = Math.hypot(x, k, z) || 1; n.setXYZ(a, x/l, k/l, z/l); n.setXYZ(b, x/l, k/l, z/l); } }
+function relief(g, fn){ g.computeVertexNormals(); naht(g); const p = g.attributes.position, nn = g.attributes.normal, v = V3(), n = V3(); for (let i=0;i<p.count;i++){ v.fromBufferAttribute(p, i); n.fromBufferAttribute(nn, i); const d = fn(v, n); p.setXYZ(i, v.x + n.x*d, v.y + n.y*d, v.z + n.z*d); } g.computeVertexNormals(); naht(g); return g; }
 function paint(g, fn){ const p = g.attributes.position, nn = g.attributes.normal, col = new Float32Array(p.count*3), v = V3(), n = V3(), c = new THREE.Color(); for (let i=0;i<p.count;i++){ v.fromBufferAttribute(p, i); n.fromBufferAttribute(nn, i); fn(v, n, c); col[i*3] = c.r; col[i*3+1] = c.g; col[i*3+2] = c.b; } g.setAttribute('color', new THREE.BufferAttribute(col, 3)); return g; }
 const VC = (o = {}) => new THREE.MeshLambertMaterial(Object.assign({vertexColors:true}, o)), VCP = (o = {}) => new THREE.MeshPhongMaterial(Object.assign({vertexColors:true, shininess:30}, o));
 const lam = (color, o = {}) => new THREE.MeshLambertMaterial(Object.assign({color}, o)), phong = (color, o = {}) => new THREE.MeshPhongMaterial(Object.assign({color, shininess:60}, o));
