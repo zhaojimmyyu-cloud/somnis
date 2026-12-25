@@ -439,7 +439,7 @@ function krone(mark = false){
 // alles zu einem Netz je bewegtem Teil zusammenfassen: main (steht), spin (rollt), flL/flR (Flügel). Leuchtendes und Durchsichtiges je Material ein eigenes Netz
 function bake(root){
   root.updateMatrixWorld(true);
-  const NAMEN = ['spin', 'flL', 'flR'], sets = {}, nodes = {}, extra = new Map(); for (const k of ['main', ...NAMEN]) sets[k] = {pos:[], nor:[], col:[], sig:[]};
+  const NAMEN = ['spin', 'flL', 'flR'], sets = {}, nodes = {}, extra = new Map(); for (const k of ['main', ...NAMEN]) sets[k] = {pos:[], nor:[], col:[], sig:[], bw:[]};
   root.traverse(o => { if (NAMEN.includes(o.name)) nodes[o.name] = o; });
   const inv = new _T.Matrix4(), tmpC = new _T.Color();
   root.traverse(m => {
@@ -453,10 +453,10 @@ function bake(root){
     if (glowy){ if (c && mat.vertexColors){ extra.set(m.uuid, {geo:g, mat, teil}); return; }
       const k = [teil, mat.type, mat.color.getHex(), mat.emissive ? mat.emissive.getHex() : '', mat.emissiveIntensity, mat.opacity, mat.side, mat.shininess].join(), e = extra.get(k) || {pos:[], nor:[], mat, teil}; extra.set(k, e); for (let i=0;i<p.count;i++){ e.pos.push(p.getX(i), p.getY(i), p.getZ(i)); e.nor.push(n.getX(i), n.getY(i), n.getZ(i)); } return; }
     let vol = 0; { const P = p.array, N = n.array; for (let i = 0; i < P.length; i += 9){ const ax = P[i+3]-P[i], ay = P[i+4]-P[i+1], az = P[i+5]-P[i+2], bx = P[i+6]-P[i], by = P[i+7]-P[i+1], bz = P[i+8]-P[i+2], ar = Math.hypot(ay*bz-az*by, az*bx-ax*bz, ax*by-ay*bx); vol += ar*((P[i]-P[0])*N[i] + (P[i+1]-P[1])*N[i+1] + (P[i+2]-P[2])*N[i+2]); } }   // zeigen die Normalen nach außen?
-    const S = sets[teil], sg = vol < 0 ? -1 : 1, base = mat.color || new _T.Color(1, 1, 1);
-    for (let i=0;i<p.count;i++){ S.pos.push(p.getX(i), p.getY(i), p.getZ(i)); S.nor.push(n.getX(i), n.getY(i), n.getZ(i)); S.sig.push(sg); if (c && mat.vertexColors) tmpC.setRGB(c.getX(i)*base.r, c.getY(i)*base.g, c.getZ(i)*base.b); else tmpC.copy(base); S.col.push(Math.min(1, tmpC.r), Math.min(1, tmpC.g), Math.min(1, tmpC.b)); }
+    const S = sets[teil], sg = vol < 0 ? -1 : 1, base = mat.color || new _T.Color(1, 1, 1), bw = m.userData.bw || (() => [0, 0, 0, 0]);
+    for (let i=0;i<p.count;i++){ S.pos.push(p.getX(i), p.getY(i), p.getZ(i)); S.nor.push(n.getX(i), n.getY(i), n.getZ(i)); S.sig.push(sg); S.bw.push(...bw(p.getX(i), p.getY(i), p.getZ(i))); if (c && mat.vertexColors) tmpC.setRGB(c.getX(i)*base.r, c.getY(i)*base.g, c.getZ(i)*base.b); else tmpC.copy(base); S.col.push(Math.min(1, tmpC.r), Math.min(1, tmpC.g), Math.min(1, tmpC.b)); }
   });
-  const mk = S => { if (!S.pos.length) return null; const g = new _T.BufferGeometry(); g.setAttribute('position', new _T.Float32BufferAttribute(S.pos, 3)); g.setAttribute('normal', new _T.Float32BufferAttribute(S.nor, 3)); if (S.sig) g.userData.sig = S.sig; if (S.col) g.setAttribute('color', new _T.Float32BufferAttribute(S.col, 3)); g.computeBoundingSphere(); return g; };
+  const mk = S => { if (!S.pos.length) return null; const g = new _T.BufferGeometry(); g.setAttribute('position', new _T.Float32BufferAttribute(S.pos, 3)); g.setAttribute('normal', new _T.Float32BufferAttribute(S.nor, 3)); if (S.sig) g.userData.sig = S.sig; if (S.bw) g.setAttribute('bw', new _T.BufferAttribute(new Uint8Array(S.bw), 4, true)); if (S.col) g.setAttribute('color', new _T.Float32BufferAttribute(S.col, 3)); g.computeBoundingSphere(); return g; };
   const box = new _T.Box3().setFromObject(root), teile = {}; for (const k of NAMEN) if (nodes[k]) teile[k] = {geo:mk(sets[k]), pos:new _T.Vector3().setFromMatrixPosition(nodes[k].matrixWorld)};
   const ex = [...extra.values()].map(e => ({geo:e.geo || mk(e), mat:e.mat, teil:e.teil}));
   return {main:mk(sets.main), teile, extra:ex, height:box.max.y - Math.max(0, box.min.y), max:box.max.y, tris:(Object.values(sets).reduce((a, S) => a + S.pos.length, 0) + ex.reduce((a, e) => a + e.geo.attributes.position.count*3, 0))/9};
