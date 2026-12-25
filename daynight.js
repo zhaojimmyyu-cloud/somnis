@@ -126,7 +126,7 @@ function rentRoom(t, door){
 function goSleep(t){
   sleepEl.classList.add('on'); sfx('brew');
   setTimeout(() => {
-    G.day++; G.clock = 30; player.hp = maxHp(); player.st = maxSt();
+    G.day++; G.clock = 30; player.hp = maxHp(); player.st = maxSt(); muedeAus();
     for (const e of [...enemies]) if (e.night) e.remove();
     sys(`Du schläfst tief und fest … Guten Morgen, Tag ${G.day}! Dein Rückkehrpunkt ist jetzt ${t.name}.` + (isBloodDay() ? ' Heute Nacht: Blutmond!' : ''));
     updateClockHud(); saveGame(false);

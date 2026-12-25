@@ -77,7 +77,7 @@ function popHtml(){
   return `<div class="ipop" role="dialog" aria-label="${esc(name)}"><div class="ipc"><button class="btn x" data-ipx aria-label="Schließen">✕</button><div class="iph"><div class="ipi ${cls}">${ic}</div><div><h3 style="color:${col}">${esc(name)}</h3><div class="dim">${sub}</div></div></div><div class="ipl"></div><p>${esc(desc)}</p><div class="ipg">${rows}</div><div class="ipb">${btn}</div></div></div>`;
 }
 function renderInv(){
-  const tabs = [['inv','Inventar'],['stats','Status'],['quests','Quests'],['cat','Katalog']];
+  const tabs = [['inv','Inventar'],['stats','Status'],['quests','Quests'], ['buch','Tagebuch'],['cat','Katalog']];
   const title = invTab === 'stats' ? 'Status' : invTab === 'quests' ? 'Quests' : invTab === 'cat' ? 'Katalog' : 'Inventar';
   let body = '';
   if (invTab === 'inv'){
@@ -126,6 +126,7 @@ invEl.addEventListener('click', e => {
   if (e.target.classList.contains('ipop')){ const q = sel, uid = q && q.uid, two = performance.now() - lastTap.t < 380; sel = null; if (two && q && q.kind === 'gear' && lastTap.k === 'g' + uid) return equip(uid); return renderInv(); }   // neben die Karte getippt; schneller Doppelklick legt weiter direkt an
   const b = e.target.closest('button'); if (!b) return; if (b.dataset.ipx !== undefined){ sel = null; sfx('click'); return renderInv(); }
   const dbl = (k) => { const now = performance.now(), r = lastTap.k === k && now - lastTap.t < 400; lastTap = {k, t:now}; return r; };
+  if (b.dataset.tab === 'buch'){ sfx('click'); return openBuch(); }
   if (b.dataset.tab){ invTab = b.dataset.tab; sel = null; sfx('click'); return renderInv(); }
   if (b.dataset.qkarte){ const p = questPoint(G.quests[b.dataset.qkarte], player.pos); if (p){ mapZu = p; openOverlay('map'); } return; }
   if (b.dataset.qweg){ const id = b.dataset.qweg; if (G.folgt === id) delete G.folgt; else { G.folgt = id; message('Folge den gelben Pfeilen am Boden.', '#ffe9a8'); } tutT = 0; sfx('click'); return renderInv(); }
@@ -231,7 +232,7 @@ function renderCraft(){
   if ($('toEnch')) $('toEnch').onclick = () => openEnchant(`Wasserturm · ${esc(town.name)} · Verzauberungstisch`, 'mage:' + town.id);
 }
 craftEl.addEventListener('click', e => {
-  if (craftEl.dataset.mode === 'coach' || craftEl.dataset.mode === 'civic' || craftEl.dataset.mode === 'lab') return;
+  if (craftEl.dataset.mode === 'coach' || craftEl.dataset.mode === 'civic' || craftEl.dataset.mode === 'lab' || craftEl.dataset.mode === 'buch') return;
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.buy || b.dataset.buy5){ const k = b.dataset.buy || b.dataset.buy5, n = b.dataset.buy5 ? 5 : 1; if (G.gold >= ITEMS[k].p*n){ G.gold -= ITEMS[k].p*n; addItem(k, k === 'pfeil' ? n*10 : n, true); sfx('coin'); } }
   if (b.dataset.sell){ const k = b.dataset.sell; G.items[k]--; if (!G.items[k]) delete G.items[k]; G.gold += sellPrice(k, curStation.town); sfx('coin'); }

@@ -27,7 +27,7 @@ const TR_EN = {
 };
 const TR_RX = [
   [/^(.+) · sicherer Ort$/, '$1 · safe place'], [/^Wildnis$/, 'Wilderness'], [/^(.+) · Ebene (\d+)$/, '$1 · Floor $2'], [/^Ebene (\d+)$/, 'Floor $1'],
-  [/^Ausdauer (\d+)$/, 'Stamina $1'], [/^Tag (\d+)$/, 'Day $1'], [/^· (\d+:\d+) Uhr$/, '· $1'], [/^(\d+:\d+) Uhr$/, '$1'], [/^Tag (\d+) · (\d+:\d+) Uhr$/, 'Day $1 · $2'], [/^Vollmond in (\d+) Tag(en)?$/, 'Full moon in $1 day(s)'],
+  [/^Ausdauer (\d+)$/, 'Stamina $1'], [/^Müdigkeit (\d+) %$/, 'Drowsiness $1 %'], [/^Tag (\d+)$/, 'Day $1'], [/^· (\d+:\d+) Uhr$/, '· $1'], [/^(\d+:\d+) Uhr$/, '$1'], [/^Tag (\d+) · (\d+:\d+) Uhr$/, 'Day $1 · $2'], [/^Vollmond in (\d+) Tag(en)?$/, 'Full moon in $1 day(s)'],
   [/^Zunehmender Mond$/, 'Waxing moon'], [/^Abnehmender Mond$/, 'Waning moon'], [/^Vollmond$/, 'Full moon'], [/^Neumond$/, 'New moon'],
   [/^⇄ (.+)$/, m => '⇄ ' + (TR_EN[m.slice(2)] || m.slice(2))], [/^Dein Gold: (\d+)$/, 'Your gold: $1'],
 ];

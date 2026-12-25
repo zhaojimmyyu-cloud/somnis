@@ -4,6 +4,12 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## v104: Müdigkeit, Geräusche der Orte, Tagebuch
+- **Müdigkeit** (`klima.js`): `G.muede` 0 bis 100, fehlt in alten Ständen = 0. Steigt nur draußen in den Schlafzonen (`redZone`, mitten in der Stadt 7 Minuten bis voll, mit Schutzmittel 14), fällt überall sonst in 75 s, am eigenen Lager in 25 s, Rasten und Schlafen setzen sie auf 0. Folgen: Bildrand unscharf (`mued` in render.js), schwere Lider (`#lid`, nie bei Gegnern in der Nähe), ab 60 langsamer, höchstens 28 %. Nie Ohnmacht, nie Schaden. Balken `#mub` nur, wenn man müde ist.
+- **Warum trotz Gen?** Das Gen ist ein Damm: Er schützt vor dem Schlaf ohne Erwachen, aber wo der Staub sehr dicht liegt, schwappt etwas darüber. Steht im Notizbuch (19. Juni 2050) und in der Storyline. Nicht ändern.
+- **Geräusche** (`klima.js`): `umgOrt()` bestimmt den Ort, `UMG_ORT` die Pegel und Klänge. Alles erzeugt, hängt an „Effekte“, in Filmen still. Echo unter der Erde über `UMG.echo`.
+- **Tagebuch** (`tagebuch.js`, Knopf, Taste B oder Reiter im Status-Fenster; auf niedrigen Handys nur der Reiter): Somniden (gesehen = Schatten, besiegt oder Probe untersucht = offen, beides = volle Seite), Schläfer, Fundstücke. Gespeichert wird nur `G.buch` (`som`, `voll`, `stadt`, `neu`), der Rest kommt aus dem Spielstand. Volle Seite = Labor 1 % schneller, höchstens 25 % (`buchBonus`). Neue Art in `MON` braucht auch einen Eintrag in `BUCH_SOM`.
+
 ## v103: Decke mit Stoff, kürzere Verwandlung, Himmelsrichtungen
 - `deckeStoff(m)` (`film.js`): macht aus einer Bettdecke ein feines Netz, das über den Punkten aus `armPunkte` liegt. Hoch sofort, zurück langsam. Genutzt für Jonas Decke im Film „Morgen“.
 - Film „Somniden“: Verwandlungen wieder rund 3,8 Sekunden (Schaf 8,8 bis 12,6 in Szene 2). Aussehen und Sätze unverändert, Film 57 statt 64,5 Sekunden. So auf Wunsch lassen.

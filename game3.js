@@ -251,7 +251,7 @@ function updatePlayer(dt){
   if (p.dead){ body.rotation.z = Math.min(Math.PI/2, body.rotation.z + dt*4); return; }
   if (attackHeld) act.attack();
   const swim = !p.mounted && !devFliegt() && inWater(p.pos.x, p.pos.z); if (swim && !p.swim){ sfx('dodge'); message('Du schwimmst. Das ist langsam und kostet Ausdauer.', '#a8d2f0'); } p.swim = swim;
-  const flug = devFliegt(), tempo = devTempo(), m = moveVec(), spd = moveSpd()*tempo*(swim ? p.st > 0 ? 0.42 : 0.3 : 1)*(p.webT > 0 ? 0.45 : 1); p.webT = Math.max(0, (p.webT || 0) - dt);
+  const flug = devFliegt(), tempo = devTempo(), m = moveVec(), spd = moveSpd()*muedeTempo()*tempo*(swim ? p.st > 0 ? 0.42 : 0.3 : 1)*(p.webT > 0 ? 0.45 : 1); p.webT = Math.max(0, (p.webT || 0) - dt);
   if (swim){ const st0 = p.st; p.stDelay = 0.6; p.st = Math.max(0, p.st - (m.lengthSq() > 0.01 ? 5 : 2)*dt); if (st0 >= 35 && p.st < 35) message('Deine Kräfte lassen nach. Schwimm ans Ufer!', '#ffb08a');
     if (p.st <= 0){ const min = maxHp()*0.1; if (p.hp > min) p.hp = Math.max(min, p.hp - maxHp()*0.05*dt); if (!p.erschT || worldT - p.erschT > 5){ p.erschT = worldT; message('Du bist erschöpft und schluckst Wasser.', '#ff9a7a'); } } }
   p.spur = Math.max(0, (p.spur || 0) - dt);
