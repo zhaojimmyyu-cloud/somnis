@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Somnis Prototyp v101</title>
+<title>Somnis Prototyp v102</title>
 <meta name="claude:search" content="Somnis ist ein deutsches Low-Poly-Abenteuer-RPG im Browser. Man erkundet eine offene 3D-Welt mit Dörfern, verlassenen Städten, Autobahnen und Höhlen, kämpft, sammelt, stellt Ausrüstung her und forscht im Labor. Action-Rollenspiel, Open World, 3D-Spiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -374,7 +374,7 @@ svg{display:block;width:100%;height:100%}
 </div></div>
 <div class="ov" id="menu"><div class="card" style="text-align:center">
   <h2>Menü</h2>
-  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">101</b></div>
+  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">102</b></div>
   <div class="menu">
     <button class="btn" id="mResume">Weiterspielen</button>
     <button class="btn" id="mSave">Spiel speichern</button>
@@ -717,7 +717,7 @@ body.title #ctl,body.cutting #ctl{display:none!important}
   <div class="menu" id="startMenu"></div>
   <div class="sopt" id="startOpt" style="display:none"></div>
   <div class="foot" id="loading">Lade 3D-Engine …</div>
-  <div class="ver">Prototyp · Version <b class="vnum">101</b></div>
+  <div class="ver">Prototyp · Version <b class="vnum">102</b></div>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
@@ -1082,6 +1082,9 @@ const MON = {
     atk:[]},
 };
 const BOSSES = {5:{k:'golem', n:'Der Steinwächter'}, 10:{k:'minotaurus', n:'Askar der Gehörnte'}, 15:{k:'troll', n:'Grumm aus der Tiefe'}, 20:{k:'hydra', n:'Die Vielköpfige'}};
+// Ab welchem Level der nächste Wächter zu schaffen ist. Werte aus den Testkämpfen (bots/rolle_stufen.js), ab Ebene 15 geschätzt
+const waechterAb = (c, t) => !c.tief && bossLevel(c, 5) > c.lvl ? t + bossLevel(c, 5) : '';   // nur nennen, wenn er mehr verlangt als der Eingang
+const bossLevel = (cave, f) => cave.tief ? cave.lvl : f === 5 ? cave.lvl < 6 ? cave.lvl + (cave.lvl < 3 ? 3 : 2) : cave.lvl : f === 10 ? cave.lvl + 10 : Math.round((f === 15 ? 19 : 23) + cave.lvl*1.75);
 // Gemalte Item-Bilder: icons/items.webp, Kacheln 128 px, 16 je Reihe (erzeugt von tools/schnitt.py). Fehlt ein Bild oder die Datei, bleibt das alte SVG-Symbol.
 const PIC_KEYS = 'item_aalhaut item_augenlinse item_ausdauertrank item_baerenfell item_bier item_bluetenblatt item_brecherhorn item_brotzeit item_drachenschuppe item_drachenzahn item_dreiaugenstein item_eibe item_eintopf item_eisen item_eisenerz item_eisenkette item_esche item_faden item_feder item_fingernagel item_fischschuppe item_flasche item_fund item_geodenherz item_gewitterflaum item_giftstachel item_gipfelkristall item_gipfelsetzling item_glasglocke item_glibberblase item_glutkern item_glutknoten item_glutkohle item_glutschuppe item_goetterhaut item_goldknolle item_golemkern item_grabeserde item_grabrune item_hakenklaue item_handauge item_harz item_hasenfell item_hauer item_heilmittel item_heilmoos item_heiltrank item_holz item_hydraschuppe item_kaeferpanzer item_klangroehre item_knochen item_krafttrank item_kraut item_kroetenhaut item_kuhleder item_laternenflamme item_lavabrocken item_leinen item_leuchtfaden item_leuchtlamelle item_lichtblase item_lichtknospe item_linderung item_magmaader item_maskensplitter item_mithril item_mithrilerz item_mondholz item_moosbueschel item_moospolster item_mottenglas item_nachwachsknospe item_panzerbrocken item_pfeil item_pilzbaby item_pilzgeweih item_pilzkappe item_porzellansplitter item_radauge item_rauchband item_rehfell item_riesenhaut item_riesenknoechel item_riesentinte item_rindenmaske item_ringzahn item_ritterschwert item_ruinenfragment item_runenstein item_saeulenstueck item_saeureflaeschchen item_schattenfluegel item_schleimgel item_schlotherz item_schulterauge item_schutzmittel item_schwimmhaut item_seherauge item_sehnenstrang item_silbererz item_sonnenkern item_spinnenseide item_sporen item_stachel item_stahl item_starrsamen item_stein item_steinschale item_stelzenrohr item_sternengarn item_sternenstahl item_sternerz item_sternmaske item_stiefel item_stielauge item_stierhorn item_sturmmaske item_sturmsegel item_sturmsplitter item_sumpfperle item_tiefenlicht item_tintenauge item_titankern item_trollhaar item_uraltholz item_waechterglocke item_weckmittel item_weidenranke item_weltenast item_wetzstein item_wichtsamen item_wolfsfell item_wolle item_wurzel item_zyklopenauge ruestung_beinschienen ruestung_eisenhelm ruestung_federhut ruestung_hydragurt ruestung_kettenhemd ruestung_kristallpanzer ruestung_ledergurt ruestung_lederkappe ruestung_lederstiefel ruestung_lederwams ruestung_leinenhose ruestung_reiseumhang ruestung_rindenmaske ruestung_schattenmantel ruestung_sternmaske ruestung_sturmmaske ruestung_windlaeufer ruestung_wolfsumhang ruestung_wollhose ruestung_wollumhang schmuck_falkenring schmuck_lebensamulett schmuck_mondamulett schmuck_rubinring schmuck_silberring ui_auftraege ui_ausdauer ui_beenden ui_charakter ui_einstellungen ui_gold ui_inventar ui_karte ui_labor ui_leben ui_level ui_speichern waffe_axt waffe_dolche waffe_eisenschwert waffe_golemhammer waffe_jagdbogen waffe_krumm waffe_kurzschwert waffe_langschwert waffe_ritualdolch waffe_rost waffe_speer waffe_stahlklinge waffe_sturmbogen'.split(' '), PIC_AT = Object.fromEntries(PIC_KEYS.map((k, i) => [k, i])), PIC_SRC = 'icons/items.webp', PIC_W = 2048, PIC_H = Math.ceil(PIC_KEYS.length / 16) * 128;
 let picsOk = false;
@@ -3001,7 +3004,7 @@ for (const cv of CAVES){
   }
   addOb(x, z - 5.6, 5.8); addOb(x - 3.1, z + 1.5, 0.95); addOb(x + 3.1, z + 1.5, 0.95);
   addOb(x - 5.8, z - 1.5, 1.6); addOb(x + 5.9, z - 1.8, 1.8);
-  cv.label = label(`${cv.name}\nab Level ${cv.lvl}`, '#d8d0b9', x, 5.5, z, 4.5); cv.label.visible = false;
+  cv.label = label(`${cv.name}\nab Lv ${cv.lvl}${waechterAb(cv, ' · Wächter Lv ')}`, '#d8d0b9', x, 5.5, z, 4.5); cv.label.visible = false;
 }
 // ============================================================ Natur: Bäume mit gewachsenen Ästen (Space Colonization), Felsen mit Noise Displacement, Instanzen mit zwei Detailstufen
 // ---------- Baum: Äste wachsen auf freie Punkte in der Krone zu, bis alle erreicht sind
@@ -5400,7 +5403,7 @@ function updatePlayer(dt){
     if (!p.shoreMsgT || worldT - p.shoreMsgT > 4){ p.shoreMsgT = worldT; message('Dein Pferd scheut das Wasser – steig ab, um zu schwimmen.', '#a8d2f0'); } }
   p.pos.y = mode === 'over' ? terrH(p.pos.x, p.pos.z) - (p.swim ? 1.05 : 0) + (mode === 'over' && !p.swim && oldDeckAt(p.pos.x, p.pos.z) ? 0.12 : 0) : 0;
   if (flug){ DEV.h = (DEV.h || 0) + (DEV.hoch - (DEV.h || 0))*Math.min(1, dt*4); p.pos.y += DEV.h; }
-  if (p.dodge <= 0 && !flug) for (const e of enemies){ if (!e.dead) pushOut(p.pos, {x:e.pos.x, z:e.pos.z, r:e.r}, 0.45); }
+  if (p.dodge <= 0 && !flug) for (const e of enemies){ if (!e.dead) pushOut(p.pos, {x:e.pos.x, z:e.pos.z, r:e.r}, 0.45); if (mode === 'dun') resolve(p.pos, 0.45, false); }   // ein großer Gegner darf niemanden in die Wand schieben
   yaw.position.copy(p.pos); yaw.rotation.y = Math.atan2(-p.face.x, -p.face.z);
   if (p.spin > 0){ p.spin -= dt; body.rotation.y = (1 - Math.max(0,p.spin)/0.45)*Math.PI*4; } else body.rotation.y = 0;
   const moving = m.lengthSq() > 0.01 && p.dodge <= 0;
@@ -6812,7 +6815,7 @@ function doInteract(){
   else if (n.type === 'fund') n.fund.fn ? n.fund.fn() : fundNehmen(n.fund);
   else if (n.type === 'enter'){ if (n.kind !== 'home' || n.inn) markBuilding(n.st || (n.inn ? 'inn' : n.kind), n.t, n.x, n.z); enterBuilding(n); }
 }
-const intLabel = n => n.type === 'labor' ? 'Labor öffnen' : n.hut ? 'Deine Hütte betreten' : n.type === 'ruin' ? 'Alte Vorräte durchsuchen' : n.type === 'fund' ? n.fund.tun : n.type === 'lager' ? lagerDa(n.lager) ? 'Am Lager rasten' : 'Platz für ein Lager' : n.kind === 'civic' ? `${CIV[n.civ].n} betreten` : n.type === 'fish' ? 'Angeln' : n.kind === 'smithy' ? 'Schmiede betreten' : n.kind === 'lab' ? 'Alchemielabor betreten' : n.type === 'coach' ? 'Auf den Pferdewagen steigen' : n.type === 'coachman' ? 'Mit dem Fuhrmann reden' : n.type === 'enter' ? (n.kind === 'guild' ? 'Gilde betreten' : n.kind === 'hall' ? 'Rathaus betreten' : n.kind === 'schlaf' ? 'Schlafhalle betreten' : n.inn ? 'Gasthaus betreten' : 'Haus betreten') : n.type === 'npc' ? `Mit ${n.name} reden` : n.type === 'station' ? `${STATIONS[n.st].n} öffnen` : `${n.cave.name} betreten (ab Lv ${n.cave.lvl})`;
+const intLabel = n => n.type === 'labor' ? 'Labor öffnen' : n.hut ? 'Deine Hütte betreten' : n.type === 'ruin' ? 'Alte Vorräte durchsuchen' : n.type === 'fund' ? n.fund.tun : n.type === 'lager' ? lagerDa(n.lager) ? 'Am Lager rasten' : 'Platz für ein Lager' : n.kind === 'civic' ? `${CIV[n.civ].n} betreten` : n.type === 'fish' ? 'Angeln' : n.kind === 'smithy' ? 'Schmiede betreten' : n.kind === 'lab' ? 'Alchemielabor betreten' : n.type === 'coach' ? 'Auf den Pferdewagen steigen' : n.type === 'coachman' ? 'Mit dem Fuhrmann reden' : n.type === 'enter' ? (n.kind === 'guild' ? 'Gilde betreten' : n.kind === 'hall' ? 'Rathaus betreten' : n.kind === 'schlaf' ? 'Schlafhalle betreten' : n.inn ? 'Gasthaus betreten' : 'Haus betreten') : n.type === 'npc' ? `Mit ${n.name} reden` : n.type === 'station' ? `${STATIONS[n.st].n} öffnen` : `${n.cave.name} betreten (ab Lv ${n.cave.lvl}${waechterAb(n.cave, ', Wächter ab Lv ')})`;
 
 // Besondere Beute benutzen: Masken anlegen, alte Waffe auspacken, Schatzkarte lesen
 function useSpecial(k){
@@ -7674,6 +7677,7 @@ function enterDungeon(cave, floor=1){
   player.pos.set(dun.exit.x + 2, 0, dun.exit.z + 2); player.safe = null; camSnap = true;
   G.depth = G.depth || {}; G.depth[cave.id] = Math.max(G.depth[cave.id] || 0, floor);
   sys(`${cave.name} · ${ebText(cave, floor)}${boss ? ' · Ein mächtiger Wächter erwartet dich!' : ''}`);
+  { const b = naechsterBoss(cave, floor); if (b && (floor === 1 || G.level < b.lvl && b.f - floor < 2)) message(b.f === floor ? `Der Wächter hier ist etwa ab Level ${b.lvl} zu schaffen. Du hast Level ${G.level}.` : `Nächster Wächter: ${ebText(cave, b.f)}, etwa ab Level ${b.lvl}.`, G.level < b.lvl ? '#ffb08a' : '#d8d0b9'); }
   playMusic('dun'); sfx('stairs');
 }
 function leaveDungeon(){
@@ -7856,6 +7860,7 @@ const TURM = (() => { const C = OLDC.find(c => c.capital); return C && {x:C.x, z
 // Das Institutsschiff auf dem Trockendock von Port Vesper. Ebenen heißen Decks und führen nach unten. Aussehen in schiff.js
 const SCHIFF = (() => { const C = OLDC.find(c => c.name === 'Port Vesper'), p = C && (altPlatz(C, 18, 0.5) || altPlatz(C, 14, 0.5)); return p && {x:p.x, z:p.z + 1, name:'Forschungsschiff Morgenstern', lvl:26, id:'schiff', art:'schiff', tief:3, schiff:1, stadt:C, boss:{k:'waldschrat', n:'Der Gärtner von Port Vesper'}}; })();
 const TIEFEN = [...CAVES, KRON, TURM, SCHIFF].filter(Boolean);   // für Karte und Entdeckung
+const naechsterBoss = (cave, floor) => { const f = cave.tief ? cave.tief : Object.keys(BOSSES).map(Number).find(f => f >= floor); return f && f >= floor ? {f, lvl:bossLevel(cave, f)} : null; };
 const tiefBoss = (cave, floor) => cave.tief ? floor === cave.tief ? cave.boss : null : BOSSES[floor];
 if (KRON){
   const {x, z} = KRON, y = terrH(x, z), B = bauer(91), bet = 0x9a968a; campWeg(x, z, 34);
@@ -9659,13 +9664,17 @@ function aktRede(wer, ort, seiten, ende, schluss = 'Gut'){
     talkEl.querySelector('[data-akt]').onclick = e => { e.stopPropagation(); if (!last){ i++; zeig(); return; } closeOverlay(); if (ende) ende(); }; };
   sfx('talk'); zeig();
 }
+// Level, das man nach jedem Schritt mindestens haben soll. Wer darunter liegt, bekommt die fehlende Erfahrung dazu
+const AKT_ZIEL = {1:[0,3,4,5,6,8], 2:[9,10,12,13,15], 3:[16,17,19,22,25], 4:[26,26,27,28,29]};
+const aktXp = (n, s, xp) => { let f = -G.xp; for (let l = G.level; l < AKT_ZIEL[n][s]; l++) f += Math.floor(40*Math.pow(l, 1.5)); return Math.max(xp, f); };
 let aktRaus = null;   // Höhle, in der gerade ein Schritt fertig wurde: ab dann zeigt der Hinweis den Weg weiter
 function aktWeiter(){
   if (mode === 'dun') aktRaus = dun.cave;
   let A = G.akt; const l = AKT_LOHN[A.n][A.schritt], alt = AKT_N[A.n][A.schritt]; A.schritt++; delete A.zu;
-  if (l){ if (l.gold) G.gold += l.gold; sys(`Geschichte: »${alt}« geschafft${l.gold ? ` (+${l.gold} Gold)` : ''}`); sfx('quest'); }
+  const xp = l ? aktXp(A.n, A.schritt - 1, l.xp) : 0;
+  if (l){ if (l.gold) G.gold += l.gold; sys(`Geschichte: »${alt}« geschafft (+${xp} Erfahrung${l.gold ? `, +${l.gold} Gold` : ''})`); sfx('quest'); }
   if (A.schritt >= AKT_N[A.n].length){ if (A.merk) A = G.akt = Object.assign(A.merk, {alt:0, buch:1}); else { A.n++; A.schritt = 0; } }   // merk: Akt 1 wurde nachgeholt, danach geht es weiter wie vorher
-  if (l) addXp(l.xp); aktStart(); updateMarks(); tutT = 0; saveGame(false);
+  if (l) addXp(xp); aktStart(); updateMarks(); tutT = 0; saveGame(false);
 }
 // Beim Beginn eines Schritts: wer die Linderung schon erforscht hat, braucht dafür nicht noch einmal ins Labor
 function aktStart(){
@@ -10358,32 +10367,34 @@ function reveal(x, z, rad){
 }
 function redrawFog(){ fogCtx.clearRect(0,0,RV,RV); fogCtx.fillStyle = FOG; fogCtx.fillRect(0,0,RV,RV); for (let k=0;k<RV*RV;k++) if (revealed[k]) fogCtx.clearRect(k%RV, Math.floor(k/RV), 1, 1); }
 function drawIcons(c, toX, toY, big){
+  // Namen erst sammeln, dann nach Wichtigkeit setzen: überlappt einer, rückt er nach oben oder unten
+  const belegt = big ? questTargets().map(p => [toX(p.x, p.z), toY(p.z, p.x), 16, 12]) : [], texte = [], schrift = (t, x, y, font, farbe, rand, rang) => texte.push({t, x, y, font, farbe, rand, rang});
   if (G.ruinMark != null && RUINS[G.ruinMark]){ const R = RUINS[G.ruinMark]; if (!ruinChestReady(R)) G.ruinMark = null; else { const x = toX(R.x, R.z), y = toY(R.z, R.x), s = big ? 9 : 6; c.lineWidth = 3; c.strokeStyle = '#e8c56e'; c.beginPath(); c.moveTo(x - s, y - s); c.lineTo(x + s, y + s); c.moveTo(x + s, y - s); c.lineTo(x - s, y + s); c.stroke(); } }
   // Gebirge immer als Umriss
   c.strokeStyle = 'rgba(220,215,200,.55)'; c.fillStyle = 'rgba(160,150,130,.28)'; c.lineWidth = 1.5;
-  if (big) for (const T of [...TITAN, ...HOCH]){ const x = toX(T.x, T.z), y = toY(T.z, T.x); c.font = '700 italic 12px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.6)'; c.strokeText(T.name, x, y); c.fillStyle = '#c8f0b0'; c.fillText(T.name, x, y); }
-  if (big) for (const R of RANGES){ const x = toX(R.x, R.z), y = toY(R.z, R.x); c.font = '700 italic 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.6)'; c.strokeText(R.name, x, y); c.fillStyle = '#f2eee4'; c.fillText(R.name, x, y); }
+  if (big) for (const T of [...TITAN, ...HOCH]){ const x = toX(T.x, T.z), y = toY(T.z, T.x); schrift(T.name, x, y, '700 italic 12px Inter, sans-serif', '#c8f0b0', 'rgba(0,0,0,.6)', 5); }
+  if (big) for (const R of RANGES){ const x = toX(R.x, R.z), y = toY(R.z, R.x); schrift(R.name, x, y, '700 italic 13px Inter, sans-serif', '#f2eee4', 'rgba(0,0,0,.6)', 5); }
   if (false) for (const m of MOUNTAINS){ const x = toX(m.x, m.z), y = toY(m.z, m.x), s = m.r*(big ? 0.55 : 1)*Math.abs(toX(1)-toX(0)); if (s < 1) continue; c.beginPath(); c.moveTo(x-s, y+s*0.5); c.lineTo(x, y-s*0.7); c.lineTo(x+s, y+s*0.5); c.closePath(); c.fill(); c.stroke(); }
-  if (big && typeof OLDC !== 'undefined') for (const C of OLDC){ const x = toX(C.x, C.z), y = toY(C.z, C.x); c.font = '700 italic 15px Georgia, serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.7)'; const n = C.name; c.strokeText(n, x, y); c.fillStyle = '#c3b4dc'; c.fillText(n, x, y); symMal(c, 'zone_infektion', x, y - 26, 26); }   // Ruinenstädte: Violett = Krankheit
+  if (big && typeof OLDC !== 'undefined') for (const C of OLDC){ const x = toX(C.x, C.z), y = toY(C.z, C.x); const n = C.name; schrift(n, x, y, '700 italic 15px Georgia, serif', '#c3b4dc', 'rgba(0,0,0,.7)', 3); symMal(c, 'zone_infektion', x, y - 26, 26); belegt.push([x, y - 26, 11, 11]); }   // Ruinenstädte: Violett = Krankheit
   for (const t of TOWNS){
     const known = discovered.towns[t.id]; if (!known && !big) continue;
     const x = toX(t.x, t.z), y = toY(t.z, t.x);
     c.fillStyle = known ? (t.city ? '#d8d0b9' : '#b7b99a') : 'rgba(183,185,154,.45)'; c.strokeStyle = '#20282b'; c.lineWidth = 2;
     c.beginPath(); c.arc(x, y, (t.city ? 7 : 5)*(big ? 1.3 : 1), 0, Math.PI*2); c.fill(); c.stroke();
-    if (big){ c.font = `700 ${t.city ? 16 : 13}px Inter, sans-serif`; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; const n = known ? t.name : '?'; c.strokeText(n, x, y-13); c.fillStyle = '#ece4cd'; c.fillText(n, x, y-13); }
+    if (big){ const n = known ? t.name : '?'; schrift(n, x, y-13, `700 ${t.city ? 16 : 13}px Inter, sans-serif`, '#ece4cd', 'rgba(0,0,0,.8)', 2); }
   }
   { const x = toX(HOME.x, HOME.z), y = toY(HOME.z, HOME.x), s = big ? 7 : 5;   // eigene Hütte
     if (!symMal(c, 'zone_sicher', x, y, big ? 24 : 17)){ c.fillStyle = '#b08a5c'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - s, y + s*0.8); c.lineTo(x - s, y - s*0.1); c.lineTo(x, y - s); c.lineTo(x + s, y - s*0.1); c.lineTo(x + s, y + s*0.8); c.closePath(); c.fill(); c.stroke(); }
-    if (big){ c.font = '700 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; c.strokeText('Deine Hütte', x, y - 17); c.fillStyle = '#ffe0b0'; c.fillText('Deine Hütte', x, y - 17); } }
-  for (const l of LAGER) if (lagerDa(l)){ const x = toX(l.x, l.z), y = toY(l.z, l.x), q = big ? 8 : 6; c.fillStyle = '#747a5e'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y - q); c.lineTo(x + q, y + q*0.8); c.lineTo(x - q, y + q*0.8); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#20282b'; c.beginPath(); c.moveTo(x, y - q*0.2); c.lineTo(x + q*0.35, y + q*0.8); c.lineTo(x - q*0.35, y + q*0.8); c.fill(); if (big){ c.font = '700 12px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; c.strokeText('Dein Lager', x, y + 22); c.fillStyle = '#e6dcc0'; c.fillText('Dein Lager', x, y + 22); } }
+    if (big){ schrift('Deine Hütte', x, y - 17, '700 13px Inter, sans-serif', '#ffe0b0', 'rgba(0,0,0,.8)', 1); } }
+  for (const l of LAGER) if (lagerDa(l)){ const x = toX(l.x, l.z), y = toY(l.z, l.x), q = big ? 8 : 6; c.fillStyle = '#747a5e'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y - q); c.lineTo(x + q, y + q*0.8); c.lineTo(x - q, y + q*0.8); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#20282b'; c.beginPath(); c.moveTo(x, y - q*0.2); c.lineTo(x + q*0.35, y + q*0.8); c.lineTo(x - q*0.35, y + q*0.8); c.fill(); if (big){ schrift('Dein Lager', x, y + 22, '700 12px Inter, sans-serif', '#e6dcc0', 'rgba(0,0,0,.8)', 4); } }
   for (const cv of TIEFEN){
     const known = discovered.caves[cv.id];
     if (!known && !big) continue;
     const x = toX(cv.x, cv.z), y = toY(cv.z, cv.x); if (!known && Object.values(G.quests).some(q => q.type === 'visit' && !q.reached && q.place === 'cave:' + cv.id)) continue;   // das Questziel hat seine eigene Marke mit Namen
-    if (!known){ c.globalAlpha = 0.55; c.fillStyle = '#87977b'; c.beginPath(); c.moveTo(x, y-6); c.lineTo(x+6, y+5); c.lineTo(x-6, y+5); c.closePath(); c.fill(); c.font = '700 12px Inter, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#cdd4b8'; c.fillText('Eingang?', x, y-10); c.globalAlpha = 1; continue; }
+    if (!known){ c.globalAlpha = 0.55; c.fillStyle = '#87977b'; c.beginPath(); c.moveTo(x, y-6); c.lineTo(x+6, y+5); c.lineTo(x-6, y+5); c.closePath(); c.fill(); c.globalAlpha = 1; schrift('Eingang?', x, y - 10, '700 12px Inter, sans-serif', 'rgba(205,212,184,.6)', 'rgba(0,0,0,.35)', 6); continue; }
     if (symOk){ const q = big ? 24 : 18; c.fillStyle = 'rgba(32,40,43,.88)'; c.strokeStyle = '#87977b'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, q*0.62, 0, Math.PI*2); c.fill(); c.stroke(); symMal(c, 'ort_hoehle', x, y, q); }
     else { c.fillStyle = '#87977b'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y-7); c.lineTo(x+7, y+6); c.lineTo(x-7, y+6); c.closePath(); c.fill(); c.stroke(); }
-    if (big){ c.font = '700 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; const n = `${cv.name} (Lv ${cv.lvl})`; c.strokeText(n, x, y-18); c.fillStyle = '#cdd4b8'; c.fillText(n, x, y-18); }
+    if (big){ const n = `${cv.name} (Lv ${cv.lvl})`; schrift(n, x, y-18, '700 13px Inter, sans-serif', '#cdd4b8', 'rgba(0,0,0,.8)', 3); }
   }
   // Besuchte Gebäude
   for (const b of Object.values(discovered.bld)){
@@ -10398,8 +10409,16 @@ function drawIcons(c, toX, toY, big){
     const x = toX(p.x, p.z), y = toY(p.z, p.x), r = big ? 8 : 6;
     c.strokeStyle = 'rgba(255,216,74,' + (0.35 + pulse*0.5) + ')'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r + 5 + pulse*4, 0, Math.PI*2); c.stroke();
     c.fillStyle = '#ffd84a'; c.strokeStyle = '#3a2a08'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); c.fill(); c.stroke();
-    if (big){ c.font = '700 13px Inter'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(20,12,4,.85)'; c.strokeText(p.q.title, x, y - r - 12); c.fillStyle = '#ffe9a8'; c.fillText(p.q.title, x, y - r - 12); }
+    if (big){ schrift(p.q.title, x, y - r - 12, '700 13px Inter', '#ffe9a8', 'rgba(20,12,4,.85)', 0); }
   }
+  c.save(); c.lineJoin = 'round'; c.textAlign = 'center'; c.lineWidth = 4;
+  for (const q of texte.sort((a, b) => a.rang - b.rang)){
+    c.font = q.font; const hb = c.measureText(q.t).width/2 + 3, hh = (parseInt(q.font.match(/(\d+)px/)[1]) + 3)/2;
+    const dy = [0, -16, 16, -32, 32, 48, -48].find(d => !belegt.some(o => Math.abs(o[0] - q.x) < o[2] + hb && Math.abs(o[1] - (q.y + d - hh*0.6)) < o[3] + hh));
+    if (dy === undefined && q.rang > 3) continue;
+    const y = q.y + (dy || 0); belegt.push([q.x, y - hh*0.6, hb, hh]); c.strokeStyle = q.rand; c.strokeText(q.t, q.x, y); c.fillStyle = q.farbe; c.fillText(q.t, q.x, y);
+  }
+  c.restore();
 }
 function drawArrow(c, x, y, s, dreh = 0){
   const a = Math.atan2(player.face.x, -player.face.z) + dreh;
@@ -10964,7 +10983,7 @@ function updateWorld(dt){
   for (const cv of TIEFEN){
     const d = Math.hypot(player.pos.x-cv.x, player.pos.z-cv.z);
     cv.label.visible = d < 40 && !!discovered.caves[cv.id];
-    if (d < 22 && !discovered.caves[cv.id]){ discovered.caves[cv.id] = true; sys(`Versteckter Ort entdeckt: ${cv.name}! (empfohlen ab Level ${cv.lvl})`); sfx('quest'); saveGame(false); }
+    if (d < 22 && !discovered.caves[cv.id]){ discovered.caves[cv.id] = true; sys(`Versteckter Ort entdeckt: ${cv.name}! (empfohlen ab Level ${cv.lvl}${waechterAb(cv, ', der Wächter ab Level ')})`); sfx('quest'); saveGame(false); }
   }
   qT -= dt; if (qT <= 0){ qT = 1; questProgress(); }
   reveal(player.pos.x, player.pos.z, 46);

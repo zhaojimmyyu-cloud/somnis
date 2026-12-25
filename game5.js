@@ -47,7 +47,7 @@ function updateWorld(dt){
   for (const cv of TIEFEN){
     const d = Math.hypot(player.pos.x-cv.x, player.pos.z-cv.z);
     cv.label.visible = d < 40 && !!discovered.caves[cv.id];
-    if (d < 22 && !discovered.caves[cv.id]){ discovered.caves[cv.id] = true; sys(`Versteckter Ort entdeckt: ${cv.name}! (empfohlen ab Level ${cv.lvl})`); sfx('quest'); saveGame(false); }
+    if (d < 22 && !discovered.caves[cv.id]){ discovered.caves[cv.id] = true; sys(`Versteckter Ort entdeckt: ${cv.name}! (empfohlen ab Level ${cv.lvl}${waechterAb(cv, ', der Wächter ab Level ')})`); sfx('quest'); saveGame(false); }
   }
   qT -= dt; if (qT <= 0){ qT = 1; questProgress(); }
   reveal(player.pos.x, player.pos.z, 46);

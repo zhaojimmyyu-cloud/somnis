@@ -18,6 +18,7 @@ const TURM = (() => { const C = OLDC.find(c => c.capital); return C && {x:C.x, z
 // Das Institutsschiff auf dem Trockendock von Port Vesper. Ebenen heißen Decks und führen nach unten. Aussehen in schiff.js
 const SCHIFF = (() => { const C = OLDC.find(c => c.name === 'Port Vesper'), p = C && (altPlatz(C, 18, 0.5) || altPlatz(C, 14, 0.5)); return p && {x:p.x, z:p.z + 1, name:'Forschungsschiff Morgenstern', lvl:26, id:'schiff', art:'schiff', tief:3, schiff:1, stadt:C, boss:{k:'waldschrat', n:'Der Gärtner von Port Vesper'}}; })();
 const TIEFEN = [...CAVES, KRON, TURM, SCHIFF].filter(Boolean);   // für Karte und Entdeckung
+const naechsterBoss = (cave, floor) => { const f = cave.tief ? cave.tief : Object.keys(BOSSES).map(Number).find(f => f >= floor); return f && f >= floor ? {f, lvl:bossLevel(cave, f)} : null; };
 const tiefBoss = (cave, floor) => cave.tief ? floor === cave.tief ? cave.boss : null : BOSSES[floor];
 if (KRON){
   const {x, z} = KRON, y = terrH(x, z), B = bauer(91), bet = 0x9a968a; campWeg(x, z, 34);

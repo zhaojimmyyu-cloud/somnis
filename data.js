@@ -256,3 +256,6 @@ const MON = {
     atk:[]},
 };
 const BOSSES = {5:{k:'golem', n:'Der Steinwächter'}, 10:{k:'minotaurus', n:'Askar der Gehörnte'}, 15:{k:'troll', n:'Grumm aus der Tiefe'}, 20:{k:'hydra', n:'Die Vielköpfige'}};
+// Ab welchem Level der nächste Wächter zu schaffen ist. Werte aus den Testkämpfen (bots/rolle_stufen.js), ab Ebene 15 geschätzt
+const waechterAb = (c, t) => !c.tief && bossLevel(c, 5) > c.lvl ? t + bossLevel(c, 5) : '';   // nur nennen, wenn er mehr verlangt als der Eingang
+const bossLevel = (cave, f) => cave.tief ? cave.lvl : f === 5 ? cave.lvl < 6 ? cave.lvl + (cave.lvl < 3 ? 3 : 2) : cave.lvl : f === 10 ? cave.lvl + 10 : Math.round((f === 15 ? 19 : 23) + cave.lvl*1.75);

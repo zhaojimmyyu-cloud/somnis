@@ -269,7 +269,7 @@ function updatePlayer(dt){
     if (!p.shoreMsgT || worldT - p.shoreMsgT > 4){ p.shoreMsgT = worldT; message('Dein Pferd scheut das Wasser – steig ab, um zu schwimmen.', '#a8d2f0'); } }
   p.pos.y = mode === 'over' ? terrH(p.pos.x, p.pos.z) - (p.swim ? 1.05 : 0) + (mode === 'over' && !p.swim && oldDeckAt(p.pos.x, p.pos.z) ? 0.12 : 0) : 0;
   if (flug){ DEV.h = (DEV.h || 0) + (DEV.hoch - (DEV.h || 0))*Math.min(1, dt*4); p.pos.y += DEV.h; }
-  if (p.dodge <= 0 && !flug) for (const e of enemies){ if (!e.dead) pushOut(p.pos, {x:e.pos.x, z:e.pos.z, r:e.r}, 0.45); }
+  if (p.dodge <= 0 && !flug) for (const e of enemies){ if (!e.dead) pushOut(p.pos, {x:e.pos.x, z:e.pos.z, r:e.r}, 0.45); if (mode === 'dun') resolve(p.pos, 0.45, false); }   // ein großer Gegner darf niemanden in die Wand schieben
   yaw.position.copy(p.pos); yaw.rotation.y = Math.atan2(-p.face.x, -p.face.z);
   if (p.spin > 0){ p.spin -= dt; body.rotation.y = (1 - Math.max(0,p.spin)/0.45)*Math.PI*4; } else body.rotation.y = 0;
   const moving = m.lengthSq() > 0.01 && p.dodge <= 0;

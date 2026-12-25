@@ -336,5 +336,5 @@ for (const cv of CAVES){
   }
   addOb(x, z - 5.6, 5.8); addOb(x - 3.1, z + 1.5, 0.95); addOb(x + 3.1, z + 1.5, 0.95);
   addOb(x - 5.8, z - 1.5, 1.6); addOb(x + 5.9, z - 1.8, 1.8);
-  cv.label = label(`${cv.name}\nab Level ${cv.lvl}`, '#d8d0b9', x, 5.5, z, 4.5); cv.label.visible = false;
+  cv.label = label(`${cv.name}\nab Lv ${cv.lvl}${waechterAb(cv, ' · Wächter Lv ')}`, '#d8d0b9', x, 5.5, z, 4.5); cv.label.visible = false;
 }

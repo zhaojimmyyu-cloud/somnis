@@ -174,32 +174,34 @@ function reveal(x, z, rad){
 }
 function redrawFog(){ fogCtx.clearRect(0,0,RV,RV); fogCtx.fillStyle = FOG; fogCtx.fillRect(0,0,RV,RV); for (let k=0;k<RV*RV;k++) if (revealed[k]) fogCtx.clearRect(k%RV, Math.floor(k/RV), 1, 1); }
 function drawIcons(c, toX, toY, big){
+  // Namen erst sammeln, dann nach Wichtigkeit setzen: überlappt einer, rückt er nach oben oder unten
+  const belegt = big ? questTargets().map(p => [toX(p.x, p.z), toY(p.z, p.x), 16, 12]) : [], texte = [], schrift = (t, x, y, font, farbe, rand, rang) => texte.push({t, x, y, font, farbe, rand, rang});
   if (G.ruinMark != null && RUINS[G.ruinMark]){ const R = RUINS[G.ruinMark]; if (!ruinChestReady(R)) G.ruinMark = null; else { const x = toX(R.x, R.z), y = toY(R.z, R.x), s = big ? 9 : 6; c.lineWidth = 3; c.strokeStyle = '#e8c56e'; c.beginPath(); c.moveTo(x - s, y - s); c.lineTo(x + s, y + s); c.moveTo(x + s, y - s); c.lineTo(x - s, y + s); c.stroke(); } }
   // Gebirge immer als Umriss
   c.strokeStyle = 'rgba(220,215,200,.55)'; c.fillStyle = 'rgba(160,150,130,.28)'; c.lineWidth = 1.5;
-  if (big) for (const T of [...TITAN, ...HOCH]){ const x = toX(T.x, T.z), y = toY(T.z, T.x); c.font = '700 italic 12px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.6)'; c.strokeText(T.name, x, y); c.fillStyle = '#c8f0b0'; c.fillText(T.name, x, y); }
-  if (big) for (const R of RANGES){ const x = toX(R.x, R.z), y = toY(R.z, R.x); c.font = '700 italic 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.6)'; c.strokeText(R.name, x, y); c.fillStyle = '#f2eee4'; c.fillText(R.name, x, y); }
+  if (big) for (const T of [...TITAN, ...HOCH]){ const x = toX(T.x, T.z), y = toY(T.z, T.x); schrift(T.name, x, y, '700 italic 12px Inter, sans-serif', '#c8f0b0', 'rgba(0,0,0,.6)', 5); }
+  if (big) for (const R of RANGES){ const x = toX(R.x, R.z), y = toY(R.z, R.x); schrift(R.name, x, y, '700 italic 13px Inter, sans-serif', '#f2eee4', 'rgba(0,0,0,.6)', 5); }
   if (false) for (const m of MOUNTAINS){ const x = toX(m.x, m.z), y = toY(m.z, m.x), s = m.r*(big ? 0.55 : 1)*Math.abs(toX(1)-toX(0)); if (s < 1) continue; c.beginPath(); c.moveTo(x-s, y+s*0.5); c.lineTo(x, y-s*0.7); c.lineTo(x+s, y+s*0.5); c.closePath(); c.fill(); c.stroke(); }
-  if (big && typeof OLDC !== 'undefined') for (const C of OLDC){ const x = toX(C.x, C.z), y = toY(C.z, C.x); c.font = '700 italic 15px Georgia, serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.7)'; const n = C.name; c.strokeText(n, x, y); c.fillStyle = '#c3b4dc'; c.fillText(n, x, y); symMal(c, 'zone_infektion', x, y - 26, 26); }   // Ruinenstädte: Violett = Krankheit
+  if (big && typeof OLDC !== 'undefined') for (const C of OLDC){ const x = toX(C.x, C.z), y = toY(C.z, C.x); const n = C.name; schrift(n, x, y, '700 italic 15px Georgia, serif', '#c3b4dc', 'rgba(0,0,0,.7)', 3); symMal(c, 'zone_infektion', x, y - 26, 26); belegt.push([x, y - 26, 11, 11]); }   // Ruinenstädte: Violett = Krankheit
   for (const t of TOWNS){
     const known = discovered.towns[t.id]; if (!known && !big) continue;
     const x = toX(t.x, t.z), y = toY(t.z, t.x);
     c.fillStyle = known ? (t.city ? '#d8d0b9' : '#b7b99a') : 'rgba(183,185,154,.45)'; c.strokeStyle = '#20282b'; c.lineWidth = 2;
     c.beginPath(); c.arc(x, y, (t.city ? 7 : 5)*(big ? 1.3 : 1), 0, Math.PI*2); c.fill(); c.stroke();
-    if (big){ c.font = `700 ${t.city ? 16 : 13}px Inter, sans-serif`; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; const n = known ? t.name : '?'; c.strokeText(n, x, y-13); c.fillStyle = '#ece4cd'; c.fillText(n, x, y-13); }
+    if (big){ const n = known ? t.name : '?'; schrift(n, x, y-13, `700 ${t.city ? 16 : 13}px Inter, sans-serif`, '#ece4cd', 'rgba(0,0,0,.8)', 2); }
   }
   { const x = toX(HOME.x, HOME.z), y = toY(HOME.z, HOME.x), s = big ? 7 : 5;   // eigene Hütte
     if (!symMal(c, 'zone_sicher', x, y, big ? 24 : 17)){ c.fillStyle = '#b08a5c'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - s, y + s*0.8); c.lineTo(x - s, y - s*0.1); c.lineTo(x, y - s); c.lineTo(x + s, y - s*0.1); c.lineTo(x + s, y + s*0.8); c.closePath(); c.fill(); c.stroke(); }
-    if (big){ c.font = '700 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; c.strokeText('Deine Hütte', x, y - 17); c.fillStyle = '#ffe0b0'; c.fillText('Deine Hütte', x, y - 17); } }
-  for (const l of LAGER) if (lagerDa(l)){ const x = toX(l.x, l.z), y = toY(l.z, l.x), q = big ? 8 : 6; c.fillStyle = '#747a5e'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y - q); c.lineTo(x + q, y + q*0.8); c.lineTo(x - q, y + q*0.8); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#20282b'; c.beginPath(); c.moveTo(x, y - q*0.2); c.lineTo(x + q*0.35, y + q*0.8); c.lineTo(x - q*0.35, y + q*0.8); c.fill(); if (big){ c.font = '700 12px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; c.strokeText('Dein Lager', x, y + 22); c.fillStyle = '#e6dcc0'; c.fillText('Dein Lager', x, y + 22); } }
+    if (big){ schrift('Deine Hütte', x, y - 17, '700 13px Inter, sans-serif', '#ffe0b0', 'rgba(0,0,0,.8)', 1); } }
+  for (const l of LAGER) if (lagerDa(l)){ const x = toX(l.x, l.z), y = toY(l.z, l.x), q = big ? 8 : 6; c.fillStyle = '#747a5e'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y - q); c.lineTo(x + q, y + q*0.8); c.lineTo(x - q, y + q*0.8); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#20282b'; c.beginPath(); c.moveTo(x, y - q*0.2); c.lineTo(x + q*0.35, y + q*0.8); c.lineTo(x - q*0.35, y + q*0.8); c.fill(); if (big){ schrift('Dein Lager', x, y + 22, '700 12px Inter, sans-serif', '#e6dcc0', 'rgba(0,0,0,.8)', 4); } }
   for (const cv of TIEFEN){
     const known = discovered.caves[cv.id];
     if (!known && !big) continue;
     const x = toX(cv.x, cv.z), y = toY(cv.z, cv.x); if (!known && Object.values(G.quests).some(q => q.type === 'visit' && !q.reached && q.place === 'cave:' + cv.id)) continue;   // das Questziel hat seine eigene Marke mit Namen
-    if (!known){ c.globalAlpha = 0.55; c.fillStyle = '#87977b'; c.beginPath(); c.moveTo(x, y-6); c.lineTo(x+6, y+5); c.lineTo(x-6, y+5); c.closePath(); c.fill(); c.font = '700 12px Inter, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#cdd4b8'; c.fillText('Eingang?', x, y-10); c.globalAlpha = 1; continue; }
+    if (!known){ c.globalAlpha = 0.55; c.fillStyle = '#87977b'; c.beginPath(); c.moveTo(x, y-6); c.lineTo(x+6, y+5); c.lineTo(x-6, y+5); c.closePath(); c.fill(); c.globalAlpha = 1; schrift('Eingang?', x, y - 10, '700 12px Inter, sans-serif', 'rgba(205,212,184,.6)', 'rgba(0,0,0,.35)', 6); continue; }
     if (symOk){ const q = big ? 24 : 18; c.fillStyle = 'rgba(32,40,43,.88)'; c.strokeStyle = '#87977b'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, q*0.62, 0, Math.PI*2); c.fill(); c.stroke(); symMal(c, 'ort_hoehle', x, y, q); }
     else { c.fillStyle = '#87977b'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y-7); c.lineTo(x+7, y+6); c.lineTo(x-7, y+6); c.closePath(); c.fill(); c.stroke(); }
-    if (big){ c.font = '700 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; const n = `${cv.name} (Lv ${cv.lvl})`; c.strokeText(n, x, y-18); c.fillStyle = '#cdd4b8'; c.fillText(n, x, y-18); }
+    if (big){ const n = `${cv.name} (Lv ${cv.lvl})`; schrift(n, x, y-18, '700 13px Inter, sans-serif', '#cdd4b8', 'rgba(0,0,0,.8)', 3); }
   }
   // Besuchte Gebäude
   for (const b of Object.values(discovered.bld)){
@@ -214,8 +216,16 @@ function drawIcons(c, toX, toY, big){
     const x = toX(p.x, p.z), y = toY(p.z, p.x), r = big ? 8 : 6;
     c.strokeStyle = 'rgba(255,216,74,' + (0.35 + pulse*0.5) + ')'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r + 5 + pulse*4, 0, Math.PI*2); c.stroke();
     c.fillStyle = '#ffd84a'; c.strokeStyle = '#3a2a08'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); c.fill(); c.stroke();
-    if (big){ c.font = '700 13px Inter'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(20,12,4,.85)'; c.strokeText(p.q.title, x, y - r - 12); c.fillStyle = '#ffe9a8'; c.fillText(p.q.title, x, y - r - 12); }
+    if (big){ schrift(p.q.title, x, y - r - 12, '700 13px Inter', '#ffe9a8', 'rgba(20,12,4,.85)', 0); }
   }
+  c.save(); c.lineJoin = 'round'; c.textAlign = 'center'; c.lineWidth = 4;
+  for (const q of texte.sort((a, b) => a.rang - b.rang)){
+    c.font = q.font; const hb = c.measureText(q.t).width/2 + 3, hh = (parseInt(q.font.match(/(\d+)px/)[1]) + 3)/2;
+    const dy = [0, -16, 16, -32, 32, 48, -48].find(d => !belegt.some(o => Math.abs(o[0] - q.x) < o[2] + hb && Math.abs(o[1] - (q.y + d - hh*0.6)) < o[3] + hh));
+    if (dy === undefined && q.rang > 3) continue;
+    const y = q.y + (dy || 0); belegt.push([q.x, y - hh*0.6, hb, hh]); c.strokeStyle = q.rand; c.strokeText(q.t, q.x, y); c.fillStyle = q.farbe; c.fillText(q.t, q.x, y);
+  }
+  c.restore();
 }
 function drawArrow(c, x, y, s, dreh = 0){
   const a = Math.atan2(player.face.x, -player.face.z) + dreh;

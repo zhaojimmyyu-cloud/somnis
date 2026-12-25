@@ -51,13 +51,17 @@ function aktRede(wer, ort, seiten, ende, schluss = 'Gut'){
     talkEl.querySelector('[data-akt]').onclick = e => { e.stopPropagation(); if (!last){ i++; zeig(); return; } closeOverlay(); if (ende) ende(); }; };
   sfx('talk'); zeig();
 }
+// Level, das man nach jedem Schritt mindestens haben soll. Wer darunter liegt, bekommt die fehlende Erfahrung dazu
+const AKT_ZIEL = {1:[0,3,4,5,6,8], 2:[9,10,12,13,15], 3:[16,17,19,22,25], 4:[26,26,27,28,29]};
+const aktXp = (n, s, xp) => { let f = -G.xp; for (let l = G.level; l < AKT_ZIEL[n][s]; l++) f += Math.floor(40*Math.pow(l, 1.5)); return Math.max(xp, f); };
 let aktRaus = null;   // Höhle, in der gerade ein Schritt fertig wurde: ab dann zeigt der Hinweis den Weg weiter
 function aktWeiter(){
   if (mode === 'dun') aktRaus = dun.cave;
   let A = G.akt; const l = AKT_LOHN[A.n][A.schritt], alt = AKT_N[A.n][A.schritt]; A.schritt++; delete A.zu;
-  if (l){ if (l.gold) G.gold += l.gold; sys(`Geschichte: »${alt}« geschafft${l.gold ? ` (+${l.gold} Gold)` : ''}`); sfx('quest'); }
+  const xp = l ? aktXp(A.n, A.schritt - 1, l.xp) : 0;
+  if (l){ if (l.gold) G.gold += l.gold; sys(`Geschichte: »${alt}« geschafft (+${xp} Erfahrung${l.gold ? `, +${l.gold} Gold` : ''})`); sfx('quest'); }
   if (A.schritt >= AKT_N[A.n].length){ if (A.merk) A = G.akt = Object.assign(A.merk, {alt:0, buch:1}); else { A.n++; A.schritt = 0; } }   // merk: Akt 1 wurde nachgeholt, danach geht es weiter wie vorher
-  if (l) addXp(l.xp); aktStart(); updateMarks(); tutT = 0; saveGame(false);
+  if (l) addXp(xp); aktStart(); updateMarks(); tutT = 0; saveGame(false);
 }
 // Beim Beginn eines Schritts: wer die Linderung schon erforscht hat, braucht dafür nicht noch einmal ins Labor
 function aktStart(){
