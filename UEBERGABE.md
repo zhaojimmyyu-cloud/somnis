@@ -4,6 +4,9 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## Neu in Version 98: Steuerungsleiste nur im neuen Spiel
+- Die Leiste mit WASD, F, Leertaste und X (`showControls`) erscheint nur noch nach „Neues Abenteuer“, nicht mehr beim Weiterspielen. Nachlesen geht weiter über Optionen → Steuerung.
+
 ## Neu in Version 97: Somniden mit viel mehr Details
 - `mobdetail.js` (direkt nach mobmodels2.js) legt über jede Grundform ein „Kleid“: Zotteln, Federn, Schuppen oder Platten in mehreren Helligkeiten (`streu`), dazu klare Facetten statt weicher Verläufe (`facette`), Mäuler mit Zahnreihen (`rachen`), Brauen und geringelte Hörner. Je Art ein Eintrag in `KLEID`: `bau` = zusätzliche Teile, `fac` = [Streuung, flach], `kleid` = Schichten auf dem Körper, `fl` = Schichten auf den Flügeln.
 - Eine Schicht: `n` Anzahl, `ab` Mindestabstand, `len`/`br`/`dick` Maße, `hub` Abstehen, `lage` Wuchsrichtung, `wo(p, n, c, k)` Bereich (Ort, Normale, Farbe, Ort im Kopf), `ton` Helligkeiten, `akz` Akzentfarben. Gesichter und Hörner in `wo` immer aussparen.
