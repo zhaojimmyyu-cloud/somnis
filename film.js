@@ -147,11 +147,11 @@ const filmSitz = (p, x, z, rot, hy = 0.5) => { p.root.rotation.y = rot; p.root.p
 // ---------- Schlafhalle: Jona im Bett, eine Kerze, Morgenlicht. o.besuch: Pflegerin, Mira und du sind am Bett
 function buildHalle(o = {}){
   const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, innerWidth/innerHeight, 0.05, 60), S = {figs:[]}, L = c => new THREE.MeshLambertMaterial({color:c}), box = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); sc.add(o); return o; };
-  sc.background = new THREE.Color(0x0f1312); sc.fog = new THREE.Fog(0x0f1312, 5, 17); sc.add(new THREE.HemisphereLight(0x9fb0b4, 0x2a221a, 0.5)); const d = new THREE.DirectionalLight(0xffc890, 0.5); d.position.set(4, 4, 1.5); sc.add(d); const cl = new THREE.PointLight(0xffa64a, 0.9, 5); cl.position.set(1.0, 1.25, -0.75); sc.add(cl);
+  sc.background = new THREE.Color(0x0f1312); sc.fog = new THREE.Fog(0x0f1312, 5, 17); S.hemi = new THREE.HemisphereLight(0x9fb0b4, 0x2a221a, 0.5); sc.add(S.hemi); const d = S.sonne = new THREE.DirectionalLight(0xffc890, 0.5); d.position.set(4, 4, 1.5); sc.add(d); const cl = new THREE.PointLight(0xffa64a, 0.9, 5); cl.position.set(1.0, 1.25, -0.75); sc.add(cl);
   const wood = L(0x6a4a30), dark = L(0x4a3626), linen = L(0xd8d0b9), wool = L(0x526b52), wool2 = L(0x6d6256); for (let i = 0; i < 16; i++) box(0.62, 0.06, 18, L([0x4c3a2a, 0x54402e, 0x46352a][i % 3]), -5 + i*0.64, -0.03, -4); box(12, 4, 0.2, L(0x6f6a5c), 0, 2, -11); box(0.2, 4, 18, L(0x6a6557), 4.9, 2, -4);
-  const win = new THREE.MeshBasicMaterial({color:0xe8c08a}); for (let i = 0; i < 4; i++){ box(0.06, 1.3, 0.9, win, 4.78, 2.1, 0.4 - i*2.9); box(0.08, 1.3, 0.05, dark, 4.74, 2.1, 0.4 - i*2.9); box(0.08, 0.05, 0.9, dark, 4.74, 2.15, 0.4 - i*2.9); }
+  const win = S.win = new THREE.MeshBasicMaterial({color:0xe8c08a}); S.wacht = o.wacht; for (let i = 0; i < 4; i++){ box(0.06, 1.3, 0.9, win, 4.78, 2.1, 0.4 - i*2.9); box(0.08, 1.3, 0.05, dark, 4.74, 2.1, 0.4 - i*2.9); box(0.08, 0.05, 0.9, dark, 4.74, 2.15, 0.4 - i*2.9); }
   const bett = (x, z, bl) => schlafBett(sc, x, z, bl), lieg = (x, z, o) => schlafLieg(sc, S.figs, x, z, o, x ? -0.1 : 0.28);
-  S.decke = bett(0, 0, wool); S.jona = lieg(0, 0, jonaLook(1));
+  S.decke = bett(0, 0, wool); S.jonaA = o.jonaAuf ? [1, 0.66, 0.36, 0.1].map((l, i) => lieg(0, 0, Object.assign(jonaLook(4), i ? {zu:0, lid:l} : {}))) : null; S.jona = S.jonaA ? S.jonaA[0] : lieg(0, 0, jonaLook(1));
   bett(-2.1, -0.4, wool2); S.nele = o.nele ? [1, 0.66, 0.36, 0.1].map((l, i) => lieg(-2.1, -0.4, Object.assign({}, NELE_LOOK, i ? {zu:0, lid:l} : {}))) : null; if (!o.nele) lieg(-2.1, -0.4, SCHLAEFER[0]); bett(0, -4, wool2); if (o.besuch){ lieg(0, -4, SCHLAEFER[1]); lieg(-2.1, -4.4, SCHLAEFER[2]); } bett(-2.1, -4.4, wool); bett(2.6, -4.2, wool); bett(0, -7.4, wool);
   box(0.42, 0.62, 0.42, wood, 1.0, 0.31, -0.75); const wax = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.04, 0.16, 10), new THREE.MeshLambertMaterial({color:0xefe4c4, emissive:0x6a5230})); wax.position.set(1.0, 0.7, -0.75); sc.add(wax); const fl = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 8), new THREE.MeshBasicMaterial({color:0xffd27a})); fl.scale.y = 1.9; fl.position.set(1.0, 0.83, -0.75); sc.add(fl); S.schal = schalLegen(sc, 0, 0.7); S.schal.visible = false;   // Kerze; Jonas roter Schal kommt erst mit dir
   const licht = t => { const f = 1 + Math.sin(t*9)*0.05 + Math.sin(t*23)*0.03; cl.intensity = 0.9*f; fl.scale.set(1, 1.9*f, 1); };
@@ -244,7 +244,7 @@ function buildSchlafzone(){ const a0 = Math.atan2(camera.position.z - player.pos
 
 // ---------- Filme 3 und 4: Pflegerin, Mira und du am Bett von Jona
 function halleBesuch(S, sc, L, box, licht){
-  const pf = filmFigur({sex:'w', top:'#87977b', bottom:'#6a6256', hair:'knoten', hairC:'#4a3426'}, S), mi = filmFigur({sex:'w', style:'tunika', top:'#7a4a6a', jacket:'mantel', jackC:'#5a4a5e', pstyle:'rock', bottom:'#4a3e4a', hair:'knoten', hairC:'#b8b2aa', skin:'#e2bc98'}, S), du = makeCharacter(Object.assign({}, G.look), {}); du.settle && du.settle(20); S.figs.push(du.root);
+  const pf = filmFigur(S.wacht ? NELE_LOOK : {sex:'w', top:'#87977b', bottom:'#6a6256', hair:'knoten', hairC:'#4a3426'}, S), mi = filmFigur({sex:'w', style:'tunika', top:'#7a4a6a', jacket:'mantel', jackC:'#5a4a5e', pstyle:'rock', bottom:'#4a3e4a', hair:'knoten', hairC:'#b8b2aa', skin:'#e2bc98'}, S), du = makeCharacter(Object.assign({}, G.look), {}); du.settle && du.settle(20); S.figs.push(du.root);
   for (const p of [pf, mi, du]) sc.add(p.root); const hock = (x, z) => { const T = [], b0 = box; { const box = (...a) => { const o = b0(...a); T.push(o); return o; }; box(0.42, 0.06, 0.42, L(0x7a5638), x, 0.47, z); for (const a of [-0.15, 0.15]) for (const b of [-0.15, 0.15]) box(0.05, 0.45, 0.05, L(0x4a3626), x + a, 0.23, z + b); } return T; };
   hock(-1.02, -0.3); const hd2 = hock(1.05, 0.28); filmSitz(pf, -1.02, -0.3, -Math.PI/2 + 0.16); filmSitz(du, 1.05, 0.28, Math.PI/2 + 0.35); mi.root.rotation.y = Math.PI - 0.2; mi.root.position.set(0.5, 0, -1.6); filmNicken(mi, -0.28); mi.arms.forEach((a, i) => { a.rotation.set(0.45, 0, i ? -0.3 : 0.3); mi.elbows[i].rotation.x = 1.25; });
   const cy = (R, r2, h, c) => new THREE.Mesh(new THREE.CylinderGeometry(R, r2, h, 14), L(c)), bowl = cy(0.105, 0.06, 0.08, 0x8a5a33), sup = cy(0.092, 0.092, 0.012, 0xc89a4a), spoon = new THREE.Group(), st = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.2, 6), L(0xb9a888)), hd = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), L(0xb9a888)); hd.scale.set(1.3, 0.45, 1); hd.position.x = 0.115; st.rotation.z = Math.PI/2; spoon.add(st, hd); sc.add(bowl, sup, spoon);
@@ -296,13 +296,14 @@ const FILME_AKT1 = [
   {id:'atemzug', n:'Der erste Atemzug', d:'Die Linderung wirkt', wann:'Akt 1, Aufgabe 4: Jona die Linderung bringen', build:buildFilmAtem, innen:1},
 ];
 const FILME_AKT3 = [{id:'funker', n:'Erinnerung des Funkers', d:'Ein Junge am Funkgerät', wann:'Akt 3, Aufgabe 1: mit Funker Emil in Stillwasser reden', build:() => buildFilmFunker(), innen:1}, {id:'funkspruch', n:'Der Funkspruch', d:'Die Stimme von Dr. Brandt', wann:'Akt 3, Aufgabe 4: oben im Fernsehturm das Antennenkabel anschließen', build:() => buildFilmFunkspruch(), innen:1}];
+const FILME_AKT4 = [{id:'morgen', n:'Der Morgen', d:'Das Heilmittel', wann:'Akt 4, Aufgabe 5: Jona das Heilmittel bringen', build:() => buildFilmMorgen(), innen:1}];
 const FILME_AKT2 = [{id:'erwachen', n:'Das erste Erwachen', d:'Das Weckmittel', wann:'Akt 2, Aufgabe 5: Jona das Weckmittel bringen', build:buildFilmErwachen, innen:1}];
 // Alle Filme in der Reihenfolge der Geschichte. innen = eigene Bühne, läuft auch in Gebäuden. when = startet von selbst, sobald es zutrifft (einmal)
 const FILME = [
   {id:'somnis', n:'Somnis', d:'Wie die Welt einschlief', wann:'neues Spiel, direkt nach der Charaktererstellung', build:buildOpening},
   ...FILME_AKT1,
   {id:'schlafzone', n:'Die Schlafzone', d:'Die erste alte Stadt', wann:'wenn du zum ersten Mal tief in eine alte Stadt gehst', build:buildSchlafzone, when:() => redZone(player.pos.x, player.pos.z) > 0.3},
-  ...FILME_AKT2, ...FILME_AKT3,
+  ...FILME_AKT2, ...FILME_AKT3, ...FILME_AKT4,
 ];
 const filmSeen = id => !!(G.film && G.film[id]);
 function playFilm(id, after){

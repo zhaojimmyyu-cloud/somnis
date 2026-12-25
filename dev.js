@@ -43,6 +43,7 @@ function devAkt(n, s){
   if (n === 2 && s === 1) for (const k in LAGER_NEED) gib(k, LAGER_NEED[k]);
   if (ab(2, 2)) G.lager = Object.assign({Lunavelle:1}, G.lager); if (ab(2, 3)) L.lvl = Math.max(2, L.lvl); if (ab(2, 4)){ A.m2 = A.nele = 1; L.done.weckmittel = true; if (n === 2) gib('weckmittel'); } if (ab(3, 0)) A.wach = 1;
   if (!ab(4, 0)){ delete L.done.schutzmittel; delete G.items.schutzmittel; L.slots = L.slots.filter(q => q.med !== 'schutzmittel'); if (G.schutz) G.schutz = {}; } if (ab(3, 2)) A.teile = {0:1, 1:1, 2:1}; if (ab(3, 3)) (G.depth = G.depth || {}).turm = Math.max(G.depth.turm || 0, TURM.tief + 1); else if (G.depth) delete G.depth.turm; if (n === 3 && s === 4) L.lvl = Math.max(3, L.lvl);
+  if (n > 3) A.wahl = 'gruenau'; if (ab(4, 0)){ L.done.schutzmittel = true; G.schutz = Object.assign({gruenau:1}, G.schutz); } if (ab(4, 2)) A.foto = 1; else delete A.foto; if (ab(4, 3)){ L.lvl = 5; if (n === 4 && !L.done.heilmittel) gib('bluete'); } if (n < 5){ delete G.geheilt; if (!ab(4, 4)){ delete L.done.heilmittel; delete G.items.heilmittel; L.slots = L.slots.filter(q => q.med !== 'heilmittel'); } } if (!ab(4, 3)) delete G.items.bluete; if (n === 4 && s === 4){ L.done.heilmittel = true; delete G.items.bluete; gib('heilmittel'); } if (ab(4, 3)) (G.depth = G.depth || {}).schiff = Math.max(G.depth.schiff || 0, SCHIFF.tief + 1); else if (G.depth) delete G.depth.schiff;
   if (n === 1 && s === 0) delete G.done.gruenau_0_0;
   aktStart(); aktT = 0; tutT = 0; updateMarks(); saveGame(false);
 }
@@ -58,6 +59,7 @@ Object.assign(DEV_FILM, {
   funker:() => { devAkt(3, 0); const e = aktNpc('seewinkel', 'emil'); devHin(e.x, e.z + 2, 'Funker Emil'); },
   funkspruch:() => { devAkt(3, 3); if (!devHin(TURM.x, TURM.z + 5)) return; enterDungeon(TURM, TURM.tief); for (const e of [...enemies]) e.remove(); dun.bossDead = true; player.pos.set(dun.stairs.x, 0, dun.stairs.z + 1.6); message('Schließe das Antennenkabel an, dann startet der Film.', '#cfe8ff'); },
 });
+Object.assign(DEV_FILM, {morgen:() => { devAkt(4, 4); G.film.schlafhalle = 1; devHalle(); }});
 function devHalle(){ if (!devHin(HALLE.x, HALLE.z + 2)) return; enterBuilding(HALLE); player.pos.set(0, 0, -1.4); player.face.set(0, 0, -1); message('Setz dich zu Jona, dann startet der Film.', '#cfe8ff'); }
 
 function openDev(){

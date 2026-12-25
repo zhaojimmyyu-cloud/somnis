@@ -1,4 +1,4 @@
-# Somnis – Storyline (Entwurf 5, passend zu Version 89)
+# Somnis – Storyline (Entwurf 5, passend zu Version 91)
 
 Ersetzt „Forgebound v80 – Storyline und neues Opening“. Abgestimmt am 24.12.2026. **[NEU]** markiert Einzelheiten, die Claude ergänzt hat und die sich noch leicht ändern lassen.
 
@@ -202,7 +202,7 @@ Im Film ist man unverwundbar, Gegner stehen still. Kein Film startet im Kampf (G
 8. **Version 88 (fertig):** Entwickler-Optionen zum Testen
 9. **Version 89 (fertig):** Akt 3 mit Fernsehturm
 10. **Version 90 (fertig):** Dörfer mit richtigem Ortsplan
-11. **Version 91:** Akt 4, Finale und freies Spiel
+11. **Version 91 (fertig):** Akt 4, Finale und freies Spiel
 
 ### Version 81 ist fertig, wenn …
 - [x] Neues Spiel → Charaktererstellung → Opening → Hütte → Tutorial ohne Bruch läuft

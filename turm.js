@@ -1,6 +1,6 @@
 // ============================================================ Akt 3: Fernsehturm von Astravia (TURM steht in kronfall.js), Fundorte für das Funkgerät, Film 7 und 8
 // hoch: Die Ebenen heißen Stockwerke und führen nach oben. Auf dem letzten steht der Sender
-const ebText = (cave, f) => cave.hoch ? `${f}. Stock` : `Ebene ${f}`;
+const ebText = (cave, f) => cave.schiff ? `Deck ${f}` : cave.hoch ? `${f}. Stock` : `Ebene ${f}`;
 if (TURM){
   const {x, z} = TURM.stadt, B = bauer(303), y = terrH(x, z), bet = 0xb2b0a6; campWeg(x, z, 30); opPoly([[x - 4, z + 4], [x + 4, z + 4], [x + 5, z + 12], [x - 5, z + 12]], '#8f8b80');
   // Sockel mit Vordach und Glastür, daneben ein umgestürzter Kartenautomat

@@ -43,7 +43,7 @@ let invTab = 'inv', sel = null, invCat = 'all';
 // Inventar-Kategorien
 const INV_CATS = [['all','Alle'],['waffe','Waffen'],['ruest','Rüstung'],['kleid','Kleidung'],['werk','Werkzeug'],['essen','Essen & Tränke'],['mat','Material']];
 function gearCat(g){ const T = GEAR[g.t]; if (!T) return 'mat'; if (T.slot === 'weapon') return 'waffe'; if (T.st === 'smith' && T.slot !== 'ring' && T.slot !== 'amulet') return 'ruest'; return 'kleid'; }
-function itemCat(k){ const it = ITEMS[k]; if (!it) return 'mat'; if (k.startsWith('zb_')) return 'buch'; if (it.tool || k === 'wetzstein' || k === 'pfeil' || k === 'schatzkarte' || k === 'notizbuch' || it.use === 'gear' || it.use === 'map' || it.grp === 'ausr') return 'werk'; if (it.use) return 'essen'; return 'mat'; }
+function itemCat(k){ const it = ITEMS[k]; if (!it) return 'mat'; if (k.startsWith('zb_')) return 'buch'; if (it.tool || k === 'wetzstein' || k === 'pfeil' || k === 'schatzkarte' || k === 'notizbuch' || k === 'bluete' || it.use === 'gear' || it.use === 'map' || it.grp === 'ausr') return 'werk'; if (it.use) return 'essen'; return 'mat'; }
 const invEl = $('invc');
 function refreshInv(){ if (overlay === 'inv') renderInv(); }
 const FIGURE = `<svg viewBox="0 0 60 110" class="fig" aria-hidden="true"><circle cx="30" cy="16" r="10" fill="#2a3550"/><path d="M16 30h28l4 34h-8l-2-22-2 62h-8l-2-36-2 36h-8l-2-62-2 22h-8z" fill="#2a3550"/></svg>`;
@@ -350,7 +350,7 @@ function doInteract(){
   else if (n.type === 'labor'){ markBuilding('labor', n.t, n.x, n.z); openLab(); }
   else if (n.type === 'ruin') openRuinChest(n.ruin);
   else if (n.type === 'lager') openLager(n.lager);
-  else if (n.type === 'fund') fundNehmen(n.fund);
+  else if (n.type === 'fund') n.fund.fn ? n.fund.fn() : fundNehmen(n.fund);
   else if (n.type === 'enter'){ if (n.kind !== 'home' || n.inn) markBuilding(n.st || (n.inn ? 'inn' : n.kind), n.t, n.x, n.z); enterBuilding(n); }
 }
 const intLabel = n => n.type === 'labor' ? 'Labor öffnen' : n.hut ? 'Deine Hütte betreten' : n.type === 'ruin' ? 'Alte Vorräte durchsuchen' : n.type === 'fund' ? n.fund.tun : n.type === 'lager' ? lagerDa(n.lager) ? 'Am Lager rasten' : 'Platz für ein Lager' : n.kind === 'civic' ? `${CIV[n.civ].n} betreten` : n.type === 'fish' ? 'Angeln' : n.kind === 'smithy' ? 'Schmiede betreten' : n.kind === 'lab' ? 'Alchemielabor betreten' : n.type === 'coach' ? 'Auf den Pferdewagen steigen' : n.type === 'coachman' ? 'Mit dem Fuhrmann reden' : n.type === 'enter' ? (n.kind === 'guild' ? 'Gilde betreten' : n.kind === 'hall' ? 'Rathaus betreten' : n.kind === 'schlaf' ? 'Schlafhalle betreten' : n.inn ? 'Gasthaus betreten' : 'Haus betreten') : n.type === 'npc' ? `Mit ${n.name} reden` : n.type === 'station' ? `${STATIONS[n.st].n} öffnen` : `${n.cave.name} betreten (ab Lv ${n.cave.lvl})`;

@@ -14,14 +14,14 @@ function sampleProps(k){   // Wirkstoffe einer Probe (oder null, wenn keine Prob
 const MEDS = [   // Weg zum Heilmittel
   {id:'linderung', n:'Linderung', d:'Beruhigt Schläfer – verkauft sich gut in jedem Dorf.', need:{wach:3, klar:2, stark:2}, gold:80, lvl:1, dur:600, p:60},
   {id:'weckmittel', n:'Weckmittel', d:'Weckt einen Schläfer. Er wird zu deinem Forscher.', need:{wach:8, klar:5, stark:4}, gold:250, lvl:2, dur:3600, p:400},
-  {id:'schutzmittel', n:'Schutzmittel', d:'Schützt ein Dorf vor der Krankheit – dort werden wieder Kinder geboren.', need:{schutz:10, klar:6, wach:5}, gold:800, lvl:3, dur:4*3600, p:1500},
-  {id:'heilmittel', n:'Heilmittel', d:'Heilt die Schlafkrankheit.', need:{wach:14, klar:12, stark:10, schutz:12}, gold:3000, lvl:5, dur:12*3600, p:5000},
+  {id:'schutzmittel', n:'Schutzmittel', d:'Schützt ein Dorf vor der Krankheit – dort werden wieder Kinder geboren.', need:{schutz:10, klar:6, wach:5}, gold:800, lvl:3, dur:2*3600, p:1500},
+  {id:'heilmittel', n:'Heilmittel', d:'Heilt die Schlafkrankheit.', need:{wach:14, klar:12, stark:10, schutz:12}, gold:3000, lvl:5, dur:2*3600, p:5000},
 ];
 for (const m of MEDS) ITEMS[m.id] = {n:m.n, d:m.d, c:['#b8d8a8', '#e8c56e', '#8ac07a', '#f4e08a'][MEDS.indexOf(m)], p:m.p, grp:'ausr', med:true};
 if (typeof ITEM_ICON !== 'undefined') for (const m of MEDS) ITEM_ICON[m.id] = 'potion';
 const LAB_UP = [null, null,   // Kosten für Ausbau auf Stufe 2..5. Kurz genug, dass die Geschichte nicht wartet
   {gold:300, items:{'@knochen1':3}, dur:5*60}, {gold:600, items:{'@panzer2':4, '@licht1':3}, dur:10*60},
-  {gold:1500, items:{'@kristall3':4, '@alch3':6}, dur:30*60}, {gold:4000, items:{'@kristall4':4, '@panzer4':4}, dur:60*60}];
+  {gold:1500, items:{'@kristall3':4, '@alch3':6}, dur:15*60}, {gold:4000, items:{'@kristall4':4, '@panzer4':4}, dur:20*60}];
 const RS_NAMES = ['Mira', 'Bruno', 'Lio', 'Tessa', 'Jaro', 'Nora', 'Oskar', 'Wenke', 'Ilja', 'Runa', 'Fiete', 'Alma'];
 const RS_SKILL = {analyse:['Analyse', 'untersucht schneller'], brauen:['Brauen', 'höhere Erfolgschance'], garten:['Garten', 'zieht Pflanzenproben']};
 const RS_COL = ['#e8b86a', '#b88ae0', '#8ac07a', '#78b4e0', '#e8707a', '#f4e08a'];
@@ -39,7 +39,7 @@ const starsOf = (job, skill) => staffAt(job).filter(s => s.skill === skill).redu
 function expTimeFactor(){ return Math.max(0.4, 1 - 0.15*staffAt('labor').length); }
 function scanTime(k){ return Math.round(60*((ITEMS[k] && ITEMS[k].t) || 1)*Math.max(0.3, 1 - 0.15*starsOf('labor', 'analyse'))); }
 // Der erste Versuch je Mittel gelingt immer und dauert höchstens 5, 15, 30 oder 60 Minuten, damit die Geschichte weitergeht. Danach gelten die normalen Regeln
-const MED_ERST = {linderung:300, weckmittel:900, schutzmittel:1800, heilmittel:3600};
+const MED_ERST = {linderung:300, weckmittel:900, schutzmittel:1800, heilmittel:1800};
 function medChance(m){ return lab().done[m.id] ? Math.min(99, 95 + starsOf('labor', 'brauen')) : 100; }
 function medTime(m){ return Math.round((lab().done[m.id] ? m.dur*0.5 : Math.min(m.dur, MED_ERST[m.id]))*expTimeFactor()); }
 const fmtT = s => { s = Math.max(0, Math.ceil(s)); const h = Math.floor(s/3600), m = Math.floor(s % 3600/60), x = s % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; };
@@ -92,7 +92,7 @@ function openLab(){
   const pick = Object.entries(labPick).map(([k, n]) => `<div class="l-pk"><div class="l-ic">${itemIcon(k)}</div><div><div class="l-nm">${esc(ITEMS[k].n)} ×${n}</div><div class="l-eff">${Object.entries(sampleProps(k)).map(([w, v]) => chip(w, v*n)).join('')}</div></div><button class="btn small" data-unpick="${k}">−</button></div>`).join('') || '<div class="dim">Tippe unten auf Proben, um sie hinzuzufügen.</div>';
   const needRows = Object.entries(M.need).map(([w, n]) => `<span class="l-e ${w}">${WIRK[w][0]}</span><div class="l-nb"><i style="width:${Math.min(100, 100*sum[w]/n)}%;background:${WIRK[w][1]}"></i></div><span class="${sum[w] >= n ? 'l-ok' : 'l-no'}">${sum[w]} / ${n}</span>`).join('');
   const missing = Object.entries(M.need).filter(([w, n]) => sum[w] < n).map(([w]) => WIRK[w][0]);
-  const why = !lvlOk ? `Braucht Labor-Stufe ${M.lvl}.` : free <= 0 ? 'Alle Plätze sind belegt.' : missing.length ? `Fehlt noch: ${missing.join(', ')}.` : G.gold < M.gold ? 'Zu wenig Gold.' : '';
+  const why = M.id === 'heilmittel' && !L.done.heilmittel && !have('bluete') ? 'Eine Zutat fehlt. Dr. Brandt hat sie nie gefunden.' : !lvlOk ? `Braucht Labor-Stufe ${M.lvl}.` : free <= 0 ? 'Alle Plätze sind belegt.' : missing.length ? `Fehlt noch: ${missing.join(', ')}.` : G.gold < M.gold ? 'Zu wenig Gold.' : '';
   const path = MEDS.map((m, i) => `${i ? '<span class="l-arr">→</span>' : ''}<div class="l-step ${L.done[m.id] ? 'done' : m === nextMed() ? 'cur' : 'off'}"><span class="l-dot">${L.done[m.id] ? '✓' : i + 1}</span><div><b>${m.n}</b><div class="d">${L.done[m.id] ? 'erforscht' : 'Labor-Stufe ' + m.lvl}</div></div></div>`).join('');
   const wake = (G.items.weckmittel || 0) > 0 && L.sleepers > 0 && L.staff.length < labCap() && !aktBrauchtWeck();
   civDialog(`⚗️ Labor <span class="dim" style="font-size:15px">Stufe ${L.lvl}</span>`, `<div class="lab">
@@ -121,7 +121,7 @@ function openLab(){
     '[data-unpick]':b => { const k = b.dataset.unpick; if (--labPick[k] <= 0) delete labPick[k]; openLab(); },
     '[data-clear]':() => { labPick = {}; openLab(); },
     '[data-scan]':b => { const k = b.dataset.scan, d = scanTime(k), s = nowS(); L.slots.push({id:Date.now(), kind:'scan', item:k, start:s, end:s + d}); sfx('click'); openLab(); },
-    '[data-start]':() => { if (why) return; const s = nowS(), d = medTime(M), ch = medChance(M); G.gold -= M.gold; takeItems(Object.assign({}, labPick));
+    '[data-start]':() => { if (why) return; const s = nowS(), d = medTime(M), ch = medChance(M); G.gold -= M.gold; takeItems(Object.assign({}, labPick)); if (M.id === 'heilmittel' && !L.done.heilmittel) takeItems({bluete:1});
       L.slots.push({id:Date.now(), kind:'exp', med:M.id, start:s, end:s + d, ch, ok:Math.random()*100 < ch}); labPick = {}; sfx('buy'); saveGame(false); openLab(); },
     '[data-rush]':b => { const sl = L.slots.find(x => x.id === +b.dataset.rush); if (!sl) return; const c = Math.ceil((sl.end - nowS())/1800); if (L.sparks < c) return; L.sparks -= c; sl.end = nowS(); labTickT = 0; labTick(0); openLab(); },
     '[data-up]':() => { const u = LAB_UP[L.lvl + 1]; if (!u || up || G.gold < u.gold || !canPay(u.items)) return; G.gold -= u.gold; takeItems(Object.assign({}, u.items)); const s = nowS(); L.slots.push({id:Date.now(), kind:'up', to:L.lvl + 1, start:s, end:s + u.dur}); sfx('buy'); saveGame(false); openLab(); },
