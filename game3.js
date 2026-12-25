@@ -197,7 +197,7 @@ const act = {
     sfx('drink'); refreshInv();
   },
 };
-function damagePlayer(amount, src){
+function damagePlayer(amount, src){ if (DEV.gott) return;
   if (player.dead || player.safe || riding) return;
   if (player.inv > 0){
     if (player.dodge > 0 && !player.perfect){

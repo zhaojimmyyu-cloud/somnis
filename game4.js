@@ -92,7 +92,7 @@ function openOverlay(name){
   if (name === 'map'){ mapCenterOnPlayer(); requestAnimationFrame(drawBigMap); }
   if (name === 'inv') renderInv();
   if (name === 'look') renderLook();
-  if (name === 'menu') updateSoundBtns();
+  if (name === 'menu'){ updateSoundBtns(); $('mDev').style.display = settings.dev ? '' : 'none'; }
   $('paused').style.display = name === 'start' ? 'none' : 'block';
   if (name !== 'start') sfx('click');
 }
@@ -452,6 +452,7 @@ function buildOptions(){
     <label>Grafik <button class="btn small" id="oGfx">${({niedrig:'Niedrig', mittel:'Mittel', hoch:'Hoch'})[settings.gfx] || 'Automatisch'}</button></label>
     <label>Bewegungsunschärfe zu Pferd <button class="btn small" id="oBlur">${settings.mblur === false ? 'aus' : 'an'}</button></label>
     <label>Bildrate anzeigen <button class="btn small" id="oFps">${settings.fps ? 'an' : 'aus'}</button></label>
+    <label>Entwickler-Optionen <button class="btn small" id="oDev">${settings.dev ? 'an' : 'aus'}</button></label>${settings.dev ? '<div style="font-size:14px;text-align:left;opacity:.85;margin:-2px 0 6px">Im Spiel: Zahnrad → Menü → Entwickler. Auf der Karte tippen, um zu springen.</div>' : ''}
     <label>Schatten <button class="btn small" id="oShadow">${settings.noShadow ? 'aus' : 'an'}</button></label>
     <label>Sprache / Language <select id="oLang" class="btn small">${Object.entries(LANGS).map(([k, n]) => `<option value="${k}" ${(settings.lang || 'de') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
     <label>Spielstand <button class="btn small" id="oDel" ${readSave() ? '' : 'disabled'}>löschen</button></label>
@@ -463,6 +464,7 @@ function buildOptions(){
   $('oTouch').onclick = () => { settings.touch = !settings.touch; saveSettings(); applyTouch(); buildOptions(); };
   $('oGfx').onclick = () => { const l = ['', 'niedrig', 'mittel', 'hoch']; settings.gfx = l[(l.indexOf(settings.gfx || '') + 1) % 4]; saveSettings(); buildOptions(); message('Die neue Grafikstufe gilt ab dem nächsten Laden des Spiels.', '#d8d0b9'); };
   $('oFps').onclick = () => { settings.fps = !settings.fps; saveSettings(); buildOptions(); };
+  $('oDev').onclick = () => { settings.dev = !settings.dev; if (!settings.dev) DEV.gott = false; saveSettings(); buildOptions(); };
   $('oBlur').onclick = () => { settings.mblur = settings.mblur === false; saveSettings(); buildOptions(); };
   $('oShadow').onclick = () => { settings.noShadow = !settings.noShadow; saveSettings(); renderer.shadowMap.enabled = !settings.noShadow; scene.traverse(o2 => { if (o2.material) o2.material.needsUpdate = true; }); buildOptions(); };
   $('oDel').onclick = () => { if (confirmDel()) { try { const cur = readSave(); if (cur) localStorage.setItem(PREV_KEY, JSON.stringify(cur)); localStorage.removeItem(SAVE_KEY); } catch(e){} cloud.fallback = null; if (cloud.ok) cloudDoc('save').delete().catch(() => {}); buildOptions(); } };
