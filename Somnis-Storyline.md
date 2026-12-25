@@ -1,4 +1,4 @@
-# Somnis – Storyline (Entwurf 5, passend zu Version 94)
+# Somnis – Storyline (Entwurf 5, passend zu Version 95)
 
 Ersetzt „Forgebound v80 – Storyline und neues Opening“. Abgestimmt am 24.12.2026. **[NEU]** markiert Einzelheiten, die Claude ergänzt hat und die sich noch leicht ändern lassen.
 
@@ -172,7 +172,7 @@ Startet nach der Charaktererstellung, danach geht es in der Hütte weiter.
 | 7 | Erinnerung des Funkers | Gespräch mit dem Funker | 20 s |
 | 8 | Der Funkspruch | Funkgerät auf dem Fernsehturm repariert | 15 s |
 | 9 | Der Morgen | Heilmittel in der Schlafhalle benutzt | 60 s |
-| 10 | Die Somniden (läuft zwischen Film 3 und 4) | Akt 1, Aufgabe 3: drei Proben untersucht | 64 s |
+| 10 | Die Somniden (läuft zwischen Film 3 und 4) | Akt 1, Aufgabe 3: drei Proben untersucht | 65 s |
 
 Im Film ist man unverwundbar, Gegner stehen still. Kein Film startet im Kampf (Gegner im Umkreis von 25 m) oder bei offenem Fenster.
 

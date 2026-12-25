@@ -134,22 +134,24 @@ Jona (junge Frau, 19 Jahre, schwache, verschlafene Stimme):
 
 Läuft im Spiel in Akt 1, zwischen Film 3 und Film 4.
 
+Seit Version 95 gekürzt. Die Sätze stammen aus der vorhandenen Aufnahme.
+
 ```text
 [quietly] [serious] Somnis traf nicht nur die Menschen.
 
-[long pause] [sad] Auch die Tiere legten sich hin. [pause] Viele Arten gibt es seitdem nicht mehr.
+[long pause] [sad] Auch die Tiere legten sich hin.
 
-[long pause] [mysterious] Aber einige trugen ein eigenes Gen in sich. [pause] Schwächer als das der Roten.
+[long pause] [mysterious] Aber einige trugen ein eigenes Gen in sich.
 
-[long pause] [tense] Es hielt sie wach. [pause] Dafür veränderte die Krankheit ihren Körper.
+[long pause] [tense] Es hielt sie wach.
 
-[long pause] [serious] Manche bekamen eine völlig neue Gestalt.
+[pause] Dafür veränderte die Krankheit ihren Körper.
 
-[long pause] [mysterious] Und dann geschah etwas, womit niemand gerechnet hatte.
+[long pause] [mysterious] Während die Menschen einschliefen, wachten die Pflanzen auf.
 
-[long pause] [whispers] Während die Menschen einschliefen... [pause] wachten die Pflanzen auf.
+[long pause] [calm] Wir nennen sie Somniden.
 
-[long pause] [calm] Wir nennen sie... Somniden.
+[long pause] [warm] Sie haben gelernt, mit Somnis zu leben.
 
-[long pause] [warm] Sie haben gelernt, mit Somnis zu leben. [pause] [hopeful] Vielleicht lernen wir es von ihnen.
+[pause] [hopeful] Vielleicht lernen wir es von ihnen.
 ```

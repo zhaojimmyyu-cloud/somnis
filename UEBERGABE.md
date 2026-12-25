@@ -1,8 +1,14 @@
-# Somnis (früher Forgebound) – Übergabe (Stand 25.12.2026, Version 94)
+# Somnis (früher Forgebound) – Übergabe (Stand 25.12.2026, Version 95)
 
 Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spielstand-Schlüssel: `forgebound_save_v6`.
 
 
+
+## Neu in Version 95: Film 10 überarbeitet
+- `buildFilmSomniden` (`somniden.js`) ist neu: Waldrand, Schafweide, Rinderweide, Wald, danach vier kurze Schnitte in Lebensräume. Niemand schaut in die Kamera, es gibt keine violetten Blitze mehr. Länge 64,5 s.
+- `filmWesen(st, art, {anf, hip, rad, gr})` zeigt ein fertiges Modell und lässt es stufenlos aus einer Anfangsform wachsen. `anf(q, c, o, nq)` setzt je Punkt Anfangsort, Anfangsfarbe und Zeitpunkt. `U.uK` 0..1 ist der Fortschritt, `U.uH` Höhe und Neigung des Körpers, `geh(phase, weite)` bewegt die Beine. Benutzt für Schaf, Rind und Baum. `schub` und `ruck` lassen das Wachstum stocken.
+- Die Sätze sind kürzer. Die Datei `25-erzaehler-somniden.mp3` ist aus derselben Aufnahme neu geschnitten.
+- `naht` in `mobmodels.js` glättet die Nahtstelle an Kugeln und Körpern. Vorher riss dort die Haut auf.
 
 ## Neu in Version 94: Jona ist deine jüngere Schwester
 - Vorher war das offen. Jetzt „sie/ihre“ in allen Texten, Aussehen in `jonaLook` (film.js) und `LOOKS.jona` (leben.js) weiblich. Der Name bleibt Jona.
