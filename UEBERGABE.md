@@ -1,8 +1,17 @@
-# Somnis (früher Forgebound) – Übergabe (Stand 24.12.2026, Version 85)
+# Somnis (früher Forgebound) – Übergabe (Stand 25.12.2026, Version 92)
 
 Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spielstand-Schlüssel: `forgebound_save_v6`.
 
 
+
+## Neu in Version 92: Somniden, Schrank, Karte, Labor
+- **Somniden** heißt alles, was früher „Monster“ hieß. `src/somniden.js` (nach akt.js): Gruppen `SOM_GRP` (Gewandelte, Umgeformte, Erwachte), Herkunft je Art `SOM_ART`, `somQuelle` (wer lässt was fallen), `mobBild` (Bild einer Art aus dem Spielmodell), Lexikon in der Bibliothek. Kennungen in `MON` bleiben gleich, nur Anzeigenamen wurden geändert.
+- **Film `somniden`** läuft in Akt 1 nach der dritten untersuchten Probe, bei alten Spielständen einmal von selbst. Film 4 `atemzug` hat eine Untersuchung durch Pflegerin Adda (`griffZu` sucht die Armstellung).
+- **Schrank in der Hütte** (`home.js`: `SCHRANK`, `schrankAuf`, `schrankNehmen`): Startwaffen liegen dort (`G.schrank = 1` in neuen Spielen). Alte Spielstände sind nicht betroffen.
+- **Weg finden:** `G.folgt` = verfolgter Auftrag, `folgeZiel` (tutorial.js) liefert Pfeile und Entfernung, `mapZeig(p)` öffnet die Karte so, dass du und das Ziel sichtbar sind. Ziele außerhalb stehen mit Pfeil am Kartenrand.
+- **Haltestellen und Telefonzellen** in den alten Städten kann man lesen (`haltLesen`, `zelleSehen`, `G.halt`).
+- **Labor:** eigene Geräusche `lab…` in audio.js, Hinweis je Probe (`labFuell`), Erklärungen über `data-info` (`labErklaer`).
+- **Entwickler:** Fliegen und Tempo (`devFlug`, `DEV.tempo`) im Reiter „Karte“.
 
 ## Neu in Version 91: Akt 4, Finale und freies Spiel
 - `src/schiff.js` (nach turm.js, vor akt.js): Forschungsschiff Morgenstern in Port Vesper, Aussehen `schiff` unter Deck, Brandts Kabine (`dunMoebel`, Deck 2), erste Blüte (`schiffBluete`, Deck 3), Film 9 `morgen`. `SCHIFF` steht in kronfall.js neben `TURM` (`schiff:1` = Decks). Der Platz wird vor den Lagern gesucht, die Fundorte aus Akt 3 bleiben gleich.
@@ -142,8 +151,8 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 7. Kommunikation: Deutsch, kurz, mit Bild, direkte Empfehlungen.
 
 ## Offene Punkte
-- Die Geschichte ist mit Version 91 komplett. Offen: Erzählstimme für die Filme 2 bis 9, Bushaltestellen und Telefonzellen
-- Vorschlag: Bushaltestellen, Telefonzellen
+- Die Geschichte ist mit Version 91 komplett. Offen: Erzählstimme für die Filme 2 bis 10 (Texte in `Somnis-Sprechertexte.md`)
+- Alle übrigen Somniden im Stil von `mobmodels.js` neu bauen (alte Klötzchen-Modelle in `MON[..].parts`)
 
 ## Neu in Version 74
 - Charaktererstellung als Vollbildmenü (`look.js`: `renderLook`, `lookCam`, Kulisse `buildStudio`), Outfits (`OUTFITS`, eigene in `G.outfits`), Beschreibungen in `CLO`

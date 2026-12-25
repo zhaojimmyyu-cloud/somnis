@@ -370,7 +370,7 @@ svg{display:block;width:100%;height:100%}
   <button class="btn x" data-close aria-label="Schließen">✕</button>
   <h2>Weltkarte</h2>
   <div class="mapwrap"><canvas id="mapc" width="1200" height="800"></canvas>
-  <div class="mapz"><button class="btn" id="mzIn" aria-label="Hineinzoomen">+</button><button class="btn" id="mzOut" aria-label="Herauszoomen">−</button><button class="btn" id="mzMe" aria-label="Zu mir">◎</button></div></div>
+  <div class="mapz"><button class="btn" id="mzIn" aria-label="Hineinzoomen">+</button><button class="btn" id="mzOut" aria-label="Herauszoomen">−</button><button class="btn" id="mzMe" aria-label="Zu mir">◎</button><button class="btn" id="mzZiel" aria-label="Ziel zeigen" style="color:#ffd84a">★</button></div></div>
 </div></div>
 <div class="ov" id="menu"><div class="card" style="text-align:center">
   <h2>Menü</h2>
@@ -584,6 +584,12 @@ button.wc.ench-w.on{outline-color:var(--ma);box-shadow:0 0 0 2px rgba(183,185,15
 .lab .l-person .n{font-weight:600}.lab .l-person .r{font-size:11.5px;color:var(--md)}
 .lab .l-job{margin-left:auto;font-size:11.5px;border:1px solid var(--ms2);border-radius:6px;padding:3px 8px;background:var(--ms);color:var(--mt);cursor:pointer}
 .lab .l-sleep{border:1px dashed var(--ms2);border-radius:10px;padding:8px 10px;color:var(--md);font-size:12.5px}.lab .l-sleep b{color:var(--mt)}
+.lab button.l-chip{color:inherit;font:inherit;cursor:pointer;min-height:36px}.lab .l-chip i,.lab .l-frag{font-style:normal;display:inline-block;min-width:18px;border-radius:50%;border:1px solid var(--ms2);font-size:11px;line-height:16px;text-align:center;color:var(--ma);background:none;margin-left:4px;padding:0}.lab .l-frag{min-width:26px;line-height:24px;cursor:pointer}
+.lab .l-info{background:var(--mb);border:1px solid var(--ma);border-radius:10px;padding:10px 12px;line-height:1.5}.lab .l-it{color:var(--ma);font-size:16px}
+.lab .l-quell{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:8px 0}.lab .l-q{display:flex;gap:9px;align-items:center;font-size:12.5px;background:var(--mb2);border:1px solid var(--ms);border-radius:9px;padding:6px}.mobb{width:66px;height:66px;border-radius:8px;object-fit:cover;flex:none;background:#5d7362}.wc>.mobb{width:96px;height:96px;margin:0 auto 6px;display:block}
+.lab button.l-e{border:1px solid currentColor;font:inherit;font-size:11.5px;cursor:pointer;min-height:30px}.lab .l-ziel{font-size:18px;font-weight:700;color:var(--ma)}.lab .l-schritt{font-size:12.5px;color:var(--md)}.lab .l-schritt b{display:inline-block;width:18px;line-height:18px;border-radius:50%;background:var(--ms);color:var(--mt);text-align:center;margin:0 3px 0 6px}.lab .l-schritt b:first-child{margin-left:0}
+.lab .l-note{border-radius:8px;padding:7px 10px;font-weight:600;font-size:13px}.lab .l-note.gut{background:rgba(138,192,122,.18);color:#b9e2a8}.lab .l-note.nix{background:rgba(216,90,110,.16);color:#f0b0b8}.lab .l-smp.passt{border-color:#8ac07a;box-shadow:inset 3px 0 0 #8ac07a}
+.lab .l-person{flex-wrap:wrap}.lab .l-jobs{display:flex;gap:4px;width:100%}.lab .l-jobs .l-job{margin:0;flex:1;min-height:36px;background:none}.lab .l-jobs .l-job.on{background:var(--ma);color:var(--mb);border-color:var(--ma);font-weight:700}.lab .l-tut{width:100%;font-size:11.5px;color:var(--md)}
 .lab .l-path{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--mb2);border:1px solid var(--ms);border-radius:12px;padding:9px 12px}.lab .l-path>b{color:var(--ma)}
 .lab .l-step{flex:1;min-width:140px;border-radius:10px;padding:7px 9px;border:1px solid var(--ms);display:flex;gap:8px;align-items:center}.lab .l-step .d{font-size:11px;color:var(--md)}
 .lab .l-step.done{border-color:#9dbb7e;background:#9dbb7e14}.lab .l-step.cur{border-color:var(--ma);background:#e8c56e14}.lab .l-step.off{opacity:.5}

@@ -89,7 +89,7 @@ function openOverlay(name){
   if (overlay && overlay !== name) closeOverlay(true);
   overlay = name; attackHeld = false;
   if (OV[name]) $(OV[name]).style.display = 'grid';
-  if (name === 'map'){ mapCenterOnPlayer(); requestAnimationFrame(drawBigMap); }
+  if (name === 'map'){ mapCenterOnPlayer(); { const z = mapZu || folgePunkt(); mapZu = null; if (z) mapZeig(z); } requestAnimationFrame(drawBigMap); }
   if (name === 'inv') renderInv();
   if (name === 'look') renderLook();
   if (name === 'menu'){ updateSoundBtns(); $('mDev').style.display = settings.dev ? '' : 'none'; }
@@ -192,7 +192,7 @@ function drawIcons(c, toX, toY, big){
   for (const cv of TIEFEN){
     const known = discovered.caves[cv.id];
     if (!known && !big) continue;
-    const x = toX(cv.x, cv.z), y = toY(cv.z, cv.x);
+    const x = toX(cv.x, cv.z), y = toY(cv.z, cv.x); if (!known && Object.values(G.quests).some(q => q.type === 'visit' && !q.reached && q.place === 'cave:' + cv.id)) continue;   // das Questziel hat seine eigene Marke mit Namen
     if (!known){ c.globalAlpha = 0.55; c.fillStyle = '#87977b'; c.beginPath(); c.moveTo(x, y-6); c.lineTo(x+6, y+5); c.lineTo(x-6, y+5); c.closePath(); c.fill(); c.font = '700 12px Inter, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#cdd4b8'; c.fillText('Eingang?', x, y-10); c.globalAlpha = 1; continue; }
     c.fillStyle = '#87977b'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y-7); c.lineTo(x+7, y+6); c.lineTo(x-7, y+6); c.closePath(); c.fill(); c.stroke();
     if (big){ c.font = '700 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; const n = `${cv.name} (Lv ${cv.lvl})`; c.strokeText(n, x, y-12); c.fillStyle = '#cdd4b8'; c.fillText(n, x, y-12); }
@@ -256,6 +256,7 @@ function questPoint(q, from){
 }
 function questTargets(){ const from = mode === 'int' ? {x:inside.door.x, z:inside.door.z} : player.pos, out = []; for (const q of Object.values(G.quests)){ const p = questPoint(q, from); if (p) out.push({x:p.x, z:p.z, q}); } { const a = aktPunkt(); if (a) out.push(a); } return out; }
 function questTarget(){
+  { const p = folgePunkt(); if (p) return p; }   // der verfolgten Quest zeigt der Pfeil immer nach
   let best = null, bd = 1e9;
   for (const p of questTargets()){ const d = Math.hypot(p.x-player.pos.x, p.z-player.pos.z); if (d < bd){ bd = d; best = p; } }
   return best;
@@ -290,6 +291,10 @@ function drawBigMap(){
   const toX = x => (x - mv.cx)*k + W/2, toY = z => (z - mv.cz)*k + H/2;
   bc.save(); bc.scale(dpr, dpr); const toXd = x => toX(x)/dpr, toYd = z => toY(z)/dpr;
   drawIcons(bc, toXd, toYd, true); { const pp = mode === 'int' ? inside.door : player.pos; drawArrow(bc, toXd(pp.x), toYd(pp.z), 12); }
+  // Ziele außerhalb des Ausschnitts: Pfeil am Rand mit Namen und Entfernung
+  { const w = W/dpr, h = H/dpr, pp = mode === 'int' ? inside.door : player.pos, da = [[w/2, 24, 90], [w - 40, 120, 90]]; for (const p of questTargets()){ const x = toXd(p.x), y = toYd(p.z); if (x > 14 && x < w - 14 && y > 26 && y < h - 14) continue; const a = Math.atan2(y - h/2, x - w/2), m = Math.min((w/2 - 26)/Math.max(1e-6, Math.abs(Math.cos(a))), (h/2 - 30)/Math.max(1e-6, Math.abs(Math.sin(a)))), X = w/2 + Math.cos(a)*m; let Y = h/2 + Math.sin(a)*m; for (let i = 0; i < 6 && da.some(q => Math.abs(q[0] - X) < q[2] && Math.abs(q[1] - Y) < 26); i++) Y += Y < h/2 ? 28 : -28; da.push([X, Y, 150]);
+    bc.save(); bc.translate(X, Y); bc.rotate(a); bc.fillStyle = '#ffd84a'; bc.strokeStyle = '#3a2a00'; bc.lineWidth = 2; bc.beginPath(); bc.moveTo(14, 0); bc.lineTo(-8, -10); bc.lineTo(-8, 10); bc.closePath(); bc.fill(); bc.stroke(); bc.restore();
+    const t = `${p.q.title} · ${ruf(Math.hypot(p.x - pp.x, p.z - pp.z))} Ruf`, li = X > w/2; bc.font = '700 13px Inter, sans-serif'; bc.textAlign = Math.abs(X - w/2) < w*0.3 ? 'center' : li ? 'right' : 'left'; const tx = bc.textAlign === 'center' ? X : li ? X - 18 : X + 18, ty = bc.textAlign === 'center' ? Y + (Y < h/2 ? 28 : -18) : Y + 5; bc.lineWidth = 4; bc.strokeStyle = 'rgba(20,12,4,.9)'; bc.strokeText(t, tx, ty); bc.fillStyle = '#ffe9a8'; bc.fillText(t, tx, ty); } }
   // Maßstab
   const Wd = W/dpr, Hd = H/dpr, kd = k/dpr, opts = [5,10,25,50,100,200], want = 120/kd/RUF, n = opts.find(o => o >= want) || 200, px = n*RUF*kd;
   bc.fillStyle = 'rgba(38,61,53,.88)'; bc.fillRect(10, Hd - 34, px + 20, 26); bc.strokeStyle = '#d8d0b9'; bc.lineWidth = 3; bc.beginPath(); bc.moveTo(20, Hd - 16); bc.lineTo(20 + px, Hd - 16); bc.moveTo(20, Hd - 22); bc.lineTo(20, Hd - 12); bc.moveTo(20 + px, Hd - 22); bc.lineTo(20 + px, Hd - 12); bc.stroke();
@@ -297,6 +302,8 @@ function drawBigMap(){
   bc.font = '800 22px Cinzel, serif'; bc.lineWidth = 5; bc.strokeStyle = 'rgba(0,0,0,.7)'; bc.strokeText('N', Wd/2, 28); bc.fillStyle = '#e9d9a8'; bc.fillText('N', Wd/2, 28);
   bc.restore();
 }
+let mapZu = null, mapNr = 0;
+function mapZeig(p){ const pp = mode === 'int' ? inside.door : player.pos, r = bigC.getBoundingClientRect(), f = r.height ? r.width/r.height : 1.7; mv.cx = (pp.x + p.x)/2; mv.cz = (pp.z + p.z)/2; mv.span = Math.max(420, Math.abs(p.x - pp.x)*1.35, Math.abs(p.z - pp.z)*1.5*f); }   // dich und das Ziel zusammen ins Bild
 function mapCenterOnPlayer(){ const pp = mode === 'int' ? inside.door : player.pos; mv.cx = pp.x; mv.cz = pp.z; }
 {
   const ptrs = new Map(); let pinch0 = null;
@@ -308,7 +315,7 @@ function mapCenterOnPlayer(){ const pp = mode === 'int' ? inside.door : player.p
     else { p.x = e.clientX; p.y = e.clientY; const [a,b] = [...ptrs.values()], d = Math.hypot(a.x-b.x, a.y-b.y); if (pinch0 && d > 10){ mv.span = Math.max(220, Math.min(HALF*2.4, pinch0.span*pinch0.d/d)); drawBigMap(); } } });
   const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = null; };
   bigC.addEventListener('pointerup', up); bigC.addEventListener('pointercancel', up);
-  $('mzIn').onclick = () => { mv.span /= 1.4; drawBigMap(); }; $('mzOut').onclick = () => { mv.span *= 1.4; drawBigMap(); }; $('mzMe').onclick = () => { mapCenterOnPlayer(); drawBigMap(); };
+  $('mzIn').onclick = () => { mv.span /= 1.4; drawBigMap(); }; $('mzOut').onclick = () => { mv.span *= 1.4; drawBigMap(); }; $('mzZiel').onclick = () => { const L = questTargets(); if (mode === 'dun' || !L.length) return message('Du hast gerade kein Ziel.', '#ffe0a0'); const p = L[mapNr++ % L.length]; mapZeig(p); drawBigMap(); message(`Ziel: ${p.q.title}`, '#ffe9a8'); }; $('mzMe').onclick = () => { mapCenterOnPlayer(); drawBigMap(); };
   addEventListener('resize', () => { if (overlay === 'map') drawBigMap(); });
 }
 

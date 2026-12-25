@@ -148,7 +148,7 @@ class Enemy {
     let mx = 0, mz = 0;
     const dx = player.pos.x-this.pos.x, dz = player.pos.z-this.pos.z, dist = Math.hypot(dx,dz) || 0.01;
     const homeD = Math.hypot(this.pos.x-this.camp.x, this.pos.z-this.camp.z);
-    const canHunt = !player.dead && !player.safe && !this.neutralIdle;
+    const canHunt = !devFliegt() && !player.dead && !player.safe && !this.neutralIdle;
     const leash = this.camp.leash || 30;
     const FK = MON[this.kind].flee;
     if (FK && !player.dead){ // Wildtiere: fliehen vor dem Spieler, haken unterwegs Haken

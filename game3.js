@@ -43,7 +43,7 @@ function buildWeapon(){
   weapon.rotation.y = 0.6;
   holster.clear(); { const a = G.gear && altWeapon(); if (a && !(G.hide || {}).weapon){ const T = GEAR[a.t], bow = !!WT[T.wt].ranged, bk = G.equip.back && !(G.hide || {}).back, m2 = weaponModel(a.t, a.r), t1 = new THREE.Group(); m2.rotation.x = bow ? 0 : -Math.PI/2; t1.add(m2); t1.rotation.z = bow ? 0.55 : -0.62; t1.position.set(bow ? 0 : 0.2, bow ? 1.24 : 1.42, bk ? 0.34 : 0.21); holster.add(t1); } }
   refreshPreview();
-  weapon.visible = weaponL.visible = !(G.hide || {}).weapon;
+  weapon.visible = weaponL.visible = !(G.hide || {}).weapon && !G.schrank;
 }
 function buildGearLook(){ buildBody(); }
 const slashMat = new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:0, side:THREE.DoubleSide, forceSinglePass:true, depthWrite:false});
@@ -234,23 +234,24 @@ function updatePlayer(dt){
   if (p.flash > 0){ p.flash -= dt; torsoMat.color.setHex(p.flash > 0 ? 0xff4d4d : torsoColor); }
   if (p.dead){ body.rotation.z = Math.min(Math.PI/2, body.rotation.z + dt*4); return; }
   if (attackHeld) act.attack();
-  const swim = !p.mounted && inWater(p.pos.x, p.pos.z); if (swim && !p.swim){ sfx('dodge'); message('Du schwimmst. Das ist langsam und kostet Ausdauer.', '#a8d2f0'); } p.swim = swim;
-  const m = moveVec(), spd = moveSpd()*(swim ? p.st > 0 ? 0.42 : 0.3 : 1)*(p.webT > 0 ? 0.45 : 1); p.webT = Math.max(0, (p.webT || 0) - dt);
+  const swim = !p.mounted && !devFliegt() && inWater(p.pos.x, p.pos.z); if (swim && !p.swim){ sfx('dodge'); message('Du schwimmst. Das ist langsam und kostet Ausdauer.', '#a8d2f0'); } p.swim = swim;
+  const flug = devFliegt(), tempo = devTempo(), m = moveVec(), spd = moveSpd()*tempo*(swim ? p.st > 0 ? 0.42 : 0.3 : 1)*(p.webT > 0 ? 0.45 : 1); p.webT = Math.max(0, (p.webT || 0) - dt);
   if (swim){ const st0 = p.st; p.stDelay = 0.6; p.st = Math.max(0, p.st - (m.lengthSq() > 0.01 ? 5 : 2)*dt); if (st0 >= 35 && p.st < 35) message('Deine Kräfte lassen nach. Schwimm ans Ufer!', '#ffb08a');
     if (p.st <= 0){ const min = maxHp()*0.1; if (p.hp > min) p.hp = Math.max(min, p.hp - maxHp()*0.05*dt); if (!p.erschT || worldT - p.erschT > 5){ p.erschT = worldT; message('Du bist erschöpft und schluckst Wasser.', '#ff9a7a'); } } }
   p.spur = Math.max(0, (p.spur || 0) - dt);
   if (p.dodge > 0){ p.dodge -= dt; p.vx = p.ddx*15; p.vz = p.ddz*15; body.rotation.x = -Math.PI*2*(1 - Math.max(0,p.dodge)/0.28); }
-  else { body.rotation.x = 0; const slow = p.atk > 0 ? 0.45 : 1; p.vx = toward(p.vx, m.x*spd*slow + p.lx, 40*dt); p.vz = toward(p.vz, m.z*spd*slow + p.lz, 40*dt); }
+  else { body.rotation.x = 0; const slow = p.atk > 0 ? 0.45 : 1; p.vx = toward(p.vx, m.x*spd*slow + p.lx, 40*tempo*dt); p.vz = toward(p.vz, m.z*spd*slow + p.lz, 40*tempo*dt); }
   if (p.aim > 0 && !settings.touch && mouseSeen) p.face.copy(aimDir());
   else if (m.lengthSq() > 0.01 && p.dodge <= 0 && p.aim <= 0) p.face.lerp(m.clone().normalize(), Math.min(1, dt*14)).normalize();
   const ox = p.pos.x, oz = p.pos.z;
   p.pos.x += p.vx*dt; p.pos.z += p.vz*dt;
-  resolve(p.pos, 0.45, false);
+  if (flug){ const E = HALF - 12; p.pos.x = Math.max(-E, Math.min(E, p.pos.x)); p.pos.z = Math.max(-E, Math.min(E, p.pos.z)); p.inv = Math.max(p.inv, 1); } else resolve(p.pos, 0.45, false);
   // Pferde gehen nicht ins Wasser: am Ufer bleibt man stehen (absteigen und schwimmen geht)
   if (p.mounted && inWater(p.pos.x, p.pos.z)){ if (inWater(ox, p.pos.z) === false){ p.pos.x = ox; } else if (inWater(p.pos.x, oz) === false){ p.pos.z = oz; } else { p.pos.x = ox; p.pos.z = oz; } p.vx *= 0.3; p.vz *= 0.3;
     if (!p.shoreMsgT || worldT - p.shoreMsgT > 4){ p.shoreMsgT = worldT; message('Dein Pferd scheut das Wasser – steig ab, um zu schwimmen.', '#a8d2f0'); } }
   p.pos.y = mode === 'over' ? terrH(p.pos.x, p.pos.z) - (p.swim ? 1.05 : 0) + (mode === 'over' && !p.swim && oldDeckAt(p.pos.x, p.pos.z) ? 0.12 : 0) : 0;
-  if (p.dodge <= 0) for (const e of enemies){ if (!e.dead) pushOut(p.pos, {x:e.pos.x, z:e.pos.z, r:e.r}, 0.45); }
+  if (flug){ DEV.h = (DEV.h || 0) + (DEV.hoch - (DEV.h || 0))*Math.min(1, dt*4); p.pos.y += DEV.h; }
+  if (p.dodge <= 0 && !flug) for (const e of enemies){ if (!e.dead) pushOut(p.pos, {x:e.pos.x, z:e.pos.z, r:e.r}, 0.45); }
   yaw.position.copy(p.pos); yaw.rotation.y = Math.atan2(-p.face.x, -p.face.z);
   if (p.spin > 0){ p.spin -= dt; body.rotation.y = (1 - Math.max(0,p.spin)/0.45)*Math.PI*4; } else body.rotation.y = 0;
   const moving = m.lengthSq() > 0.01 && p.dodge <= 0;

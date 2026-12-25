@@ -56,7 +56,7 @@ function addXp(n){
   while (G.xp >= xpNext()){
     if (G.level >= 100){ G.xp = 0; break; }
     G.xp -= xpNext(); G.level++; G.pts += 1;
-    if (G.level % 10 === 0) setTimeout(() => { sys(`Die Wildnis wird gefährlicher! Monster an der Oberfläche sind jetzt um bis zu ${G.level} Stufen stärker (Wildnis-Stufe ${G.level/10}) – dafür bringen sie mehr Erfahrung und Gold.`); message('⚠ Die Monster der Wildnis werden stärker', '#ffb08a'); }, 600);
+    if (G.level % 10 === 0) setTimeout(() => { sys(`Die Wildnis wird gefährlicher! Somniden an der Oberfläche sind jetzt um bis zu ${G.level} Stufen stärker (Wildnis-Stufe ${G.level/10}) – dafür bringen sie mehr Erfahrung und Gold.`); message('⚠ Die Somniden der Wildnis werden stärker', '#ffb08a'); }, 600);
     sys(`Level aufgestiegen! Du bist jetzt Level ${G.level}.`);
     message('Du hast einen Statuspunkt erhalten. Öffne das Inventar → Status.', '#cfe8ff');
     player.hp = maxHp(); player.st = maxSt(); popup(player.pos, 2.4, 'LEVEL UP!', '#d8d0b9', 34); jingle('level');
