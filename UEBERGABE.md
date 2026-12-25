@@ -4,6 +4,11 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## Neu in Version 87: Erzähler im Opening
+- Aufnahme `music/15-erzaehler-opening.mp3` (vom Nutzer mit ElevenLabs v4 erzeugt, Stimme „Robert Ranger“), geschnitten und im Pegel angeglichen. `STIMME.teile` in film.js enthält je Zeile von `OPEN_TXT` Anfang und Länge. Wer Texte oder Zeiten ändert, muss beides anpassen.
+- Lautstärke: Optionen → Erzähler. Die Musik wird leiser, solange gesprochen wird.
+- Lädt die Datei langsam, wartet der Film bis zu 6 Sekunden. Danach wird ein verspäteter Satz nur gesprochen, wenn er noch vor den nächsten passt.
+
 ## Neu in Version 86: Akt 2
 - **`src/kronfall.js`** (nach unten.js): `altPlatz` sucht freie Plätze in den alten Städten. `KRON` ist der Bunker unter Kronfall (Ebene 1 bis 3, `tief:3`, eigener Boss `KRON.boss`, Archiv statt Treppe). Er steht **nicht** in `CAVES`, damit Dorfaufträge und Spielstände gleich bleiben; Karte und Entdeckung nutzen `TIEFEN`. `tiefBoss(cave, floor)` ersetzt den direkten Zugriff auf `BOSSES`.
 - **Lager:** je alte Stadt ein Platz (`LAGER`), gespeichert in `G.lager = {Stadtname:1}`. Kostet 3 Hartholz und 2 Bruchstein. Rasten heilt, `G.bed.lager` ist der Rückkehrpunkt (`G.bed.t` bleibt ein echtes Dorf). In der Nähe erscheinen nachts keine Gegner.
@@ -12,7 +17,7 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 - Das Weckmittel für die Geschichte kann im Labor nicht aus Versehen verbraucht werden (`aktBrauchtWeck`).
 
 ## Neu in Version 85
-- **Erzähler im Opening (vorbereitet, noch ohne Aufnahme):** Die erste Aufnahme (Flash v2.5) klang eintönig und wurde verworfen. Für die neue `STIMME.f` (Datei in `music/`) und `STIMME.teile` (je Zeile von `OPEN_TXT` Anfang und Länge) in `film.js` eintragen, dann erscheint auch der Regler in den Optionen. Modell v4 mit Regieanweisungen verwenden.
+- **Erzähler im Opening (Aufnahme seit Version 87):** Die erste Aufnahme (Flash v2.5) klang eintönig und wurde verworfen. Für die neue `STIMME.f` (Datei in `music/`) und `STIMME.teile` (je Zeile von `OPEN_TXT` Anfang und Länge) in `film.js` eintragen, dann erscheint auch der Regler in den Optionen. Modell v4 mit Regieanweisungen verwenden.
 - **91 %:** `FILM_TOT`, es bleiben 869.400.000 Menschen, „Nur jeder Elfte überlebte“.
 - **Einschlafen:** `buildStrasse`, vier Köpfe mit immer schwereren Lidern (`lid`, `zu`), Oberkörper dreht an der Hüfte (`ober`).
 - **Schilder im Film aus:** Namen, Türschilder und Ausrufezeichen liegen auf Bildebene `SCHILD` (2). Ebene 1 gehört Boden und Wasser und wird von `render.js` immer eingeschaltet.
@@ -112,8 +117,7 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 7. Kommunikation: Deutsch, kurz, mit Bild, direkte Empfehlungen.
 
 ## Offene Punkte
-- Version 87 nach `Somnis-Storyline.md`: Akt 3 mit dem Funker und dem Fernsehturm in Astravia
-- Neue Erzählstimme fürs Opening (Modell v4, siehe Version 85)
+- Version 88 nach `Somnis-Storyline.md`: Akt 3 mit dem Funker und dem Fernsehturm in Astravia
 - Vorschlag: Bushaltestellen, Telefonzellen
 
 ## Neu in Version 74
