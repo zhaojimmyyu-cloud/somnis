@@ -339,7 +339,7 @@ function saveData(){
 }
 let lastSaveOk = 0;
 function saveGame(manual){
-  if (!started && !manual) return;
+  if (!started && !manual || CUT.scene && CUT.scene.draussen) return;   // im Film kurz nach draußen geschaltet: der Ort der Figur stimmt dann nicht
   const data = saveData();
   if (STORAGE_OK){ try { guardOverwrite(data); localStorage.setItem(SAVE_KEY, JSON.stringify(data)); lastSaveOk = Date.now(); } catch (e) { if (manual) message('Speichern im Browser fehlgeschlagen.', '#ffb3a3'); } }
   cloudPush('save', data, manual);

@@ -1,8 +1,15 @@
-# Somnis (früher Forgebound) – Übergabe (Stand 25.12.2026, Version 95)
+# Somnis (früher Forgebound) – Übergabe (Stand 25.12.2026, Version 96)
 
 Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spielstand-Schlüssel: `forgebound_save_v6`.
 
 
+
+## Neu in Version 96: Filme nach deinen Rückmeldungen
+- **Hals** (`figure.js` bei `biegHals`, `halsBiegen` in `film.js`): glattes Netz, reicht jetzt in den Schädel hinein und biegt sich über die ganze Länge. Vorher stand seine obere Kante als Buckel am Hinterkopf heraus. Drehpunkt des Kopfes liegt tiefer (1,355).
+- **Sitzen am Bett:** `filmHock(p, x, z, rot, w)` stellt die Füße auf den Boden und neigt den Oberkörper. `mundVon(p)` liefert Jonas Mund, `S.fuettern(k)` und `S.du(k)` führen Löffel und Flasche dorthin (`S.trinkt` = wer sie bekommt, `S.setzen(x, z, rot, w)` = Platz am Bett).
+- **Kissen:** `kissenGeo(w, h, d, mulde)`, auch in Gasthäusern, Wohnhäusern und Hütten.
+- **Der Morgen:** Die letzte Szene zeigt das echte Morgenrot. Läuft der Film in der Schlafhalle, schaltet `filmDorfMorgen` kurz auf `mode = 'over'` und stellt in `S.ende` alles zurück. So lange `CUT.scene.draussen` gesetzt ist, speichert `saveGame` nicht.
+- **Schaf:** Der Kopf zieht sich erst ins Fell zurück und wächst danach unten heraus (`halt = 3` im Shader `wesenLauf`).
 
 ## Neu in Version 95: Film 10 überarbeitet
 - `buildFilmSomniden` (`somniden.js`) ist neu: Waldrand, Schafweide, Rinderweide, Wald, danach vier kurze Schnitte in Lebensräume. Niemand schaut in die Kamera, es gibt keine violetten Blitze mehr. Länge 64,5 s.

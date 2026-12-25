@@ -145,7 +145,7 @@ function buildInn(floor){
         const sign = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 0.45), new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)})); sign.position.set(wx - s*0.12, 2.0, cz + 1.05); sign.rotation.y = -s*Math.PI/2; intGroup.add(sign);
         // Einrichtung: Bett, Truhe, Fenster, Lampe
         const bx = s*(FW/2 + RD - 1.1);
-        ib(new THREE.BoxGeometry(1.4, 0.5, 2.2), 0x8a5a33, bx, 0.25, cz); ib(new THREE.BoxGeometry(1.3, 0.15, 1.6), 0xe8e0d0, bx, 0.55, cz + 0.25); ib(new THREE.BoxGeometry(1.3, 0.18, 0.5), 0xffffff, bx, 0.6, cz - 0.75);
+        ib(new THREE.BoxGeometry(1.4, 0.5, 2.2), 0x8a5a33, bx, 0.25, cz); ib(new THREE.BoxGeometry(1.3, 0.15, 1.6), 0xe8e0d0, bx, 0.55, cz + 0.25); ib(kissenGeo(1.2, 0.34, 0.62, 0.15), 0xf4efe2, bx, 0.6, cz - 0.75);
         ib(new THREE.BoxGeometry(1.32, 0.12, 1.2), [0x8a2a2a,0x2a4a8a,0x3a7a3a,0x7a5a2a][(k + (s > 0 ? 2 : 0)) % 4], bx, 0.62, cz + 0.45);
         inside.obs.push({x:bx, z:cz, r:0, box:true, hw:0.75, hd:1.15, c:1, s:0});
         ib(new THREE.BoxGeometry(0.8, 0.5, 0.5), 0x6a4426, s*(FW/2 + 0.8), 0.25, z0 + 0.5);
@@ -301,7 +301,7 @@ function buildHome(seed){
   room(W, D, plankTex, inside.door.hut ? buildHome.logMat : FACADES[seed % FACADES.length], true);   // Hütte: Rundholzwände
   ib(new THREE.BoxGeometry(W*0.5, 0.03, D*0.4), [0x8a2a2a,0x2a5a8a,0x6a4a2a][seed % 3], 0, 0.02, 0.5);
   // Bett
-  ib(new THREE.BoxGeometry(2.0, 0.5, 1.2), 0x6a4426, -W/2 + 1.4, 0.25, -D/2 + 0.9); ib(new THREE.BoxGeometry(1.8, 0.2, 1.1), [0xc04a4a,0x4a7ac0,0x5a9a4a][seed % 3], -W/2 + 1.5, 0.55, -D/2 + 0.9); ib(new THREE.BoxGeometry(0.5, 0.18, 0.9), 0xf0f0e8, -W/2 + 0.75, 0.62, -D/2 + 0.9);
+  ib(new THREE.BoxGeometry(2.0, 0.5, 1.2), 0x6a4426, -W/2 + 1.4, 0.25, -D/2 + 0.9); ib(new THREE.BoxGeometry(1.8, 0.2, 1.1), [0xc04a4a,0x4a7ac0,0x5a9a4a][seed % 3], -W/2 + 1.5, 0.55, -D/2 + 0.9); ib(kissenGeo(0.62, 0.34, 0.95, 0.15), 0xf0f0e8, -W/2 + 0.75, 0.62, -D/2 + 0.9);
   inside.obs.push({x:-W/2 + 1.4, z:-D/2 + 0.9, r:0, box:true, hw:1.1, hd:0.7, c:1, s:0});
   // Tisch und Stühle
   ib(new THREE.BoxGeometry(1.8, 0.1, 1.1), 0x8a5a33, 1, 0.8, -0.5); for (const [dx,dz] of [[-0.75,-0.4],[0.75,-0.4],[-0.75,0.4],[0.75,0.4]]) ib(new THREE.BoxGeometry(0.1, 0.8, 0.1), 0x6a4426, 1 + dx, 0.4, -0.5 + dz);
@@ -318,7 +318,7 @@ function buildHome(seed){
   // Bewohner
   const own = inside.door && inside.door.own, res = own ? null : intPerson(1, -1.6, [0x8a5a3a,0x5a6a8a,0x7a3a5a,0x4a7a4a][seed % 4], 0, true); if (res) inside.patrons.push(res);
   if (inn){ inside.spots.push({x:1, z:0.6, label:'Wirtin: Essen und Trinken', fn:() => openStation('tavern', inside.t)}); inside.spots.push({x:-W/2 + 1.6, z:-D/2 + 1.6, label:'Zimmer mieten & schlafen', fn:() => rentRoom(inside.t, inside.door)});
-    ib(new THREE.BoxGeometry(1.4, 0.5, 2.2), 0x8a5a33, -W/2 + 1.0, 0.25, -D/2 + 1.4); ib(new THREE.BoxGeometry(1.3, 0.15, 1.6), 0xe8e0d0, -W/2 + 1.0, 0.55, -D/2 + 1.7); ib(new THREE.BoxGeometry(1.3, 0.18, 0.5), 0xffffff, -W/2 + 1.0, 0.6, -D/2 + 0.6); ib(new THREE.BoxGeometry(1.32, 0.12, 1.2), 0x8a2a2a, -W/2 + 1.0, 0.62, -D/2 + 1.9); }
+    ib(new THREE.BoxGeometry(1.4, 0.5, 2.2), 0x8a5a33, -W/2 + 1.0, 0.25, -D/2 + 1.4); ib(new THREE.BoxGeometry(1.3, 0.15, 1.6), 0xe8e0d0, -W/2 + 1.0, 0.55, -D/2 + 1.7); ib(kissenGeo(1.2, 0.34, 0.62, 0.15), 0xf4efe2, -W/2 + 1.0, 0.6, -D/2 + 0.6); ib(new THREE.BoxGeometry(1.32, 0.12, 1.2), 0x8a2a2a, -W/2 + 1.0, 0.62, -D/2 + 1.9); }
   else if (!own) inside.spots.push({x:1, z:0.9, label:`Mit ${FIRST[seed % FIRST.length]} reden`, fn:() => homeTalk(seed)});
   const l = new THREE.PointLight(0xffd8a0, 0.9, 16); l.position.set(0, 2.6, 0); intGroup.add(l);
   inside.spots.push({x:0, z:D/2 - 0.6, label:inn ? 'Gasthaus verlassen' : inside.door && inside.door.hut ? 'Hütte verlassen' : 'Haus verlassen', fn:() => { if (inside.door && inside.door.hut && G.schrank){ message('Nimm zuerst deine Waffen aus dem Schrank.', '#ffd84d'); return schrankAuf(); } leaveBuilding(); }});
