@@ -28,6 +28,10 @@ Der Erzähler ist immer **Robert Ranger**, damit alle Filme zusammenpassen. Ande
 ```text
 [quietly] [tense] Drei Tropfen Linderung.
 
+[long pause] [calm] Eine Ärztin gibt es in Morgenrot nicht. [pause] Aber Pflegerin Adda kennt jeden Puls in dieser Halle.
+
+[long pause] [tense] Sie zählt. [pause] Sie zählt noch einmal. [long pause] [relieved] [softly] Kräftig und gleichmäßig. [pause] Jona geht es besser.
+
 [long pause] [relieved] [softly] Zum ersten Mal seit Wochen... atmet Jona ruhig.
 
 [long pause] [warm] Es ist kein Erwachen. [pause] [hopeful] Aber es ist Zeit.
@@ -123,4 +127,28 @@ Jona (19 Jahre, schwache, verschlafene Stimme):
 
 ```text
 [sleepy] [weak] Habe ich... lange geschlafen?
+```
+
+## Film 10: Die Somniden (Erzähler)
+
+Läuft im Spiel in Akt 1, zwischen Film 3 und Film 4.
+
+```text
+[quietly] [serious] Somnis traf nicht nur die Menschen.
+
+[long pause] [sad] Auch die Tiere legten sich hin. [pause] Viele Arten gibt es seitdem nicht mehr.
+
+[long pause] [mysterious] Aber einige trugen ein eigenes Gen in sich. [pause] Schwächer als das der Roten.
+
+[long pause] [tense] Es hielt sie wach. [pause] Dafür veränderte die Krankheit ihren Körper.
+
+[long pause] [serious] Manche bekamen eine völlig neue Gestalt.
+
+[long pause] [mysterious] Und dann geschah etwas, womit niemand gerechnet hatte.
+
+[long pause] [whispers] Während die Menschen einschliefen... [pause] wachten die Pflanzen auf.
+
+[long pause] [calm] Wir nennen sie... Somniden.
+
+[long pause] [warm] Sie haben gelernt, mit Somnis zu leben. [pause] [hopeful] Vielleicht lernen wir es von ihnen.
 ```

@@ -4,6 +4,7 @@
 // Vor der ersten Änderung wandert der echte Spielstand nach DEV_KEY. G.dev = 1 heißt: dieser Stand ist ein Teststand
 const DEV = {gott:false, tab:'level'}, DEV_KEY = 'somnis_vor_test_';
 const devAn = () => !!settings.dev;
+const devTempo = () => devAn() ? DEV.tempo || 1 : 1, devFliegt = () => devAn() && DEV.flug && mode === 'over';
 function devSichern(){ if (G.dev) return; try { if (STORAGE_OK) localStorage.setItem(DEV_KEY + (G.gid || ''), JSON.stringify(saveData())); } catch (e){ message('Dein Spielstand konnte nicht gesichert werden. Der Test wurde nicht gestartet.', '#ffb3a3'); throw e; } G.dev = 1; sys('Dein Spielstand ist gesichert. Du kannst ihn unter „Entwickler“ jederzeit zurückholen.'); }
 const devAlt = () => { try { return JSON.parse(localStorage.getItem(DEV_KEY + (G.gid || ''))); } catch (e){ return null; } };
 function devZurueck(){ const d = devAlt(); if (!d) return; d.at = Date.now(); started = false; try { localStorage.setItem(SAVE_KEY, JSON.stringify(d)); localStorage.removeItem(DEV_KEY + (G.gid || '')); } catch (e){} cloud.fallback = d; Promise.resolve(cloudPush('save', d, true)).catch(() => {}).then(() => setTimeout(() => location.reload(), 300)); }
@@ -33,6 +34,16 @@ function devHin(x, z, wo){
     ziel = {x:mv.cx + (sx - r.width/2)/r.width*mv.span, z:mv.cz + (sy - r.height/2)/r.width*mv.span}; box.style.left = Math.max(80, Math.min(r.width - 80, sx)) + 'px'; box.style.top = Math.max(70, sy) + 'px'; box.style.display = 'block'; });
   box.firstElementChild.onclick = e => { e.stopPropagation(); const z = ziel; weg(); if (z) devHin(z.x, z.z); }; }
 
+// ---------- Fliegen und Tempo: ohne Hindernisse über die Karte. Gegner bemerken dich dabei nicht
+function devFlug(an){
+  if (an && (mode !== 'over' || CUT.on || riding || player.inCoach || player.dead)){ message('Fliegen geht nur draußen.', '#ffd84d'); return; }
+  if (an){ devSichern(); if (player.mounted) setMounted(false); DEV.flug = true; DEV.hoch = DEV.hoch || 14; if ((DEV.tempo || 1) < 3) DEV.tempo = 3; message('Du fliegst. Mit der Leiste oben (oder Bild auf / Bild ab) änderst du die Höhe.', '#cfe8ff'); }
+  else if (DEV.flug){ DEV.flug = false; DEV.hoch = 0; DEV.h = 0; const p = devFrei(player.pos.x, player.pos.z); player.pos.set(p.x, terrH(p.x, p.z), p.z); player.inv = Math.max(player.inv, 2); sfx('thud'); } devLeiste();
+}
+const devBar = document.createElement('div'); devBar.id = 'devBar'; devBar.style.cssText = 'position:fixed;left:50%;top:132px;transform:translateX(-50%);display:none;gap:6px;z-index:6;padding:6px;border-radius:12px;background:rgba(24,32,30,.82)'; document.body.appendChild(devBar);
+function devLeiste(){ const an = devAn() && (DEV.flug || (DEV.tempo || 1) > 1); devBar.style.display = an ? 'flex' : 'none'; if (!an) return; const b = (a, n) => `<button class="btn small" data-fl="${a}" style="min-width:48px;min-height:44px">${n}</button>`; devBar.innerHTML = (DEV.flug ? b('hoch', 'Höher') + b('tief', 'Tiefer') : b('flug', 'Fliegen')) + b('tempo', `Tempo ×${DEV.tempo || 1}`) + (DEV.flug ? b('land', 'Landen') : b('aus', 'Aus')); }
+devBar.addEventListener('pointerdown', e => { const b = e.target.closest('[data-fl]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const a = b.dataset.fl, S = [1, 3, 8, 15]; if (a === 'hoch') DEV.hoch = Math.min(70, DEV.hoch + 8); if (a === 'tief') DEV.hoch = Math.max(2, DEV.hoch - 8); if (a === 'tempo') DEV.tempo = S[(S.indexOf(DEV.tempo || 1) + 1) % 4]; if (a === 'aus') DEV.tempo = 1; if (a === 'flug') return devFlug(true); if (a === 'land') return devFlug(false); sfx('click'); devLeiste(); });
+addEventListener('keydown', e => { if (!devFliegt() || overlay || !/^Page(Up|Down)$/.test(e.code)) return; e.preventDefault(); DEV.hoch = Math.max(2, Math.min(70, DEV.hoch + (e.code === 'PageUp' ? 4 : -4))); });
 // ---------- Geschichte: an den Anfang einer Aufgabe springen, mit allem, was man bis dahin hätte
 function devAkt(n, s){
   devSichern(); const L = lab(), A = G.akt = {n, schritt:s, wahl:null}, ab = (N, S) => n > N || n === N && s >= S; G.film = G.film || {}; if (G.tut < 99) G.tut = 99;
@@ -59,13 +70,14 @@ Object.assign(DEV_FILM, {
   funker:() => { devAkt(3, 0); const e = aktNpc('seewinkel', 'emil'); devHin(e.x, e.z + 2, 'Funker Emil'); },
   funkspruch:() => { devAkt(3, 3); if (!devHin(TURM.x, TURM.z + 5)) return; enterDungeon(TURM, TURM.tief); for (const e of [...enemies]) e.remove(); dun.bossDead = true; player.pos.set(dun.stairs.x, 0, dun.stairs.z + 1.6); message('Schließe das Antennenkabel an, dann startet der Film.', '#cfe8ff'); },
 });
+DEV_FILM.somniden = () => { devAkt(1, 2); const K = lab().known; for (const k of ['schleimgel', 'wurzel', 'kraut']) K[k] = 1; };   // drei Proben sind untersucht, der Film startet nach dem Schließen
 Object.assign(DEV_FILM, {morgen:() => { devAkt(4, 4); G.film.schlafhalle = 1; devHalle(); }});
 function devHalle(){ if (!devHin(HALLE.x, HALLE.z + 2)) return; enterBuilding(HALLE); player.pos.set(0, 0, -1.4); player.face.set(0, 0, -1); message('Setz dich zu Jona, dann startet der Film.', '#cfe8ff'); }
 
 function openDev(){
   if (!started || CUT.on) return; const T = DEV.tab, tab = (k, n) => `<button class="tab ${T === k ? 'on' : ''}" data-dtab="${k}">${n}</button>`, b = (a, n, x = '') => `<button class="btn small" data-dev="${a}" ${x}>${n}</button>`, reihe = h => `<div class="menu row" style="flex-wrap:wrap;gap:8px;margin:8px 0;justify-content:flex-start">${h}</div>`; let h = '';
   if (T === 'level') h = `<p>Level <b style="font-size:26px">${G.level}</b> <span class="dim">· ${G.pts || 0} freie Statuspunkte · ${maxHp()} Leben</span></p>${reihe(b('lv-10', '−10') + b('lv-1', '−1') + b('lv+1', '+1') + b('lv+10', '+10') + [1, 5, 10, 15, 20, 30, 50, 100].map(n => b('lv=' + n, 'Level ' + n)).join(''))}<p class="dim">Beim Senken gehen erst freie, dann verteilte Statuspunkte weg.</p>${reihe(b('gold', '+1000 Gold') + b('heil', 'Leben voll') + b('gott', `Unverwundbar: ${DEV.gott ? 'an' : 'aus'}`) + b('lab', 'Labor sofort fertig') + b('labup', `Labor-Stufe +1 (jetzt ${lab().lvl})`, lab().lvl >= 5 ? 'disabled' : '') + b('mat', 'Proben für alle Mittel') + b('zeit', isNight() ? 'Es wird Tag' : 'Es wird Nacht'))}`;
-  if (T === 'karte') h = `<p>Tippe auf der großen Karte auf eine Stelle, dann auf „Hierher springen“.</p>${reihe(b('map', 'Karte öffnen') + (aktPunkt() ? b('ziel', 'Zum Ziel der Geschichte') : ''))}<p class="dim">Dörfer und Städte</p>${reihe(TOWNS.map((t, i) => b('t' + i, t.name)).join(''))}<p class="dim">Alte Städte</p>${reihe(OLDC.map((c, i) => b('o' + i, c.name)).join(''))}<p class="dim">Unter der Erde (Eingang)</p>${reihe(TIEFEN.map((c, i) => b('c' + i, `${c.name} (Lv ${c.lvl})`)).join(''))}`;
+  if (T === 'karte') h = `<p>Tippe auf der großen Karte auf eine Stelle, dann auf „Hierher springen“.</p>${reihe(b('map', 'Karte öffnen') + (aktPunkt() ? b('ziel', 'Zum Ziel der Geschichte') : ''))}<p class="dim">Fliegen und Tempo: Oben im Bild erscheint eine Leiste mit Höher, Tiefer, Tempo und Landen.</p>${reihe(b('flug', DEV.flug ? 'Landen' : 'Fliegen') + [1, 3, 8, 15].map(n => b('tempo' + n, `Tempo ×${n}`, (DEV.tempo || 1) === n ? 'style="outline:2px solid #ffd84a"' : '')).join(''))}<p class="dim">Dörfer und Städte</p>${reihe(TOWNS.map((t, i) => b('t' + i, t.name)).join(''))}<p class="dim">Alte Städte</p>${reihe(OLDC.map((c, i) => b('o' + i, c.name)).join(''))}<p class="dim">Unter der Erde (Eingang)</p>${reihe(TIEFEN.map((c, i) => b('c' + i, `${c.name} (Lv ${c.lvl})`)).join(''))}`;
   if (T === 'film') h = `<p><b>Abspielen</b> zeigt den Film sofort. <b>Zum Auslöser</b> bringt dich dorthin, wo er im Spiel startet, und setzt ihn auf „noch nicht gesehen“.</p>${FILME.map(f => `<div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 0;border-top:1px solid rgba(135,151,123,.35)"><span style="flex:1;min-width:210px"><b>${f.n}</b> <span class="dim">${filmSeen(f.id) ? '· gesehen' : ''}</span><br><small class="dim">Startet: ${f.wann || f.d}</small></span>${b('p:' + f.id, 'Abspielen')}${DEV_FILM[f.id] ? b('a:' + f.id, 'Zum Auslöser') : ''}</div>`).join('')}`;
   if (T === 'story') h = `<p>Springe an den Anfang einer Aufgabe. Was du bis dahin brauchst, bekommst du dazu.</p>${Object.keys(AKT_N).map(n => `<p class="dim">${AKT_TITEL[n]}</p>${reihe(AKT_N[n].map((a, s) => b(`s${n}.${s}`, `${s + 1}. ${a}`, G.akt && G.akt.n === +n && G.akt.schritt === s ? 'style="outline:2px solid #ffd84a"' : '')).join(''))}`).join('')}`;
   const alt = devAlt(); craftEl.dataset.mode = 'dev'; openOverlay('craft');
@@ -75,9 +87,10 @@ craftEl.addEventListener('click', e => {
   const t = e.target.closest('[data-dtab]'), k = e.target.closest('[data-dev]'); if (!t && !k) return; e.stopPropagation(); if (t){ DEV.tab = t.dataset.dtab; sfx('click'); craftEl.scrollTop = 0; return openDev(); }
   const a = k.dataset.dev, m = a.slice(1), num = +m; if (a === 'zu') return closeOverlay(); if (a === 'zurueck'){ if (DEV.arm2 && Date.now() - DEV.arm2 < 5000) return devZurueck(); DEV.arm2 = Date.now(); DEV.arm = true; return openDev(); }
   if (a === 'map') return openOverlay('map'); if (a === 'ziel'){ const z = aktPunkt(); return z && devHin(z.x, z.z + 2, 'Ziel der Geschichte'); }
+  if (a === 'flug'){ devFlug(!DEV.flug); return closeOverlay(); } if (/^tempo/.test(a)){ DEV.tempo = +a.slice(5); devLeiste(); sfx('click'); return openDev(); }
   if (/^t\d/.test(a)) return devHin(TOWNS[num].x, TOWNS[num].z + 8, TOWNS[num].name); if (/^o\d/.test(a)) return devHin(OLDC[num].x, OLDC[num].z, OLDC[num].name); if (/^c\d/.test(a)) return devHin(TIEFEN[num].x, TIEFEN[num].z + 6, TIEFEN[num].name);
   if (/^p:/.test(a)){ const id = a.slice(2), F = FILME.find(f => f.id === id), alt = filmSeen(id); if (mode !== 'over' && !F.innen) return message('Diesen Film kannst du nur draußen ansehen.', '#ffd84d'); return playFilm(id, () => { if (!alt && G.film) delete G.film[id]; }); }
-  if (/^a:/.test(a)){ const id = a.slice(2); devSichern(); closeOverlay(); DEV_FILM[id](); delete G.film[id]; filmRuhe = 0; saveGame(false); return; }
+  if (/^a:/.test(a)){ const id = a.slice(2); devSichern(); closeOverlay(); DEV_FILM[id](); if (id !== 'somniden') G.film.somniden = 1; delete G.film[id]; filmRuhe = 0; saveGame(false); return; }
   if (/^s\d/.test(a)){ const [n, s] = m.split('.').map(Number); devAkt(n, s); closeOverlay(); sys(`Geschichte: ${AKT_TITEL[n]}, Aufgabe ${s + 1}`); return; }
   if (/^lv/.test(a)){ const v = +a.slice(3); devLevel(a[2] === '+' ? G.level + v : a[2] === '-' ? G.level - v : v); return openDev(); }
   devSichern();

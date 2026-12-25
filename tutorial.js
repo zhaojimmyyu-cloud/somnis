@@ -54,13 +54,21 @@ function tutRoute(px, pz, tx, tz){
   }
   L.push(T); return followLine(L, px, pz);
 }
+// Einer Quest folgen (Knopf „Weg zeigen“ im Questbuch, G.folgt = Kennung): Pfeile am Boden, Richtung und Entfernung
+const folgeQ = () => G.folgt && G.quests[G.folgt] || null;
+function folgePunkt(){ const q = folgeQ(); return q && questPoint(q, mode === 'int' ? {x:inside.door.x, z:inside.door.z} : player.pos); }
+function folgeZiel(){
+  const q = folgeQ(); if (!q){ if (G.folgt) delete G.folgt; return null; } if (mode === 'dun' || riding) return null; const p = folgePunkt(); if (!p) return null;
+  const von = mode === 'int' ? inside.door : player.pos, d = Math.hypot(p.x - von.x, p.z - von.z), text = `<b>${esc(q.title)}</b>${questDone(q) ? `: zurück zu ${esc(q.giver)}` : ''} · ${d < 12 ? 'du bist da' : `noch ${ruf(d)} Ruf nach ${dirWord(p.x - von.x, p.z - von.z)}`}`;
+  if (mode === 'int'){ const ex = inside.spots.find(s => / verlassen$/.test(s.label)); return ex ? {x:ex.x, z:ex.z, text} : {text}; } return {x:p.x, z:p.z, text};
+}
 // Aktueller Schritt: {x, z, text} oder null
 function tutStep(){
   if (G.tut === undefined || G.tut >= 99 || mode === 'dun') return null;
   const mira = tutMira(); if (!mira) return null;
   if (!G.hutOut){   // Start in der Hütte: hinaus und dem Waldweg nach Morgenrot folgen
     const g = TOWNS[0];
-    if (mode === 'int'){ if (inside && inside.door && inside.door.hut){ const ex = inside.spots.find(s => s.label === 'Hütte verlassen'); if (ex) return {x:ex.x, z:ex.z, text:'Du erwachst in deiner <b>Holzhütte</b> im Wald. Geh zur Tür und nach draußen.'}; } return null; }
+    if (mode === 'int'){ if (inside && inside.door && inside.door.hut){ if (G.schrank) return {x:SCHRANK.x, z:SCHRANK.z + 1.35, text:'Du erwachst in deiner <b>Holzhütte</b>. Hol dir zuerst deine Waffen aus dem <b>Schrank</b>. (Taste F oder „Aktion“)'}; const ex = inside.spots.find(s => s.label === 'Hütte verlassen'); if (ex) return {x:ex.x, z:ex.z, text:'Gut gerüstet. Geh zur <b>Tür</b> und nach draußen.'}; } return null; }
     if (Math.hypot(player.pos.x - g.x, player.pos.z - g.z) > g.r - 6) return {x:mira.x, z:mira.z, text:`Folge dem <b>Waldweg nach ${esc(g.name)}</b>. Dorfälteste Mira erwartet dich am Brunnen.`};
     G.hutOut = true;
   }
@@ -99,7 +107,7 @@ function updateTutorial(dt){
   tutT -= dt; tutPhase += dt;
   const el = $('tut');
   if (!started || player.dead){ el.style.display = 'none'; tutArrows.visible = tutBeam.visible = false; return; }
-  if (tutT <= 0){ tutT = 0.25; const s = tutStep() || aktZiel(true); updateTutorial.s = s;
+  if (tutT <= 0){ tutT = 0.25; if (G.schrank && G.hutWoke && mode !== 'int' && !CUT.on) schrankNehmen(0); const s = folgeZiel() || tutStep() || aktZiel(true); updateTutorial.s = s;
     if (s){ if (s.text !== tutLast){ $('tutT').innerHTML = s.text; tutLast = s.text; } el.style.display = 'flex'; } else el.style.display = 'none'; }
   if (tutEndPending && !overlay){ tutEndPending = false; tutEndWindow(); }
   const s = updateTutorial.s;
@@ -121,7 +129,7 @@ function updateTutorial(dt){
   tutBeam.visible = d > 7 && mode === 'over';
   if (tutBeam.visible){ tutBeam.position.set(s.x, terrH(s.x, s.z) + 15, s.z); tutBeam.material.opacity = 0.16 + Math.sin(tutPhase*3)*0.06; }
 }
-$('tutX').onclick = () => { if (G.tut >= 99){ G.akt.zu = G.akt.schritt; tutT = 0; message('Du findest die Geschichte im Questbuch (Status → Quests).', '#ffe0a0'); return; } G.tut = 99; $('tut').style.display = 'none'; tutArrows.visible = tutBeam.visible = false; message('Tutorial ausgeblendet.', '#ffe0a0'); };
+$('tutX').onclick = () => { if (folgeQ()){ delete G.folgt; tutT = 0; message('Der Weg wird nicht mehr angezeigt. Im Questbuch kannst du ihn wieder einschalten.', '#ffe0a0'); return; } if (G.tut >= 99){ G.akt.zu = G.akt.schritt; tutT = 0; message('Du findest die Geschichte im Questbuch (Status → Quests).', '#ffe0a0'); return; } G.tut = 99; $('tut').style.display = 'none'; tutArrows.visible = tutBeam.visible = false; message('Tutorial ausgeblendet.', '#ffe0a0'); };
 
 // Steuerungshinweise beim Spielstart (Tasten, im Touch-Modus die Knöpfe): jede benutzte Taste wird abgehakt; weg, wenn alle benutzt sind oder nach 40 s Spielzeit
 const CTL_KEYS = {KeyW:'move', KeyA:'move', KeyS:'move', KeyD:'move', ArrowUp:'move', ArrowDown:'move', ArrowLeft:'move', ArrowRight:'move', KeyF:'act', Space:'roll', KeyX:'swap'};

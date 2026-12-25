@@ -279,7 +279,7 @@ let chunkT = 0;   // ferne Stücke mit Pause bauen, damit nicht mehrere Ruckler 
 function streamChunks(budget){
   if (mode !== 'over') return;
   // zwei Stücke in jede Richtung (mind. 160 m) reichen, der Nebel ist nach 96 m dicht. Nur Zwischensequenzen sehen weiter
-  const at = CUT.at || player.pos, pci = Math.floor((at.x + HALF)/CH), pcj = Math.floor((at.z + HALF)/CH), R = window.__camOv || budget > 60 ? 3 : 2, now = performance.now();
+  const at = CUT.at || player.pos, pci = Math.floor((at.x + HALF)/CH), pcj = Math.floor((at.z + HALF)/CH), R = window.__camOv || budget > 60 || devFliegt() ? 3 : 2, now = performance.now();
   let built = 0;
   const want = [];
   for (let j=pcj-R;j<=pcj+R;j++) for (let i=pci-R;i<=pci+R;i++){ if (i < 0 || j < 0 || i >= NCH || j >= NCH) continue; const k = i*1000 + j; if (!chunks.has(k)) want.push([Math.hypot(i-pci, j-pcj), i, j, k]); }

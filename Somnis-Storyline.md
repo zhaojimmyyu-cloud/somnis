@@ -1,4 +1,4 @@
-# Somnis – Storyline (Entwurf 5, passend zu Version 91)
+# Somnis – Storyline (Entwurf 5, passend zu Version 92)
 
 Ersetzt „Forgebound v80 – Storyline und neues Opening“. Abgestimmt am 24.12.2026. **[NEU]** markiert Einzelheiten, die Claude ergänzt hat und die sich noch leicht ändern lassen.
 
@@ -64,6 +64,12 @@ Vor 80 Jahren ließ die Schlafkrankheit Somnis mehr als neun von zehn Menschen e
 ### Gewöhnliche Krankheiten
 Ohne Ärzte sind auch Fieber oder eine entzündete Wunde gefährlich. Das ist keine zweite Seuche, sondern Alltag und Stoff für Nebenaufgaben: Medizin brauen, Kräuter bringen, alte Arztbücher in den Städten finden.
 
+### Die Somniden
+Die meisten Tiere schliefen ein und starben aus. Einige hatten ein eigenes Gen, schwächer als das der Roten. Es hielt sie wach, aber die Krankheit veränderte ihren Körper. In ihrem Gewebe steckt, was gegen Somnis hilft, deshalb liefern sie die Proben fürs Labor.
+- **Gewandelte:** Tiere, die man noch erkennt (Wolkenstelzer, früher ein Schaf).
+- **Umgeformte:** Tiere mit völlig neuer Gestalt (Brecher, vermutlich ein Ochse).
+- **Erwachte:** Pflanzen, Pilze und Moose. Als die Menschen einschliefen, wachten sie auf (Waldschrat, Pilzling).
+
 ### Das Rätsel bleibt
 Woher Somnis kam, wird **nie** aufgelöst. Es gibt nur drei Andeutungen **[NEU]**:
 1. Im Notizbuch steht ein Krankheitsfall, der drei Tage **vor** dem ersten offiziellen liegt.
@@ -102,8 +108,8 @@ Du erwachst in deiner Hütte. Das zweite Bett ist leer, darauf liegt Jonas Schal
 ### Akt 1: Morgenrot
 1. **Erste Schritte** (gibt es schon): 3 Schleimlinge besiegen.
 2. **Die Schlafhalle:** Mira führt dich zu Jona. Die Pfleger geben den Schläfern löffelweise Brühe, doch das reicht nicht für immer. *Film 3*
-3. **Was in ihnen steckt:** Proben von Tieren und Pflanzen sammeln und im Labor untersuchen.
-4. **Der erste Atemzug:** Linderung herstellen. Du gibst sie Jona am Bett. Jona atmet ruhiger und gewinnt Zeit. *Film 4*
+3. **Was in ihnen steckt:** Proben von Tieren und Pflanzen sammeln und im Labor untersuchen. Danach erklärt ein Film, was Somniden sind. *Film 10*
+4. **Der erste Atemzug:** Linderung herstellen. Du gibst sie Jona am Bett. Pflegerin Adda untersucht Jona. Der Atem wird ruhiger, das bringt Zeit. *Film 4*
 5. **Windherz:** Linderung zu Müller Gerd bringen. Dort lernst du Nele kennen, die keinen roten Schimmer hat und trotzdem lacht.
 6. **Das Notizbuch:** Försterin Ilka in Glimmermoor gibt dir das Buch ihrer Großmutter. Die letzte Seite nennt einen Bunker in Kronfall.
 
@@ -160,12 +166,13 @@ Startet nach der Charaktererstellung, danach geht es in der Hütte weiter.
 | 1 | Somnis (fertig) | Charaktererstellung fertig | 74 s |
 | 2 | Ankunft in Morgenrot | Morgenrot zum ersten Mal betreten | 10 s |
 | 3 | Die Schlafhalle | Akt 1, Aufgabe 2 | 20 s |
-| 4 | Der erste Atemzug | Linderung abgeholt | 15 s |
+| 4 | Der erste Atemzug | Akt 1, Aufgabe 4: Jona die Linderung bringen | 27 s |
 | 5 | Die Schlafzone (fertig) | erste alte Stadt betreten | 12 s |
 | 6 | Das erste Erwachen (fertig) | Weckmittel in der Schlafhalle benutzt | 27 s |
 | 7 | Erinnerung des Funkers | Gespräch mit dem Funker | 20 s |
 | 8 | Der Funkspruch | Funkgerät auf dem Fernsehturm repariert | 15 s |
 | 9 | Der Morgen | Heilmittel in der Schlafhalle benutzt | 60 s |
+| 10 | Die Somniden (läuft zwischen Film 3 und 4) | Akt 1, Aufgabe 3: drei Proben untersucht | 64 s |
 
 Im Film ist man unverwundbar, Gegner stehen still. Kein Film startet im Kampf (Gegner im Umkreis von 25 m) oder bei offenem Fenster.
 

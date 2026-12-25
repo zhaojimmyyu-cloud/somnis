@@ -71,9 +71,8 @@ function visEquip(){ const e = Object.assign({}, G.equip), h = G.hide || {}; for
 const lookEl = $('lookc');
 let lookFirst = false, lookCls = false;
 // Startausrüstung: für alle gleich
-function applyStart(){   // alle starten gleich: Schwert, Bogen mit Pfeilen, Heiltränke
-  G.cls = 'frei'; const uid = G.nextUid++; G.gear.push({uid, t:'eisenschwert', r:0, b:{}}); G.equip.weapon = uid; G.gear = G.gear.filter(g => g.t !== 'rost');
-  const a = G.nextUid++; G.gear.push({uid:a, t:'jagdbogen', r:0, b:{}}); G.altW = a; G.items.pfeil = (G.items.pfeil || 0) + 25; G.items.heiltrank = (G.items.heiltrank || 0) + 1;
+function applyStart(){   // alle starten gleich: Rostschwert, Bogen mit Pfeilen, Heiltrank
+  G.cls = 'frei'; G.gear = G.gear.filter(g => g.t !== 'rost'); G.equip.weapon = null; G.altW = null; G.schrank = 1;   // die Waffen liegen im Schrank in der Hütte
   player.hp = maxHp(); player.st = maxSt(); buildBody(); buildWeapon(); buildGearLook();
 }
 // ---------- Bildkacheln: Gesichter, Frisuren und Kleidung werden mit deinen Farben fotografiert, eins pro Bild, damit nichts ruckelt

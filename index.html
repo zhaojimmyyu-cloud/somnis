@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Somnis Prototyp v91</title>
+<title>Somnis Prototyp v92</title>
 <meta name="claude:search" content="Somnis ist ein deutsches Low-Poly-Abenteuer-RPG im Browser. Man erkundet eine offene 3D-Welt mit Dörfern, verlassenen Städten, Autobahnen und Höhlen, kämpft, sammelt, stellt Ausrüstung her und forscht im Labor. Action-Rollenspiel, Open World, 3D-Spiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -370,11 +370,11 @@ svg{display:block;width:100%;height:100%}
   <button class="btn x" data-close aria-label="Schließen">✕</button>
   <h2>Weltkarte</h2>
   <div class="mapwrap"><canvas id="mapc" width="1200" height="800"></canvas>
-  <div class="mapz"><button class="btn" id="mzIn" aria-label="Hineinzoomen">+</button><button class="btn" id="mzOut" aria-label="Herauszoomen">−</button><button class="btn" id="mzMe" aria-label="Zu mir">◎</button></div></div>
+  <div class="mapz"><button class="btn" id="mzIn" aria-label="Hineinzoomen">+</button><button class="btn" id="mzOut" aria-label="Herauszoomen">−</button><button class="btn" id="mzMe" aria-label="Zu mir">◎</button><button class="btn" id="mzZiel" aria-label="Ziel zeigen" style="color:#ffd84a">★</button></div></div>
 </div></div>
 <div class="ov" id="menu"><div class="card" style="text-align:center">
   <h2>Menü</h2>
-  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">91</b></div>
+  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">92</b></div>
   <div class="menu">
     <button class="btn" id="mResume">Weiterspielen</button>
     <button class="btn" id="mSave">Spiel speichern</button>
@@ -584,6 +584,12 @@ button.wc.ench-w.on{outline-color:var(--ma);box-shadow:0 0 0 2px rgba(183,185,15
 .lab .l-person .n{font-weight:600}.lab .l-person .r{font-size:11.5px;color:var(--md)}
 .lab .l-job{margin-left:auto;font-size:11.5px;border:1px solid var(--ms2);border-radius:6px;padding:3px 8px;background:var(--ms);color:var(--mt);cursor:pointer}
 .lab .l-sleep{border:1px dashed var(--ms2);border-radius:10px;padding:8px 10px;color:var(--md);font-size:12.5px}.lab .l-sleep b{color:var(--mt)}
+.lab button.l-chip{color:inherit;font:inherit;cursor:pointer;min-height:36px}.lab .l-chip i,.lab .l-frag{font-style:normal;display:inline-block;min-width:18px;border-radius:50%;border:1px solid var(--ms2);font-size:11px;line-height:16px;text-align:center;color:var(--ma);background:none;margin-left:4px;padding:0}.lab .l-frag{min-width:26px;line-height:24px;cursor:pointer}
+.lab .l-info{background:var(--mb);border:1px solid var(--ma);border-radius:10px;padding:10px 12px;line-height:1.5}.lab .l-it{color:var(--ma);font-size:16px}
+.lab .l-quell{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:8px 0}.lab .l-q{display:flex;gap:9px;align-items:center;font-size:12.5px;background:var(--mb2);border:1px solid var(--ms);border-radius:9px;padding:6px}.mobb{width:66px;height:66px;border-radius:8px;object-fit:cover;flex:none;background:#5d7362}.wc>.mobb{width:96px;height:96px;margin:0 auto 6px;display:block}
+.lab button.l-e{border:1px solid currentColor;font:inherit;font-size:11.5px;cursor:pointer;min-height:30px}.lab .l-ziel{font-size:18px;font-weight:700;color:var(--ma)}.lab .l-schritt{font-size:12.5px;color:var(--md)}.lab .l-schritt b{display:inline-block;width:18px;line-height:18px;border-radius:50%;background:var(--ms);color:var(--mt);text-align:center;margin:0 3px 0 6px}.lab .l-schritt b:first-child{margin-left:0}
+.lab .l-note{border-radius:8px;padding:7px 10px;font-weight:600;font-size:13px}.lab .l-note.gut{background:rgba(138,192,122,.18);color:#b9e2a8}.lab .l-note.nix{background:rgba(216,90,110,.16);color:#f0b0b8}.lab .l-smp.passt{border-color:#8ac07a;box-shadow:inset 3px 0 0 #8ac07a}
+.lab .l-person{flex-wrap:wrap}.lab .l-jobs{display:flex;gap:4px;width:100%}.lab .l-jobs .l-job{margin:0;flex:1;min-height:36px;background:none}.lab .l-jobs .l-job.on{background:var(--ma);color:var(--mb);border-color:var(--ma);font-weight:700}.lab .l-tut{width:100%;font-size:11.5px;color:var(--md)}
 .lab .l-path{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--mb2);border:1px solid var(--ms);border-radius:12px;padding:9px 12px}.lab .l-path>b{color:var(--ma)}
 .lab .l-step{flex:1;min-width:140px;border-radius:10px;padding:7px 9px;border:1px solid var(--ms);display:flex;gap:8px;align-items:center}.lab .l-step .d{font-size:11px;color:var(--md)}
 .lab .l-step.done{border-color:#9dbb7e;background:#9dbb7e14}.lab .l-step.cur{border-color:var(--ma);background:#e8c56e14}.lab .l-step.off{opacity:.5}
@@ -707,7 +713,7 @@ body.title #ctl,body.cutting #ctl{display:none!important}
   <div class="menu" id="startMenu"></div>
   <div class="sopt" id="startOpt" style="display:none"></div>
   <div class="foot" id="loading">Lade 3D-Engine …</div>
-  <div class="ver">Prototyp · Version <b class="vnum">91</b></div>
+  <div class="ver">Prototyp · Version <b class="vnum">92</b></div>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
@@ -884,7 +890,7 @@ const GEAR = {
   falkenring:{n:'Falkenauge-Ring', slot:'ring', s:{crit:0.05}, st:'jewel', need:{silbererz:3, augenlinse:1}, g:150, lvl:7},
   lebensamulett:{n:'Lebensamulett', slot:'amulet', s:{hp:30}, st:'jewel', need:{silbererz:2, kraut:3}, g:90, lvl:3},
   mondamulett:{n:'Mondamulett', slot:'amulet', s:{st:25, arm:3}, st:'jewel', need:{mondkristall:2, silbererz:2}, g:180, lvl:8},
-  rost:{n:'Rostiges Schwert', slot:'weapon', wt:'schwert', s:{dmg:0}, st:null},
+  rost:{n:'Rostschwert', slot:'weapon', wt:'schwert', s:{dmg:2}, st:null},
   ritualdolch:{n:'Ritualdolch', slot:'weapon', wt:'dolch', s:{dmg:1}, st:'smith', need:{eisen:1, holz:1}, g:12, lvl:1},
   kurzschwert:{n:'Kurzschwert', slot:'weapon', wt:'schwert', s:{dmg:1}, st:'smith', need:{eisen:2}, g:10, lvl:1},
   eisenschwert:{n:'Eisenschwert', slot:'weapon', wt:'schwert', s:{dmg:4}, st:'smith', need:{eisen:3, holz:1}, g:20, lvl:1},
@@ -992,7 +998,7 @@ const MON = {
   salamander:{n:'Glutsalamander', hp:60, dmg:17, spd:3.6, xp:36, r:0.6, h:1.4, col:0xd04a1a, drop:'glutschuppe', bio:['mount'], lv:[6,20], grp:[1,2],
     parts:[['b',[0.5,0.35,1.4],'B',[0,0.35,0]],['b',[0.4,0.3,0.45],'B',[0,0.4,-0.85]],['b',[0.2,0.2,0.9],'B',[0,0.3,1.1],[0.15,0,0]],['b',[0.4,0.12,0.12],0xffa030,[0,0.58,0]],['b',[0.15,0.2,0.15],0x8a2a0a,[-0.32,0.12,-0.4]],['b',[0.15,0.2,0.15],0x8a2a0a,[0.32,0.12,-0.4]],['b',[0.15,0.2,0.15],0x8a2a0a,[-0.32,0.12,0.4]],['b',[0.15,0.2,0.15],0x8a2a0a,[0.32,0.12,0.4]],['b',[0.06,0.06,0.04],0xffee60,[-0.12,0.5,-1.08]],['b',[0.06,0.06,0.04],0xffee60,[0.12,0.5,-1.08]]],
     atk:[{t:'l', range:9, rad:1.8, wind:1.0, rec:1.3}, {t:'m', range:1.8, rad:1.2, off:1, wind:0.6, rec:0.8}]},
-  troll:{n:'Bergtroll', hp:240, dmg:32, spd:2.4, xp:90, r:1.2, h:4.0, col:0x6a8a7a, drop:'trollhaar', bio:['mount'], lv:[8,24], grp:[1,1], mass:4,
+  troll:{n:'Flechtenriese', hp:240, dmg:32, spd:2.4, xp:90, r:1.2, h:4.0, col:0x6a8a7a, drop:'trollhaar', bio:['mount'], lv:[8,24], grp:[1,1], mass:4,
     parts:[['c',[0.8,1.0,2.0,6],'B',[0,1.6,0]],['s',[0.55,6,4],'B',[0,3.0,-0.3]],['b',[0.5,0.2,0.2],0xf0e8d0,[0,2.75,-0.78]],['c',[0.3,0.35,1.6,5],'B',[-1.0,1.6,-0.1],[0,0,0.25]],['c',[0.3,0.35,1.6,5],'B',[1.0,1.6,-0.1],[0,0,-0.25]],['c',[0.35,0.4,1.0,5],'B',[-0.45,0.5,0]],['c',[0.35,0.4,1.0,5],'B',[0.45,0.5,0]],['i',[0.6],0x8a8a84,[1.2,0.7,-0.4]],['b',[0.1,0.06,0.04],0xff3030,[-0.2,3.1,-0.82]],['b',[0.1,0.06,0.04],0xff3030,[0.2,3.1,-0.82]]],
     atk:[{t:'s', range:2.8, rad:3.6, wind:1.2, rec:1.3}, {t:'c', range:9, len:10, w:2.2, wind:1.1, rec:1.6}]},
   sonnensau:{n:'Glimmsack', hp:70, dmg:12, spd:2.4, xp:22, r:0.9, h:2.2, col:0xf0a0a8, drop:'sonnenkern', drop2:'fleisch', bio:['meadow'], lv:[1,14], grp:[1,3], mass:2, neutral:true,
@@ -1016,7 +1022,7 @@ const MON = {
     parts:[['s',[0.45,6,4],'B',[0,0.55,0.3],null,[1,0.8,1.2]],['s',[0.28,6,4],'B',[0,0.5,-0.3]],['b',[0.05,0.05,0.04],0xff2020,[-0.08,0.6,-0.55]],['b',[0.05,0.05,0.04],0xff2020,[0.08,0.6,-0.55]],['b',[0.05,0.05,0.04],0xff2020,[-0.15,0.55,-0.52]],['b',[0.05,0.05,0.04],0xff2020,[0.15,0.55,-0.52]],
       ['b',[1.4,0.06,0.06],0x1a1a20,[0,0.45,-0.1],[0,0.4,0.3]],['b',[1.4,0.06,0.06],0x1a1a20,[0,0.45,0.1],[0,-0.4,0.3]],['b',[1.5,0.06,0.06],0x1a1a20,[0,0.45,0.3],[0,0.15,0.3]],['b',[1.5,0.06,0.06],0x1a1a20,[0,0.45,0.5],[0,-0.15,0.3]]],
     atk:[{t:'m', range:1.6, rad:1.0, off:0.9, wind:0.45, rec:0.7}]},
-  skelett:{n:'Skelettkrieger', hp:55, dmg:15, spd:3.2, xp:26, r:0.5, h:2.2, col:0xe8e2d0, drop:'knochen', bio:['dun'], lv:[1,30], grp:[2,3],
+  skelett:{n:'Knochengänger', hp:55, dmg:15, spd:3.2, xp:26, r:0.5, h:2.2, col:0xe8e2d0, drop:'knochen', bio:['dun'], lv:[1,30], grp:[2,3],
     parts:[['c',[0.12,0.12,0.8,4],'B',[0,1.1,0]],['b',[0.5,0.08,0.25],'B',[0,1.3,0]],['b',[0.45,0.08,0.22],'B',[0,1.1,0]],['b',[0.4,0.08,0.2],'B',[0,0.9,0]],['s',[0.24,6,4],'B',[0,1.75,0]],['b',[0.06,0.06,0.04],0xff4020,[-0.08,1.78,-0.21]],['b',[0.06,0.06,0.04],0xff4020,[0.08,1.78,-0.21]],['c',[0.05,0.05,0.75,4],'B',[-0.14,0.38,0]],['c',[0.05,0.05,0.75,4],'B',[0.14,0.38,0]],['b',[0.06,0.06,1.2],0x8a8a90,[0.35,1.0,-0.5]],['b',[0.5,0.6,0.06],0x5a4a3a,[-0.4,1.1,-0.1]]],
     atk:[{t:'m', range:1.9, rad:1.2, off:1.0, wind:0.7, rec:0.8}]},
   fledermaus:{n:'Schattenfledermaus', hp:20, dmg:9, spd:6.0, xp:14, r:0.45, h:2.4, col:0x3a2a4a, drop:'schattenfluegel', bio:['dun'], lv:[1,30], grp:[3,4], fly:1.5,
@@ -1025,20 +1031,20 @@ const MON = {
   glutwurm:{n:'Glutwurm', hp:70, dmg:16, spd:1.8, xp:32, r:0.7, h:2.4, col:0x7a2a1a, drop:'glutkern', bio:['dun'], lv:[4,30], grp:[1,2],
     parts:[['c',[0.45,0.6,0.6,7],'B',[0,0.3,0]],['c',[0.4,0.45,0.6,7],'B',[0,0.85,-0.1],[0.2,0,0]],['c',[0.32,0.4,0.6,7],'B',[0,1.35,-0.25],[0.4,0,0]],['s',[0.38,7,4],0xff7a2a,[0,1.75,-0.45]],['s',[0.2,6,3],0xffe060,[0,1.75,-0.72]]],
     atk:[{t:'p', range:11, wind:0.7, rec:1.2, spd:11}, {t:'l', range:9, rad:2.0, wind:1.1, rec:1.4}]},
-  golem:{n:'Steingolem', hp:220, dmg:28, spd:1.9, xp:70, r:1.2, h:3.8, col:0x7a7a80, drop:'golemkern', bio:['dun'], lv:[3,30], grp:[1,1], mass:5, armor:0.35,
+  golem:{n:'Geröllriese', hp:220, dmg:28, spd:1.9, xp:70, r:1.2, h:3.8, col:0x7a7a80, drop:'golemkern', bio:['dun'], lv:[3,30], grp:[1,1], mass:5, armor:0.35,
     parts:[['i',[1.0],'B',[0,1.9,0],null,[1.1,1.2,0.9]],['i',[0.5],'B',[0,3.1,-0.1]],['i',[0.5],'B',[-1.2,2.1,0]],['i',[0.5],'B',[1.2,2.1,0]],['i',[0.55],'B',[-1.3,1.1,-0.2]],['i',[0.55],'B',[1.3,1.1,-0.2]],['i',[0.45],'B',[-0.5,0.5,0]],['i',[0.45],'B',[0.5,0.5,0]],['b',[0.4,0.08,0.05],0x8affff,[0,3.15,-0.52]],['i',[0.25],0x8affff,[0,2.0,-0.85]]],
     atk:[{t:'s', range:3, rad:3.8, wind:1.3, rec:1.4}, {t:'m', range:2.6, rad:1.8, off:1.8, wind:0.9, rec:1.0}]},
-  minotaurus:{n:'Minotaurus', hp:200, dmg:26, spd:3.4, xp:80, r:1.0, h:3.6, col:0x6a3a2a, drop:'stierhorn', bio:['dun'], lv:[5,30], grp:[1,1], mass:4,
+  minotaurus:{n:'Hornwächter', hp:200, dmg:26, spd:3.4, xp:80, r:1.0, h:3.6, col:0x6a3a2a, drop:'stierhorn', bio:['dun'], lv:[5,30], grp:[1,1], mass:4,
     parts:[['c',[0.6,0.8,1.6,6],0xc8a080,[0,1.6,0]],['b',[1.3,0.9,0.7],'B',[0,2.3,0]],['b',[0.5,0.55,0.7],'B',[0,2.95,-0.35]],['b',[0.35,0.3,0.25],0x4a2a1a,[0,2.8,-0.75]],['k',[0.12,0.7,5],0xf0e0c0,[-0.45,3.35,-0.3],[0,0,1.1]],['k',[0.12,0.7,5],0xf0e0c0,[0.45,3.35,-0.3],[0,0,-1.1]],['c',[0.25,0.3,1.2,5],0x6a3a2a,[-0.35,0.6,0]],['c',[0.25,0.3,1.2,5],0x6a3a2a,[0.35,0.6,0]],['b',[0.08,0.06,0.04],0xff2a1a,[-0.15,3.05,-0.72]],['b',[0.08,0.06,0.04],0xff2a1a,[0.15,3.05,-0.72]],['b',[0.15,1.8,0.15],0x5a3a1a,[1.0,1.8,-0.3]],['b',[0.9,0.6,0.1],0x9aa0a8,[1.0,2.6,-0.3]]],
     atk:[{t:'c', range:10, len:11, w:2.0, wind:0.9, rec:1.3}, {t:'m', range:2.6, rad:1.8, off:1.6, wind:0.8, rec:1.0}]},
-  zyklop:{n:'Zyklop', hp:320, dmg:34, spd:2.6, xp:120, r:1.3, h:5.0, col:0xb0886a, drop:'zyklopenauge', drop2:'fleisch', bio:['titan'], lv:[6,30], grp:[1,1], mass:5,
+  zyklop:{n:'Einauge', hp:320, dmg:34, spd:2.6, xp:120, r:1.3, h:5.0, col:0xb0886a, drop:'zyklopenauge', drop2:'fleisch', bio:['titan'], lv:[6,30], grp:[1,1], mass:5,
     parts:[['c',[0.85,1.05,2.1,7],'B',[0,2.0,0]],['b',[1.9,0.35,0.9],0x6a4a2a,[0,1.15,0]],['s',[0.7,8,6],'B',[0,3.55,-0.1]],['s',[0.34,8,6],0xffffff,[0,3.65,-0.68]],['s',[0.17,6,4],0x3a8a3a,[0,3.65,-0.95]],['s',[0.07,5,3],0x111111,[0,3.65,-1.06]],['b',[0.55,0.1,0.1],0x3a2a1a,[0,4.0,-0.72],[0,0,0.12]],['b',[0.4,0.12,0.15],0x5a2a1a,[0,3.2,-0.66]],['c',[0.32,0.38,1.8,6],'B',[-1.1,2.1,0],[0,0,0.3]],['c',[0.32,0.38,1.8,6],'B',[1.1,2.1,0],[0,0,-0.3]],['c',[0.4,0.45,1.3,6],'B',[-0.5,0.65,0]],['c',[0.4,0.45,1.3,6],'B',[0.5,0.65,0]],['c',[0.18,0.45,2.6,6],0x6a4426,[1.55,1.9,-0.6],[0.5,0,-0.2]],['k',[0.12,0.3,4],0xc8c0b0,[-0.3,4.15,-0.2],[0,0,0.4]]],
     atk:[{t:'m', range:3.6, rad:2.4, off:2.4, wind:1.0, rec:1.2}, {t:'l', range:11, rad:2.6, wind:1.3, rec:1.8}, {t:'s', range:2.8, rad:4.2, wind:1.4, rec:1.6}]},
   titan:{n:'Moostitan', hp:620, dmg:44, spd:1.7, xp:240, r:1.8, h:7.0, col:0x7a7a72, drop:'titankern', drop2:'mondkristall', bio:['titan'], lv:[12,30], grp:[1,1], mass:8, armor:0.3,
     parts:[['b',[2.2,2.2,1.5],'B',[0,3.6,0]],['b',[1.6,1.0,1.3],0x6a6a62,[0,2.1,0]],['b',[1.0,0.9,1.0],'B',[0,5.2,-0.1]],['b',[0.5,0.14,0.05],0x6af0ff,[0,5.25,-0.62]],['b',[1.2,0.3,0.9],0x4a8a3a,[0,6.0,0]],['b',[0.9,0.25,1.0],0x4a8a3a,[0.8,4.8,0]],['b',[0.7,2.6,0.8],'B',[-1.6,3.2,0],[0,0,0.12]],['b',[0.7,2.6,0.8],'B',[1.6,3.2,0],[0,0,-0.12]],['b',[1.0,0.9,1.0],0x6a6a62,[-1.75,1.6,0]],['b',[1.0,0.9,1.0],0x6a6a62,[1.75,1.6,0]],['b',[0.8,1.8,0.9],'B',[-0.6,0.9,0]],['b',[0.8,1.8,0.9],'B',[0.6,0.9,0]],['b',[0.12,0.9,0.05],0x6af0ff,[0.4,3.8,-0.77]],['b',[0.6,0.1,0.05],0x6af0ff,[-0.3,3.3,-0.77]],['k',[0.25,0.8,4],0x8ae8ff,[-0.9,4.9,0.3],[0,0,0.5]]],
     atk:[{t:'s', range:3.4, rad:5.0, wind:1.6, rec:1.8}, {t:'b', range:12, len:13, w:2.0, wind:1.4, rec:2.0}, {t:'c', range:12, len:12, w:3.0, wind:1.3, rec:2.0}]},
   waldschrat:{n:'Waldschrat', hp:150, dmg:20, spd:2.2, xp:55, r:0.9, h:3.6, col:0x5a4028, drop:'wurzel', drop2:'harz', bio:['titan','forest'], lv:[4,26], grp:[1,2], mass:3,
-    parts:[['c',[0.45,0.7,2.4,6],'B',[0,1.4,0]],['i',[1.1],0x3a8a3a,[0,3.1,0]],['i',[0.7],0x4aa04a,[0.6,3.5,0.3]],['i',[0.6],0x2a7a3a,[-0.5,3.6,-0.2]],['b',[0.12,0.12,0.05],0xffe040,[-0.18,2.2,-0.5]],['b',[0.12,0.12,0.05],0xffe040,[0.18,2.2,-0.5]],['b',[0.3,0.06,0.05],0x2a1a0a,[0,1.9,-0.52]],['c',[0.12,0.2,1.4,5],'B',[-0.75,1.9,0],[0,0,0.9]],['c',[0.12,0.2,1.4,5],'B',[0.75,1.9,0],[0,0,-0.9]],['c',[0.15,0.3,0.8,5],'B',[-0.4,0.3,0],[0,0,0.5]],['c',[0.15,0.3,0.8,5],'B',[0.4,0.3,0],[0,0,-0.5]]],
+    parts:[['c',[0.4,0.58,2.3,14],'B',[0,1.45,0]],['k',[0.2,0.95,7],'B',[0.53,0.28,0.16],[-0.22,0,0.72]],['k',[0.2,0.95,7],'B',[0.20,0.28,0.51],[-0.70,0,0.27]],['k',[0.2,0.95,7],'B',[-0.28,0.28,0.48],[-0.65,0,-0.38]],['k',[0.2,0.95,7],'B',[-0.54,0.28,0.08],[-0.11,0,-0.74]],['k',[0.2,0.95,7],'B',[-0.40,0.28,-0.37],[0.51,0,-0.55]],['k',[0.2,0.95,7],'B',[0.04,0.28,-0.55],[0.75,0,0.06]],['k',[0.2,0.95,7],'B',[0.45,0.28,-0.31],[0.42,0,0.62]],['c',[0.05,0.09,1.5,5],0x3e2a1c,[0.43,1.4,0.18]],['c',[0.05,0.09,1.9,5],0x3e2a1c,[0.03,1.5,0.47]],['c',[0.05,0.09,1.3,5],0x3e2a1c,[-0.40,1.7,0.24]],['c',[0.05,0.09,1.7,5],0x3e2a1c,[-0.40,1.3,-0.25]],['c',[0.05,0.09,1.5,5],0x3e2a1c,[0.36,1.6,-0.30]],['c',[0.1,0.17,0.95,8],'B',[-0.72,2.0,-0.05],[0.2,0,1.05]],['c',[0.05,0.1,0.85,7],'B',[-1.22,2.5,-0.2],[-0.35,0,0.30]],['c',[0.02,0.045,0.5,5],'B',[-1.42,2.95,-0.32],[-0.5,0,0.70]],['c',[0.02,0.045,0.45,5],'B',[-1.25,2.98,-0.3],[-0.3,0,-0.35]],['s',[0.13,10,8],0x1c120a,[-0.18,2.12,-0.37],[0,0,0.25],[1,1.25,0.6]],['s',[0.062,8,6],0xffd84a,[-0.18,2.12,-0.45]],['c',[0.04,0.06,0.34,6],0x3e2a1c,[-0.20,2.34,-0.42],[0,0,1.87]],['c',[0.1,0.17,0.95,8],'B',[0.72,2.0,-0.05],[0.2,0,-1.05]],['c',[0.05,0.1,0.85,7],'B',[1.22,2.5,-0.2],[-0.35,0,-0.30]],['c',[0.02,0.045,0.5,5],'B',[1.42,2.95,-0.32],[-0.5,0,-0.70]],['c',[0.02,0.045,0.45,5],'B',[1.25,2.98,-0.3],[-0.3,0,0.35]],['s',[0.13,10,8],0x1c120a,[0.18,2.12,-0.37],[0,0,-0.25],[1,1.25,0.6]],['s',[0.062,8,6],0xffd84a,[0.18,2.12,-0.45]],['c',[0.04,0.06,0.34,6],0x3e2a1c,[0.20,2.34,-0.42],[0,0,1.27]],['s',[0.17,10,8],0x1c120a,[0,1.68,-0.42],[0,0,0],[1.25,0.55,0.5]],['k',[0.07,0.3,6],'B',[0,1.93,-0.5],[-1.2,0,0]],['s',[0.78,9,7],0x3f6b34,[0.00,3.15,0.00],[0.3,0.5,0.2],[1.1,0.78,1.05]],['s',[0.55,9,7],0x4d7d3c,[-0.62,2.95,0.10],[0.3,0.5,0.2],[1.1,0.78,1.05]],['s',[0.56,9,7],0x376030,[0.62,2.98,0.05],[0.3,0.5,0.2],[1.1,0.78,1.05]],['s',[0.60,9,7],0x558744,[0.25,3.55,0.15],[0.3,0.5,0.2],[1.1,0.78,1.05]],['s',[0.52,9,7],0x477539,[-0.32,3.50,-0.12],[0.3,0.5,0.2],[1.1,0.78,1.05]],['s',[0.55,9,7],0x33582c,[0.00,2.95,0.55],[0.3,0.5,0.2],[1.1,0.78,1.05]],['s',[0.40,9,7],0x5b8c48,[0.10,3.00,-0.42],[0.3,0.5,0.2],[1.1,0.78,1.05]],['s',[0.22,8,6],0x6f8f4a,[0.38,0.95,-0.18],[0,0,0],[0.6,1.2,0.8]],['c',[0.02,0.16,0.07,8],0xb86a3a,[-0.5,1.25,-0.2],[0,0,0.3]],['c',[0.02,0.13,0.06,8],0xc87a44,[-0.52,1.02,-0.12],[0,0,0.3]]],
     atk:[{t:'m', range:2.6, rad:1.8, off:1.6, wind:0.8, rec:1.0}, {t:'l', range:9, rad:1.6, wind:1.0, rec:1.4}]},
   irrlicht:{n:'Irrlicht', hp:28, dmg:11, spd:4.6, xp:20, r:0.4, h:2.4, col:0x9ae8ff, drop:'mondkristall', bio:['titan','forest','lake'], lv:[3,26], grp:[2,4], fly:1.4,
     parts:[['s',[0.32,8,6],0xd8faff,[0,0,0]],['s',[0.5,8,6],0x6ad0ff,[0,0,0]],['b',[0.06,0.1,0.04],0x10304a,[-0.1,0.05,-0.3]],['b',[0.06,0.1,0.04],0x10304a,[0.1,0.05,-0.3]],['k',[0.2,0.5,5],0x9ae8ff,[0,-0.45,0.1],[Math.PI,0,0]]],
@@ -1055,7 +1061,7 @@ const MON = {
   wildschwein:{n:'Wildschwein', hp:60, dmg:14, spd:4.4, xp:22, r:0.7, h:1.5, col:0x4a3426, drop:'hauer', drop2:'fleisch', bio:['forest','hoch','meadow'], lv:[2,22], grp:[1,3], mass:2,
     parts:[['b',[0.8,0.75,1.4],'B',[0,0.75,0]],['b',[0.6,0.55,0.6],'B',[0,0.75,-0.9]],['b',[0.35,0.3,0.25],0x8a6a5a,[0,0.65,-1.25]],['k',[0.05,0.3,4],0xf4f0e6,[-0.17,0.65,-1.3],[-1.2,0,0.2]],['k',[0.05,0.3,4],0xf4f0e6,[0.17,0.65,-1.3],[-1.2,0,-0.2]],['b',[0.07,0.07,0.04],0x111111,[-0.17,0.88,-1.2]],['b',[0.07,0.07,0.04],0x111111,[0.17,0.88,-1.2]],['b',[0.12,0.5,1.1],0x2a1a10,[0,1.15,-0.1]],['c',[0.1,0.1,0.45,5],'B',[-0.25,0.22,-0.45]],['c',[0.1,0.1,0.45,5],'B',[0.25,0.22,-0.45]],['c',[0.1,0.1,0.45,5],'B',[-0.25,0.22,0.45]],['c',[0.1,0.1,0.45,5],'B',[0.25,0.22,0.45]]],
     atk:[{t:'c', range:8, len:8, w:1.2, wind:0.7, rec:1.2}, {t:'m', range:1.8, rad:1.1, off:1.0, wind:0.4, rec:0.7}]},
-  wiedergaenger:{n:'Wiedergänger', hp:75, dmg:16, spd:2.5, xp:28, r:0.6, h:2.1, col:0x7a8a70, drop:'knochen', drop2:'mondkristall', bio:['night'], lv:[1,30], grp:[1,3], mass:1.5,
+  wiedergaenger:{n:'Moosgänger', hp:75, dmg:16, spd:2.5, xp:28, r:0.6, h:2.1, col:0x7a8a70, drop:'knochen', drop2:'mondkristall', bio:['night'], lv:[1,30], grp:[1,3], mass:1.5,
     parts:[['c',[0.12,0.14,0.8,5],0x3a3a4a,[-0.18,0.4,0]],['c',[0.12,0.14,0.8,5],0x3a3a4a,[0.18,0.4,0]],['b',[0.6,0.75,0.35],0x4a4a3a,[0,1.2,0]],['b',[0.4,0.42,0.4],'B',[0,1.8,-0.05],[0.25,0,0.1]],['b',[0.1,0.06,0.04],0xd8ff40,[-0.1,1.85,-0.26]],['b',[0.1,0.06,0.04],0xd8ff40,[0.1,1.85,-0.26]],['b',[0.14,0.14,0.75],'B',[-0.38,1.4,-0.35]],['b',[0.14,0.14,0.75],'B',[0.38,1.4,-0.35]],['b',[0.62,0.2,0.37],0x3a2a1a,[0,0.9,0]]],
     atk:[{t:'m', range:1.9, rad:1.3, off:1.1, wind:0.7, rec:0.9}]},
   nachtmahr:{n:'Nachtmahr', hp:90, dmg:20, spd:5.2, xp:40, r:0.9, h:2.6, col:0x2a1a3a, drop:'mondkristall', bio:['night'], lv:[4,30], grp:[1,2], fly:0.5, mass:2,
@@ -1977,7 +1983,7 @@ function addXp(n){
   while (G.xp >= xpNext()){
     if (G.level >= 100){ G.xp = 0; break; }
     G.xp -= xpNext(); G.level++; G.pts += 1;
-    if (G.level % 10 === 0) setTimeout(() => { sys(`Die Wildnis wird gefährlicher! Monster an der Oberfläche sind jetzt um bis zu ${G.level} Stufen stärker (Wildnis-Stufe ${G.level/10}) – dafür bringen sie mehr Erfahrung und Gold.`); message('⚠ Die Monster der Wildnis werden stärker', '#ffb08a'); }, 600);
+    if (G.level % 10 === 0) setTimeout(() => { sys(`Die Wildnis wird gefährlicher! Somniden an der Oberfläche sind jetzt um bis zu ${G.level} Stufen stärker (Wildnis-Stufe ${G.level/10}) – dafür bringen sie mehr Erfahrung und Gold.`); message('⚠ Die Somniden der Wildnis werden stärker', '#ffb08a'); }, 600);
     sys(`Level aufgestiegen! Du bist jetzt Level ${G.level}.`);
     message('Du hast einen Statuspunkt erhalten. Öffne das Inventar → Status.', '#cfe8ff');
     player.hp = maxHp(); player.st = maxSt(); popup(player.pos, 2.4, 'LEVEL UP!', '#d8d0b9', 34); jingle('level');
@@ -2573,7 +2579,7 @@ let chunkT = 0;   // ferne Stücke mit Pause bauen, damit nicht mehrere Ruckler 
 function streamChunks(budget){
   if (mode !== 'over') return;
   // zwei Stücke in jede Richtung (mind. 160 m) reichen, der Nebel ist nach 96 m dicht. Nur Zwischensequenzen sehen weiter
-  const at = CUT.at || player.pos, pci = Math.floor((at.x + HALF)/CH), pcj = Math.floor((at.z + HALF)/CH), R = window.__camOv || budget > 60 ? 3 : 2, now = performance.now();
+  const at = CUT.at || player.pos, pci = Math.floor((at.x + HALF)/CH), pcj = Math.floor((at.z + HALF)/CH), R = window.__camOv || budget > 60 || devFliegt() ? 3 : 2, now = performance.now();
   let built = 0;
   const want = [];
   for (let j=pcj-R;j<=pcj+R;j++) for (let i=pci-R;i<=pci+R;i++){ if (i < 0 || j < 0 || i >= NCH || j >= NCH) continue; const k = i*1000 + j; if (!chunks.has(k)) want.push([Math.hypot(i-pci, j-pcj), i, j, k]); }
@@ -3174,10 +3180,10 @@ const PROP_PARTS = {
   tl: () => [[0, 1.6, 0, 0.13, 3.2, 0.13, 0x4a4e54, 1], [0, 3.0, 0.1, 0.34, 1.0, 0.28, 0x22252a], [0, 3.3, 0.25, 0.2, 0.2, 0.04, 0x5a1c1c], [0, 3.0, 0.25, 0.2, 0.2, 0.04, 0x5a4410], [0, 2.7, 0.25, 0.2, 0.2, 0.04, 0x1c4a24], [0, 1.15, 0.1, 0.22, 0.32, 0.12, 0xe8c840]],
   fount: () => [[0, 0.3, 0, 5.2, 0.6, 5.2, 0xb8b2a6, 1], [0, 0.56, 0, 4.6, 0.04, 4.6, 0x4a7a7a, 1], [0, 1.1, 0, 0.6, 1.6, 0.6, 0xa8a296, 1], [0, 1.95, 0, 1.7, 0.22, 1.7, 0xb8b2a6, 1], [0, 2.08, 0, 1.4, 0.04, 1.4, 0x4a7a7a, 1]],
   sand: () => [[0, 0.06, 0, 3.8, 0.12, 3.8, 0xe0cc90], [0, 0.15, 1.95, 4.1, 0.3, 0.2, 0x8a6a40], [0, 0.15, -1.95, 4.1, 0.3, 0.2, 0x8a6a40], [1.95, 0.15, 0, 0.2, 0.3, 3.7, 0x8a6a40], [-1.95, 0.15, 0, 0.2, 0.3, 3.7, 0x8a6a40], [0.8, 0.25, 0.6, 0.26, 0.26, 0.26, 0xd83a3a, 1], [-0.6, 0.2, -0.7, 0.6, 0.2, 0.5, 0xe0cc90, 1]],
-  stop: a => [[0, 2.45, 0, 4.2, 0.12, 1.6, 0x6a7076], [-1.95, 1.2, -0.7, 0.09, 2.4, 0.09, 0x5a6066], [1.95, 1.2, -0.7, 0.09, 2.4, 0.09, 0x5a6066], [-1.95, 1.2, 0.6, 0.09, 2.4, 0.09, 0x5a6066], [1.95, 1.2, 0.6, 0.09, 2.4, 0.09, 0x5a6066],
+  stop: a => [[0, 2.45, 0, 4.2, 0.12, 1.6, 0x6a7076], [0, 2.44, 0.81, 4.24, 0.2, 0.05, 0xe8c420], [-1.1, 2.53, 0.1, 1.3, 0.07, 0.9, 0x5a7a44], [0.7, 2.53, -0.35, 0.8, 0.06, 0.6, 0x6b8a4c], [1.55, 2.52, 0.4, 0.5, 0.05, 0.4, 0x8a6a3a], [-2.9, 1.5, 0.55, 0.32, 0.05, 0.01, 0x2a4a7a], [-2.9, 1.4, 0.55, 0.32, 0.015, 0.01, 0x55585a], [-2.9, 1.34, 0.55, 0.32, 0.015, 0.01, 0x55585a], [-1.5, 1.35, -0.69, 0.75, 1.0, 0.02, 0xd9d2bc], [-1.5, 1.35, -0.675, 0.06, 0.8, 0.02, 0xb8503a], [-1.5, 1.45, -0.675, 0.6, 0.05, 0.02, 0x3a6a9a], [-1.6, 1.15, -0.675, 0.4, 0.05, 0.02, 0x4a8a5a], [-1.95, 1.2, -0.7, 0.09, 2.4, 0.09, 0x5a6066], [1.95, 1.2, -0.7, 0.09, 2.4, 0.09, 0x5a6066], [-1.95, 1.2, 0.6, 0.09, 2.4, 0.09, 0x5a6066], [1.95, 1.2, 0.6, 0.09, 2.4, 0.09, 0x5a6066],
     [-0.98, 1.25, -0.72, 1.8, 1.9, 0.04, 0x9cb4bc], ...(a.v ? [] : [[0.98, 1.25, -0.72, 1.8, 1.9, 0.04, 0x9cb4bc]]), [1.95, 1.25, 0, 0.05, 1.8, 1.0, a.v ? 0xb8703a : 0x46708c], [-0.4, 0.5, -0.4, 2.2, 0.08, 0.42, 0x8a6040], [-1.3, 0.25, -0.4, 0.08, 0.5, 0.36, 0x3a3a3a], [0.5, 0.25, -0.4, 0.08, 0.5, 0.36, 0x3a3a3a],
     [-2.9, 1.4, 0.5, 0.08, 2.8, 0.08, 0x6a7076], [-2.9, 2.65, 0.5, 0.62, 0.62, 0.05, 0xe8c420], [-2.9, 2.65, 0.53, 0.46, 0.46, 0.03, 0x2a7a44], [-2.98, 2.65, 0.55, 0.06, 0.3, 0.02, 0xe8c420], [-2.82, 2.65, 0.55, 0.06, 0.3, 0.02, 0xe8c420], [-2.9, 2.65, 0.55, 0.12, 0.06, 0.02, 0xe8c420], [-2.9, 1.5, 0.53, 0.4, 0.55, 0.03, 0xd8d8d0]],
-  phone: () => [[0, 0.06, 0, 1.0, 0.12, 1.0, 0x4a4a4a], [0, 2.3, 0, 1.06, 0.24, 1.06, 0xe0b818], ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([i, j]) => [i*0.45, 1.15, j*0.45, 0.09, 2.2, 0.09, 0xe0b818]), [0, 1.25, -0.44, 0.8, 1.9, 0.03, 0x9cb4bc], [-0.44, 1.25, 0, 0.03, 1.9, 0.8, 0x9cb4bc], [0, 1.35, -0.32, 0.36, 0.5, 0.16, 0x2a2c30], [-0.26, 1.36, -0.25, 0.08, 0.32, 0.1, 0x16181a]],
+  phone: () => [[0, 0.06, 0, 1.0, 0.12, 1.0, 0x4a4a4a], [0, 2.3, 0.54, 0.7, 0.13, 0.02, 0x2a2c30], [0.15, 2.44, 0, 0.7, 0.06, 0.6, 0x5a7a44], [0.47, 1.25, 0.95, 0.04, 1.9, 0.85, 0xb8ccd0], [0.47, 0.32, 0.95, 0.06, 0.1, 0.9, 0xe0b818], [0.47, 2.18, 0.95, 0.06, 0.1, 0.9, 0xe0b818], [-0.12, 0.95, -0.2, 0.02, 0.5, 0.02, 0x16181a], [-0.12, 0.66, -0.2, 0.07, 0.2, 0.07, 0x16181a], [0.25, 0.95, -0.3, 0.3, 0.05, 0.25, 0xd9d2bc], [0, 2.3, 0, 1.06, 0.24, 1.06, 0xe0b818], ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([i, j]) => [i*0.45, 1.15, j*0.45, 0.09, 2.2, 0.09, 0xe0b818]), [0, 1.25, -0.44, 0.8, 1.9, 0.03, 0x9cb4bc], [-0.44, 1.25, 0, 0.03, 1.9, 0.8, 0x9cb4bc], [0, 1.35, -0.32, 0.36, 0.5, 0.16, 0x2a2c30], [-0.26, 1.36, -0.25, 0.08, 0.32, 0.1, 0x16181a]],
   col: a => [[0, 1.5, 0, 1.25, 3.0, 1.25, 0xc8c0ac, 1], [0, 0.18, 0, 1.45, 0.36, 1.45, 0x6a6a64, 1], [0, 3.08, 0, 1.55, 0.18, 1.55, 0x4f6a5a, 1], [0, 3.3, 0, 0.8, 0.3, 0.8, 0x4f6a5a, 1], [0, 1.7, 0.6, 0.72, 1.1, 0.1, a.c], [0.6, 1.4, 0, 0.1, 0.9, 0.66, 0x9a8a5a], [-0.6, 1.8, 0.05, 0.1, 1.0, 0.7, 0x5a7a8a], [0, 1.4, -0.6, 0.7, 0.9, 0.1, 0xa85a4a]],
   skip: a => [[0, 0.62, 0, 2.4, 1.0, 1.4, a.c], [0, 0.14, 0, 1.9, 0.12, 1.2, 0x2a2a2a], [0, 1.15, 0, 2.55, 0.1, 1.55, 0x3a3e40], [-0.6, 1.24, 0.1, 0.6, 0.3, 0.6, 0x5a4a3a], [0.35, 1.28, -0.15, 0.8, 0.36, 0.55, 0x2c2e32], [0.85, 1.2, 0.3, 0.4, 0.25, 0.4, 0x8a8478]],
   tonne: a => [0x3a3e42, 0x7a5a30, 0x2f5a8a, 0xd0b030].flatMap((c, i) => a.v >> i & 1 ? [[(i - 1.5)*0.68, 0.5, 0, 0.54, 0.95, 0.6, 0x33373a], [(i - 1.5)*0.68, 1.01, 0.02, 0.58, 0.09, 0.68, c], [(i - 1.5)*0.68, 0.1, -0.28, 0.5, 0.2, 0.1, 0x1c1c1c]] : []),
@@ -4801,7 +4807,7 @@ function buildWeapon(){
   weapon.rotation.y = 0.6;
   holster.clear(); { const a = G.gear && altWeapon(); if (a && !(G.hide || {}).weapon){ const T = GEAR[a.t], bow = !!WT[T.wt].ranged, bk = G.equip.back && !(G.hide || {}).back, m2 = weaponModel(a.t, a.r), t1 = new THREE.Group(); m2.rotation.x = bow ? 0 : -Math.PI/2; t1.add(m2); t1.rotation.z = bow ? 0.55 : -0.62; t1.position.set(bow ? 0 : 0.2, bow ? 1.24 : 1.42, bk ? 0.34 : 0.21); holster.add(t1); } }
   refreshPreview();
-  weapon.visible = weaponL.visible = !(G.hide || {}).weapon;
+  weapon.visible = weaponL.visible = !(G.hide || {}).weapon && !G.schrank;
 }
 function buildGearLook(){ buildBody(); }
 const slashMat = new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:0, side:THREE.DoubleSide, forceSinglePass:true, depthWrite:false});
@@ -4992,23 +4998,24 @@ function updatePlayer(dt){
   if (p.flash > 0){ p.flash -= dt; torsoMat.color.setHex(p.flash > 0 ? 0xff4d4d : torsoColor); }
   if (p.dead){ body.rotation.z = Math.min(Math.PI/2, body.rotation.z + dt*4); return; }
   if (attackHeld) act.attack();
-  const swim = !p.mounted && inWater(p.pos.x, p.pos.z); if (swim && !p.swim){ sfx('dodge'); message('Du schwimmst. Das ist langsam und kostet Ausdauer.', '#a8d2f0'); } p.swim = swim;
-  const m = moveVec(), spd = moveSpd()*(swim ? p.st > 0 ? 0.42 : 0.3 : 1)*(p.webT > 0 ? 0.45 : 1); p.webT = Math.max(0, (p.webT || 0) - dt);
+  const swim = !p.mounted && !devFliegt() && inWater(p.pos.x, p.pos.z); if (swim && !p.swim){ sfx('dodge'); message('Du schwimmst. Das ist langsam und kostet Ausdauer.', '#a8d2f0'); } p.swim = swim;
+  const flug = devFliegt(), tempo = devTempo(), m = moveVec(), spd = moveSpd()*tempo*(swim ? p.st > 0 ? 0.42 : 0.3 : 1)*(p.webT > 0 ? 0.45 : 1); p.webT = Math.max(0, (p.webT || 0) - dt);
   if (swim){ const st0 = p.st; p.stDelay = 0.6; p.st = Math.max(0, p.st - (m.lengthSq() > 0.01 ? 5 : 2)*dt); if (st0 >= 35 && p.st < 35) message('Deine Kräfte lassen nach. Schwimm ans Ufer!', '#ffb08a');
     if (p.st <= 0){ const min = maxHp()*0.1; if (p.hp > min) p.hp = Math.max(min, p.hp - maxHp()*0.05*dt); if (!p.erschT || worldT - p.erschT > 5){ p.erschT = worldT; message('Du bist erschöpft und schluckst Wasser.', '#ff9a7a'); } } }
   p.spur = Math.max(0, (p.spur || 0) - dt);
   if (p.dodge > 0){ p.dodge -= dt; p.vx = p.ddx*15; p.vz = p.ddz*15; body.rotation.x = -Math.PI*2*(1 - Math.max(0,p.dodge)/0.28); }
-  else { body.rotation.x = 0; const slow = p.atk > 0 ? 0.45 : 1; p.vx = toward(p.vx, m.x*spd*slow + p.lx, 40*dt); p.vz = toward(p.vz, m.z*spd*slow + p.lz, 40*dt); }
+  else { body.rotation.x = 0; const slow = p.atk > 0 ? 0.45 : 1; p.vx = toward(p.vx, m.x*spd*slow + p.lx, 40*tempo*dt); p.vz = toward(p.vz, m.z*spd*slow + p.lz, 40*tempo*dt); }
   if (p.aim > 0 && !settings.touch && mouseSeen) p.face.copy(aimDir());
   else if (m.lengthSq() > 0.01 && p.dodge <= 0 && p.aim <= 0) p.face.lerp(m.clone().normalize(), Math.min(1, dt*14)).normalize();
   const ox = p.pos.x, oz = p.pos.z;
   p.pos.x += p.vx*dt; p.pos.z += p.vz*dt;
-  resolve(p.pos, 0.45, false);
+  if (flug){ const E = HALF - 12; p.pos.x = Math.max(-E, Math.min(E, p.pos.x)); p.pos.z = Math.max(-E, Math.min(E, p.pos.z)); p.inv = Math.max(p.inv, 1); } else resolve(p.pos, 0.45, false);
   // Pferde gehen nicht ins Wasser: am Ufer bleibt man stehen (absteigen und schwimmen geht)
   if (p.mounted && inWater(p.pos.x, p.pos.z)){ if (inWater(ox, p.pos.z) === false){ p.pos.x = ox; } else if (inWater(p.pos.x, oz) === false){ p.pos.z = oz; } else { p.pos.x = ox; p.pos.z = oz; } p.vx *= 0.3; p.vz *= 0.3;
     if (!p.shoreMsgT || worldT - p.shoreMsgT > 4){ p.shoreMsgT = worldT; message('Dein Pferd scheut das Wasser – steig ab, um zu schwimmen.', '#a8d2f0'); } }
   p.pos.y = mode === 'over' ? terrH(p.pos.x, p.pos.z) - (p.swim ? 1.05 : 0) + (mode === 'over' && !p.swim && oldDeckAt(p.pos.x, p.pos.z) ? 0.12 : 0) : 0;
-  if (p.dodge <= 0) for (const e of enemies){ if (!e.dead) pushOut(p.pos, {x:e.pos.x, z:e.pos.z, r:e.r}, 0.45); }
+  if (flug){ DEV.h = (DEV.h || 0) + (DEV.hoch - (DEV.h || 0))*Math.min(1, dt*4); p.pos.y += DEV.h; }
+  if (p.dodge <= 0 && !flug) for (const e of enemies){ if (!e.dead) pushOut(p.pos, {x:e.pos.x, z:e.pos.z, r:e.r}, 0.45); }
   yaw.position.copy(p.pos); yaw.rotation.y = Math.atan2(-p.face.x, -p.face.z);
   if (p.spin > 0){ p.spin -= dt; body.rotation.y = (1 - Math.max(0,p.spin)/0.45)*Math.PI*4; } else body.rotation.y = 0;
   const moving = m.lengthSq() > 0.01 && p.dodge <= 0;
@@ -5113,9 +5120,8 @@ function visEquip(){ const e = Object.assign({}, G.equip), h = G.hide || {}; for
 const lookEl = $('lookc');
 let lookFirst = false, lookCls = false;
 // Startausrüstung: für alle gleich
-function applyStart(){   // alle starten gleich: Schwert, Bogen mit Pfeilen, Heiltränke
-  G.cls = 'frei'; const uid = G.nextUid++; G.gear.push({uid, t:'eisenschwert', r:0, b:{}}); G.equip.weapon = uid; G.gear = G.gear.filter(g => g.t !== 'rost');
-  const a = G.nextUid++; G.gear.push({uid:a, t:'jagdbogen', r:0, b:{}}); G.altW = a; G.items.pfeil = (G.items.pfeil || 0) + 25; G.items.heiltrank = (G.items.heiltrank || 0) + 1;
+function applyStart(){   // alle starten gleich: Rostschwert, Bogen mit Pfeilen, Heiltrank
+  G.cls = 'frei'; G.gear = G.gear.filter(g => g.t !== 'rost'); G.equip.weapon = null; G.altW = null; G.schrank = 1;   // die Waffen liegen im Schrank in der Hütte
   player.hp = maxHp(); player.st = maxSt(); buildBody(); buildWeapon(); buildGearLook();
 }
 // ---------- Bildkacheln: Gesichter, Frisuren und Kleidung werden mit deinen Farben fotografiert, eins pro Bild, damit nichts ruckelt
@@ -5483,7 +5489,7 @@ class Enemy {
     let mx = 0, mz = 0;
     const dx = player.pos.x-this.pos.x, dz = player.pos.z-this.pos.z, dist = Math.hypot(dx,dz) || 0.01;
     const homeD = Math.hypot(this.pos.x-this.camp.x, this.pos.z-this.camp.z);
-    const canHunt = !player.dead && !player.safe && !this.neutralIdle;
+    const canHunt = !devFliegt() && !player.dead && !player.safe && !this.neutralIdle;
     const leash = this.camp.leash || 30;
     const FK = MON[this.kind].flee;
     if (FK && !player.dead){ // Wildtiere: fliehen vor dem Spieler, haken unterwegs Haken
@@ -6108,7 +6114,7 @@ function slotBtn(s, n){
   return `<div class="eqw"><button class="eq${g ? ' r'+g.r : ''}${on ? ' sel' : ''}${hid && g ? ' hid' : ''}" data-slot="${s}" title="${n}">${g ? gearIcon(g.t) : slotIcon(s === 'weapon2' ? 'weapon' : s)}<small>${n}</small></button>${g ? eye : ''}</div>`;
 }
 // Kurzbeschreibungen der Ausrüstung
-const GEAR_D = {rost:'Vom Rost zerfressen, aber besser als leere Hände.', kurzschwert:'Leicht, handlich und schnell gezogen.', eisenschwert:'Solides Schmiedewerk, auf das man sich verlassen kann.', langschwert:'Lange Klinge für Kämpfer, die Abstand halten.', stahlklinge:'Fein geschliffener Stahl mit Messingadern.', krumm:'Geschwungene Klinge, die in weitem Bogen trifft.', axt:'Aus dem Eisen eines Brechers. Fällt auch Bäume.', golemhammer:'Schwer wie der Golem, aus dem er gemacht ist.', speer:'Hält selbst große Gegner auf Distanz.', ritualdolch:'Eine schmale Klinge mit altem Blattmuster.', dolche:'Zwei Klingen, eine in jeder Hand.', jagdbogen:'Biegsames Holz, noch mit Blättern daran.', sturmbogen:'Kristalle im Holz lassen die Sehne summen.',
+const GEAR_D = {rost:'Vom Rost zerfressen, aber besser als leere Hände.', kurzschwert:'Leicht, handlich und schnell gezogen.', eisenschwert:'Solides Schmiedewerk, auf das man sich verlassen kann.', langschwert:'Lange Klinge für Kämpfer, die Abstand halten.', stahlklinge:'Fein geschliffener Stahl mit Messingadern.', krumm:'Geschwungene Klinge, die in weitem Bogen trifft.', axt:'Aus dem Eisen eines Brechers. Fällt auch Bäume.', golemhammer:'Schwer wie der Geröllriese, aus dem er gemacht ist.', speer:'Hält selbst große Gegner auf Distanz.', ritualdolch:'Eine schmale Klinge mit altem Blattmuster.', dolche:'Zwei Klingen, eine in jeder Hand.', jagdbogen:'Biegsames Holz, noch mit Blättern daran.', sturmbogen:'Kristalle im Holz lassen die Sehne summen.',
   lederkappe:'Weiches Leder mit Schnalle. Hält Regen und leichte Schläge ab.', eisenhelm:'Schützt Kopf, Nase und Wangen.', federhut:'Breite Krempe, zwei Federn. Wer ihn trägt, zielt ruhiger.', rindenmaske:'Lebendes Holz, das noch austreibt.', sturmmaske:'Klingen aus dunklem Metall, geformt wie ein Windstoß.', sternmaske:'Bein und Gold. Der Stern darauf leuchtet bei Neumond.', reiseumhang:'Fester Stoff mit Goldkante, für lange Wege.', wollumhang:'Dicht mit Flaum besetzt und wunderbar warm.', wolfsumhang:'Von blühenden Ranken durchwachsen.', schattenmantel:'Im Halbdunkel kaum zu sehen. Mit Kapuze und lila Futter.', lederwams:'Gekreuzte Riemen, verstärkte Schultern.', kettenhemd:'Tausende kleine Ringe, darüber ein grünes Halstuch.', kristallpanzer:'Kristalle wachsen aus den Platten und fangen Schläge ab.', ledergurt:'Breite Schnalle, dazu ein Tuch für schmutzige Hände.', hydragurt:'Kannenblätter und grüne Tücher. Zäher, als er aussieht.', leinenhose:'Weit geschnitten, mit Tasche am Bein.', wollhose:'Weite dunkle Hose mit lila Schärpe.', beinschienen:'Stahlplatten für Knie und Schienbein.', lederstiefel:'Umgeschlagener Schaft, drei Schnallen.', windlaeufer:'Leicht gewickelt, mit einer Blüte am Schaft.',
   silberring:'Schlichtes Silber mit lila Stein.', rubinring:'Der Stein fühlt sich immer ein wenig warm an.', falkenring:'Wer ihn trägt, sieht die Lücke in jeder Deckung.', lebensamulett:'Ein Kristall im Ring, von Blättern gehalten.', mondamulett:'Im Glas schimmert ein Stück Mondlicht.'};
 const FX_TXT = {heal:'Heilt 50 % Leben', food:'Heilt 15 % Leben', food3:'Heilt 60 % Leben, dazu Ausdauer'};
@@ -6153,7 +6159,7 @@ function renderInv(){
       `<h3>Besiegte Gegner</h3><div class="dim">${Object.entries(G.killsBy).map(([k,v]) => `${esc(MON[k].n)} ×${v}`).join(' · ') || 'Noch keine'}</div>`;
   } else if (invTab === 'quests'){
     const qs = Object.values(G.quests);
-    body = aktKarte() + (qs.length ? qs.map(q => `<div class="quest">${qIcon(q)}<div><b>${esc(q.title)}</b><div class="dim">${esc(q.giver)} · ${esc(townById(q.town).name)}</div><div>${questText(q)}</div><div class="${questDone(q) ? 'ok' : 'dim'}">${questDone(q) ? 'Erledigt – zurück zu ' + esc(q.giver) : 'Fortschritt: ' + questProgText(q)}</div>${rewardLine(q)}</div></div>`).join('') : '<div class="dim">Keine aktiven Quests. Sprich Leute mit einem gelben ! über dem Kopf an.</div>');
+    body = aktKarte() + (qs.length ? qs.map(q => `<div class="quest">${qIcon(q)}<div><b>${esc(q.title)}</b><div class="dim">${esc(q.giver)} · ${esc(townById(q.town).name)}</div><div>${questText(q)}</div><div class="${questDone(q) ? 'ok' : 'dim'}">${questDone(q) ? 'Erledigt – zurück zu ' + esc(q.giver) : 'Fortschritt: ' + questProgText(q)}</div>${rewardLine(q)}${questPoint(q, player.pos) ? `<div class="menu row" style="justify-content:flex-start;gap:8px;margin-top:6px"><button class="btn small" data-qkarte="${esc(q.id)}">Auf der Karte zeigen</button><button class="btn small${G.folgt === q.id ? ' go' : ''}" data-qweg="${esc(q.id)}">${G.folgt === q.id ? 'Weg wird gezeigt ✓' : 'Weg zeigen'}</button></div>` : ''}</div></div>`).join('') : '<div class="dim">Keine aktiven Quests. Sprich Leute mit einem gelben ! über dem Kopf an.</div>');
   } else {
     const groups = Object.keys(STATIONS).filter(s => s !== 'shop').map(s => {
       const rec = Object.entries(GEAR).filter(([id,g]) => g.st === s).map(([id,g]) => recipeCard(id, g, false)).concat(Object.entries(POTION_RECIPES).filter(([id,r]) => r.st === s).map(([id,r]) => potionCard(id, r, false)));
@@ -6181,6 +6187,8 @@ invEl.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; if (b.dataset.ipx !== undefined){ sel = null; sfx('click'); return renderInv(); }
   const dbl = (k) => { const now = performance.now(), r = lastTap.k === k && now - lastTap.t < 400; lastTap = {k, t:now}; return r; };
   if (b.dataset.tab){ invTab = b.dataset.tab; sel = null; sfx('click'); return renderInv(); }
+  if (b.dataset.qkarte){ const p = questPoint(G.quests[b.dataset.qkarte], player.pos); if (p){ mapZu = p; openOverlay('map'); } return; }
+  if (b.dataset.qweg){ const id = b.dataset.qweg; if (G.folgt === id) delete G.folgt; else { G.folgt = id; message('Folge den gelben Pfeilen am Boden.', '#ffe9a8'); } tutT = 0; sfx('click'); return renderInv(); }
   if (b.dataset.icat){ invCat = b.dataset.icat; sel = null; sfx('click'); return renderInv(); }
   if (b.dataset.look !== undefined){ openOverlay('look'); return; }
   if (b.dataset.gear){ const uid = +b.dataset.gear; if (dbl('g'+uid)) return equip(uid); sel = {kind:'gear', uid}; sfx('click'); return renderInv(); }
@@ -6371,7 +6379,7 @@ talkEl.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const npc = talkEl.dataset.npc ? talkNpc : null;
   if (!npc){ if (b.dataset.bye !== undefined) closeOverlay(); return; }
-  if (b.dataset.accept){ const q = questsFor(npc).find(q => q.id === b.dataset.accept); q.start = q.type === 'hunt' ? (G.killsBy[q.kind]||0) : q.type === 'craft' ? G.crafted : 0; G.quests[q.id] = q; sys(`Quest angenommen: ${q.title}`); questProgress(); closeOverlay(); }
+  if (b.dataset.accept){ const q = questsFor(npc).find(q => q.id === b.dataset.accept); q.start = q.type === 'hunt' ? (G.killsBy[q.kind]||0) : q.type === 'craft' ? G.crafted : 0; G.quests[q.id] = q; sys(`Quest angenommen: ${q.title}`); if (q.type === 'visit' && (G.tut >= 99 || !tutStep())) G.folgt = q.id; else if (q.type === 'visit') setTimeout(() => sys('Den Weg dorthin zeigt dir das Questbuch (Status → Quests → „Weg zeigen“).'), 1500); questProgress(); closeOverlay(); }
   else if (b.dataset.turnin){
     const q = G.quests[b.dataset.turnin];
     if (q.type === 'fetch') takeItems({[q.item]:q.n});
@@ -6706,21 +6714,25 @@ const LORE = [
   ['Die Ärzte', 'Auch sie schliefen ein. Ihr Wissen liegt noch in den Bunkern, Laboren und Krankenhäusern der alten Städte.'],
   ['Die Roten', 'Achte auf den Rand der Augen. Der rote Schimmer heißt: Dieser Mensch schläft nie ein. Fehlt er, weiß niemand, wie viel Zeit bleibt.'],
   ['Die Schlafzonen', 'Wo der Staub violett in der Luft hängt, bleib nicht zu lange. Tiere und Pflanzen haben sich dort über 80 Jahre verändert.'],
+  ['Die Somniden', 'Auch die Tiere schliefen ein, und viele Arten starben aus. Manche trugen aber ein eigenes Gen in sich, schwächer als das der Roten. Es hielt sie wach, doch die Krankheit veränderte ihren Körper. Wir nennen sie Somniden.'],
+  ['Gewandelte und Umgeformte', 'Bei den Gewandelten erkennt man das Tier noch. Die Umgeformten haben eine völlig neue Gestalt bekommen.'],
+  ['Die Erwachten', 'Während die Menschen einschliefen, wachten die Pflanzen auf. Somnis hat in ihnen Gene eingeschaltet, die sonst schlafen. Seitdem laufen Pilze, Wurzeln und Baumstämme.'],
+  ['Warum das Labor sie braucht', 'Somniden atmen den Staub seit 80 Jahren und schlafen nicht ein. In ihrem Gewebe steckt, was dagegen hilft: Wach, Klar, Stark und Schutz.'],
   ['Die alten Städte', 'Astravia hatte eine Million Lichter. Heute zählt man dort die Sterne.'],
-  ['Der Blutmond', 'Jeder zweite Vollmond färbt sich rot. In diesen Nächten verlieren die veränderten Tiere ihre Scheu.'],
+  ['Der Blutmond', 'Jeder zweite Vollmond färbt sich rot. In diesen Nächten verlieren die Somniden ihre Scheu.'],
 ];
 function openLibrary(T, tab){
-  const tabs = `<div class="tabs"><button class="tab${tab === 'lex' ? ' on' : ''}" data-lt="lex">Monster-Lexikon</button><button class="tab${tab === 'lore' ? ' on' : ''}" data-lt="lore">Geschichte</button></div>`;
+  const tabs = `<div class="tabs"><button class="tab${tab === 'lex' ? ' on' : ''}" data-lt="lex">Somniden-Lexikon</button><button class="tab${tab === 'lore' ? ' on' : ''}" data-lt="lore">Geschichte</button></div>`;
   let body = '';
   if (tab === 'lex'){
     const list = Object.entries(MON).filter(([k,m]) => !m.bio.includes('wild') || true).sort((a,b) => a[1].lv[0] - b[1].lv[0]);
     const known = list.filter(([k]) => G.killsBy[k]).length;
-    body = `<div class="dim">${known} von ${list.length} Kreaturen erforscht. Besiege eine Kreatur, um ihren Eintrag freizuschalten.</div><div class="wgrid">${list.map(([k,m]) => { const n = G.killsBy[k] || 0; if (!n) return `<div class="wc lock"><div class="wi">❔</div><div class="wn">???</div><div class="wd">Lebensraum: ${m.bio.map(b => ({meadow:'Wiesen',forest:'Wälder',mount:'Gebirge',lake:'Seen',dun:'Unter der Erde',titan:'Titanenwälder',hoch:'Hochwälder',night:'Nachts',wild:'Wiesen'})[b] || b).join(', ')}</div></div>`;
-      return `<div class="wc"><div class="wn" style="color:#${(m.col).toString(16).padStart(6,'0')}">${esc(m.n)}</div><div class="ws"><span>Leben ${m.hp}</span><span>Schaden ${m.dmg}</span><span>ab Lv ${m.lv[0]}</span></div><div class="wd">Beute: ${esc(ITEMS[m.drop] ? ITEMS[m.drop].n : '–')}${m.drop2 && ITEMS[m.drop2] ? ', ' + esc(ITEMS[m.drop2].n) : ''}</div><div class="wl">Besiegt: ${n}×</div></div>`; }).join('')}</div>`;
+    body = `<div class="dim">${known} von ${list.length} Somniden erforscht. Besiege einen, um seinen Eintrag freizuschalten.</div>${Object.entries(SOM_GRP).map(([gk, [gn, gt, gc]]) => `<h3 style="color:${gc}">${gn}</h3><div class="dim">${gt}</div><div class="wgrid">${list.filter(([k]) => (SOM_ART[k] || ['w'])[0] === gk).map(([k,m]) => { const n = G.killsBy[k] || 0; if (!n) return `<div class="wc lock"><div class="wi">❔</div><div class="wn">???</div><div class="wd">Lebensraum: ${[somOrt(k)].join(', ')}</div></div>`;
+      return `<div class="wc">${mobImg(k)}<div class="wn">${esc(m.n)}</div><div class="wd">${(SOM_ART[k] || ['', ''])[1]}</div><div class="ws"><span>Leben ${m.hp}</span><span>Schaden ${m.dmg}</span><span>ab Lv ${m.lv[0]}</span></div><div class="wd">Beute: ${[m.drop, m.drop2, m.drop3].filter(x => ITEMS[x]).map(x => esc(ITEMS[x].n)).join(', ') || '–'}</div><div class="wd">Lebt: ${somOrt(k)}</div><div class="wl">Besiegt: ${n}×</div></div>`; }).join('')}</div>`).join('')}`;
   } else if (tab === 'lore') body = LORE.map(([h, x]) => `<div class="quest" style="display:block"><b>${h}</b><div>${x}</div></div>`).join('');
   else if (tab === 'ench') body = enchCompendium();
   else { openEnchant(T + ' · Verzauberungstisch', 'lib:' + T); return; }
-  civDialog(T, tabs + body, {'[data-lt]':b => openLibrary(T, b.dataset.lt)});
+  civDialog(T, tabs + body, {'[data-lt]':b => openLibrary(T, b.dataset.lt)}); mobStart();
 }
 // ---------- Kaserne: Kopfgelder
 function bounties(t){
@@ -6731,7 +6743,7 @@ function bounties(t){
 function openBarracks(t, T){
   const list = bounties(t).filter(q => !G.done[q.id]);
   const card = q => { const has = G.quests[q.id], done = has && questDone(has); return `<div class="wc"><div class="wn">${esc(q.title)}</div><div class="wd">Besiege ${q.n}× ${esc(MON[q.kind].n)} in der Umgebung.</div><div class="ws"><span>${q.gold} Gold</span><span>${q.xp} XP</span></div>${done ? `<button class="btn" data-bdone="${q.id}">Kopfgeld kassieren</button>` : has ? `<div class="wl">Läuft: ${questProgText(has)}</div>` : `<button class="btn" data-btake="${q.id}">Annehmen</button>`}</div>`; };
-  civDialog(T, `<p>Der Hauptmann tippt auf das Brett: „Diese Biester bedrohen unsere Straßen. Gutes Gold für jeden, der sie erledigt.“</p><div class="wgrid">${list.map(card).join('') || '<div class="dim">Im Moment keine Kopfgelder. Schau in zwei Tagen wieder vorbei.</div>'}</div>`,
+  civDialog(T, `<p>Der Hauptmann tippt auf das Brett: „Diese Somniden bedrohen unsere Straßen. Gutes Gold für jeden, der sie erledigt.“</p><div class="wgrid">${list.map(card).join('') || '<div class="dim">Im Moment keine Kopfgelder. Schau in zwei Tagen wieder vorbei.</div>'}</div>`,
     {'[data-btake]':b => { const q = bounties(t).find(q => q.id === b.dataset.btake); q.start = G.killsBy[q.kind] || 0; G.quests[q.id] = q; sys(`Kopfgeld angenommen: ${q.title}`); questProgress(); openBarracks(t, T); },
      '[data-bdone]':b => { const q = G.quests[b.dataset.bdone]; G.gold += q.gold; delete G.quests[q.id]; G.done[q.id] = true; sfx('quest'); addXp(q.xp); addRankPts && addRankPts(2); sys(`Kopfgeld kassiert: +${q.gold} Gold`); openBarracks(t, T); }});
 }
@@ -7005,8 +7017,8 @@ function updateDayNight(dt){
   const before = G.clock;
   G.clock += dt;
   if (before < DAYLEN && G.clock >= DAYLEN){
-    if (isBloodDay()){ sys('Der Blutmond steigt auf! Die Monster werden rasend …'); sfx('charge'); }
-    else { sys(moonPhase() === 2 ? 'Die Nacht bricht herein – Vollmond. Mehr Monster sind unterwegs.' : 'Die Nacht bricht herein. Bleib in der Nähe der Laternen …'); }
+    if (isBloodDay()){ sys('Der Blutmond steigt auf! Die Somniden werden rasend …'); sfx('charge'); }
+    else { sys(moonPhase() === 2 ? 'Die Nacht bricht herein – Vollmond. Mehr Somniden sind unterwegs.' : 'Die Nacht bricht herein. Bleib in der Nähe der Laternen …'); }
   }
   if (G.clock >= CYC){ G.clock -= CYC; newDay(); }
   if (mode === 'over') applySky();
@@ -7095,6 +7107,7 @@ function noise(dur, vol, fType, f0, f1, when=0, q=1){
 }
 function bell(freq, when, vol, dur=1.2){ tone('sine', freq, 0, dur, vol, when); tone('sine', freq*2.76, 0, dur*0.5, vol*0.35, when); tone('triangle', freq*5.4, 0, dur*0.2, vol*0.12, when); }
 const lastSfx = {};
+const labTropfen = (w, v) => { const f = 260 + Math.random()*420; tone('sine', f, f*(1.7 + Math.random()*0.6), 0.06 + Math.random()*0.03, v, w); };   // eine Blase platzt: kurzer Ton, der nach oben rutscht
 function sfx(name){
   if (!AC || settings.sfx === false) return;
   const now = AC.currentTime; if (lastSfx[name] && now - lastSfx[name] < 0.04) return; lastSfx[name] = now;
@@ -7126,7 +7139,23 @@ function sfx(name){
     case 'coin': bell(1975, 0, 0.12, 0.35); bell(2637, 0.05, 0.1, 0.35); break;
     case 'anvil': for (const w of [0, 0.22, 0.44]){ tone('square', 1100, 0, 0.08, 0.06, w); bell(880, w, 0.22, 0.9); bell(1340, w, 0.1, 0.7); noise(0.05, 0.3, 'highpass', 5000, 0, w); } break;
     case 'brew': for (let i=0;i<6;i++) tone('sine', 300+Math.random()*500, 900, 0.08, 0.08, i*0.07); break;
-    case 'drink': for (let i=0;i<3;i++) tone('sine', 400, 700, 0.1, 0.12, i*0.12); break;
+    case 'drink': noise(0.05, 0.2, 'highpass', 2600, 1800, 0, 1); for (let i=0;i<4;i++){ const w = 0.1 + i*0.19; tone('sine', 190 + i*14, 95, 0.09, 0.3, w); tone('sine', 420 + i*30, 250, 0.05, 0.08, w + 0.05); noise(0.05, 0.12, 'lowpass', 900, 300, w); } noise(0.28, 0.07, 'bandpass', 900, 1500, 0.95, 0.8); break;   // Schlucke, dann Ausatmen
+    // Labor
+    case 'labflasche': bell(1500 + Math.random()*500, 0, 0.05, 0.25); labTropfen(0.07, 0.16); break;                                      // Probe fällt ins Glas
+    case 'labkristall': for (let i=0;i<4;i++) bell(2100 + Math.random()*1600, i*0.045, 0.045, 0.3); labTropfen(0.16, 0.1); break;          // Kristall, Licht: feines Klirren
+    case 'labhart': noise(0.05, 0.3, 'bandpass', 1500, 700, 0, 2); noise(0.05, 0.22, 'bandpass', 1200, 600, 0.09, 2); labTropfen(0.17, 0.14); break;   // Knochen, Panzer: Mörser
+    case 'labweich': noise(0.14, 0.2, 'lowpass', 1100, 300, 0, 0.7); labTropfen(0.1, 0.12); break;                                          // Fell, Pflanzen: dumpf und weich
+    case 'labgut': bell(880, 0.12, 0.09, 0.5); bell(1320, 0.2, 0.08, 0.6); break;
+    case 'labvoll': [659, 880, 1109, 1319].forEach((f, i) => bell(f, 0.1 + i*0.08, 0.09, 0.8)); for (let i=0;i<8;i++) labTropfen(0.1 + i*0.06, 0.05); break;
+    case 'labfalsch': tone('triangle', 210, 150, 0.16, 0.16, 0.08); tone('triangle', 160, 110, 0.2, 0.14, 0.24); break;
+    case 'lableer': noise(0.5, 0.16, 'bandpass', 1500, 500, 0, 1.2); for (let i=0;i<5;i++) labTropfen(0.08 + i*0.08, 0.08); break;          // ausgießen
+    case 'labstart': noise(0.35, 0.14, 'highpass', 1800, 4200, 0, 0.6); tone('sine', 90, 120, 0.7, 0.14, 0.15); for (let i=0;i<16;i++) labTropfen(0.3 + i*0.09 + Math.random()*0.05, 0.05 + i*0.004); break;   // Flamme an, es beginnt zu kochen
+    case 'labblub': for (let i=0, n = 2 + Math.floor(Math.random()*4);i<n;i++) labTropfen(Math.random()*0.8, 0.035 + Math.random()*0.03); break;
+    case 'labscan': noise(0.09, 0.12, 'highpass', 3200, 2400, 0, 1); bell(1760, 0.1, 0.05, 0.3); for (let i=0;i<4;i++) noise(0.05, 0.08, 'bandpass', 3000, 2200, 0.25 + i*0.11, 3); break;   // Glasplatte, dann Bleistift
+    case 'labwissen': bell(988, 0, 0.09, 0.5); bell(1480, 0.1, 0.08, 0.7); break;
+    case 'labfertig': tone('sine', 260, 780, 0.06, 0.34); noise(0.05, 0.3, 'bandpass', 900, 1800, 0, 2); [784, 988, 1175, 1568].forEach((f, i) => bell(f, 0.16 + i*0.08, 0.1, 1)); for (let i=0;i<6;i++) labTropfen(0.2 + i*0.09, 0.05); break;   // Korken, dann hell
+    case 'labfehl': noise(0.7, 0.24, 'highpass', 5200, 1400, 0, 0.6); tone('sine', 150, 60, 0.4, 0.3, 0.05); break;                         // Zischen, verpufft
+    case 'labbau': for (const w of [0, 0.2, 0.42]){ noise(0.05, 0.35, 'bandpass', 900, 500, w, 2); tone('triangle', 210, 120, 0.06, 0.25, w); } break;
     case 'equip': noise(0.08, 0.25, 'bandpass', 2000, 1000, 0, 2); tone('triangle', 400, 300, 0.1, 0.15, 0.04); break;
     case 'click': tone('sine', 1200, 0, 0.05, 0.08); break;
     case 'talk': tone('triangle', 520, 0, 0.08, 0.1); tone('triangle', 660, 0, 0.08, 0.08, 0.07); break;
@@ -7482,7 +7511,7 @@ const intGroup = new THREE.Group(); intGroup.visible = false; scene.add(intGroup
 let inside = null, drunkT = 0, chatT = 3;
 const RANKS = ['F','E','D','C','B','A','S'], RANK_PTS = [0,2,5,9,14,20,28];
 const HALL_CHAT = ['Wie lange dauert das denn noch?','Ich will nur meinen Stempel …','Die Steuern sind wieder gestiegen!','Mein Zaun steht auf dem Grund des Nachbarn – sagt er.','Ruhe in der Halle!','Nächster!','Hat jemand meine Kuh gesehen?','Ich bringe Holz für die Stadtkasse.','Der Bürgermeister hört heute nur bis Sonnenuntergang zu.','Mein Neffe schläft seit gestern. Wo melde ich das?'];
-const CHATTER = ['Prost!','Noch ein Schnaps!','Wart ihr schon im U-Bahnhof Waldrand?','Ein Golem soll da unten hausen …','Hicks!','Mein Schwert ist größer als deins.','Ein Orgelrücken hat mich erwischt …','Auf die Gilde!','Wer zahlt die nächste Runde?','Im alten Depot fahren keine Bahnen mehr. Da wohnt jetzt was anderes.'];
+const CHATTER = ['Prost!','Noch ein Schnaps!','Wart ihr schon im U-Bahnhof Waldrand?','Ein Geröllriese soll da unten hausen …','Hicks!','Mein Schwert ist größer als deins.','Ein Orgelrücken hat mich erwischt …','Auf die Gilde!','Wer zahlt die nächste Runde?','Im alten Depot fahren keine Bahnen mehr. Da wohnt jetzt was anderes.'];
 function intResolve(p, r){
   const b = inside.bounds;
   p.x = Math.max(b[0]+r, Math.min(b[1]-r, p.x)); p.z = Math.max(b[2]+r, Math.min(b[3]-r, p.z));
@@ -7800,7 +7829,7 @@ function buildHome(seed){
     ib(new THREE.BoxGeometry(1.4, 0.5, 2.2), 0x8a5a33, -W/2 + 1.0, 0.25, -D/2 + 1.4); ib(new THREE.BoxGeometry(1.3, 0.15, 1.6), 0xe8e0d0, -W/2 + 1.0, 0.55, -D/2 + 1.7); ib(new THREE.BoxGeometry(1.3, 0.18, 0.5), 0xffffff, -W/2 + 1.0, 0.6, -D/2 + 0.6); ib(new THREE.BoxGeometry(1.32, 0.12, 1.2), 0x8a2a2a, -W/2 + 1.0, 0.62, -D/2 + 1.9); }
   else if (!own) inside.spots.push({x:1, z:0.9, label:`Mit ${FIRST[seed % FIRST.length]} reden`, fn:() => homeTalk(seed)});
   const l = new THREE.PointLight(0xffd8a0, 0.9, 16); l.position.set(0, 2.6, 0); intGroup.add(l);
-  inside.spots.push({x:0, z:D/2 - 0.6, label:inn ? 'Gasthaus verlassen' : inside.door && inside.door.hut ? 'Hütte verlassen' : 'Haus verlassen', fn:() => leaveBuilding()});
+  inside.spots.push({x:0, z:D/2 - 0.6, label:inn ? 'Gasthaus verlassen' : inside.door && inside.door.hut ? 'Hütte verlassen' : 'Haus verlassen', fn:() => { if (inside.door && inside.door.hut && G.schrank){ message('Nimm zuerst deine Waffen aus dem Schrank.', '#ffd84d'); return schrankAuf(); } leaveBuilding(); }});
   inside.start = [0, D/2 - 1.6];
 }
 function buildInteriorFloor(floor){
@@ -7861,10 +7890,10 @@ function updateBubbles(dt){
   }
 }
 const JOKES = [
-  ['Warum kämpfen Skelette nie?', 'Ihnen fehlt der Mumm. Und die Muskeln.'],
+  ['Warum gewinnt ein Knochengänger nie im Armdrücken?', 'Ihm fehlen die Muskeln.'],
   ['Was macht ein Golem nach Feierabend?', 'Er lässt sich steinalt werden.'],
   ['Ich hab einen Schleimling gezähmt!', 'Und?', 'Er hat meine Stiefel gefressen.'],
-  ['Ein Zyklop geht zum Augenarzt …', '… und der sagt: „Einmal zudrücken reicht.“'],
+  ['Ein Einauge geht zum Augenarzt …', '… und der sagt: „Einmal zudrücken reicht.“'],
   ['Mein Gildenrang ist F.', 'F wie Fantastisch?', 'F wie „Fünfkopfkuh hat mich verprügelt“.'],
   ['Wie nennt man einen Ritter ohne Pferd?', 'Fußvolk.'],
   ['Der Drache im Hort hortet Gold.', 'Und zahlt bestimmt keine Steuern.'],
@@ -8097,8 +8126,28 @@ function enterHut(n){
   inside.spots.push({x:-2.5, z:-2.2, label:'Im eigenen Bett schlafen', fn:() => { const h = hourOf(G.clock); if (!(isNight() || h >= 18)) return message('Schlafen kannst du ab 18 Uhr.', '#ffe0a0'); G.bed = {t:'gruenau', x:HUT_DOOR.x, z:HUT_DOOR.z, hut:true}; goSleep(TOWNS[0]); }});
   inside.spots.push({x:2.5, z:-2.2, label:'Truhe öffnen', fn:() => openBank('Deine Truhe')});
   ib(new THREE.BoxGeometry(1.0, 0.6, 0.7), 0x7a4a22, 2.5, 0.3, -3.0); ib(new THREE.BoxGeometry(1.05, 0.1, 0.75), 0xd8b048, 2.5, 0.62, -3.0);
-  jonasBett();
+  jonasBett(); schrankBau();
   playMusic('over');
+}
+// Der Schrank: hier liegen die ersten Waffen (G.schrank = 1, solange sie noch drin sind)
+const SCHRANK = {x:-0.6, z:-3.5};   // an der Rückwand, damit man von vorn hineinsieht
+function schrankBau(){
+  const {x, z} = SCHRANK, H = 0x6a4426, D = 0x4e3220, S = (w, h, d, c, a, y, b, ry = 0) => ib(new THREE.BoxGeometry(w, h, d), c, x + b, y, z - a, ry + Math.PI/2);
+  S(0.08, 2.1, 1.7, D, 0.38, 1.05, 0); S(0.75, 0.08, 1.7, H, 0, 2.1, 0); S(0.75, 0.12, 1.7, H, 0, 0.06, 0); for (const s of [-1, 1]){ S(0.75, 2.1, 0.08, H, 0, 1.05, s*0.85); S(0.7, 1.95, 0.05, 0x7a5030, -0.66, 1.05, s*1.08, s*0.42); S(0.05, 0.12, 0.05, 0xb09050, -0.98, 1.05, s*1.2); } S(0.66, 0.05, 1.6, H, 0, 0.5, 0);
+  inside.obs.push({x, z, r:0, box:true, hw:0.95, hd:0.45, c:1, s:0});
+  if (G.schrank){ const g = inside.schrankG = new THREE.Group(), zeig = (t, y, b, rx, rz) => { const m = weaponModel(t, 0), q = new THREE.Group(); q.add(m); q.position.set(-0.12, y, b); q.rotation.set(rx, 0, rz); g.add(q); }; zeig('rost', 0.95, 0.38, Math.PI/2, 0); zeig('jagdbogen', 1.22, -0.36, 0, 0);
+    const l = new THREE.PointLight(0xffd9a0, 0.55, 3.2); l.position.set(-0.7, 1.5, 0); g.add(l); for (let i = 0; i < 5; i++){ const p = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.8, 5), new THREE.MeshLambertMaterial({color:0xb09468})); p.position.set(0.12, 0.95, -0.02 + i*0.045); p.rotation.x = 0.05*(i - 2); g.add(p); } g.position.set(x, 0, z); g.rotation.y = Math.PI/2; intGroup.add(g); }
+  inside.spots.push({x, z:z + 1.35, label:'Schrank öffnen', fn:schrankAuf});
+}
+function schrankNehmen(bogen){   // beides kommt mit, eins davon in die Hand
+  if (!G.schrank) return; delete G.schrank; const s = G.nextUid++, b = G.nextUid++; G.gear.push({uid:s, t:'rost', r:0, b:{}}, {uid:b, t:'jagdbogen', r:0, b:{}}); G.equip.weapon = bogen ? b : s; G.altW = bogen ? s : b; addItem('pfeil', 25, true); addItem('heiltrank', 1, true);
+  if (inside && inside.schrankG && mode === 'int') intGroup.remove(inside.schrankG); buildWeapon(); buildGearLook(); refreshInv(); hudT = 0; tutT = 0; sfx('equip'); saveGame(false);
+}
+function schrankAuf(){
+  if (!G.schrank) return message('Der Schrank ist leer.', '#d8d0b9');
+  const karte = (t, n, d, a) => `<button class="wc" data-nimm="${a}" style="cursor:pointer;text-align:center;font:inherit;color:inherit"><div class="wi" style="height:64px">${gearIcon(t)}</div><div class="wn">${n}</div><div class="wd">${d}</div><div class="btn go" style="margin-top:8px">In die Hand nehmen</div></button>`;
+  civDialog('Dein alter Schrank', `<p>Hinter der knarrenden Tür liegen ein <b>Rostschwert</b> und ein <b>Bogen</b> mit 25 Pfeilen, dazu ein Heiltrank. Draußen sind <b>Somniden</b> unterwegs: Tiere und Pflanzen, die Somnis verändert hat. Ohne Waffe gehst du besser nicht hinaus.</p><p>Du nimmst beides mit. Was möchtest du zuerst in der Hand haben?</p><div class="wgrid">${karte('rost', 'Rostschwert', 'Für den Nahkampf. Kein Verbrauch.', 0)}${karte('jagdbogen', 'Jagdbogen', 'Aus der Ferne. Verbraucht Pfeile.', 1)}</div><p class="dim">Wechseln kannst du jederzeit mit X oder dem Knopf „Wechseln“.</p>`,
+    {'[data-nimm]':b => { const q = +b.dataset.nimm; closeOverlay(); schrankNehmen(q); sys(`Ausgerüstet: ${q ? 'Jagdbogen' : 'Rostschwert'}. ${q ? 'Das Rostschwert' : 'Der Bogen'} hängt auf deinem Rücken.`); }});
 }
 // Neues Spiel: in der Hütte aufwachen
 function wakeInHut(){
@@ -8238,18 +8287,40 @@ const fmtDur = s => s >= 3600 ? `${+(s/3600).toFixed(1)} Std` : `${Math.max(1, M
 const nowS = () => Date.now()/1000;
 function upgrading(){ return lab().slots.find(s => s.kind === 'up'); }
 // ---------- Auswahl für ein neues Experiment
-let labPick = {}, labTarget = null, labTimer = null;
+let labPick = {}, labTarget = null, labTimer = null, labNote = null, labInfo = null;
+const labTon = k => ({kristall:'labkristall', licht:'labkristall', knochen:'labhart', panzer:'labhart', alch:'labflasche', tinte:'labflasche', essen:'labflasche'})[ITEMS[k].grp] || 'labweich';
+// Rückmeldung beim Einfüllen: Hilft diese Probe dem gewählten Mittel?
+function labFuell(k){
+  const M = MEDS.find(m => m.id === labTarget), vor = pickSum(), p = sampleProps(k) || {}, w = n => `${WIRK[n][0]} ${p[n]}`; labPick[k] = (labPick[k] || 0) + 1; const nach = pickSum(), gut = Object.keys(p).filter(n => M.need[n] && vor[n] < M.need[n]), fertig = Object.entries(M.need).every(([n, z]) => nach[n] >= z), war = Object.entries(M.need).every(([n, z]) => vor[n] >= z), voll = gut.filter(n => nach[n] >= M.need[n]); sfx(labTon(k));
+  if (fertig && !war){ labNote = {gut:2, t:`Die Mischung für ${M.n} stimmt. Du kannst starten.`}; sfx('labvoll'); }
+  else if (gut.length){ labNote = {gut:1, t:`Richtige Probe: ${ITEMS[k].n} bringt ${gut.map(w).join(' und ')}.${voll.length ? ` ${voll.map(n => WIRK[n][0]).join(' und ')} ist jetzt voll.` : ''}`}; if (voll.length) sfx('labgut'); }
+  else { const da = Object.keys(p).filter(n => M.need[n]); labNote = {gut:0, t:da.length ? `${ITEMS[k].n} bringt nur ${da.map(n => WIRK[n][0]).join(' und ')}. Davon hast du schon genug.` : `${ITEMS[k].n} hilft hier nicht. ${M.n} braucht ${Object.keys(M.need).map(n => WIRK[n][0]).join(', ')}.`}; sfx('labfalsch'); }
+}
+// Erklärungen zum Antippen
+const labQuelle = (k, max = 6) => { const s = new Set(), L = somQuelle(k).filter(q => !s.has(q.m) && s.add(q.m)).slice(0, max); return `<div class="l-quell">${L.map(q => `<div class="l-q">${mobImg(q.m)}<div><b>${esc(MON[q.m].n)}</b><div>${esc(ITEMS[q.item].n)} <span class="dim">(${q.oft})</span></div><div class="dim">${somOrt(q.m)}, ab Lv ${MON[q.m].lv[0]}</div></div></div>`).join('')}</div>`; };
+function labErklaer(){
+  const L = lab(), i = labInfo; if (!i) return ''; let t = '', h = '';
+  if (i === 'funken'){ t = 'Funken'; h = 'Ein Funke überspringt bis zu <b>30 Minuten</b> Wartezeit. Tippe dafür bei einem laufenden Experiment auf „sofort“. Du hast mit 3 Funken angefangen. Jeder besiegte <b>Wächter</b> (die großen Gegner unter der Erde) gibt dir einen weiteren.'; }
+  if (i === 'proben'){ t = 'Proben'; h = 'So viele Dinge in deinem Rucksack kann das Labor verwenden: Pflanzen, Kristalle und alles, was <b>Somniden</b> fallen lassen. Sie leben seit 80 Jahren im Staub und schlafen nicht ein. In ihrem Gewebe steckt, was dagegen hilft. Eine neue Probe musst du erst <b>untersuchen</b>. Dabei wird nichts verbraucht, und danach kennst du ihre Wirkstoffe.'; }
+  if (i === 'schlaefer'){ t = 'Schläfer in Morgenrot'; h = `So viele Menschen kannst du hier noch als Helfer aufwecken. Sie liegen in der <b>Schlafhalle</b> neben Jona. Dafür brauchst du je ein <b>Weckmittel</b>. Wer aufwacht, wird dein <b>Forscher</b>.`; }
+  if (i === 'forscher'){ t = 'Forscher'; h = `Forscher arbeiten von selbst, auch wenn das Spiel geschlossen ist. Du gibst ihnen nur einen Ort: Im <b>Labor</b> geht jede Wartezeit 15 % schneller. Im <b>Garten</b> ziehen sie Pflanzenproben, die von selbst in deinen Rucksack kommen. Du hast ${L.staff.length} von höchstens ${labCap()} (mehr mit jeder Labor-Stufe). Mira aus Morgenrot hilft dir von Anfang an. Weitere bekommst du, wenn du Schläfer weckst.`; }
+  if (i === 'bau'){ const u = LAB_UP[L.lvl + 1]; if (!u) return ''; t = `Material für Stufe ${L.lvl + 1}`; h = Object.entries(u.items).map(([k, n]) => `<div><b>${n} × ${needName(k)}</b> (du hast ${have(k)}). Der Stern ist die Stufe des Materials, „+“ heißt: höhere gehen auch.</div>${labQuelle(k)}`).join(''); }
+  if (i[0] === 'w' && i[1] === ':'){ const w = i.slice(2), hab = Object.keys(G.items).filter(k => G.items[k] > 0 && L.known[k] && (sampleProps(k) || {})[w]); t = WIRK[w][0]; const alle = Object.keys(ITEMS).filter(k => (sampleProps(k) || {})[w] && !ITEMS[k].med && somQuelle(k).length), M = [...new Set(alle.flatMap(k => somQuelle(k).filter(q => q.i < 2).map(q => q.m)))].sort((a, b) => MON[a].lv[0] - MON[b].lv[0]).slice(0, 6);
+    h = `${{wach:'<b>Wach</b> hält das Bewusstsein oben. Das steckt vor allem in Dingen, die leuchten.', klar:'<b>Klar</b> vertreibt den Nebel im Kopf. Das steckt vor allem in Kräutern, Pilzen und Kristallen.', stark:'<b>Stark</b> bringt Muskeln und Herz in Gang. Das steckt vor allem in Fleisch, Knochen und Horn.', schutz:'<b>Schutz</b> hält neuen Staub ab. Das steckt vor allem in Fell, Leder, Panzern und Fasern.'}[w]}${hab.length ? ` Du hast dabei: <b>${hab.map(k => esc(ITEMS[k].n)).join(', ')}</b>.` : ''}<div style="margin-top:6px">Diese Somniden tragen es in sich:</div><div class="l-quell">${M.map(m => { const it = ['drop', 'drop2'].map(d => MON[m][d]).find(k => (sampleProps(k) || {})[w]); return `<div class="l-q">${mobImg(m)}<div><b>${esc(MON[m].n)}</b><div>${esc(ITEMS[it].n)}</div><div class="dim">${somOrt(m)}, ab Lv ${MON[m].lv[0]}</div></div></div>`; }).join('')}</div>`; }
+  return `<div class="l-info"><button class="btn small" data-info="" aria-label="Erklärung schließen" style="float:right">✕</button><b class="l-it">${t}</b><div>${h}</div></div>`;
+}
 function pickSum(){ const o = {wach:0, klar:0, stark:0, schutz:0}; for (const [k, n] of Object.entries(labPick)){ const p = sampleProps(k) || {}; for (const w in p) o[w] += p[w]*n; } return o; }
 function nextMed(){ const L = lab(); return MEDS.find(m => !L.done[m.id]); }
 function medsAvail(){ const L = lab(); return MEDS.filter(m => L.done[m.id] || m === nextMed()); }
 function labFinish(s){
   const L = lab();
-  if (s.kind === 'scan'){ L.known[s.item] = true; sys(`Labor: ${ITEMS[s.item].n} untersucht – ${Object.entries(sampleProps(s.item) || {}).map(([w, n]) => WIRK[w][0] + ' ' + n).join(', ')}.`); }
+  if (s.kind === 'scan'){ L.known[s.item] = true; sfx('labwissen'); sys(`Labor: ${ITEMS[s.item].n} untersucht – ${Object.entries(sampleProps(s.item) || {}).map(([w, n]) => WIRK[w][0] + ' ' + n).join(', ')}.`); }
   if (s.kind === 'up'){ L.lvl = s.to; sys(`Labor auf Stufe ${s.to} ausgebaut!`); sfx('level'); }
   if (s.kind === 'exp'){ const m = MEDS.find(x => x.id === s.med);
-    if (s.ok){ const zwei = m.id === 'linderung' && !L.done.linderung; addItem(m.id, zwei ? 2 : 1, true); if (zwei) sys('Es reicht für zwei Dosen Linderung.'); if (!L.done[m.id]){ L.done[m.id] = true; sys(`Durchbruch! Du hast ${m.n} erforscht.`); sfx('level'); } else sys(`Labor: ${m.n} hergestellt.`); }
-    else { L.fails[m.id] = (L.fails[m.id] || 0) + 1; sys(`Labor: Der Versuch für ${m.n} ist gescheitert.`, '#ffb08a'); } }
+    if (s.ok){ sfx('labfertig'); const zwei = m.id === 'linderung' && !L.done.linderung; addItem(m.id, zwei ? 2 : 1, true); if (zwei) sys('Es reicht für zwei Dosen Linderung.'); if (!L.done[m.id]){ L.done[m.id] = true; sys(`Durchbruch! Du hast ${m.n} erforscht.`); sfx('level'); } else sys(`Labor: ${m.n} hergestellt.`); }
+    else { sfx('labfehl'); L.fails[m.id] = (L.fails[m.id] || 0) + 1; sys(`Labor: Der Versuch für ${m.n} ist gescheitert.`, '#ffb08a'); } }
 }
+const gartenTakt = () => 3600/Math.max(0.01, starsOf('garten', 'garten') + staffAt('garten').filter(s => s.skill !== 'garten').length*0.5);   // Sekunden je Pflanze
 let labTickT = 0;
 function labTick(dt){
   labTickT -= dt; if (labTickT > 0 || !G) return; labTickT = 1;
@@ -8278,50 +8349,52 @@ function openLab(){
       ${s.kind === 'exp' ? `<div class="s">Erfolgschance <b>${s.ch} %</b></div>` : ''}<div class="s" style="text-align:right"><button class="btn small" data-rush="${s.id}" ${L.sparks < cost ? 'disabled' : ''}>✨ ${cost} Funken: sofort</button></div></div>`; };
   const locked = []; for (let i = labSlots(); i < 4; i++) locked.push(`<div class="l-slot lock">🔒 ${['', '', 'Zweiter', 'Dritter', 'Vierter'][i + 1]} Platz ab Labor-Stufe ${[1, 2, 3, 5][i]}</div>`);
   const nextUp = LAB_UP[L.lvl + 1];
-  const upBox = up ? `<div class="l-up">🔨 Ausbau auf <b>Stufe ${up.to}</b> läuft …</div>` : nextUp ? `<div class="l-up">🔨 Ausbau auf <b>Stufe ${L.lvl + 1}</b>: ${['', '', 'zweiter Experiment-Platz, Weckmittel', 'dritter Platz, Schutzmittel', 'mehr Forscher, stärkere Proben', 'vierter Platz, Heilmittel'][L.lvl + 1]} · Kosten <b>${nextUp.gold} Gold · ${Object.entries(nextUp.items).map(([k, n]) => `${n} ${needName(k)}`).join(' · ')}</b> · Dauer <b>${fmtDur(nextUp.dur)}</b><button class="btn small" data-up ${G.gold >= nextUp.gold && canPay(nextUp.items) ? '' : 'disabled'}>Ausbauen</button></div>` : `<div class="l-up">Das Labor ist voll ausgebaut.</div>`;
-  const person = (s, i) => `<div class="l-person"><div class="l-av" style="background:${RS_COL[s.col % RS_COL.length]}">${s.name[0]}</div><div><div class="n">${esc(s.name)}</div><div class="r">${RS_SKILL[s.skill][0]} ${'★'.repeat(s.st)} · ${RS_SKILL[s.skill][1]}</div></div><button class="l-job" data-job="${i}">${{labor:'Labor', garten:'Garten', frei:'frei'}[s.job]}</button></div>`;
+  const upBox = up ? `<div class="l-up">🔨 Ausbau auf <b>Stufe ${up.to}</b> läuft …</div>` : nextUp ? `<div class="l-up">🔨 Ausbau auf <b>Stufe ${L.lvl + 1}</b>: ${['', '', 'zweiter Experiment-Platz, Weckmittel', 'dritter Platz, Schutzmittel', 'mehr Forscher, stärkere Proben', 'vierter Platz, Heilmittel'][L.lvl + 1]} · Kosten <b>${nextUp.gold} Gold · ${Object.entries(nextUp.items).map(([k, n]) => `${n} ${needName(k)}`).join(' · ')}</b> · Dauer <b>${fmtDur(nextUp.dur)}</b><button class="btn small" data-info="bau">Wo finde ich das?</button><button class="btn small" style="margin-left:0" data-up ${G.gold >= nextUp.gold && canPay(nextUp.items) ? '' : 'disabled'}>Ausbauen</button></div>` : `<div class="l-up">Das Labor ist voll ausgebaut.</div>`;
+  const person = (s, i) => `<div class="l-person"><div class="l-av" style="background:${RS_COL[s.col % RS_COL.length]}">${s.name[0]}</div><div><div class="n">${esc(s.name)}</div><div class="r">${RS_SKILL[s.skill][0]} ${'★'.repeat(s.st)} · ${RS_SKILL[s.skill][1]}</div></div><div class="l-jobs">${[['labor', 'Labor'], ['garten', 'Garten'], ['frei', 'Pause']].map(([j, n]) => `<button class="l-job${s.job === j ? ' on' : ''}" data-job="${i},${j}">${n}</button>`).join('')}</div><div class="l-tut">${s.job === 'labor' ? `Alle Experimente 15 % schneller${s.skill === 'analyse' ? `, Untersuchen noch einmal ${s.st*15} %` : s.skill === 'brauen' ? `, +${s.st} % Erfolg` : ''}.` : s.job === 'garten' ? `Zieht Pflanzenproben. Nächste in <span data-end="${L.gardenT/1000 + gartenTakt()}">${fmtT(L.gardenT/1000 + gartenTakt() - t)}</span>.` : 'Macht gerade nichts. Gib eine Aufgabe.'}</div></div>`;
+  const braucht = k => L.known[k] && Object.keys(sampleProps(k)).some(w => M.need[w] && sum[w] < M.need[w]);
   const pick = Object.entries(labPick).map(([k, n]) => `<div class="l-pk"><div class="l-ic">${itemIcon(k)}</div><div><div class="l-nm">${esc(ITEMS[k].n)} ×${n}</div><div class="l-eff">${Object.entries(sampleProps(k)).map(([w, v]) => chip(w, v*n)).join('')}</div></div><button class="btn small" data-unpick="${k}">−</button></div>`).join('') || '<div class="dim">Tippe unten auf Proben, um sie hinzuzufügen.</div>';
-  const needRows = Object.entries(M.need).map(([w, n]) => `<span class="l-e ${w}">${WIRK[w][0]}</span><div class="l-nb"><i style="width:${Math.min(100, 100*sum[w]/n)}%;background:${WIRK[w][1]}"></i></div><span class="${sum[w] >= n ? 'l-ok' : 'l-no'}">${sum[w]} / ${n}</span>`).join('');
+  const needRows = Object.entries(M.need).map(([w, n]) => `<button class="l-e ${w}" data-info="w:${w}" title="Was ist das und wo finde ich es?">${WIRK[w][0]} ?</button><div class="l-nb"><i style="width:${Math.min(100, 100*sum[w]/n)}%;background:${WIRK[w][1]}"></i></div><span class="${sum[w] >= n ? 'l-ok' : 'l-no'}">${sum[w]} / ${n}</span>`).join('');
   const missing = Object.entries(M.need).filter(([w, n]) => sum[w] < n).map(([w]) => WIRK[w][0]);
-  const why = M.id === 'heilmittel' && !L.done.heilmittel && !have('bluete') ? 'Eine Zutat fehlt. Dr. Brandt hat sie nie gefunden.' : !lvlOk ? `Braucht Labor-Stufe ${M.lvl}.` : free <= 0 ? 'Alle Plätze sind belegt.' : missing.length ? `Fehlt noch: ${missing.join(', ')}.` : G.gold < M.gold ? 'Zu wenig Gold.' : '';
+  const why = M.id === 'heilmittel' && !L.done.heilmittel && !have('bluete') ? 'Eine Zutat fehlt. Dr. Brandt hat sie nie gefunden.' : !lvlOk ? `Braucht Labor-Stufe ${M.lvl}.` : free <= 0 ? 'Alle Plätze sind belegt.' : missing.length ? `Fehlt noch: ${missing.join(', ')}. Tippe oben auf das Wort, dann siehst du, wo du es findest.` : G.gold < M.gold ? 'Zu wenig Gold.' : '';
   const path = MEDS.map((m, i) => `${i ? '<span class="l-arr">→</span>' : ''}<div class="l-step ${L.done[m.id] ? 'done' : m === nextMed() ? 'cur' : 'off'}"><span class="l-dot">${L.done[m.id] ? '✓' : i + 1}</span><div><b>${m.n}</b><div class="d">${L.done[m.id] ? 'erforscht' : 'Labor-Stufe ' + m.lvl}</div></div></div>`).join('');
   const wake = (G.items.weckmittel || 0) > 0 && L.sleepers > 0 && L.staff.length < labCap() && !aktBrauchtWeck();
   civDialog(`⚗️ Labor <span class="dim" style="font-size:15px">Stufe ${L.lvl}</span>`, `<div class="lab">
-    <div class="l-res"><span class="l-chip">✨ <b>${L.sparks}</b> Funken</span><span class="l-chip">🧪 <b>${samples.reduce((a, k) => a + G.items[k], 0)}</b> Proben</span><span class="l-chip">😴 <b>${L.sleepers}</b> Schläfer in Morgenrot</span></div>
+    <div class="l-res"><button class="l-chip" data-info="funken">✨ <b>${L.sparks}</b> ${L.sparks === 1 ? 'Funke' : 'Funken'} <i>?</i></button><button class="l-chip" data-info="proben">🧪 <b>${samples.reduce((a, k) => a + G.items[k], 0)}</b> Proben <i>?</i></button><button class="l-chip" data-info="schlaefer">😴 <b>${L.sleepers}</b> Schläfer in Morgenrot <i>?</i></button></div>${labErklaer()}
     ${upBox}
     <div class="l-cols">
       <div class="l-box"><h4>Laufend · ${L.slots.filter(s => s.kind !== 'up').length} von ${labSlots()} Plätzen</h4>${L.slots.map(slotCard).join('')}${free > 0 ? '<div class="l-slot lock">Freier Platz</div>' : ''}${locked.join('')}</div>
       <div class="l-box"><h4>Neues Experiment</h4>
-        <div class="l-tg">${avail.map(m => `<button class="btn small${m.id === labTarget ? ' on' : ''}" data-tg="${m.id}">${L.done[m.id] ? m.n + ' herstellen' : '🔬 ' + m.n + ' erforschen'}</button>`).join('')}</div>
-        <div class="dim">${esc(M.d)}</div>
+        ${avail.length > 1 ? `<div class="dim">Welches Mittel?</div><div class="l-tg">${avail.map(m => `<button class="btn small${m.id === labTarget ? ' on' : ''}" data-tg="${m.id}">${m.n}${L.done[m.id] ? ' ✓' : ' (neu)'}</button>`).join('')}</div>` : ''}<div class="l-ziel">${M.n}${L.done[M.id] ? '' : ' <span class="dim">· noch nicht erforscht</span>'}</div>
+        <div class="dim">${esc(M.d)}</div><div class="l-schritt"><b>1</b> Proben unten antippen <b>2</b> alle Balken füllen <b>3</b> starten</div>
         <div class="l-pick">${pick}</div>
         <div class="l-need">${needRows}</div>
         <div class="l-cost">Kosten <b>${M.gold} Gold</b> · Dauer <b>${fmtDur(medTime(M))}</b> · Erfolg <b>${medChance(M)} %</b></div>
-        ${why ? `<div class="l-no">${why}</div>` : ''}<div><button class="btn go" data-start ${why ? 'disabled' : ''}>Starten</button> <button class="btn small" data-clear>Leeren</button></div>
-        <h4>Deine Proben</h4><div class="l-samples">${known.map(k => `<button class="l-smp" data-pick="${k}"><div class="l-ic">${itemIcon(k)}</div><div><div class="l-nm">${esc(ITEMS[k].n)} <span class="dim">×${G.items[k] - (labPick[k] || 0)}</span></div><div class="l-eff">${props(k)}</div></div></button>`).join('') || '<div class="dim">Noch keine untersuchten Proben.</div>'}</div>
+        ${labNote ? `<div class="l-note ${labNote.gut ? 'gut' : 'nix'}">${labNote.gut ? '✓' : '✗'} ${esc(labNote.t)}</div>` : ''}${why ? `<div class="l-no">${why}</div>` : ''}<div><button class="btn go" data-start ${why ? 'disabled' : ''}>${L.done[M.id] ? M.n + ' herstellen' : M.n + ' erforschen'}</button> <button class="btn small" data-clear>Leeren</button></div>
+        <h4>Deine Proben</h4><div class="l-samples">${known.map(k => `<button class="l-smp${braucht(k) ? ' passt' : ''}" data-pick="${k}"><div class="l-ic">${itemIcon(k)}</div><div><div class="l-nm">${esc(ITEMS[k].n)} <span class="dim">×${G.items[k] - (labPick[k] || 0)}</span></div><div class="l-eff">${props(k)}</div></div></button>`).join('') || '<div class="dim">Noch keine untersuchten Proben.</div>'}</div>
         ${unknown.length ? `<h4>Noch nicht untersucht</h4><div class="l-samples">${unknown.map(k => `<div class="l-smp"><div class="l-ic">${itemIcon(k)}</div><div><div class="l-nm">${esc(ITEMS[k].n)}</div><div class="l-eff">${props(k)} <span class="dim">${fmtDur(scanTime(k))}</span></div></div><button class="btn small" data-scan="${k}" ${free > 0 && !L.slots.find(s => s.item === k) ? '' : 'disabled'}>Untersuchen</button></div>`).join('')}</div>` : ''}
       </div>
-      <div class="l-box"><h4>Forscher · ${L.staff.length} von ${labCap()}</h4>${L.staff.map(person).join('')}
-        <div class="l-sleep">😴 <span><b>${L.sleepers} Schläfer</b> liegen in der Halle von Morgenrot. ${aktBrauchtWeck() ? 'Diese Dosis ist für Jona bestimmt.' : 'Ein Weckmittel holt einen zurück.'}</span></div>
+      <div class="l-box"><h4>Forscher · ${L.staff.length} von ${labCap()} <button class="l-frag" data-info="forscher" aria-label="Was machen Forscher?">?</button></h4>${L.staff.map(person).join('')}
+        <div class="l-sleep">😴 <span><b>${L.sleepers} Schläfer</b> liegen in der Halle von Morgenrot. ${aktBrauchtWeck() ? 'Diese Dosis ist für Jona bestimmt.' : 'Ein Weckmittel holt einen zurück. Er wird dein Forscher.'}</span></div>
         ${L.sleepers > 0 ? `<button class="btn${wake ? ' go' : ''}" data-wake ${wake ? '' : 'disabled'}>Schläfer wecken (1 Weckmittel)</button>` : ''}
-        <div class="dim">Tippe auf die Aufgabe, um einen Forscher umzusetzen: Labor (jeder −15 % Zeit) · Garten (Pflanzenproben) · frei.</div></div>
+        </div>
     </div>
     <div class="l-path"><b>Weg zum Heilmittel</b>${path}</div></div>`, {
-    '[data-tg]':b => { labTarget = b.dataset.tg; openLab(); },
-    '[data-pick]':b => { const k = b.dataset.pick; if ((labPick[k] || 0) < G.items[k]) labPick[k] = (labPick[k] || 0) + 1; openLab(); },
-    '[data-unpick]':b => { const k = b.dataset.unpick; if (--labPick[k] <= 0) delete labPick[k]; openLab(); },
-    '[data-clear]':() => { labPick = {}; openLab(); },
-    '[data-scan]':b => { const k = b.dataset.scan, d = scanTime(k), s = nowS(); L.slots.push({id:Date.now(), kind:'scan', item:k, start:s, end:s + d}); sfx('click'); openLab(); },
+    '[data-tg]':b => { labTarget = b.dataset.tg; labNote = null; sfx('click'); openLab(); },
+    '[data-info]':b => { labInfo = labInfo === b.dataset.info ? null : b.dataset.info || null; sfx('click'); if (labInfo) craftEl.scrollTop = 0; openLab(); },
+    '[data-pick]':b => { const k = b.dataset.pick; if ((labPick[k] || 0) < G.items[k]) labFuell(k); else { labNote = {gut:0, t:`Mehr ${ITEMS[k].n} hast du nicht dabei.`}; sfx('labfalsch'); } openLab(); },
+    '[data-unpick]':b => { const k = b.dataset.unpick; if (--labPick[k] <= 0) delete labPick[k]; labNote = null; sfx('labflasche'); openLab(); },
+    '[data-clear]':() => { if (Object.keys(labPick).length) sfx('lableer'); labPick = {}; labNote = null; openLab(); },
+    '[data-scan]':b => { const k = b.dataset.scan, d = scanTime(k), s = nowS(); L.slots.push({id:Date.now(), kind:'scan', item:k, start:s, end:s + d}); sfx('labscan'); openLab(); },
     '[data-start]':() => { if (why) return; const s = nowS(), d = medTime(M), ch = medChance(M); G.gold -= M.gold; takeItems(Object.assign({}, labPick)); if (M.id === 'heilmittel' && !L.done.heilmittel) takeItems({bluete:1});
-      L.slots.push({id:Date.now(), kind:'exp', med:M.id, start:s, end:s + d, ch, ok:Math.random()*100 < ch}); labPick = {}; sfx('buy'); saveGame(false); openLab(); },
+      L.slots.push({id:Date.now(), kind:'exp', med:M.id, start:s, end:s + d, ch, ok:Math.random()*100 < ch}); labPick = {}; labNote = null; sfx('labstart'); saveGame(false); openLab(); },
     '[data-rush]':b => { const sl = L.slots.find(x => x.id === +b.dataset.rush); if (!sl) return; const c = Math.ceil((sl.end - nowS())/1800); if (L.sparks < c) return; L.sparks -= c; sl.end = nowS(); labTickT = 0; labTick(0); openLab(); },
-    '[data-up]':() => { const u = LAB_UP[L.lvl + 1]; if (!u || up || G.gold < u.gold || !canPay(u.items)) return; G.gold -= u.gold; takeItems(Object.assign({}, u.items)); const s = nowS(); L.slots.push({id:Date.now(), kind:'up', to:L.lvl + 1, start:s, end:s + u.dur}); sfx('buy'); saveGame(false); openLab(); },
-    '[data-job]':b => { const s = L.staff[+b.dataset.job], o = ['labor', 'garten', 'frei']; s.job = o[(o.indexOf(s.job) + 1) % 3]; if (s.job === 'garten') L.gardenT = Math.min(L.gardenT, Date.now()); openLab(); },
+    '[data-up]':() => { const u = LAB_UP[L.lvl + 1]; if (!u || up || G.gold < u.gold || !canPay(u.items)) return; G.gold -= u.gold; takeItems(Object.assign({}, u.items)); const s = nowS(); L.slots.push({id:Date.now(), kind:'up', to:L.lvl + 1, start:s, end:s + u.dur}); sfx('labbau'); labInfo = null; saveGame(false); openLab(); },
+    '[data-job]':b => { const [i, j] = b.dataset.job.split(','), s = L.staff[+i]; if (s.job === j) return; if (j === 'garten' && !staffAt('garten').length) L.gardenT = Date.now(); s.job = j; sfx('equip'); openLab(); },
     '[data-wake]':() => { if (!wake) return; takeItems({weckmittel:1}); L.sleepers--; const used = L.staff.map(s => s.name), name = RS_NAMES.find(n => !used.includes(n)) || 'Ada', sk = Object.keys(RS_SKILL)[Math.floor(Math.random()*3)];
       L.staff.push({name, skill:sk, st:1 + (Math.random() < 0.3), job:'frei', col:L.staff.length}); sys(`${name} ist aufgewacht und hilft dir jetzt (${RS_SKILL[sk][0]}).`); sfx('level'); saveGame(false); openLab(); },
   });
-  craftEl.dataset.mode = 'lab'; craftEl.scrollTop = keepScroll;
-  clearInterval(labTimer); labTimer = setInterval(() => { if (overlay !== 'craft' || craftEl.dataset.mode !== 'lab'){ clearInterval(labTimer); return; } const n = nowS();
+  craftEl.dataset.mode = 'lab'; craftEl.scrollTop = labInfo && labInfo !== openLab.info ? 0 : keepScroll; openLab.info = labInfo; mobStart();
+  clearInterval(labTimer); labTimer = setInterval(() => { if (overlay !== 'craft' || craftEl.dataset.mode !== 'lab'){ clearInterval(labTimer); return; } const n = nowS(); if (lab().slots.some(s => s.kind === 'exp') && Math.random() < 0.55) sfx('labblub');
     craftEl.querySelectorAll('[data-end]').forEach(e => e.textContent = fmtT(+e.dataset.end - n));
     craftEl.querySelectorAll('[data-bar]').forEach(e => { const [a, z] = e.dataset.bar.split(',').map(Number); e.style.width = Math.min(100, 100*(n - a)/(z - a)) + '%'; }); }, 1000);
 }
@@ -8444,13 +8517,21 @@ function tutRoute(px, pz, tx, tz){
   }
   L.push(T); return followLine(L, px, pz);
 }
+// Einer Quest folgen (Knopf „Weg zeigen“ im Questbuch, G.folgt = Kennung): Pfeile am Boden, Richtung und Entfernung
+const folgeQ = () => G.folgt && G.quests[G.folgt] || null;
+function folgePunkt(){ const q = folgeQ(); return q && questPoint(q, mode === 'int' ? {x:inside.door.x, z:inside.door.z} : player.pos); }
+function folgeZiel(){
+  const q = folgeQ(); if (!q){ if (G.folgt) delete G.folgt; return null; } if (mode === 'dun' || riding) return null; const p = folgePunkt(); if (!p) return null;
+  const von = mode === 'int' ? inside.door : player.pos, d = Math.hypot(p.x - von.x, p.z - von.z), text = `<b>${esc(q.title)}</b>${questDone(q) ? `: zurück zu ${esc(q.giver)}` : ''} · ${d < 12 ? 'du bist da' : `noch ${ruf(d)} Ruf nach ${dirWord(p.x - von.x, p.z - von.z)}`}`;
+  if (mode === 'int'){ const ex = inside.spots.find(s => / verlassen$/.test(s.label)); return ex ? {x:ex.x, z:ex.z, text} : {text}; } return {x:p.x, z:p.z, text};
+}
 // Aktueller Schritt: {x, z, text} oder null
 function tutStep(){
   if (G.tut === undefined || G.tut >= 99 || mode === 'dun') return null;
   const mira = tutMira(); if (!mira) return null;
   if (!G.hutOut){   // Start in der Hütte: hinaus und dem Waldweg nach Morgenrot folgen
     const g = TOWNS[0];
-    if (mode === 'int'){ if (inside && inside.door && inside.door.hut){ const ex = inside.spots.find(s => s.label === 'Hütte verlassen'); if (ex) return {x:ex.x, z:ex.z, text:'Du erwachst in deiner <b>Holzhütte</b> im Wald. Geh zur Tür und nach draußen.'}; } return null; }
+    if (mode === 'int'){ if (inside && inside.door && inside.door.hut){ if (G.schrank) return {x:SCHRANK.x, z:SCHRANK.z + 1.35, text:'Du erwachst in deiner <b>Holzhütte</b>. Hol dir zuerst deine Waffen aus dem <b>Schrank</b>. (Taste F oder „Aktion“)'}; const ex = inside.spots.find(s => s.label === 'Hütte verlassen'); if (ex) return {x:ex.x, z:ex.z, text:'Gut gerüstet. Geh zur <b>Tür</b> und nach draußen.'}; } return null; }
     if (Math.hypot(player.pos.x - g.x, player.pos.z - g.z) > g.r - 6) return {x:mira.x, z:mira.z, text:`Folge dem <b>Waldweg nach ${esc(g.name)}</b>. Dorfälteste Mira erwartet dich am Brunnen.`};
     G.hutOut = true;
   }
@@ -8489,7 +8570,7 @@ function updateTutorial(dt){
   tutT -= dt; tutPhase += dt;
   const el = $('tut');
   if (!started || player.dead){ el.style.display = 'none'; tutArrows.visible = tutBeam.visible = false; return; }
-  if (tutT <= 0){ tutT = 0.25; const s = tutStep() || aktZiel(true); updateTutorial.s = s;
+  if (tutT <= 0){ tutT = 0.25; if (G.schrank && G.hutWoke && mode !== 'int' && !CUT.on) schrankNehmen(0); const s = folgeZiel() || tutStep() || aktZiel(true); updateTutorial.s = s;
     if (s){ if (s.text !== tutLast){ $('tutT').innerHTML = s.text; tutLast = s.text; } el.style.display = 'flex'; } else el.style.display = 'none'; }
   if (tutEndPending && !overlay){ tutEndPending = false; tutEndWindow(); }
   const s = updateTutorial.s;
@@ -8511,7 +8592,7 @@ function updateTutorial(dt){
   tutBeam.visible = d > 7 && mode === 'over';
   if (tutBeam.visible){ tutBeam.position.set(s.x, terrH(s.x, s.z) + 15, s.z); tutBeam.material.opacity = 0.16 + Math.sin(tutPhase*3)*0.06; }
 }
-$('tutX').onclick = () => { if (G.tut >= 99){ G.akt.zu = G.akt.schritt; tutT = 0; message('Du findest die Geschichte im Questbuch (Status → Quests).', '#ffe0a0'); return; } G.tut = 99; $('tut').style.display = 'none'; tutArrows.visible = tutBeam.visible = false; message('Tutorial ausgeblendet.', '#ffe0a0'); };
+$('tutX').onclick = () => { if (folgeQ()){ delete G.folgt; tutT = 0; message('Der Weg wird nicht mehr angezeigt. Im Questbuch kannst du ihn wieder einschalten.', '#ffe0a0'); return; } if (G.tut >= 99){ G.akt.zu = G.akt.schritt; tutT = 0; message('Du findest die Geschichte im Questbuch (Status → Quests).', '#ffe0a0'); return; } G.tut = 99; $('tut').style.display = 'none'; tutArrows.visible = tutBeam.visible = false; message('Tutorial ausgeblendet.', '#ffe0a0'); };
 
 // Steuerungshinweise beim Spielstart (Tasten, im Touch-Modus die Knöpfe): jede benutzte Taste wird abgehakt; weg, wenn alle benutzt sind oder nach 40 s Spielzeit
 const CTL_KEYS = {KeyW:'move', KeyA:'move', KeyS:'move', KeyD:'move', ArrowUp:'move', ArrowDown:'move', ArrowLeft:'move', ArrowRight:'move', KeyF:'act', Space:'roll', KeyX:'swap'};
@@ -8846,12 +8927,17 @@ function buildFilmHalle(){ const h = buildHalle({besuch:1}); return {len:20, par
     h.licht(t); h.atem(t, false); h.schal.visible = t > 12.2; h.duF.root.visible = h.mi.root.visible = t > 12.2; h.flasche(false); const w = (t*0.42) % 1, k = csm(cseg(w, 0.12, 0.42)) - csm(cseg(w, 0.62, 0.9)); h.fuettern(k); h.du(csm(cseg(t, 13, 15)));
     if (t < 6.2) h.sicht([3.9, 2.5, 3.6, -0.9, 0.7, -2.6], [2.6, 1.9, 2.6, -0.6, 0.65, -1.2], csm(cseg(t, 0, 6.6))); else if (t < 12.2) h.sicht([1.0, 1.7, 1.5, -0.5, 0.98, -0.4], [0.75, 1.55, 1.15, -0.42, 0.95, -0.44], csm(cseg(t, 5.8, 12.4))); else h.sicht([-1.75, 1.95, 3.1, 0.25, 0.98, -0.3], [-1.4, 1.75, 2.45, 0.22, 0.98, -0.4], csm(cseg(t, 12, 20)));
     filmFade(t, 20, [6.2, 12.2]); return h; }}; }
+// Armstellung suchen, bei der die Hand am Ziel liegt (Hals der Figur z oder fester Punkt P): [Schulter vor, Schulter seitlich, Ellbogen]
+function griffZu(p, i, z, dy, P){ const T = new THREE.Vector3(), v = new THREE.Vector3(); if (z){ z.root.updateWorldMatrix(true, true); z.head.localToWorld(T.set(0.06, 1.42, -0.08)); T.y += dy; } else T.set(...P); let b = null, bd = 1e9; p.root.updateWorldMatrix(true, true);
+  for (let a = 0; a <= 1.7; a += 0.1) for (let s = -0.7; s <= 0.7; s += 0.1) for (let e = 0; e <= 1.4; e += 0.1){ p.arms[i].rotation.set(a, 0, s); p.elbows[i].rotation.x = e; p.arms[i].updateWorldMatrix(false, true); p.elbows[i].localToWorld(v.set(0, -0.32, -0.02)); const d = v.distanceTo(T); if (d < bd){ bd = d; b = [a, s, e]; } } b.push(bd); return b; }
 // ---------- Film 4: der erste ruhige Atemzug
-function buildFilmAtem(){ const h = buildHalle({besuch:1}); h.schal.visible = true; h.setzen(0.8, -0.1, 1.2); h.schale(false); h.mi.root.visible = false; return {len:15, parts:{h}, score:leiseMusik([[64, 0.8], [65, 2.4], [64, 4.2], [69, 7.4], [72, 8.6], [76, 9.8], [77, 11.2], [76, 12.4]], 15),
-  update(t){ csText(t, [[0.8, 4.4, 'Drei Tropfen Linderung.'], [6.6, 10, 'Zum ersten Mal seit Wochen atmet Jona ruhig.'], [10.5, 14.2, 'Es ist kein Erwachen. Aber es ist Zeit.']]);
-    h.licht(t); h.atem(t, t > 6); h.fuettern(0); const k = csm(cseg(t, 1.2, 2.6)) - csm(cseg(t, 4.4, 5.4)); h.du(k); h.flasche(t < 5.9, k); filmNicken(h.jona, -0.1, 0.28 - csm(cseg(t, 7, 9.5))*0.16);
-    if (t < 5.6) h.sicht([-0.75, 1.5, 0.85, 0.3, 0.98, -0.35], [-0.6, 1.4, 0.6, 0.24, 0.96, -0.4], csm(cseg(t, 0, 5.8))); else h.sicht([1.15, 1.62, 1.0, 0, 0.66, -0.35], [0.8, 1.85, 0.75, 0, 0.62, -0.42], csm(cseg(t, 5.4, 15)));
-    h.duF.root.visible = h.pf.root.visible = t < 5.6; filmFade(t, 15, [5.6]); return h; }}; }
+function buildFilmAtem(){ const h = buildHalle({besuch:1}); h.schal.visible = true; h.setzen(0.8, -0.1, 1.2); h.schale(false); h.mi.root.visible = false; const T1 = 5.6, T2 = 17.4; let griff = null; return {len:27, parts:{h}, score:leiseMusik([[64, 0.8], [65, 2.4], [64, 4.2], [57, 6.6], [60, 8.6], [64, 10.6], [65, 12.6], [69, 14.4], [69, 18.4], [72, 19.8], [76, 21.2], [77, 22.8], [76, 24.4]], 27),
+  update(t){ csText(t, [[0.8, 4.6, 'Drei Tropfen Linderung.'], [6.2, 11.2, 'Eine Ärztin gibt es in Morgenrot nicht. Aber Pflegerin Adda kennt jeden Puls in dieser Halle.'], [11.8, 16.8, 'Sie zählt. Sie zählt noch einmal. „Kräftig und gleichmäßig. Jona geht es besser.“'], [18, 21.4, 'Zum ersten Mal seit Wochen atmet Jona ruhig.'], [22, 26.2, 'Es ist kein Erwachen. Aber es ist Zeit.']]);
+    h.licht(t); h.atem(t, t > 5); const k = csm(cseg(t, 1.2, 2.6)) - csm(cseg(t, 4.4, 5.4)); h.du(k); h.flasche(t < T1, k); filmNicken(h.jona, -0.1, 0.28 - csm(cseg(t, 13, 16))*0.16);
+    // Untersuchung: zwei Finger am Hals, die andere Hand auf der Decke; am Ende blickt Adda auf und nickt dir zu
+    h.fuettern(0); h.schale(false); const auf = csm(cseg(t, 13.6, 14.6)), nick = Math.max(0, Math.sin(cseg(t, 14.7, 16.3)*Math.PI*2))*0.13; if (t > T1){ const R = h.pf.root; R.rotation.order = 'YXZ'; R.position.x = -0.8; R.rotation.x = -0.3; if (!griff) griff = [griffZu(h.pf, 1, h.jona, 0.02), griffZu(h.pf, 0, null, 0, [-0.1, 0.86, 0.1])]; const an = csm(cseg(t, 6, 7.8)); griff.forEach((g, i) => { const a = i ? 0 : 1, u = i ? 1 : an; h.pf.arms[a].rotation.set(g[0]*u + 0.7*(1 - u), 0, g[1]*u); h.pf.elbows[a].rotation.x = g[2]*u + 1.05*(1 - u); }); filmNicken(h.pf, -0.3 + auf*0.42 - nick, 0); }
+    if (t < T1) h.sicht([-0.75, 1.5, 0.85, 0.3, 0.98, -0.35], [-0.6, 1.4, 0.6, 0.24, 0.96, -0.4], csm(cseg(t, 0, 5.8))); else if (t < T2) h.sicht([1.55, 1.75, 0.75, -0.45, 0.98, -0.42], [1.15, 1.62, 0.5, -0.5, 1.02, -0.4], csm(cseg(t, 5.4, 16))); else h.sicht([1.15, 1.62, 1.0, 0, 0.66, -0.35], [0.8, 1.85, 0.75, 0, 0.62, -0.42], csm(cseg(t, 17.2, 27)));
+    h.duF.root.visible = t < T1; h.pf.root.visible = t < T2; filmFade(t, 27, [T1, T2]); return h; }}; }
 // ---------- Film 6: das erste Erwachen. Bei Jona wirkt das Mittel nicht mehr, bei Nele schon
 function buildFilmErwachen(){ const h = buildHalle({besuch:1, nele:1}); h.schal.visible = true; h.setzen(0.8, -0.1, 1.2); h.schale(false); h.mi.root.position.set(-0.2, 0, -2.0); let beiNele = false; return {len:27, parts:{h}, score:leiseMusik([[64, 0.8], [65, 2.6], [64, 4.6], [60, 7.2], [57, 9.6], [64, 13], [67, 15.2], [69, 17.6], [72, 20.4], [76, 21.6], [79, 22.8], [81, 24.2]], 27),
   update(t){ csText(t, [[0.8, 4.6, 'Fünf Tropfen, so steht es bei Dr. Brandt.'], [5.8, 8.6, 'Nichts geschieht.'], [9.2, 12.4, 'Jona schläft schon zu lange.'], [13.4, 17.4, 'Ein Rest ist übrig. Nele ist erst gestern eingeschlafen.'], [23, 26.2, 'Nele: „… Habe ich etwas verpasst?“']]);
@@ -8865,7 +8951,8 @@ function buildFilmErwachen(){ const h = buildHalle({besuch:1, nele:1}); h.schal.
 const FILME_AKT1 = [
   {id:'ankunft', n:'Ankunft in Morgenrot', d:'Das erste Dorf', wann:'wenn du Morgenrot zum ersten Mal betrittst', build:buildAnkunft, when:() => Math.hypot(player.pos.x - TOWNS[0].x, player.pos.z - TOWNS[0].z) < TOWNS[0].r - 3},
   {id:'schlafhalle', n:'Die Schlafhalle', d:'Bei Jona am Bett', wann:'Akt 1, Aufgabe 2: in der Schlafhalle zu Jona setzen', build:buildFilmHalle, innen:1},
-  {id:'atemzug', n:'Der erste Atemzug', d:'Die Linderung wirkt', wann:'Akt 1, Aufgabe 4: Jona die Linderung bringen', build:buildFilmAtem, innen:1},
+  {id:'somniden', n:'Die Somniden', d:'Was aus Tieren und Pflanzen wurde', wann:'Akt 1, Aufgabe 3: wenn drei Proben untersucht sind', build:() => buildFilmSomniden(), innen:1, when:() => G.akt && (G.akt.n > 1 || G.akt.schritt > 2)},
+  {id:'atemzug', n:'Der erste Atemzug', d:'Die Linderung wirkt, Adda untersucht Jona', wann:'Akt 1, Aufgabe 4: Jona die Linderung bringen', build:buildFilmAtem, innen:1},
 ];
 const FILME_AKT3 = [{id:'funker', n:'Erinnerung des Funkers', d:'Ein Junge am Funkgerät', wann:'Akt 3, Aufgabe 1: mit Funker Emil in Stillwasser reden', build:() => buildFilmFunker(), innen:1}, {id:'funkspruch', n:'Der Funkspruch', d:'Die Stimme von Dr. Brandt', wann:'Akt 3, Aufgabe 4: oben im Fernsehturm das Antennenkabel anschließen', build:() => buildFilmFunkspruch(), innen:1}];
 const FILME_AKT4 = [{id:'morgen', n:'Der Morgen', d:'Das Heilmittel', wann:'Akt 4, Aufgabe 5: Jona das Heilmittel bringen', build:() => buildFilmMorgen(), innen:1}];
@@ -8883,7 +8970,7 @@ function playFilm(id, after){
   closeOverlay(); audioInit(); csEl(); CUT.saved = {music:musicMode, pos:camera.position.clone()};
   let S; try { S = F.build(); } catch (e){ console.error(e); if (after) after(); return; }   // lieber ohne Film weiterspielen als hängen bleiben
   S.id = id; S.after = after; CUT.scene = S; CUT.t = 0; CUT.last = performance.now(); CUT.at = S.at || null; CUT.clock = S.clock; CUT.on = true; overlay = 'cut'; attackHeld = false;
-  $('cut').style.display = 'block'; document.body.classList.add('cutting'); for (const k of ['csTitle', 'fDate', 'fNum', 'fNews']) $(k).style.opacity = 0; $('csFade').style.opacity = 1; csSub('');
+  $('csTitle').textContent = 'SOMNIS'; $('cut').style.display = 'block'; document.body.classList.add('cutting'); for (const k of ['csTitle', 'fDate', 'fNum', 'fNews']) $(k).style.opacity = 0; $('csFade').style.opacity = 1; csSub('');
   if (AC && musBus){ musicHold = true; musicHoldMode = musicMode; pendingTheme = null; musBus.gain.cancelScheduledValues(AC.currentTime); musBus.gain.setTargetAtTime(0.0001, AC.currentTime, 0.25); } CUT.score = null; CUT.warte = performance.now() + (S.stimme ? 6000 : 0); camera.layers.disable(SCHILD);
 }
 function updateCutscene(){   // echte Zeit statt Spielzeit, damit Bild und Musik auch bei wenigen Bildern zusammenbleiben
@@ -9236,7 +9323,7 @@ function aktTick(dt){
   { const w = neleWeg() || neleWacht(); if (!!NELE_NPC.off !== w){ NELE_NPC.off = w; NELE_NPC.g.visible = !w; updateMarks(); } } for (const f of FUNDE) f.int.off = !fundOffen(f); if (!AKT_N[G.akt.n]) return;
   if (akt1(0) && G.done.gruenau_0_0) aktWeiter();
   else if (G.akt.n === 2) aktTick2(); else if (G.akt.n === 3) aktTick3(); else if (G.akt.n === 4) aktTick4();
-  else if (akt1(2) && aktProben() >= 3){ aktWeiter(); setTimeout(() => sys('Mira gibt dir 80 Gold aus der Dorfkasse. Stelle damit im Labor die Linderung her.'), 900); }
+  else if (akt1(2) && aktProben() >= 3){ aktWeiter(); if (!filmSeen('somniden')) playFilm('somniden'); setTimeout(() => sys('Mira gibt dir 80 Gold aus der Dorfkasse. Stelle damit im Labor die Linderung her.'), 900); }
 }
 function aktTick2(){
   const A = G.akt, P = player.pos;
@@ -9408,6 +9495,93 @@ function jonasBett(){
   inside.obs.push({x, z, r:0, box:true, hw:1.1, hd:0.7, c:1, s:0});
   inside.spots.push({x:x + 1.5, z:z + 0.4, label:G.akt.n > 4 ? 'Jonas Bett' : 'Jonas leeres Bett', fn:() => aktRede('Jonas Bett', 'Deine Hütte', [G.akt.n > 4 ? 'Das Kissen ist zerdrückt, Krümel liegen auf der Decke. Jona wohnt wieder hier.' : leer ? 'Das Bett ist gemacht. Der Schal liegt jetzt in der Schlafhalle, bei Jona.' : 'Jonas roter Schal liegt noch auf der Decke. Seit drei Wochen hat ihn niemand angefasst. An dem Abend hatte Jona nur gesagt: „Ich lege mich kurz hin.“'], null, 'Weiter')});
 }
+// ============================================================ Somniden: was Somnis aus Tieren und Pflanzen gemacht hat (Lexikon, Bilder, Film), Bushaltestellen und Telefonzellen
+// Drei Gruppen. Tiere ohne eigenes Gen schliefen ein und starben aus. Woher Somnis selbst kommt, bleibt offen
+const SOM_GRP = {w:['Gewandelte', 'Tiere mit einem schwachen eigenen Gen. Ihr Körper hat sich ein wenig verändert.', '#e8c56e'], u:['Umgeformte', 'Tiere, denen Somnis eine völlig neue Gestalt gegeben hat.', '#d85a6e'], e:['Erwachte', 'Pflanzen, Pilze und Moose. Als die Menschen einschliefen, wachten sie auf.', '#8ac07a']};
+const SOM_ART = {
+  schaf:['w', 'Früher ein Schaf. Die Beine wuchsen weiter, bis der Kopf über dem Bodenstaub war.'], kuh:['w', 'Früher ein Rind. Durch die Röhren auf dem Rücken atmet es den Staub wieder aus. Man hört es weit.'], wolf:['w', 'Früher ein Wolf. In seinem Fell wurzeln Ranken, die ihn wach halten.'],
+  igel:['w', 'Früher ein Igel. Er rollt sich nicht mehr zusammen, er rollt los.'], kroete:['w', 'Früher eine Erdkröte. In ihren Blasen sammelt sie sauberes Wasser.'], kraehe:['w', 'Früher eine Krähe. Ihre Federn sind hart geworden wie Glas.'], ziege:['w', 'Früher eine Ziege. Ein Auge ihrer Krone bleibt immer offen.'],
+  pilzhirsch:['w', 'Früher ein Hirsch. Sein Geweih ist abgefallen. An seiner Stelle wachsen Pilze.'], kaefer:['w', 'Früher ein Hirschkäfer. Er frisst Quarz und lagert ihn im Panzer ein.'], schnecke:['w', 'Früher eine Weinbergschnecke. Ihr Haus wächst seit achtzig Jahren.'],
+  flatterfisch:['w', 'Früher ein Fisch. Als die Seen zuwuchsen, lernte er zu segeln.'], spinne:['w', 'Früher eine Winkelspinne. In den Tunneln hatte sie viel Platz zum Wachsen.'], fledermaus:['w', 'Früher eine Fledermaus. Sie fliegt so leise wie Rauch.'], wildschwein:['w', 'Früher ein Wildschwein. Seine Hauer bekommen Jahresringe wie ein Baum.'],
+  baer:['w', 'Früher ein Braunbär. Das Moos im Fell hält ihn auch im Winter wach.'], hase:['w', 'Früher ein Feldhase. Seine Ohren sehen aus wie Blätter, damit ihn niemand bemerkt.'], reh:['w', 'Früher ein Reh. Seine Haut ist glatt und kühl wie Porzellan.'],
+  brute:['u', 'Vermutlich einmal ein Ochse. Heute geht er aufrecht und trägt Felsen auf dem Rücken.'], hydra:['u', 'Der Süßwasserpolyp heißt schon immer Hydra und war kaum so lang wie ein Fingernagel. Was abgetrennt wird, wächst bei ihm nach.'], auge:['u', 'Niemand weiß, welches Tier das war. Es hat nur noch Augen und schläft nie.'],
+  salamander:['u', 'Früher ein Feuersalamander. Heute macht er seinem Namen Ehre.'], troll:['u', 'Vermutlich einmal ein Bär. Er stand so lange still, dass Flechten auf ihm wuchsen.'], sonnensau:['u', 'Vermutlich einmal ein Schwein. Es speichert Sonnenlicht unter der Haut.'], glutwurm:['u', 'Früher ein Regenwurm. In der Tiefe wurde ihm warm.'],
+  minotaurus:['u', 'Früher ein Stier. Er bewacht die Tunnel, in die er vor dem Staub geflohen ist.'], zyklop:['u', 'Vermutlich ein Menschenaffe aus einem Zoo. Geblieben ist ihm ein einziges Auge.'], greif:['u', 'Früher ein Steinadler. Greife hießen die Greifvögel schon vor der Krankheit.'], steinbaer:['u', 'Früher ein Bär. Sein Winterschlaf dauerte so lange, dass er halb zu Stein wurde.'], nachtmahr:['u', 'Vermutlich einmal ein Pferd. Es kommt nur heraus, wenn alle anderen schlafen.'],
+  slime:['e', 'Ein Schleimpilz. Er konnte schon früher ohne Gehirn den kürzesten Weg finden. Jetzt ist er schneller.'], pilz:['e', 'Ein Fliegenpilz, der eines Tages aufstand und ging.'], wicht:['e', 'Eine Wurzel, die keine Lust mehr hatte, in der Erde zu stecken.'], waldschrat:['e', 'Ein alter Baumstamm. Somnis hat etwas in ihm eingeschaltet, das Bäume sonst nicht benutzen: Er bewegt sich.'],
+  titan:['e', 'Kein Tier, sondern ein ganzer Hügel aus Moos und Fels. Er macht nur wenige Schritte am Tag, außer man weckt ihn.'], golem:['e', 'Flechten, die Steine zusammenhalten. Lange genug, und der Haufen steht auf.'], skelett:['e', 'Ein Pilzgeflecht, das in alten Knochen wohnt. Es benutzt sie wie ein Gerüst.'], wiedergaenger:['e', 'Moos, das in alten Mänteln gewachsen ist und ihre Form behalten hat. Darin steckt niemand mehr.'], irrlicht:['e', 'Leuchtende Pilzsporen, die im Schwarm fliegen.']};
+const SOM_ORT = {meadow:'Wiesen', forest:'Wälder', mount:'Gebirge', lake:'an Seen', dun:'unter der Erde', titan:'Titanenwälder', hoch:'Hochwälder', night:'nur nachts', wild:'überall draußen'};
+const somOrt = k => [...new Set(MON[k].bio.map(b => SOM_ORT[b] || b))].join(', ');
+// Wer lässt einen Gegenstand (oder eine Gruppe wie '@knochen1') fallen? Leichte Gegner zuerst
+const somQuelle = k => { const L = parseNeed(k) ? grpItems(parseNeed(k).g, parseNeed(k).t) : [k]; return Object.keys(MON).flatMap(m => ['drop', 'drop2', 'drop3'].map((d, i) => L.includes(MON[m][d]) ? {m, item:MON[m][d], oft:['häufig', 'manchmal', 'selten'][i], i} : null).filter(Boolean)).sort((a, b) => a.i*8 + MON[a.m].lv[0] - b.i*8 - MON[b.m].lv[0]); };
+
+// ---------- Figur und Bild einer Art: dasselbe Modell wie im Spiel, ohne Gegner zu sein
+function mobPuppe(k){ const e = new Enemy(k, 1, 0, 0, {tier:0, x:0, z:0, comp:[], list:[]}, 'x'), i = enemies.indexOf(e); if (i >= 0) enemies.splice(i, 1); scene.remove(e.g); e.ui.remove(); e.v.scale.setScalar(1); if (k === 'auge' || k === 'irrlicht') e.v.position.y = -0.4; return e; }
+const mobBilder = new Map(); let mobQ = [], mobAn = false;
+function mobBild(k, px = 132){
+  if (mobBilder.has(k + px)) return mobBilder.get(k + px); ensurePreview(); if (!pvR) return '';
+  const sc = new THREE.Scene(), e = mobPuppe(k), cam = new THREE.PerspectiveCamera(24, 1, 0.1, 90); sc.background = new THREE.Color(0x5d7362); sc.add(new THREE.HemisphereLight(0xe4ecf4, 0x56604a, 0.72)); const d = new THREE.DirectionalLight(0xfff0d8, 0.8); d.position.set(-3, 5, -5); sc.add(d, e.g); e.g.position.set(0, 0, 0); e.g.updateMatrixWorld(true);
+  const b = new THREE.Box3().setFromObject(e.g), c = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length()*0.5; cam.position.set(c.x + r*2.35, c.y + r*1.5, c.z - r*3.9); cam.lookAt(c.x, c.y, c.z);
+  pvR.setSize(px, px, false); pvR._w = -1; pvR.render(sc, cam); const u = pvR.domElement.toDataURL('image/png'); mobBilder.set(k + px, u); e.g.traverse(o => { if (o.geometry && !e.cust) o.geometry.dispose(); }); return u;
+}
+const mobImg = k => `<img class="mobb" data-mob="${k}" alt="" ${mobBilder.has(k + 132) ? `src="${mobBilder.get(k + 132)}"` : 'style="opacity:0"'}>`;
+function mobLauf(){ const im = craftEl.querySelector('img[data-mob]:not([src])'); if (!im || overlay !== 'craft'){ mobAn = false; return; } mobAn = true; let u = ''; try { u = mobBild(im.dataset.mob); } catch (e){ console.error(e); } if (!u){ im.removeAttribute('data-mob'); } else { im.src = u; im.style.opacity = 1; } requestAnimationFrame(mobLauf); }
+const mobStart = () => { if (!mobAn) requestAnimationFrame(mobLauf); };
+
+// ---------- Film: Die Somniden
+function filmTier(S, o){   // schlichtes Tier von früher: Rumpf, Hals, Kopf, vier Beine. liegen(0..1) legt es hin
+  const L = c => new THREE.MeshLambertMaterial({color:c}), g = new THREE.Group(), rumpf = new THREE.Group(), kopf = new THREE.Group(), b = o.bein, r = o.dick, l = o.lang, ei = (m, x, y, z, a, c, d, par) => { const q = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), m); q.position.set(x, y, z); q.scale.set(a, c, d); par.add(q); return q; }, F = L(o.fell), D = L(o.dunkel);
+  ei(F, 0, 0, 0, r, r*0.95, l, rumpf); ei(F, 0, r*0.12, -l*0.62, r*0.86, r*0.9, l*0.42, rumpf); if (o.wolle) for (let i = 0; i < 26; i++){ const a = i*2.4, z = (i/25 - 0.5)*1.9*l; ei(F, Math.cos(a)*r*0.72*Math.sqrt(Math.max(0.1, 1 - z*z/l/l)), Math.sin(a)*r*0.7*Math.sqrt(Math.max(0.1, 1 - z*z/l/l)), z, r*0.42, r*0.4, r*0.42, rumpf); }
+  const h = new THREE.Mesh(new THREE.CylinderGeometry(r*0.34, r*0.6, o.hals, 10), F); h.position.set(0, o.hals*0.38, -o.hals*0.2); h.rotation.x = -0.5; kopf.add(h); const kx = -o.hals*0.45, ky = o.hals*0.82; ei(o.wolle ? D : F, 0, ky, kx - r*0.32, r*0.33, r*0.36, r*0.6, kopf); ei(D, 0, ky - r*0.08, kx - r*0.82, r*0.2, r*0.2, r*0.2, kopf);
+  for (const s of [-1, 1]){ const q = ei(o.wolle ? D : F, s*r*0.42, ky + r*0.28, kx + r*0.05, r*0.24, r*0.12, r*0.09, kopf); q.rotation.z = s*0.5; if (o.horn) for (const [w, n, x] of [[0.2, 0.62, 0.28], [0.75, 0.36, 0.52]]){ const p = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.022, n, 6), L(0xcfc2a4)); p.position.set(s*r*x, ky + r*0.5 + n*0.42, kx + r*0.1); p.rotation.z = -s*w; kopf.add(p); } }
+  kopf.position.set(0, r*0.35, -l*0.82); rumpf.add(kopf); ei(D, 0, r*0.3, l*0.98, r*0.13, r*0.22, r*0.13, rumpf);
+  const beine = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z]) => { const p = new THREE.Group(), m = new THREE.Mesh(new THREE.CylinderGeometry(r*0.17, r*0.1, b, 8), D); m.position.y = -b/2; p.add(m); p.position.set(x*r*0.52, b, z*l*0.62); g.add(p); return p; }); g.add(rumpf);
+  const liegen = k => { rumpf.position.y = (b + r*0.5)*(1 - k) + r*0.72*k; rumpf.rotation.z = 0.16*k; kopf.rotation.x = -1.15*k; kopf.rotation.y = 0.45*k; kopf.position.y = r*(0.35 - 0.3*k); beine.forEach((p, i) => { p.position.y = b*(1 - k) + r*0.32*k; p.rotation.x = (i < 2 ? 1.35 : -1.35)*k; p.scale.y = 1 - 0.45*k; }); }; liegen(0); S.scene.add(g); return {g, rumpf, kopf, beine, liegen};
+}
+const FILM_TIERE = {schaf:{fell:0xe8e2d2, dunkel:0x4a4038, dick:0.36, lang:0.55, bein:0.42, hals:0.34, wolle:1}, reh:{fell:0x9a6a42, dunkel:0x5c402a, dick:0.27, lang:0.56, bein:0.72, hals:0.58}, hirsch:{fell:0x8a5c3a, dunkel:0x4e3626, dick:0.32, lang:0.66, bein:0.86, hals:0.68, horn:1}, rind:{fell:0x6e4a34, dunkel:0x3a2820, dick:0.52, lang:0.92, bein:0.66, hals:0.5}, hase:{fell:0xa08a6c, dunkel:0x7a664e, dick:0.13, lang:0.2, bein:0.1, hals:0.13}};
+function filmLichtung(S, cx, seed){   // Waldlichtung: hinten und an den Seiten Bäume, vorn Gras
+  const r = filmRng(seed), sc = S.scene, L = c => new THREE.MeshLambertMaterial({color:c}), stamm = [L(0x4a3a2c), L(0x55432f)], laub = [L(0x3e5638), L(0x4a6340), L(0x35492f)], gras = L(0x5c7044), leaf = new THREE.IcosahedronGeometry(1, 1), blatt = new THREE.ConeGeometry(0.03, 1, 4); let W = 0;
+  for (let i = 0; i < 26; i++){ const x = r(-14, 14), z = Math.abs(x) > 6 ? r(-14, 2) : r(-16, -6.5), h = r(5, 8.5), d = r(0.2, 0.36), m = new THREE.Mesh(new THREE.CylinderGeometry(d*0.7, d, h, 8), stamm[i % 2]); m.position.set(cx + x, h/2, z); m.rotation.z = r(-0.05, 0.05); sc.add(m); for (let k = 0; k < 4; k++){ const q = new THREE.Mesh(leaf, laub[(i + k) % 3]); q.position.set(cx + x + r(-1.2, 1.2), h + r(-1.2, 0.9), z + r(-1.1, 1.1)); q.scale.set(r(1.1, 1.9), r(0.8, 1.3), r(1.1, 1.9)); sc.add(q); } }
+  const im = new THREE.InstancedMesh(blatt, gras, 900), o = new THREE.Object3D(), c = new THREE.Color(); for (let i = 0; i < 900; i++){ const h = r(0.12, 0.42); o.position.set(cx + r(-9, 9), h/2, r(-10, 5)); o.rotation.set(r(-0.3, 0.3), r(0, 3), r(-0.3, 0.3)); o.scale.set(1, h, 1); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, c.setHSL(0.24 + r(-0.03, 0.03), 0.28, r(0.7, 1))); } im.frustumCulled = false; sc.add(im); return W;
+}
+function filmStaub(S, cx, n, farbe){ const r = filmRng(n + 7), P = new Float32Array(n*3), g = new THREE.BufferGeometry(), B = []; for (let i = 0; i < n; i++) B.push([cx + r(-7, 7), r(0.1, 3.2), r(-7, 4), r(0, 6.28), r(0.2, 0.7)]); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); const m = new THREE.Points(g, new THREE.PointsMaterial({color:farbe, size:0.055, transparent:true, opacity:0.75, depthWrite:false})); m.frustumCulled = false; S.scene.add(m); return {m, set(t){ B.forEach(([x, y, z, p, v], i) => { P[i*3] = x + Math.sin(t*v + p)*0.6; P[i*3 + 1] = y + Math.sin(t*v*0.8 + p*2)*0.3; P[i*3 + 2] = z + Math.cos(t*v*0.7 + p)*0.5; }); g.attributes.position.needsUpdate = true; }}; }
+function buildFilmSomniden(){
+  const S = funkBau(), sc = S.scene, T = [0, 13, 27, 36, 50.4, 64], X = [0, 60, 120, 180, 240], C = new THREE.Color(), D = new THREE.Color(); sc.background = new THREE.Color(0x6a6478); sc.fog = new THREE.Fog(0x6a6478, 7, 26); const hemi = new THREE.HemisphereLight(0xc4bcd6, 0x46483a, 0.6), so = new THREE.DirectionalLight(0xffd8b0, 0.55); so.position.set(-4, 6, 5); sc.add(hemi, so);
+  S.box(400, 0.1, 80, 0x4c5a3a, 120, -0.05, -10); X.forEach((x, i) => filmLichtung(S, x, 50 + i*7)); const staub = X.map((x, i) => filmStaub(S, x, i < 4 ? 220 : 60, i < 4 ? 0xb79ad8 : 0xf4dca0));
+  const gl = new THREE.PointLight(0xa884e0, 0, 9); sc.add(gl);
+  // 1: die Tiere legen sich hin
+  const herde = [['reh', -1.5, -1.6, 0.7], ['hirsch', 0.7, -2.6, -0.6], ['reh', 2.3, -1.2, -1.2], ['schaf', -0.2, -0.3, 2.3], ['hase', 1.15, 0.7, 0.8]].map(([k, x, z, ry], i) => { const q = filmTier(S, FILM_TIERE[k]); q.g.position.set(x, 0, z); q.g.rotation.y = ry; q.ab = 1.4 + i*1.5; return q; });
+  // 2: zwei schlafen, eins bleibt stehen und wächst
+  const liegt = [[-1.8, -1.7, 0.9], [1.9, -1.9, -1.4]].map(([x, z, ry]) => { const q = filmTier(S, FILM_TIERE.schaf); q.g.position.set(X[1] + x, 0, z); q.g.rotation.y = ry; q.liegen(1); return q; }), schaf = filmTier(S, FILM_TIERE.schaf); schaf.g.position.set(X[1], 0, -0.4); schaf.g.rotation.y = 2.5; const stelz = mobPuppe('schaf').g; stelz.position.set(X[1], 0, -0.4); stelz.rotation.y = 2.5; sc.add(stelz);
+  // 3: ein Rind richtet sich als Brecher auf
+  const rind = filmTier(S, FILM_TIERE.rind); rind.g.position.set(X[2], 0, -1.2); rind.g.rotation.y = 2.6; const brech = mobPuppe('brute').g; brech.position.set(X[2], 0, -1.2); brech.rotation.y = Math.PI - 0.35; sc.add(brech);
+  // 4: ein Baum dreht sich um, Pilze und Wurzeln stehen auf
+  const schrat = mobPuppe('waldschrat').g; schrat.position.set(X[3], -0.9, -2.2); sc.add(schrat); const klein = [['pilz', -1.7, -0.6, 7.2], ['wicht', 1.5, -0.2, 8.2], ['pilz', 2.5, -1.4, 9], ['wicht', -2.7, -1.5, 9.8]].map(([k, x, z, ab]) => { const g = mobPuppe(k).g; g.position.set(X[3] + x, -2, z); sc.add(g); return {g, ab, h:MON[k].h}; });
+  // 5: alle zusammen im Morgenlicht
+  const alle = [['schaf', -2.9, -1.4, 0.5], ['wolf', -1.5, 0.1, 0.25], ['pilz', -0.4, 0.7, 0], ['kuh', 2.5, -1.6, -0.6], ['wicht', 0.7, 0.8, -0.2], ['waldschrat', 0.2, -3.6, 0], ['igel', 1.6, 0.3, -0.35], ['titan', -4.2, -9, 0.3], ['brute', 4.3, -3.8, -0.5], ['slime', -2.4, 0.9, 0.3]].map(([k, x, z, ry], i) => { const g = mobPuppe(k).g; g.position.set(X[4] + x, 0, z); g.rotation.y = Math.PI + ry; sc.add(g); return {g, i}; });
+  const puff = (t, a) => { const u = cseg(t, a, a + 1.6); return u <= 0 || u >= 1 ? 0 : Math.sin(u*Math.PI); };
+  return {len:64, parts:{S}, score:leiseMusik([[57, 1], [64, 3.4], [60, 6.4], [57, 9.6], [62, 13.6], [65, 16.4], [64, 19.6], [69, 22.6], [57, 27.6], [56, 29.6], [63, 31.4], [57, 36.6], [60, 39], [64, 41.4], [69, 43.6], [72, 45.6], [76, 47.6], [69, 51], [72, 52.6], [76, 54.4], [81, 56.4], [79, 58.4], [76, 60], [72, 61.6]], 64),
+    update(t){ csText(t, [[0.8, 5.2, 'Somnis traf nicht nur die Menschen.'], [6, 12.4, 'Auch die Tiere legten sich hin. Viele Arten gibt es seitdem nicht mehr.'], [13.8, 19.4, 'Aber einige trugen ein eigenes Gen in sich. Schwächer als das der Roten.'], [20.2, 26.2, 'Es hielt sie wach. Dafür veränderte die Krankheit ihren Körper.'], [27.8, 34.6, 'Manche bekamen eine völlig neue Gestalt.'], [36.8, 42, 'Und dann geschah etwas, womit niemand gerechnet hatte.'], [43, 49.4, 'Während die Menschen einschliefen, wachten die Pflanzen auf.'], [51.4, 55.4, 'Wir nennen sie Somniden.'], [56.2, 63, 'Sie haben gelernt, mit Somnis zu leben. Vielleicht lernen wir es von ihnen.']]);
+      const tl = $('csTitle'); if (t > 50 && !S.tt){ S.tt = 1; tl.textContent = 'SOMNIDEN'; } if (S.tt) tl.style.opacity = csm(cseg(t, 51.4, 52.8)) - csm(cseg(t, 54.8, 56)); filmFade(t, 64, T.slice(1, 5));
+      const n = t < T[1] ? 0 : t < T[2] ? 1 : t < T[3] ? 2 : t < T[4] ? 3 : 4; staub[n].set(t); const hell = n === 4 ? 1 : 0; C.setHex([0x6a6478, 0x6c6680, 0x4e4860, 0x5a5670, 0xd8b898][n]); sc.background.copy(C); sc.fog.color.copy(C); sc.fog.far = n === 4 ? 42 : 26; hemi.intensity = n === 2 ? 0.46 : 0.58 + hell*0.14; so.intensity = 0.5 + hell*0.3; so.position.x = X[n] - 4; so.target.position.x = X[n]; so.target.updateMatrixWorld(); gl.intensity = 0;
+      if (n === 0){ for (const q of herde) q.liegen(csm(cseg(t, q.ab, q.ab + 2.6))); S.sicht([-2.6, 2.0, 5.4, 0.2, 0.6, -1.2], [2.0, 1.25, 4.2, 0.4, 0.4, -1.0], csm(cseg(t, 0, 13))); }
+      else if (n === 1){ const k = csm(cseg(t, 20.6, 23.6)), neu = t > 22; schaf.g.visible = !neu; stelz.visible = neu; schaf.kopf.rotation.y = Math.sin((t - 13)*0.9)*0.5; const z = t > 20.4 && t < 23.6 ? Math.sin(t*34)*0.015 : 0; schaf.g.position.x = X[1] + z; schaf.g.scale.set(1, 1 + k*0.9, 1); stelz.position.x = X[1] + z; stelz.scale.setScalar(0.62 + 0.38*csm(cseg(t, 22, 24.4))); gl.position.set(X[1] + 0.6, 1.2, 0.8); gl.intensity = puff(t, 21.2)*3.2; S.sicht([X[1] - 1.6, 1.0, 3.6, X[1], 0.6, -0.4], [X[1] + 2.2, 1.5, 7.4, X[1], 1.55, -0.4], csm(cseg(t, 14, 23.6))); }
+      else if (n === 2){ const neu = t > 30.4; rind.g.visible = !neu; brech.visible = neu; const z = t > 28.6 && t < 32 ? Math.sin(t*38)*0.02 : 0; rind.g.position.x = X[2] + z; rind.g.rotation.x = 0; rind.rumpf.rotation.x = 0.5*csm(cseg(t, 28.8, 30.4)); brech.position.x = X[2] + z; brech.scale.setScalar(0.55 + 0.45*csm(cseg(t, 30.4, 32.4))); gl.position.set(X[2] + 0.4, 1.4, 1.2); gl.intensity = puff(t, 29.6)*3.6; S.sicht([X[2] - 1.4, 1.1, 5.2, X[2], 1.0, -1.2], [X[2] + 0.7, 0.8, 4.8, X[2], 1.7, -1.2], csm(cseg(t, 27, 36))); }
+      else if (n === 3){ const s = t - T[3], k = csm(cseg(s, 4.6, 8.2)); schrat.position.y = -0.9 + 0.9*k + (k > 0 && k < 1 ? Math.sin(t*30)*0.012 : 0); schrat.rotation.y = Math.PI*csm(cseg(s, 5, 8.4)) + (k >= 1 ? Math.sin(t*1.4)*0.06 : 0); for (const q of klein){ const u = csm(cseg(s, q.ab, q.ab + 0.9)); q.g.position.y = -q.h*1.1*(1 - u) + (u >= 1 ? Math.abs(Math.sin(t*4 + q.ab))*0.06 : 0); q.g.rotation.y = Math.PI + Math.sin(t*2 + q.ab)*0.25; } gl.position.set(X[3], 1.6, -0.6); gl.intensity = csm(cseg(s, 3.6, 5.6))*1.5*(1 - 0.6*cseg(s, 9, 12)); S.sicht([X[3] + 1.6, 1.3, 3.4, X[3], 1.5, -2.2], [X[3] - 0.6, 1.0, 5.2, X[3], 1.5, -2.0], csm(cseg(s, 0, 14.4))); }
+      else { for (const q of alle){ q.g.position.y = Math.abs(Math.sin(t*1.6 + q.i*1.3))*0.035; } S.sicht([X[4] - 1.2, 1.2, 5.6, X[4], 1.2, -1.5], [X[4] + 0.6, 2.6, 8.6, X[4], 1.7, -2.4], csm(cseg(t, 50.4, 64))); }
+      return S; }};
+}
+
+// ---------- Bushaltestellen und Telefonzellen in den alten Städten: lesen und nachsehen
+const HALT_ENDE = ['Freitag, 1. April 2050', 'Dienstag, 12. April 2050', 'Montag, 25. April 2050', 'Donnerstag, 5. Mai 2050'], ZELLE_TXT = ['Jemand hat eine Nummer in die Scheibe geritzt. Darunter steht: „Geh ran, Mama.“', 'Der Hörer hängt noch am Kabel. In der Leitung ist nur Stille.', 'Im Telefonbuch ist eine Seite umgeknickt: Notruf, Ärzte, Schlaflabore.', 'Auf dem Boden liegt ein Zettel: „Alle Leitungen belegt. Ich laufe zu euch.“'];
+{ let i = 0; for (const l of OLDB.values()) for (const a of l.pp) if (a.k === 'stop' || a.k === 'phone'){ const q = i++, C = OLDC.reduce((m, c) => Math.hypot(c.x - a.x, c.z - a.z) < Math.hypot(m.x - a.x, m.z - a.z) ? c : m), stop = a.k === 'stop', id = a.k + Math.round(a.x) + '_' + Math.round(a.z);
+  interact.push({type:'fund', x:a.x + Math.sin(a.rot)*1.1, z:a.z + Math.cos(a.rot)*1.1, fund:{tun:stop ? 'Fahrplan lesen' : 'Telefonzelle ansehen', fn:() => stop ? haltLesen(C, q, id) : zelleSehen(q, id)}}); } }
+function haltLesen(C, q, id){
+  const w = OLDC.filter(c => c !== C).sort((a, b) => Math.hypot(a.x - C.x, a.z - C.z) - Math.hypot(b.x - C.x, b.z - C.z)), ziel = [w[q % Math.min(3, w.length)], w[(q + 1) % Math.min(3, w.length)]].filter(Boolean), u = TIEFEN.filter(c => /bahn|Linie/i.test(c.name)).sort((a, b) => Math.hypot(a.x - C.x, a.z - C.z) - Math.hypot(b.x - C.x, b.z - C.z))[0], neu = !(G.halt = G.halt || {})[id];
+  aktRede('Haltestelle', C.name, [`Linie ${11 + q % 7} nach <b>${ziel[0].name}</b>, alle 12 Minuten. Linie ${20 + q % 9} nach <b>${(ziel[1] || ziel[0]).name}</b>, alle 20 Minuten.<br><br>Letzter Eintrag des Fahrers: <b>${HALT_ENDE[q % HALT_ENDE.length]}</b>. Danach fuhr hier nichts mehr.`, `Neben dem Fahrplan hängt ein Stadtplan.${neu ? ' Du zeichnest die Straßen auf deiner Karte ein.' : ' Du hast ihn schon abgezeichnet.'}${u ? ` Der nächste Bahnhof der U-Bahn: <b>${u.name}</b>, ${dirWord(u.x - C.x, u.z - C.z)}.` : ''}`], () => { if (neu){ G.halt[id] = 1; reveal(C.x, C.z, C.r || 120); message(`Stadtplan von ${C.name} übernommen`, '#cfe8ff'); saveGame(false); } });
+}
+function zelleSehen(q, id){
+  const neu = !(G.halt = G.halt || {})[id], geld = 8 + q*7 % 17; aktRede('Telefonzelle', 'seit 2050 außer Betrieb', [ZELLE_TXT[q % ZELLE_TXT.length] + (neu ? `<br><br>Im Münzfach klimpert es: <b>${geld} Gold</b>.` : '<br><br>Das Münzfach ist leer.')], () => { if (neu){ G.halt[id] = 1; G.gold += geld; sfx('coin'); saveGame(false); } });
+}
 // ============================================================ Sprachen (Deutsch / English)
 // Übersetzt Menüs, Knöpfe und Anzeigen automatisch im ganzen Dokument. Texte der Figuren folgen später.
 const LANGS = {de:'Deutsch', en:'English'};
@@ -9430,7 +9604,7 @@ const TR_EN = {
   'Stärke':'Strength','Geschick':'Dexterity','Intelligenz':'Intelligence','Vitalität':'Vitality','Glück':'Luck',
   'Erschaffe deinen Charakter':'Create your character','Abenteuer beginnen':'Begin adventure',
   // Händler & Dialoge
-  'Kaufen':'Buy','Verkaufen':'Sell','Herstellen':'Craft','Annehmen':'Accept','Später':'Later','Danke':'Thanks','Danke!':'Thanks!','Schließen':'Close','Auf Wiedersehen':'Goodbye','Nein danke':'No thanks','Bin dran!':'On it!','Belohnung nehmen':'Take reward','Belohnungen abholen':'Collect rewards','Registrieren':'Register','Aushängebrett':'Notice board','Dein Gold:':'Your gold:','Verkauft':'Sold','Nichts zu verkaufen.':'Nothing to sell.','Meisterstücke':'Masterworks','Raritäten':'Rarities','Selbst herstellen lassen':'Have it crafted','Verzaubern':'Enchant','✦ Verzaubern':'✦ Enchant','✦ Verzauberungstisch':'✦ Enchanting table','Bücher zu kaufen':'Books for sale','noch keine Verzauberung':'no enchantment yet','Monster-Lexikon':'Bestiary','Lager':'Storage','Kopfgeld kassieren':'Collect bounty','Heilen lassen (kostenlos)':'Get healed (free)','Dein Pferd':'Your horse','Karte öffnen':'Open map',"Los geht's!":"Let's go!",'Eingang · Ebene 1':'Entrance · Floor 1',
+  'Kaufen':'Buy','Verkaufen':'Sell','Herstellen':'Craft','Annehmen':'Accept','Später':'Later','Danke':'Thanks','Danke!':'Thanks!','Schließen':'Close','Auf Wiedersehen':'Goodbye','Nein danke':'No thanks','Bin dran!':'On it!','Belohnung nehmen':'Take reward','Belohnungen abholen':'Collect rewards','Registrieren':'Register','Aushängebrett':'Notice board','Dein Gold:':'Your gold:','Verkauft':'Sold','Nichts zu verkaufen.':'Nothing to sell.','Meisterstücke':'Masterworks','Raritäten':'Rarities','Selbst herstellen lassen':'Have it crafted','Verzaubern':'Enchant','✦ Verzaubern':'✦ Enchant','✦ Verzauberungstisch':'✦ Enchanting table','Bücher zu kaufen':'Books for sale','noch keine Verzauberung':'no enchantment yet','Somniden-Lexikon':'Somnid lexicon','Lager':'Storage','Kopfgeld kassieren':'Collect bounty','Heilen lassen (kostenlos)':'Get healed (free)','Dein Pferd':'Your horse','Karte öffnen':'Open map',"Los geht's!":"Let's go!",'Eingang · Ebene 1':'Entrance · Floor 1',
   'Körper':'Body','Statur':'Build','Größe':'Height','Haut':'Skin','Frisur':'Hair','Haarfarbe':'Hair color','Bart':'Beard','Ohren':'Ears','Augen':'Eyes','Augenfarbe':'Eye color','Oberteil':'Top','Hose':'Trousers','Männlich':'Male','Weiblich':'Female','Schlank':'Slim','Normal':'Normal','Kräftig':'Sturdy','Klein':'Small','Mittel':'Medium','Groß':'Tall','Kurz':'Short','Lang':'Long','Zopf':'Braid','Dutt':'Bun','Wild':'Wild','Seitenscheitel':'Side part','Glatze':'Bald','Kein Bart':'No beard','Stoppeln':'Stubble','Kinnbart':'Goatee','Vollbart':'Full beard','Rund':'Round','Kleine Spitzen':'Small points','Spitz':'Pointed','Dein Name':'Your name',
   '🔊 Tippe irgendwo, um die Musik zu starten':'🔊 Tap anywhere to start the music',
   'Heute Nacht: Blutmond':'Tonight: Blood Moon','Blutmond!':'Blood Moon!','Z z z …':'Z z z …',
@@ -9553,7 +9727,7 @@ function openOverlay(name){
   if (overlay && overlay !== name) closeOverlay(true);
   overlay = name; attackHeld = false;
   if (OV[name]) $(OV[name]).style.display = 'grid';
-  if (name === 'map'){ mapCenterOnPlayer(); requestAnimationFrame(drawBigMap); }
+  if (name === 'map'){ mapCenterOnPlayer(); { const z = mapZu || folgePunkt(); mapZu = null; if (z) mapZeig(z); } requestAnimationFrame(drawBigMap); }
   if (name === 'inv') renderInv();
   if (name === 'look') renderLook();
   if (name === 'menu'){ updateSoundBtns(); $('mDev').style.display = settings.dev ? '' : 'none'; }
@@ -9656,7 +9830,7 @@ function drawIcons(c, toX, toY, big){
   for (const cv of TIEFEN){
     const known = discovered.caves[cv.id];
     if (!known && !big) continue;
-    const x = toX(cv.x, cv.z), y = toY(cv.z, cv.x);
+    const x = toX(cv.x, cv.z), y = toY(cv.z, cv.x); if (!known && Object.values(G.quests).some(q => q.type === 'visit' && !q.reached && q.place === 'cave:' + cv.id)) continue;   // das Questziel hat seine eigene Marke mit Namen
     if (!known){ c.globalAlpha = 0.55; c.fillStyle = '#87977b'; c.beginPath(); c.moveTo(x, y-6); c.lineTo(x+6, y+5); c.lineTo(x-6, y+5); c.closePath(); c.fill(); c.font = '700 12px Inter, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#cdd4b8'; c.fillText('Eingang?', x, y-10); c.globalAlpha = 1; continue; }
     c.fillStyle = '#87977b'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y-7); c.lineTo(x+7, y+6); c.lineTo(x-7, y+6); c.closePath(); c.fill(); c.stroke();
     if (big){ c.font = '700 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; const n = `${cv.name} (Lv ${cv.lvl})`; c.strokeText(n, x, y-12); c.fillStyle = '#cdd4b8'; c.fillText(n, x, y-12); }
@@ -9720,6 +9894,7 @@ function questPoint(q, from){
 }
 function questTargets(){ const from = mode === 'int' ? {x:inside.door.x, z:inside.door.z} : player.pos, out = []; for (const q of Object.values(G.quests)){ const p = questPoint(q, from); if (p) out.push({x:p.x, z:p.z, q}); } { const a = aktPunkt(); if (a) out.push(a); } return out; }
 function questTarget(){
+  { const p = folgePunkt(); if (p) return p; }   // der verfolgten Quest zeigt der Pfeil immer nach
   let best = null, bd = 1e9;
   for (const p of questTargets()){ const d = Math.hypot(p.x-player.pos.x, p.z-player.pos.z); if (d < bd){ bd = d; best = p; } }
   return best;
@@ -9754,6 +9929,10 @@ function drawBigMap(){
   const toX = x => (x - mv.cx)*k + W/2, toY = z => (z - mv.cz)*k + H/2;
   bc.save(); bc.scale(dpr, dpr); const toXd = x => toX(x)/dpr, toYd = z => toY(z)/dpr;
   drawIcons(bc, toXd, toYd, true); { const pp = mode === 'int' ? inside.door : player.pos; drawArrow(bc, toXd(pp.x), toYd(pp.z), 12); }
+  // Ziele außerhalb des Ausschnitts: Pfeil am Rand mit Namen und Entfernung
+  { const w = W/dpr, h = H/dpr, pp = mode === 'int' ? inside.door : player.pos, da = [[w/2, 24, 90], [w - 40, 120, 90]]; for (const p of questTargets()){ const x = toXd(p.x), y = toYd(p.z); if (x > 14 && x < w - 14 && y > 26 && y < h - 14) continue; const a = Math.atan2(y - h/2, x - w/2), m = Math.min((w/2 - 26)/Math.max(1e-6, Math.abs(Math.cos(a))), (h/2 - 30)/Math.max(1e-6, Math.abs(Math.sin(a)))), X = w/2 + Math.cos(a)*m; let Y = h/2 + Math.sin(a)*m; for (let i = 0; i < 6 && da.some(q => Math.abs(q[0] - X) < q[2] && Math.abs(q[1] - Y) < 26); i++) Y += Y < h/2 ? 28 : -28; da.push([X, Y, 150]);
+    bc.save(); bc.translate(X, Y); bc.rotate(a); bc.fillStyle = '#ffd84a'; bc.strokeStyle = '#3a2a00'; bc.lineWidth = 2; bc.beginPath(); bc.moveTo(14, 0); bc.lineTo(-8, -10); bc.lineTo(-8, 10); bc.closePath(); bc.fill(); bc.stroke(); bc.restore();
+    const t = `${p.q.title} · ${ruf(Math.hypot(p.x - pp.x, p.z - pp.z))} Ruf`, li = X > w/2; bc.font = '700 13px Inter, sans-serif'; bc.textAlign = Math.abs(X - w/2) < w*0.3 ? 'center' : li ? 'right' : 'left'; const tx = bc.textAlign === 'center' ? X : li ? X - 18 : X + 18, ty = bc.textAlign === 'center' ? Y + (Y < h/2 ? 28 : -18) : Y + 5; bc.lineWidth = 4; bc.strokeStyle = 'rgba(20,12,4,.9)'; bc.strokeText(t, tx, ty); bc.fillStyle = '#ffe9a8'; bc.fillText(t, tx, ty); } }
   // Maßstab
   const Wd = W/dpr, Hd = H/dpr, kd = k/dpr, opts = [5,10,25,50,100,200], want = 120/kd/RUF, n = opts.find(o => o >= want) || 200, px = n*RUF*kd;
   bc.fillStyle = 'rgba(38,61,53,.88)'; bc.fillRect(10, Hd - 34, px + 20, 26); bc.strokeStyle = '#d8d0b9'; bc.lineWidth = 3; bc.beginPath(); bc.moveTo(20, Hd - 16); bc.lineTo(20 + px, Hd - 16); bc.moveTo(20, Hd - 22); bc.lineTo(20, Hd - 12); bc.moveTo(20 + px, Hd - 22); bc.lineTo(20 + px, Hd - 12); bc.stroke();
@@ -9761,6 +9940,8 @@ function drawBigMap(){
   bc.font = '800 22px Cinzel, serif'; bc.lineWidth = 5; bc.strokeStyle = 'rgba(0,0,0,.7)'; bc.strokeText('N', Wd/2, 28); bc.fillStyle = '#e9d9a8'; bc.fillText('N', Wd/2, 28);
   bc.restore();
 }
+let mapZu = null, mapNr = 0;
+function mapZeig(p){ const pp = mode === 'int' ? inside.door : player.pos, r = bigC.getBoundingClientRect(), f = r.height ? r.width/r.height : 1.7; mv.cx = (pp.x + p.x)/2; mv.cz = (pp.z + p.z)/2; mv.span = Math.max(420, Math.abs(p.x - pp.x)*1.35, Math.abs(p.z - pp.z)*1.5*f); }   // dich und das Ziel zusammen ins Bild
 function mapCenterOnPlayer(){ const pp = mode === 'int' ? inside.door : player.pos; mv.cx = pp.x; mv.cz = pp.z; }
 {
   const ptrs = new Map(); let pinch0 = null;
@@ -9772,7 +9953,7 @@ function mapCenterOnPlayer(){ const pp = mode === 'int' ? inside.door : player.p
     else { p.x = e.clientX; p.y = e.clientY; const [a,b] = [...ptrs.values()], d = Math.hypot(a.x-b.x, a.y-b.y); if (pinch0 && d > 10){ mv.span = Math.max(220, Math.min(HALF*2.4, pinch0.span*pinch0.d/d)); drawBigMap(); } } });
   const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = null; };
   bigC.addEventListener('pointerup', up); bigC.addEventListener('pointercancel', up);
-  $('mzIn').onclick = () => { mv.span /= 1.4; drawBigMap(); }; $('mzOut').onclick = () => { mv.span *= 1.4; drawBigMap(); }; $('mzMe').onclick = () => { mapCenterOnPlayer(); drawBigMap(); };
+  $('mzIn').onclick = () => { mv.span /= 1.4; drawBigMap(); }; $('mzOut').onclick = () => { mv.span *= 1.4; drawBigMap(); }; $('mzZiel').onclick = () => { const L = questTargets(); if (mode === 'dun' || !L.length) return message('Du hast gerade kein Ziel.', '#ffe0a0'); const p = L[mapNr++ % L.length]; mapZeig(p); drawBigMap(); message(`Ziel: ${p.q.title}`, '#ffe9a8'); }; $('mzMe').onclick = () => { mapCenterOnPlayer(); drawBigMap(); };
   addEventListener('resize', () => { if (overlay === 'map') drawBigMap(); });
 }
 
@@ -9998,6 +10179,7 @@ buildBody(); buildWeapon(); buildGearLook(); updateMarks(); buildStart();
 // Vor der ersten Änderung wandert der echte Spielstand nach DEV_KEY. G.dev = 1 heißt: dieser Stand ist ein Teststand
 const DEV = {gott:false, tab:'level'}, DEV_KEY = 'somnis_vor_test_';
 const devAn = () => !!settings.dev;
+const devTempo = () => devAn() ? DEV.tempo || 1 : 1, devFliegt = () => devAn() && DEV.flug && mode === 'over';
 function devSichern(){ if (G.dev) return; try { if (STORAGE_OK) localStorage.setItem(DEV_KEY + (G.gid || ''), JSON.stringify(saveData())); } catch (e){ message('Dein Spielstand konnte nicht gesichert werden. Der Test wurde nicht gestartet.', '#ffb3a3'); throw e; } G.dev = 1; sys('Dein Spielstand ist gesichert. Du kannst ihn unter „Entwickler“ jederzeit zurückholen.'); }
 const devAlt = () => { try { return JSON.parse(localStorage.getItem(DEV_KEY + (G.gid || ''))); } catch (e){ return null; } };
 function devZurueck(){ const d = devAlt(); if (!d) return; d.at = Date.now(); started = false; try { localStorage.setItem(SAVE_KEY, JSON.stringify(d)); localStorage.removeItem(DEV_KEY + (G.gid || '')); } catch (e){} cloud.fallback = d; Promise.resolve(cloudPush('save', d, true)).catch(() => {}).then(() => setTimeout(() => location.reload(), 300)); }
@@ -10027,6 +10209,16 @@ function devHin(x, z, wo){
     ziel = {x:mv.cx + (sx - r.width/2)/r.width*mv.span, z:mv.cz + (sy - r.height/2)/r.width*mv.span}; box.style.left = Math.max(80, Math.min(r.width - 80, sx)) + 'px'; box.style.top = Math.max(70, sy) + 'px'; box.style.display = 'block'; });
   box.firstElementChild.onclick = e => { e.stopPropagation(); const z = ziel; weg(); if (z) devHin(z.x, z.z); }; }
 
+// ---------- Fliegen und Tempo: ohne Hindernisse über die Karte. Gegner bemerken dich dabei nicht
+function devFlug(an){
+  if (an && (mode !== 'over' || CUT.on || riding || player.inCoach || player.dead)){ message('Fliegen geht nur draußen.', '#ffd84d'); return; }
+  if (an){ devSichern(); if (player.mounted) setMounted(false); DEV.flug = true; DEV.hoch = DEV.hoch || 14; if ((DEV.tempo || 1) < 3) DEV.tempo = 3; message('Du fliegst. Mit der Leiste oben (oder Bild auf / Bild ab) änderst du die Höhe.', '#cfe8ff'); }
+  else if (DEV.flug){ DEV.flug = false; DEV.hoch = 0; DEV.h = 0; const p = devFrei(player.pos.x, player.pos.z); player.pos.set(p.x, terrH(p.x, p.z), p.z); player.inv = Math.max(player.inv, 2); sfx('thud'); } devLeiste();
+}
+const devBar = document.createElement('div'); devBar.id = 'devBar'; devBar.style.cssText = 'position:fixed;left:50%;top:132px;transform:translateX(-50%);display:none;gap:6px;z-index:6;padding:6px;border-radius:12px;background:rgba(24,32,30,.82)'; document.body.appendChild(devBar);
+function devLeiste(){ const an = devAn() && (DEV.flug || (DEV.tempo || 1) > 1); devBar.style.display = an ? 'flex' : 'none'; if (!an) return; const b = (a, n) => `<button class="btn small" data-fl="${a}" style="min-width:48px;min-height:44px">${n}</button>`; devBar.innerHTML = (DEV.flug ? b('hoch', 'Höher') + b('tief', 'Tiefer') : b('flug', 'Fliegen')) + b('tempo', `Tempo ×${DEV.tempo || 1}`) + (DEV.flug ? b('land', 'Landen') : b('aus', 'Aus')); }
+devBar.addEventListener('pointerdown', e => { const b = e.target.closest('[data-fl]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const a = b.dataset.fl, S = [1, 3, 8, 15]; if (a === 'hoch') DEV.hoch = Math.min(70, DEV.hoch + 8); if (a === 'tief') DEV.hoch = Math.max(2, DEV.hoch - 8); if (a === 'tempo') DEV.tempo = S[(S.indexOf(DEV.tempo || 1) + 1) % 4]; if (a === 'aus') DEV.tempo = 1; if (a === 'flug') return devFlug(true); if (a === 'land') return devFlug(false); sfx('click'); devLeiste(); });
+addEventListener('keydown', e => { if (!devFliegt() || overlay || !/^Page(Up|Down)$/.test(e.code)) return; e.preventDefault(); DEV.hoch = Math.max(2, Math.min(70, DEV.hoch + (e.code === 'PageUp' ? 4 : -4))); });
 // ---------- Geschichte: an den Anfang einer Aufgabe springen, mit allem, was man bis dahin hätte
 function devAkt(n, s){
   devSichern(); const L = lab(), A = G.akt = {n, schritt:s, wahl:null}, ab = (N, S) => n > N || n === N && s >= S; G.film = G.film || {}; if (G.tut < 99) G.tut = 99;
@@ -10053,13 +10245,14 @@ Object.assign(DEV_FILM, {
   funker:() => { devAkt(3, 0); const e = aktNpc('seewinkel', 'emil'); devHin(e.x, e.z + 2, 'Funker Emil'); },
   funkspruch:() => { devAkt(3, 3); if (!devHin(TURM.x, TURM.z + 5)) return; enterDungeon(TURM, TURM.tief); for (const e of [...enemies]) e.remove(); dun.bossDead = true; player.pos.set(dun.stairs.x, 0, dun.stairs.z + 1.6); message('Schließe das Antennenkabel an, dann startet der Film.', '#cfe8ff'); },
 });
+DEV_FILM.somniden = () => { devAkt(1, 2); const K = lab().known; for (const k of ['schleimgel', 'wurzel', 'kraut']) K[k] = 1; };   // drei Proben sind untersucht, der Film startet nach dem Schließen
 Object.assign(DEV_FILM, {morgen:() => { devAkt(4, 4); G.film.schlafhalle = 1; devHalle(); }});
 function devHalle(){ if (!devHin(HALLE.x, HALLE.z + 2)) return; enterBuilding(HALLE); player.pos.set(0, 0, -1.4); player.face.set(0, 0, -1); message('Setz dich zu Jona, dann startet der Film.', '#cfe8ff'); }
 
 function openDev(){
   if (!started || CUT.on) return; const T = DEV.tab, tab = (k, n) => `<button class="tab ${T === k ? 'on' : ''}" data-dtab="${k}">${n}</button>`, b = (a, n, x = '') => `<button class="btn small" data-dev="${a}" ${x}>${n}</button>`, reihe = h => `<div class="menu row" style="flex-wrap:wrap;gap:8px;margin:8px 0;justify-content:flex-start">${h}</div>`; let h = '';
   if (T === 'level') h = `<p>Level <b style="font-size:26px">${G.level}</b> <span class="dim">· ${G.pts || 0} freie Statuspunkte · ${maxHp()} Leben</span></p>${reihe(b('lv-10', '−10') + b('lv-1', '−1') + b('lv+1', '+1') + b('lv+10', '+10') + [1, 5, 10, 15, 20, 30, 50, 100].map(n => b('lv=' + n, 'Level ' + n)).join(''))}<p class="dim">Beim Senken gehen erst freie, dann verteilte Statuspunkte weg.</p>${reihe(b('gold', '+1000 Gold') + b('heil', 'Leben voll') + b('gott', `Unverwundbar: ${DEV.gott ? 'an' : 'aus'}`) + b('lab', 'Labor sofort fertig') + b('labup', `Labor-Stufe +1 (jetzt ${lab().lvl})`, lab().lvl >= 5 ? 'disabled' : '') + b('mat', 'Proben für alle Mittel') + b('zeit', isNight() ? 'Es wird Tag' : 'Es wird Nacht'))}`;
-  if (T === 'karte') h = `<p>Tippe auf der großen Karte auf eine Stelle, dann auf „Hierher springen“.</p>${reihe(b('map', 'Karte öffnen') + (aktPunkt() ? b('ziel', 'Zum Ziel der Geschichte') : ''))}<p class="dim">Dörfer und Städte</p>${reihe(TOWNS.map((t, i) => b('t' + i, t.name)).join(''))}<p class="dim">Alte Städte</p>${reihe(OLDC.map((c, i) => b('o' + i, c.name)).join(''))}<p class="dim">Unter der Erde (Eingang)</p>${reihe(TIEFEN.map((c, i) => b('c' + i, `${c.name} (Lv ${c.lvl})`)).join(''))}`;
+  if (T === 'karte') h = `<p>Tippe auf der großen Karte auf eine Stelle, dann auf „Hierher springen“.</p>${reihe(b('map', 'Karte öffnen') + (aktPunkt() ? b('ziel', 'Zum Ziel der Geschichte') : ''))}<p class="dim">Fliegen und Tempo: Oben im Bild erscheint eine Leiste mit Höher, Tiefer, Tempo und Landen.</p>${reihe(b('flug', DEV.flug ? 'Landen' : 'Fliegen') + [1, 3, 8, 15].map(n => b('tempo' + n, `Tempo ×${n}`, (DEV.tempo || 1) === n ? 'style="outline:2px solid #ffd84a"' : '')).join(''))}<p class="dim">Dörfer und Städte</p>${reihe(TOWNS.map((t, i) => b('t' + i, t.name)).join(''))}<p class="dim">Alte Städte</p>${reihe(OLDC.map((c, i) => b('o' + i, c.name)).join(''))}<p class="dim">Unter der Erde (Eingang)</p>${reihe(TIEFEN.map((c, i) => b('c' + i, `${c.name} (Lv ${c.lvl})`)).join(''))}`;
   if (T === 'film') h = `<p><b>Abspielen</b> zeigt den Film sofort. <b>Zum Auslöser</b> bringt dich dorthin, wo er im Spiel startet, und setzt ihn auf „noch nicht gesehen“.</p>${FILME.map(f => `<div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 0;border-top:1px solid rgba(135,151,123,.35)"><span style="flex:1;min-width:210px"><b>${f.n}</b> <span class="dim">${filmSeen(f.id) ? '· gesehen' : ''}</span><br><small class="dim">Startet: ${f.wann || f.d}</small></span>${b('p:' + f.id, 'Abspielen')}${DEV_FILM[f.id] ? b('a:' + f.id, 'Zum Auslöser') : ''}</div>`).join('')}`;
   if (T === 'story') h = `<p>Springe an den Anfang einer Aufgabe. Was du bis dahin brauchst, bekommst du dazu.</p>${Object.keys(AKT_N).map(n => `<p class="dim">${AKT_TITEL[n]}</p>${reihe(AKT_N[n].map((a, s) => b(`s${n}.${s}`, `${s + 1}. ${a}`, G.akt && G.akt.n === +n && G.akt.schritt === s ? 'style="outline:2px solid #ffd84a"' : '')).join(''))}`).join('')}`;
   const alt = devAlt(); craftEl.dataset.mode = 'dev'; openOverlay('craft');
@@ -10069,9 +10262,10 @@ craftEl.addEventListener('click', e => {
   const t = e.target.closest('[data-dtab]'), k = e.target.closest('[data-dev]'); if (!t && !k) return; e.stopPropagation(); if (t){ DEV.tab = t.dataset.dtab; sfx('click'); craftEl.scrollTop = 0; return openDev(); }
   const a = k.dataset.dev, m = a.slice(1), num = +m; if (a === 'zu') return closeOverlay(); if (a === 'zurueck'){ if (DEV.arm2 && Date.now() - DEV.arm2 < 5000) return devZurueck(); DEV.arm2 = Date.now(); DEV.arm = true; return openDev(); }
   if (a === 'map') return openOverlay('map'); if (a === 'ziel'){ const z = aktPunkt(); return z && devHin(z.x, z.z + 2, 'Ziel der Geschichte'); }
+  if (a === 'flug'){ devFlug(!DEV.flug); return closeOverlay(); } if (/^tempo/.test(a)){ DEV.tempo = +a.slice(5); devLeiste(); sfx('click'); return openDev(); }
   if (/^t\d/.test(a)) return devHin(TOWNS[num].x, TOWNS[num].z + 8, TOWNS[num].name); if (/^o\d/.test(a)) return devHin(OLDC[num].x, OLDC[num].z, OLDC[num].name); if (/^c\d/.test(a)) return devHin(TIEFEN[num].x, TIEFEN[num].z + 6, TIEFEN[num].name);
   if (/^p:/.test(a)){ const id = a.slice(2), F = FILME.find(f => f.id === id), alt = filmSeen(id); if (mode !== 'over' && !F.innen) return message('Diesen Film kannst du nur draußen ansehen.', '#ffd84d'); return playFilm(id, () => { if (!alt && G.film) delete G.film[id]; }); }
-  if (/^a:/.test(a)){ const id = a.slice(2); devSichern(); closeOverlay(); DEV_FILM[id](); delete G.film[id]; filmRuhe = 0; saveGame(false); return; }
+  if (/^a:/.test(a)){ const id = a.slice(2); devSichern(); closeOverlay(); DEV_FILM[id](); if (id !== 'somniden') G.film.somniden = 1; delete G.film[id]; filmRuhe = 0; saveGame(false); return; }
   if (/^s\d/.test(a)){ const [n, s] = m.split('.').map(Number); devAkt(n, s); closeOverlay(); sys(`Geschichte: ${AKT_TITEL[n]}, Aufgabe ${s + 1}`); return; }
   if (/^lv/.test(a)){ const v = +a.slice(3); devLevel(a[2] === '+' ? G.level + v : a[2] === '-' ? G.level - v : v); return openDev(); }
   devSichern();
@@ -10244,7 +10438,7 @@ function frame(now){
   yaw.position.copy(player.pos);
   const k = camSnap ? 1 : Math.min(1, dt*6 || 0.1); camSnap = false;
   const zoom = overlay === 'look';
-  const LC = zoom ? lookCam() : null, off = zoom ? {x:0, y:LC.y + LC.up, z:LC.z} : camOffset(CAM);
+  const LC = zoom ? lookCam() : null, off = zoom ? {x:0, y:LC.y + LC.up, z:LC.z} : camOffset(CAM); if (!zoom && devFliegt()){ const q = 1 + (DEV.h || 0)/45; off.x *= q; off.y *= q; off.z *= q; scene.fog.near += DEV.h*3; scene.fog.far += DEV.h*3.4; }
   const py = player.pos.y;
   let ty = py + off.y;
   if (mode === 'over' && !zoom){ for (const f of [0.35, 0.7, 1]){ const gh = groundH(player.pos.x + off.x*f, player.pos.z + off.z*f); if (gh + 2.5 > py + off.y*f) ty = Math.max(ty, gh + 2.5 + off.y*(1-f) + 1.5); } }
@@ -10269,7 +10463,7 @@ function frame(now){
   mmT -= dt; if (mmT <= 0 || mmYaw !== camView.yaw && mmT < 0.066){ mmT = 0.1; mmYaw = camView.yaw; drawMinimap(); }   // beim Drehen der Kamera öfter
 }
 requestAnimationFrame(frame);
-window.__fb = {a4:{SCHIFF, SIEDLER, JONA_NPC, heilFuer, aktKabine, aktBluete}, a3:{FUNDE, TURM, fundNehmen, aktSender, aktMarke, schutzFuer, aktNpc, dun:() => dun}, dev:{DEV, openDev, devHin, devLevel, devAkt, devFrei, devAlt, devZurueck, DEV_FILM}, camView, drawMinimap, weaponModel, limbs, body, dump:() => ({ITEMS, GEAR, WT, MEDS, POTION_RECIPES, STATIONS, ENCH, GRP, IC:Object.keys(IC), WT_ICON, SLOTS_EQ, INV_CATS}), LO:LOOK_OPTS, POST, RU, drawFrame, mus:() => ({cur:curTrack, vol:curNode && +curNode.g.gain.value.toFixed(2), mode:musicMode, h:+hourOf(G.clock).toFixed(1), ac:AC && AC.state}), chunks, folk:{FOLK, FOLK_T, AIR, FISCH, DUST}, makeHorse, houses, get cullN(){ return cullN; }, get rushV(){ return rushV; }, set rushV(v){ rushV = v; }, get mountMesh(){ return mountMesh; }, buildBody, buildWeapon, paintOps, hazards, castPattern, PATTERNS, get G(){ return G; }, setMounted: typeof setMounted === 'function' ? setMounted : null, grid, tgrid, bigObs, GRID, scene, renderer, ITEMS, POTION_RECIPES, STATIONS, roadPath, inLake, segDist, resolve, film:{FILME, playFilm, openFilmarchiv, csEnd}, kron:{KRON, LAGER, TIEFEN, openLager, lagerDa, lagerBau, altPlatz, redZone}, aktx:{AKT2, aktArchiv, NELE_NPC, halleNeu, aktLaden, aktSchritt, aktZiel, aktTick, aktRedet, aktJona, HALLE, AKT1, aktNpc}, get inside(){ return inside; }, labx:{lab, openLab, labTick, sampleProps, MEDS}, oldw:{OLDC, OLDB, DECKS, oldBlockAt, ABSEG, RIVERS, inWater, LAKES, inRiver, oldDeckAt}, RUINS, mapCanvas, HOME, HALF, TOWNS, LAKES, openRuinChest, camps, get musicHold(){ return musicHold; }, get musicMode(){ return musicMode; }, openClerk, openTrophies, openLibrary, rollDamage, xpNext, maxHp, get camera(){ return camera; }, CUT, caveGate, buildBody, openEnchant, shots, rangedAttack, GOPS, FENCE_OBS, get TUT_CAMP(){ return TUT_CAMP; }, tutStep, questsFor, setMounted, buildMount, Enemy, applyStart, playMusic, audioInit, get AC(){ return AC; }, get theme(){ return theme; }, get master(){ return master; }, player, enemies, camps, act, damagePlayer, openOverlay, closeOverlay, saveGame, readSave, TOWNS, CAVES, MOUNTAINS, discovered, interact, enterDungeon, leaveDungeon, get dun(){ return dun; }, addItem, openStation, talkTo, doInteract, get overlay(){ return overlay; }, get mode(){ return mode; }, MON, Enemy, COACH, openCoach, startRide, get riding(){ return riding; }, get bat(){ return bat; }, harvestHit, tgrid, terrH, groundH, chunks, gkey, GRID, camera, RANGES, LAKES, TITAN, HOCH, rentRoom, newDay, applySky, enterBuilding, leaveBuilding, openCivic, setMounted, get DOCKS(){ return DOCKS; }, buildInteriorFloor, doInteract, coachmanTalk, get dunChests(){ return dunChests; }, openChest, nightSpawns, isNight, get overlay(){ return overlay; }, inTown, inLake, buildBody, setPv:(r,z)=>{ pvRot=r; pvZoom=z; pvIdle=-999; }, econ:{have, canPay, takeItems, ITEMS, GEAR, MON, POTION_RECIPES}};
+window.__fb = {drin:() => inside, som:{mobBild, SOM_ART, SOM_GRP, somOrt, somQuelle, labFuell, haltLesen, schrankNehmen, folgeZiel, questPoint, devFlug, labInfo:v => { labInfo = v; openLab(); }, WIRK, LAB_UP, sampleProps, needName, openLibrary}, a4:{SCHIFF, SIEDLER, JONA_NPC, heilFuer, aktKabine, aktBluete}, a3:{FUNDE, TURM, fundNehmen, aktSender, aktMarke, schutzFuer, aktNpc, dun:() => dun}, dev:{DEV, openDev, devHin, devLevel, devAkt, devFrei, devAlt, devZurueck, DEV_FILM}, camView, drawMinimap, weaponModel, limbs, body, dump:() => ({ITEMS, GEAR, WT, MEDS, POTION_RECIPES, STATIONS, ENCH, GRP, IC:Object.keys(IC), WT_ICON, SLOTS_EQ, INV_CATS}), LO:LOOK_OPTS, POST, RU, drawFrame, mus:() => ({cur:curTrack, vol:curNode && +curNode.g.gain.value.toFixed(2), mode:musicMode, h:+hourOf(G.clock).toFixed(1), ac:AC && AC.state}), chunks, folk:{FOLK, FOLK_T, AIR, FISCH, DUST}, makeHorse, houses, get cullN(){ return cullN; }, get rushV(){ return rushV; }, set rushV(v){ rushV = v; }, get mountMesh(){ return mountMesh; }, buildBody, buildWeapon, paintOps, hazards, castPattern, PATTERNS, get G(){ return G; }, setMounted: typeof setMounted === 'function' ? setMounted : null, grid, tgrid, bigObs, GRID, scene, renderer, ITEMS, POTION_RECIPES, STATIONS, roadPath, inLake, segDist, resolve, film:{FILME, playFilm, openFilmarchiv, csEnd}, kron:{KRON, LAGER, TIEFEN, openLager, lagerDa, lagerBau, altPlatz, redZone}, aktx:{AKT2, aktArchiv, NELE_NPC, halleNeu, aktLaden, aktSchritt, aktZiel, aktTick, aktRedet, aktJona, HALLE, AKT1, aktNpc}, get inside(){ return inside; }, labx:{lab, openLab, labTick, sampleProps, MEDS}, oldw:{OLDC, OLDB, DECKS, oldBlockAt, ABSEG, RIVERS, inWater, LAKES, inRiver, oldDeckAt}, RUINS, mapCanvas, HOME, HALF, TOWNS, LAKES, openRuinChest, camps, get musicHold(){ return musicHold; }, get musicMode(){ return musicMode; }, openClerk, openTrophies, openLibrary, rollDamage, xpNext, maxHp, get camera(){ return camera; }, CUT, caveGate, buildBody, openEnchant, shots, rangedAttack, GOPS, FENCE_OBS, get TUT_CAMP(){ return TUT_CAMP; }, tutStep, questsFor, setMounted, buildMount, Enemy, applyStart, playMusic, audioInit, get AC(){ return AC; }, get theme(){ return theme; }, get master(){ return master; }, player, enemies, camps, act, damagePlayer, openOverlay, closeOverlay, saveGame, readSave, TOWNS, CAVES, MOUNTAINS, discovered, interact, enterDungeon, leaveDungeon, get dun(){ return dun; }, addItem, openStation, talkTo, doInteract, get overlay(){ return overlay; }, get mode(){ return mode; }, MON, Enemy, COACH, openCoach, startRide, get riding(){ return riding; }, get bat(){ return bat; }, harvestHit, tgrid, terrH, groundH, chunks, gkey, GRID, camera, RANGES, LAKES, TITAN, HOCH, rentRoom, newDay, applySky, enterBuilding, leaveBuilding, openCivic, setMounted, get DOCKS(){ return DOCKS; }, buildInteriorFloor, doInteract, coachmanTalk, get dunChests(){ return dunChests; }, openChest, nightSpawns, isNight, get overlay(){ return overlay; }, inTown, inLake, buildBody, setPv:(r,z)=>{ pvRot=r; pvZoom=z; pvIdle=-999; }, econ:{have, canPay, takeItems, ITEMS, GEAR, MON, POTION_RECIPES}};
 // Prüfbogen: viele Figuren auf einmal (nur für Tests)
 window.__fb.sheet = (list, W = 1500, H = 1500, cols = 5) => { ensurePreview(); const sc = new THREE.Scene(); sc.background = new THREE.Color(0x6f8f78); sc.add(new THREE.HemisphereLight(0xcfe3ff, 0x4a5a3a, 0.58)); const d = new THREE.DirectionalLight(0xfff3df, 0.78); d.position.set(-2, 3, 3); sc.add(d); const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'), s = Math.floor(W/cols), cam = new THREE.PerspectiveCamera(24, 1, 0.1, 20); list = list || Array.from({length:cols*cols}, (_, i) => ({})); pvR.setPixelRatio(1); pvR.setSize(s, s, false); pvR._w = -1; list.forEach((o, i) => { const p = makeCharacter(Object.assign({}, LOOK_DEFAULT, o), o.eq || {}); p.root.rotation.y = Math.PI + (o.ry ?? 0.35); if (o.pose) o.pose(p); sc.add(p.root); const z = o.z || 0; cam.position.set(0, (o.cy ?? (z ? 1.75 : 0.98)) + 0.08, z || 5.2); cam.lookAt(0, o.cy ?? (z ? 1.75 : 0.98), 0); pvR.render(sc, cam); c.drawImage(pvR.domElement, (i % cols)*s, Math.floor(i/cols)*s); sc.remove(p.root); freeFig(p.root); }); pvR.setPixelRatio(Math.min(2, devicePixelRatio)); return cv.toDataURL(); };
 }

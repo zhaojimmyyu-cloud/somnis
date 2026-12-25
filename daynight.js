@@ -77,8 +77,8 @@ function updateDayNight(dt){
   const before = G.clock;
   G.clock += dt;
   if (before < DAYLEN && G.clock >= DAYLEN){
-    if (isBloodDay()){ sys('Der Blutmond steigt auf! Die Monster werden rasend …'); sfx('charge'); }
-    else { sys(moonPhase() === 2 ? 'Die Nacht bricht herein – Vollmond. Mehr Monster sind unterwegs.' : 'Die Nacht bricht herein. Bleib in der Nähe der Laternen …'); }
+    if (isBloodDay()){ sys('Der Blutmond steigt auf! Die Somniden werden rasend …'); sfx('charge'); }
+    else { sys(moonPhase() === 2 ? 'Die Nacht bricht herein – Vollmond. Mehr Somniden sind unterwegs.' : 'Die Nacht bricht herein. Bleib in der Nähe der Laternen …'); }
   }
   if (G.clock >= CYC){ G.clock -= CYC; newDay(); }
   if (mode === 'over') applySky();

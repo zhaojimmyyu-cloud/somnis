@@ -115,21 +115,25 @@ const LORE = [
   ['Die Ärzte', 'Auch sie schliefen ein. Ihr Wissen liegt noch in den Bunkern, Laboren und Krankenhäusern der alten Städte.'],
   ['Die Roten', 'Achte auf den Rand der Augen. Der rote Schimmer heißt: Dieser Mensch schläft nie ein. Fehlt er, weiß niemand, wie viel Zeit bleibt.'],
   ['Die Schlafzonen', 'Wo der Staub violett in der Luft hängt, bleib nicht zu lange. Tiere und Pflanzen haben sich dort über 80 Jahre verändert.'],
+  ['Die Somniden', 'Auch die Tiere schliefen ein, und viele Arten starben aus. Manche trugen aber ein eigenes Gen in sich, schwächer als das der Roten. Es hielt sie wach, doch die Krankheit veränderte ihren Körper. Wir nennen sie Somniden.'],
+  ['Gewandelte und Umgeformte', 'Bei den Gewandelten erkennt man das Tier noch. Die Umgeformten haben eine völlig neue Gestalt bekommen.'],
+  ['Die Erwachten', 'Während die Menschen einschliefen, wachten die Pflanzen auf. Somnis hat in ihnen Gene eingeschaltet, die sonst schlafen. Seitdem laufen Pilze, Wurzeln und Baumstämme.'],
+  ['Warum das Labor sie braucht', 'Somniden atmen den Staub seit 80 Jahren und schlafen nicht ein. In ihrem Gewebe steckt, was dagegen hilft: Wach, Klar, Stark und Schutz.'],
   ['Die alten Städte', 'Astravia hatte eine Million Lichter. Heute zählt man dort die Sterne.'],
-  ['Der Blutmond', 'Jeder zweite Vollmond färbt sich rot. In diesen Nächten verlieren die veränderten Tiere ihre Scheu.'],
+  ['Der Blutmond', 'Jeder zweite Vollmond färbt sich rot. In diesen Nächten verlieren die Somniden ihre Scheu.'],
 ];
 function openLibrary(T, tab){
-  const tabs = `<div class="tabs"><button class="tab${tab === 'lex' ? ' on' : ''}" data-lt="lex">Monster-Lexikon</button><button class="tab${tab === 'lore' ? ' on' : ''}" data-lt="lore">Geschichte</button></div>`;
+  const tabs = `<div class="tabs"><button class="tab${tab === 'lex' ? ' on' : ''}" data-lt="lex">Somniden-Lexikon</button><button class="tab${tab === 'lore' ? ' on' : ''}" data-lt="lore">Geschichte</button></div>`;
   let body = '';
   if (tab === 'lex'){
     const list = Object.entries(MON).filter(([k,m]) => !m.bio.includes('wild') || true).sort((a,b) => a[1].lv[0] - b[1].lv[0]);
     const known = list.filter(([k]) => G.killsBy[k]).length;
-    body = `<div class="dim">${known} von ${list.length} Kreaturen erforscht. Besiege eine Kreatur, um ihren Eintrag freizuschalten.</div><div class="wgrid">${list.map(([k,m]) => { const n = G.killsBy[k] || 0; if (!n) return `<div class="wc lock"><div class="wi">❔</div><div class="wn">???</div><div class="wd">Lebensraum: ${m.bio.map(b => ({meadow:'Wiesen',forest:'Wälder',mount:'Gebirge',lake:'Seen',dun:'Unter der Erde',titan:'Titanenwälder',hoch:'Hochwälder',night:'Nachts',wild:'Wiesen'})[b] || b).join(', ')}</div></div>`;
-      return `<div class="wc"><div class="wn" style="color:#${(m.col).toString(16).padStart(6,'0')}">${esc(m.n)}</div><div class="ws"><span>Leben ${m.hp}</span><span>Schaden ${m.dmg}</span><span>ab Lv ${m.lv[0]}</span></div><div class="wd">Beute: ${esc(ITEMS[m.drop] ? ITEMS[m.drop].n : '–')}${m.drop2 && ITEMS[m.drop2] ? ', ' + esc(ITEMS[m.drop2].n) : ''}</div><div class="wl">Besiegt: ${n}×</div></div>`; }).join('')}</div>`;
+    body = `<div class="dim">${known} von ${list.length} Somniden erforscht. Besiege einen, um seinen Eintrag freizuschalten.</div>${Object.entries(SOM_GRP).map(([gk, [gn, gt, gc]]) => `<h3 style="color:${gc}">${gn}</h3><div class="dim">${gt}</div><div class="wgrid">${list.filter(([k]) => (SOM_ART[k] || ['w'])[0] === gk).map(([k,m]) => { const n = G.killsBy[k] || 0; if (!n) return `<div class="wc lock"><div class="wi">❔</div><div class="wn">???</div><div class="wd">Lebensraum: ${[somOrt(k)].join(', ')}</div></div>`;
+      return `<div class="wc">${mobImg(k)}<div class="wn">${esc(m.n)}</div><div class="wd">${(SOM_ART[k] || ['', ''])[1]}</div><div class="ws"><span>Leben ${m.hp}</span><span>Schaden ${m.dmg}</span><span>ab Lv ${m.lv[0]}</span></div><div class="wd">Beute: ${[m.drop, m.drop2, m.drop3].filter(x => ITEMS[x]).map(x => esc(ITEMS[x].n)).join(', ') || '–'}</div><div class="wd">Lebt: ${somOrt(k)}</div><div class="wl">Besiegt: ${n}×</div></div>`; }).join('')}</div>`).join('')}`;
   } else if (tab === 'lore') body = LORE.map(([h, x]) => `<div class="quest" style="display:block"><b>${h}</b><div>${x}</div></div>`).join('');
   else if (tab === 'ench') body = enchCompendium();
   else { openEnchant(T + ' · Verzauberungstisch', 'lib:' + T); return; }
-  civDialog(T, tabs + body, {'[data-lt]':b => openLibrary(T, b.dataset.lt)});
+  civDialog(T, tabs + body, {'[data-lt]':b => openLibrary(T, b.dataset.lt)}); mobStart();
 }
 // ---------- Kaserne: Kopfgelder
 function bounties(t){
@@ -140,7 +144,7 @@ function bounties(t){
 function openBarracks(t, T){
   const list = bounties(t).filter(q => !G.done[q.id]);
   const card = q => { const has = G.quests[q.id], done = has && questDone(has); return `<div class="wc"><div class="wn">${esc(q.title)}</div><div class="wd">Besiege ${q.n}× ${esc(MON[q.kind].n)} in der Umgebung.</div><div class="ws"><span>${q.gold} Gold</span><span>${q.xp} XP</span></div>${done ? `<button class="btn" data-bdone="${q.id}">Kopfgeld kassieren</button>` : has ? `<div class="wl">Läuft: ${questProgText(has)}</div>` : `<button class="btn" data-btake="${q.id}">Annehmen</button>`}</div>`; };
-  civDialog(T, `<p>Der Hauptmann tippt auf das Brett: „Diese Biester bedrohen unsere Straßen. Gutes Gold für jeden, der sie erledigt.“</p><div class="wgrid">${list.map(card).join('') || '<div class="dim">Im Moment keine Kopfgelder. Schau in zwei Tagen wieder vorbei.</div>'}</div>`,
+  civDialog(T, `<p>Der Hauptmann tippt auf das Brett: „Diese Somniden bedrohen unsere Straßen. Gutes Gold für jeden, der sie erledigt.“</p><div class="wgrid">${list.map(card).join('') || '<div class="dim">Im Moment keine Kopfgelder. Schau in zwei Tagen wieder vorbei.</div>'}</div>`,
     {'[data-btake]':b => { const q = bounties(t).find(q => q.id === b.dataset.btake); q.start = G.killsBy[q.kind] || 0; G.quests[q.id] = q; sys(`Kopfgeld angenommen: ${q.title}`); questProgress(); openBarracks(t, T); },
      '[data-bdone]':b => { const q = G.quests[b.dataset.bdone]; G.gold += q.gold; delete G.quests[q.id]; G.done[q.id] = true; sfx('quest'); addXp(q.xp); addRankPts && addRankPts(2); sys(`Kopfgeld kassiert: +${q.gold} Gold`); openBarracks(t, T); }});
 }

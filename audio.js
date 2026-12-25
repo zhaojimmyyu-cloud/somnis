@@ -32,6 +32,7 @@ function noise(dur, vol, fType, f0, f1, when=0, q=1){
 }
 function bell(freq, when, vol, dur=1.2){ tone('sine', freq, 0, dur, vol, when); tone('sine', freq*2.76, 0, dur*0.5, vol*0.35, when); tone('triangle', freq*5.4, 0, dur*0.2, vol*0.12, when); }
 const lastSfx = {};
+const labTropfen = (w, v) => { const f = 260 + Math.random()*420; tone('sine', f, f*(1.7 + Math.random()*0.6), 0.06 + Math.random()*0.03, v, w); };   // eine Blase platzt: kurzer Ton, der nach oben rutscht
 function sfx(name){
   if (!AC || settings.sfx === false) return;
   const now = AC.currentTime; if (lastSfx[name] && now - lastSfx[name] < 0.04) return; lastSfx[name] = now;
@@ -63,7 +64,23 @@ function sfx(name){
     case 'coin': bell(1975, 0, 0.12, 0.35); bell(2637, 0.05, 0.1, 0.35); break;
     case 'anvil': for (const w of [0, 0.22, 0.44]){ tone('square', 1100, 0, 0.08, 0.06, w); bell(880, w, 0.22, 0.9); bell(1340, w, 0.1, 0.7); noise(0.05, 0.3, 'highpass', 5000, 0, w); } break;
     case 'brew': for (let i=0;i<6;i++) tone('sine', 300+Math.random()*500, 900, 0.08, 0.08, i*0.07); break;
-    case 'drink': for (let i=0;i<3;i++) tone('sine', 400, 700, 0.1, 0.12, i*0.12); break;
+    case 'drink': noise(0.05, 0.2, 'highpass', 2600, 1800, 0, 1); for (let i=0;i<4;i++){ const w = 0.1 + i*0.19; tone('sine', 190 + i*14, 95, 0.09, 0.3, w); tone('sine', 420 + i*30, 250, 0.05, 0.08, w + 0.05); noise(0.05, 0.12, 'lowpass', 900, 300, w); } noise(0.28, 0.07, 'bandpass', 900, 1500, 0.95, 0.8); break;   // Schlucke, dann Ausatmen
+    // Labor
+    case 'labflasche': bell(1500 + Math.random()*500, 0, 0.05, 0.25); labTropfen(0.07, 0.16); break;                                      // Probe fällt ins Glas
+    case 'labkristall': for (let i=0;i<4;i++) bell(2100 + Math.random()*1600, i*0.045, 0.045, 0.3); labTropfen(0.16, 0.1); break;          // Kristall, Licht: feines Klirren
+    case 'labhart': noise(0.05, 0.3, 'bandpass', 1500, 700, 0, 2); noise(0.05, 0.22, 'bandpass', 1200, 600, 0.09, 2); labTropfen(0.17, 0.14); break;   // Knochen, Panzer: Mörser
+    case 'labweich': noise(0.14, 0.2, 'lowpass', 1100, 300, 0, 0.7); labTropfen(0.1, 0.12); break;                                          // Fell, Pflanzen: dumpf und weich
+    case 'labgut': bell(880, 0.12, 0.09, 0.5); bell(1320, 0.2, 0.08, 0.6); break;
+    case 'labvoll': [659, 880, 1109, 1319].forEach((f, i) => bell(f, 0.1 + i*0.08, 0.09, 0.8)); for (let i=0;i<8;i++) labTropfen(0.1 + i*0.06, 0.05); break;
+    case 'labfalsch': tone('triangle', 210, 150, 0.16, 0.16, 0.08); tone('triangle', 160, 110, 0.2, 0.14, 0.24); break;
+    case 'lableer': noise(0.5, 0.16, 'bandpass', 1500, 500, 0, 1.2); for (let i=0;i<5;i++) labTropfen(0.08 + i*0.08, 0.08); break;          // ausgießen
+    case 'labstart': noise(0.35, 0.14, 'highpass', 1800, 4200, 0, 0.6); tone('sine', 90, 120, 0.7, 0.14, 0.15); for (let i=0;i<16;i++) labTropfen(0.3 + i*0.09 + Math.random()*0.05, 0.05 + i*0.004); break;   // Flamme an, es beginnt zu kochen
+    case 'labblub': for (let i=0, n = 2 + Math.floor(Math.random()*4);i<n;i++) labTropfen(Math.random()*0.8, 0.035 + Math.random()*0.03); break;
+    case 'labscan': noise(0.09, 0.12, 'highpass', 3200, 2400, 0, 1); bell(1760, 0.1, 0.05, 0.3); for (let i=0;i<4;i++) noise(0.05, 0.08, 'bandpass', 3000, 2200, 0.25 + i*0.11, 3); break;   // Glasplatte, dann Bleistift
+    case 'labwissen': bell(988, 0, 0.09, 0.5); bell(1480, 0.1, 0.08, 0.7); break;
+    case 'labfertig': tone('sine', 260, 780, 0.06, 0.34); noise(0.05, 0.3, 'bandpass', 900, 1800, 0, 2); [784, 988, 1175, 1568].forEach((f, i) => bell(f, 0.16 + i*0.08, 0.1, 1)); for (let i=0;i<6;i++) labTropfen(0.2 + i*0.09, 0.05); break;   // Korken, dann hell
+    case 'labfehl': noise(0.7, 0.24, 'highpass', 5200, 1400, 0, 0.6); tone('sine', 150, 60, 0.4, 0.3, 0.05); break;                         // Zischen, verpufft
+    case 'labbau': for (const w of [0, 0.2, 0.42]){ noise(0.05, 0.35, 'bandpass', 900, 500, w, 2); tone('triangle', 210, 120, 0.06, 0.25, w); } break;
     case 'equip': noise(0.08, 0.25, 'bandpass', 2000, 1000, 0, 2); tone('triangle', 400, 300, 0.1, 0.15, 0.04); break;
     case 'click': tone('sine', 1200, 0, 0.05, 0.08); break;
     case 'talk': tone('triangle', 520, 0, 0.08, 0.1); tone('triangle', 660, 0, 0.08, 0.08, 0.07); break;

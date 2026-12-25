@@ -3,7 +3,7 @@ const intGroup = new THREE.Group(); intGroup.visible = false; scene.add(intGroup
 let inside = null, drunkT = 0, chatT = 3;
 const RANKS = ['F','E','D','C','B','A','S'], RANK_PTS = [0,2,5,9,14,20,28];
 const HALL_CHAT = ['Wie lange dauert das denn noch?','Ich will nur meinen Stempel …','Die Steuern sind wieder gestiegen!','Mein Zaun steht auf dem Grund des Nachbarn – sagt er.','Ruhe in der Halle!','Nächster!','Hat jemand meine Kuh gesehen?','Ich bringe Holz für die Stadtkasse.','Der Bürgermeister hört heute nur bis Sonnenuntergang zu.','Mein Neffe schläft seit gestern. Wo melde ich das?'];
-const CHATTER = ['Prost!','Noch ein Schnaps!','Wart ihr schon im U-Bahnhof Waldrand?','Ein Golem soll da unten hausen …','Hicks!','Mein Schwert ist größer als deins.','Ein Orgelrücken hat mich erwischt …','Auf die Gilde!','Wer zahlt die nächste Runde?','Im alten Depot fahren keine Bahnen mehr. Da wohnt jetzt was anderes.'];
+const CHATTER = ['Prost!','Noch ein Schnaps!','Wart ihr schon im U-Bahnhof Waldrand?','Ein Geröllriese soll da unten hausen …','Hicks!','Mein Schwert ist größer als deins.','Ein Orgelrücken hat mich erwischt …','Auf die Gilde!','Wer zahlt die nächste Runde?','Im alten Depot fahren keine Bahnen mehr. Da wohnt jetzt was anderes.'];
 function intResolve(p, r){
   const b = inside.bounds;
   p.x = Math.max(b[0]+r, Math.min(b[1]-r, p.x)); p.z = Math.max(b[2]+r, Math.min(b[3]-r, p.z));
@@ -321,7 +321,7 @@ function buildHome(seed){
     ib(new THREE.BoxGeometry(1.4, 0.5, 2.2), 0x8a5a33, -W/2 + 1.0, 0.25, -D/2 + 1.4); ib(new THREE.BoxGeometry(1.3, 0.15, 1.6), 0xe8e0d0, -W/2 + 1.0, 0.55, -D/2 + 1.7); ib(new THREE.BoxGeometry(1.3, 0.18, 0.5), 0xffffff, -W/2 + 1.0, 0.6, -D/2 + 0.6); ib(new THREE.BoxGeometry(1.32, 0.12, 1.2), 0x8a2a2a, -W/2 + 1.0, 0.62, -D/2 + 1.9); }
   else if (!own) inside.spots.push({x:1, z:0.9, label:`Mit ${FIRST[seed % FIRST.length]} reden`, fn:() => homeTalk(seed)});
   const l = new THREE.PointLight(0xffd8a0, 0.9, 16); l.position.set(0, 2.6, 0); intGroup.add(l);
-  inside.spots.push({x:0, z:D/2 - 0.6, label:inn ? 'Gasthaus verlassen' : inside.door && inside.door.hut ? 'Hütte verlassen' : 'Haus verlassen', fn:() => leaveBuilding()});
+  inside.spots.push({x:0, z:D/2 - 0.6, label:inn ? 'Gasthaus verlassen' : inside.door && inside.door.hut ? 'Hütte verlassen' : 'Haus verlassen', fn:() => { if (inside.door && inside.door.hut && G.schrank){ message('Nimm zuerst deine Waffen aus dem Schrank.', '#ffd84d'); return schrankAuf(); } leaveBuilding(); }});
   inside.start = [0, D/2 - 1.6];
 }
 function buildInteriorFloor(floor){
@@ -382,10 +382,10 @@ function updateBubbles(dt){
   }
 }
 const JOKES = [
-  ['Warum kämpfen Skelette nie?', 'Ihnen fehlt der Mumm. Und die Muskeln.'],
+  ['Warum gewinnt ein Knochengänger nie im Armdrücken?', 'Ihm fehlen die Muskeln.'],
   ['Was macht ein Golem nach Feierabend?', 'Er lässt sich steinalt werden.'],
   ['Ich hab einen Schleimling gezähmt!', 'Und?', 'Er hat meine Stiefel gefressen.'],
-  ['Ein Zyklop geht zum Augenarzt …', '… und der sagt: „Einmal zudrücken reicht.“'],
+  ['Ein Einauge geht zum Augenarzt …', '… und der sagt: „Einmal zudrücken reicht.“'],
   ['Mein Gildenrang ist F.', 'F wie Fantastisch?', 'F wie „Fünfkopfkuh hat mich verprügelt“.'],
   ['Wie nennt man einen Ritter ohne Pferd?', 'Fußvolk.'],
   ['Der Drache im Hort hortet Gold.', 'Und zahlt bestimmt keine Steuern.'],
