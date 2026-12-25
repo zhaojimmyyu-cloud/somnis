@@ -4,6 +4,8 @@ Für ElevenLabs v3 oder v4 (Feld mit den eckigen Klammern). Je Film eine Aufnahm
 Alle Aufnahmen sind seit Version 94 im Spiel. Nele spricht Klara, Dr. Brandt spricht Kerstin, Jona spricht Emily.
 Der Erzähler ist immer **Robert Ranger**, damit alle Filme zusammenpassen. Andere Figuren brauchen eine eigene Stimme und eine eigene Datei.
 
+**Hinweis (Version 95):** Unten stehen die Texte, wie sie aufgenommen wurden. Im Spiel sind einige Sätze kürzer geschnitten: Ankunft („ein Brunnen“ entfällt), Schlafhalle (ohne „Für eine Weile reicht das“ und „Neunzehn Jahre alt“), Atemzug (ohne „Eine Ärztin gibt es in Morgenrot nicht“, „Sie zählt“, „Kräftig und gleichmäßig“), Funker (ohne „Sie sendete viele Jahre lang“), Funkspruch (ohne „Falls jemand wach ist“ und „Schreiben Sie mit“).
+
 ## Film 2: Ankunft in Morgenrot (Erzähler)
 
 ```text

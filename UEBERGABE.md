@@ -8,6 +8,10 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 - `buildFilmSomniden` (`somniden.js`) ist neu: Waldrand, Schafweide, Rinderweide, Wald, danach vier kurze Schnitte in Lebensräume. Niemand schaut in die Kamera, es gibt keine violetten Blitze mehr. Länge 64,5 s.
 - `filmWesen(st, art, {anf, hip, rad, gr})` zeigt ein fertiges Modell und lässt es stufenlos aus einer Anfangsform wachsen. `anf(q, c, o, nq)` setzt je Punkt Anfangsort, Anfangsfarbe und Zeitpunkt. `U.uK` 0..1 ist der Fortschritt, `U.uH` Höhe und Neigung des Körpers, `geh(phase, weite)` bewegt die Beine. Benutzt für Schaf, Rind und Baum. `schub` und `ruck` lassen das Wachstum stocken.
 - Die Sätze sind kürzer. Die Datei `25-erzaehler-somniden.mp3` ist aus derselben Aufnahme neu geschnitten.
+- **Alle Filme:** `biegHals:1` im Aussehen baut den Hals als eigenes Teil (`parts.hals`), `halsBiegen` lässt ihn mit dem Kopf gehen. Vorher blieb er gerade stehen und ragte als Stumpf heraus. Dazu runde Ellbogen. `handRuhe(p)` legt freie Hände auf die Oberschenkel.
+- `schlafBett(…, leer)`: leere Betten haben eine flache Decke. Belegte Decken sind am Fußende geschlossen. Gilt auch für die Schlafhalle im Spiel.
+- Filmarchiv: `ARCHIV_OFFEN = true` zeigt vorübergehend alle zehn Filme. **Vor der fertigen Fassung auf `false` stellen.** Aus dem Archiv gestartete Filme gelten nicht als gesehen. „Die Schlafzone“ sucht sich von dort eine Straße in der nächsten alten Stadt.
+- Kürzere Sätze auch in den Filmen Ankunft, Schlafhalle, Atemzug, Funker und Funkspruch (Dateien 26 bis 30, aus denselben Aufnahmen geschnitten).
 - `naht` in `mobmodels.js` glättet die Nahtstelle an Kugeln und Körpern. Vorher riss dort die Haut auf.
 
 ## Neu in Version 94: Jona ist deine jüngere Schwester

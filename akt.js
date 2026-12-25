@@ -287,8 +287,8 @@ function halleBetten(){   // Betten und Schläfer einmal bauen und wiederverwend
   const n = Math.max(0, Math.min(5, lab().sleepers)), da = G.akt.n > 1 ? !G.akt.alt : G.akt.schritt > 1, nl = neleWeg() && !G.akt.wach, jw = G.akt.n > 4, sig = [n, G.akt.n, da, nl].join(); if (halleCache && halleCache.sig === sig) return halleCache;
   if (halleCache){ for (const f of halleCache.figs){ f.parent && f.parent.remove(f); freeFig(f); } halleCache.g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
   const g = new THREE.Group(), figs = [], L = c => new THREE.MeshLambertMaterial({color:c}), wool = [L(0x526b52), L(0x6d6256), L(0x5a6670)], decken = [];
-  const jd = schlafBett(g, 0, -4.2, wool[0]); if (!jw) schlafLieg(g, figs, 0, -4.2, jonaLook(G.akt.n), 0.28); if (!jw) decken.push([jd, G.akt.n > 1 || G.akt.schritt > 3 ? 1.25 : 3.2]);
-  HALLE_BETT.forEach(([x, z], i) => { const m = schlafBett(g, x, z, wool[(i + 1) % 3]); if (i === 5) g.userData.neleDecke = m; if (i < n){ schlafLieg(g, figs, x, z, SCHLAEFER[i], -0.1); decken.push([m, 1.3 + i*0.13]); } });
+  const jd = schlafBett(g, 0, -4.2, wool[0], jw); if (!jw) schlafLieg(g, figs, 0, -4.2, jonaLook(G.akt.n), 0.28); if (!jw) decken.push([jd, G.akt.n > 1 || G.akt.schritt > 3 ? 1.25 : 3.2]);
+  HALLE_BETT.forEach(([x, z], i) => { const m = schlafBett(g, x, z, wool[(i + 1) % 3], i >= n && !(i === 5 && nl)); if (i === 5) g.userData.neleDecke = m; if (i < n){ schlafLieg(g, figs, x, z, SCHLAEFER[i], -0.1); decken.push([m, 1.3 + i*0.13]); } });
   { const [x, z] = HALLE_BETT[5]; if (nl){ schlafLieg(g, figs, x, z, NELE_LOOK, 0.12); decken.push([g.userData.neleDecke, 1.4]); } }
   if (da && !jw) schalLegen(g, 0, -3.5);   // Jonas Schal
   return halleCache = {sig, g, figs, decken};

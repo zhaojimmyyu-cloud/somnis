@@ -55,5 +55,6 @@ function twAnimate(){
 new MutationObserver(() => { if (overlay === 'talk' || $('talk').style.display !== 'none') twAnimate(); }).observe(talkEl, {childList:true});
 // Tippen während des Schreibens: alles sofort zeigen (Knöpfe erst danach anklickbar)
 // Auf dem Tablet öffnet schon das Berühren den Dialog; das Loslassen desselben Fingers zählt nicht als Tippen
-talkEl.addEventListener('click', e => { if (talkEl.classList.contains('typing')){ e.stopPropagation(); e.preventDefault(); if (performance.now() - TW.t0 > 450) twFinish(); } }, true);
+talkEl.addEventListener('click', e => { if (talkEl.classList.contains('typing')){ if (e.target.closest('[data-film]')) return;   // im Filmarchiv zählt schon der erste Tipp
+  e.stopPropagation(); e.preventDefault(); if (performance.now() - TW.t0 > 450) twFinish(); } }, true);
 document.addEventListener('keydown', e => { if (talkEl.classList.contains('typing') && (e.code === 'Space' || e.code === 'KeyF' || e.code === 'Enter')){ e.preventDefault(); e.stopPropagation(); twFinish(); } }, true);
