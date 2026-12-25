@@ -17,7 +17,7 @@ function devLevel(n){
 }
 
 // ---------- Springen: nächster freier, trockener Platz am Ziel
-function devFrei(x, z){ const E = HALF - 20; for (let d = 0; d < 90; d += 1.5) for (let k = 0, n = Math.max(1, Math.round(d*2)); k < n; k++){ const a = k/n*6.283, p = {x:x + Math.cos(a)*d, z:z + Math.sin(a)*d}; if (Math.abs(p.x) > E || Math.abs(p.z) > E || inRiver(p.x, p.z, 1) || inLake(p.x, p.z, 1)) continue; const q = {x:p.x, z:p.z}; resolve(q, 0.6); if (Math.hypot(q.x - p.x, q.z - p.z) < 0.02) return p; } return {x, z}; }
+function devFrei(x, z){ const E = HALF - 20; for (let d = 0; d < 90; d += 1.5) for (let k = 0, n = Math.max(1, Math.round(d*2)); k < n; k++){ const a = k/n*6.283, p = {x:x + Math.cos(a)*d, z:z + Math.sin(a)*d}; if (Math.abs(p.x) > E || Math.abs(p.z) > E || inRiver(p.x, p.z, 1) || inLake(p.x, p.z, 1)) continue; const q = {x:p.x, z:p.z}; if (oldSolidAt(p.x, p.z)) continue; resolve(q, 0.6); if (Math.hypot(q.x - p.x, q.z - p.z) < 0.02) return p; } return {x, z}; }
 function devHin(x, z, wo){
   if (CUT.on || riding || player.inCoach || player.dead){ message('Steig erst aus dem Pferdewagen aus.', '#ffd84d'); return false; }
   devSichern(); closeOverlay(); if (mode === 'dun') leaveDungeon(); if (mode === 'int') leaveBuilding(); if (player.mounted) setMounted(false);
@@ -42,6 +42,7 @@ function devAkt(n, s){
   if (ab(1, 1)) G.done.gruenau_0_0 = G.done.gruenau_0_0 || 1; if (ab(1, 2)) A.mira = 1; if (ab(1, 4)){ L.done.linderung = true; if (n === 1) gib('linderung', 1); } if (ab(2, 0)){ A.gerd = A.buch = 1; gib('notizbuch'); }
   if (n === 2 && s === 1) for (const k in LAGER_NEED) gib(k, LAGER_NEED[k]);
   if (ab(2, 2)) G.lager = Object.assign({Lunavelle:1}, G.lager); if (ab(2, 3)) L.lvl = Math.max(2, L.lvl); if (ab(2, 4)){ A.m2 = A.nele = 1; L.done.weckmittel = true; if (n === 2) gib('weckmittel'); } if (ab(3, 0)) A.wach = 1;
+  if (!ab(4, 0)){ delete L.done.schutzmittel; delete G.items.schutzmittel; L.slots = L.slots.filter(q => q.med !== 'schutzmittel'); if (G.schutz) G.schutz = {}; } if (ab(3, 2)) A.teile = {0:1, 1:1, 2:1}; if (ab(3, 3)) (G.depth = G.depth || {}).turm = Math.max(G.depth.turm || 0, TURM.tief + 1); else if (G.depth) delete G.depth.turm; if (n === 3 && s === 4) L.lvl = Math.max(3, L.lvl);
   if (n === 1 && s === 0) delete G.done.gruenau_0_0;
   aktStart(); aktT = 0; tutT = 0; updateMarks(); saveGame(false);
 }
@@ -53,6 +54,10 @@ const DEV_FILM = {
   schlafzone:() => devHin(LUNA.x, LUNA.z, 'Lunavelle'),
   erwachen:() => { devAkt(2, 4); G.film.schlafhalle = 1; devHalle(); },
 };
+Object.assign(DEV_FILM, {
+  funker:() => { devAkt(3, 0); const e = aktNpc('seewinkel', 'emil'); devHin(e.x, e.z + 2, 'Funker Emil'); },
+  funkspruch:() => { devAkt(3, 3); if (!devHin(TURM.x, TURM.z + 5)) return; enterDungeon(TURM, TURM.tief); for (const e of [...enemies]) e.remove(); dun.bossDead = true; player.pos.set(dun.stairs.x, 0, dun.stairs.z + 1.6); message('Schließe das Antennenkabel an, dann startet der Film.', '#cfe8ff'); },
+});
 function devHalle(){ if (!devHin(HALLE.x, HALLE.z + 2)) return; enterBuilding(HALLE); player.pos.set(0, 0, -1.4); player.face.set(0, 0, -1); message('Setz dich zu Jona, dann startet der Film.', '#cfe8ff'); }
 
 function openDev(){
@@ -69,7 +74,7 @@ craftEl.addEventListener('click', e => {
   const a = k.dataset.dev, m = a.slice(1), num = +m; if (a === 'zu') return closeOverlay(); if (a === 'zurueck'){ if (DEV.arm2 && Date.now() - DEV.arm2 < 5000) return devZurueck(); DEV.arm2 = Date.now(); DEV.arm = true; return openDev(); }
   if (a === 'map') return openOverlay('map'); if (a === 'ziel'){ const z = aktPunkt(); return z && devHin(z.x, z.z + 2, 'Ziel der Geschichte'); }
   if (/^t\d/.test(a)) return devHin(TOWNS[num].x, TOWNS[num].z + 8, TOWNS[num].name); if (/^o\d/.test(a)) return devHin(OLDC[num].x, OLDC[num].z, OLDC[num].name); if (/^c\d/.test(a)) return devHin(TIEFEN[num].x, TIEFEN[num].z + 6, TIEFEN[num].name);
-  if (/^p:/.test(a)){ const id = a.slice(2), F = FILME.find(f => f.id === id), alt = filmSeen(id); if (mode === 'dun' || mode === 'int' && !F.innen) return message('Diesen Film kannst du nur draußen ansehen.', '#ffd84d'); return playFilm(id, () => { if (!alt && G.film) delete G.film[id]; }); }
+  if (/^p:/.test(a)){ const id = a.slice(2), F = FILME.find(f => f.id === id), alt = filmSeen(id); if (mode !== 'over' && !F.innen) return message('Diesen Film kannst du nur draußen ansehen.', '#ffd84d'); return playFilm(id, () => { if (!alt && G.film) delete G.film[id]; }); }
   if (/^a:/.test(a)){ const id = a.slice(2); devSichern(); closeOverlay(); DEV_FILM[id](); delete G.film[id]; filmRuhe = 0; saveGame(false); return; }
   if (/^s\d/.test(a)){ const [n, s] = m.split('.').map(Number); devAkt(n, s); closeOverlay(); sys(`Geschichte: ${AKT_TITEL[n]}, Aufgabe ${s + 1}`); return; }
   if (/^lv/.test(a)){ const v = +a.slice(3); devLevel(a[2] === '+' ? G.level + v : a[2] === '-' ? G.level - v : v); return openDev(); }

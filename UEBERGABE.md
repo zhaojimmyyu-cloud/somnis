@@ -4,6 +4,11 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## Neu in Version 89: Akt 3
+- `src/turm.js` (nach film.js, vor akt.js): Fernsehturm in Astravia, drei Fundorte (`FUNDE`), Film 7 `funker` und Film 8 `funkspruch`. `TURM` selbst steht in kronfall.js (gleiche Mechanik wie der Bunker, `hoch:1` = Stockwerke statt Ebenen, `ebText`).
+- akt.js: `AKT3`, `aktEmil`, `aktSender`, `aktWahl`, `aktSchutz`, `aktSchritt3`, `aktTick3`. `G.akt.teile` = gefundene Teile, `G.akt.wahl` = erstes Dorf (`gruenau` oder `birkenfeld`), `G.schutz` = geschützte Dörfer. Das zweite Dorf kann nach dem Akt jederzeit versorgt werden.
+- Filme mit `innen` laufen jetzt auch unter der Erde und im Turm.
+
 ## Neu in Version 88: Entwickler-Optionen
 - `src/dev.js` (nach game4.js). Einschalten: Startbildschirm → Optionen → Entwickler-Optionen (`settings.dev`), danach im Spielmenü „Entwickler“.
 - Vor der ersten Änderung sichert `devSichern` den echten Stand unter `somnis_vor_test_<gid>` und setzt `G.dev = 1`. `devZurueck` holt ihn zurück.
@@ -124,7 +129,7 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 7. Kommunikation: Deutsch, kurz, mit Bild, direkte Empfehlungen.
 
 ## Offene Punkte
-- Version 89 nach `Somnis-Storyline.md`: Akt 3 mit dem Funker und dem Fernsehturm in Astravia
+- Version 90: Dörfer mit Ortsplan (Hauptstraße, Marktplatz, Häuser an Wegen). Version 91 nach `Somnis-Storyline.md`: Akt 4. Früherer Plan: Akt 3 mit dem Funker und dem Fernsehturm in Astravia
 - Vorschlag: Bushaltestellen, Telefonzellen
 
 ## Neu in Version 74

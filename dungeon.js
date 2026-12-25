@@ -68,7 +68,7 @@ function enterDungeon(cave, floor=1){
   hemi.intensity = 0.34; sun.intensity = 0.14; torch.intensity = 1.5;
   player.pos.set(dun.exit.x + 2, 0, dun.exit.z + 2); player.safe = null; camSnap = true;
   G.depth = G.depth || {}; G.depth[cave.id] = Math.max(G.depth[cave.id] || 0, floor);
-  sys(`${cave.name} · Ebene ${floor}${boss ? ' · Ein mächtiger Wächter erwartet dich!' : ''}`);
+  sys(`${cave.name} · ${ebText(cave, floor)}${boss ? ' · Ein mächtiger Wächter erwartet dich!' : ''}`);
   playMusic('dun'); sfx('stairs');
 }
 function leaveDungeon(){
@@ -81,7 +81,7 @@ function leaveDungeon(){
 function onBossKilled(e){
   if (mode !== 'dun' || !dun) return;
   dun.bossDead = true; fightT = 0; fightKind = ''; jingle('sieg', 0.2); { const d0 = dun; setTimeout(() => { if (dun === d0 && mode === 'dun') jingle('seele'); }, 13500); } if (dun.deckel) dun.deckel.visible = false; dun.glow.intensity = 0.9;
-  if (dun.cave.tief) sys('Der Weg ist frei. Hinten im Raum stehen ein Schreibtisch und alte Aktenschränke.'); else sys(`Abkürzung frei: ${dun.cave.name}. Am Eingang kannst du dich ab jetzt durch den alten Schacht direkt zu Ebene ${dun.floor + 1} abseilen.`);
+  if (dun.cave.hoch) sys('Der Weg ist frei. Hinten im Raum brennt eine kleine Lampe. Der Sender läuft noch.'); else if (dun.cave.tief) sys('Der Weg ist frei. Hinten im Raum stehen ein Schreibtisch und alte Aktenschränke.'); else sys(`Abkürzung frei: ${dun.cave.name}. Am Eingang kannst du dich ab jetzt durch den alten Schacht direkt zu Ebene ${dun.floor + 1} abseilen.`);
   G.depth = G.depth || {}; G.depth[dun.cave.id] = Math.max(G.depth[dun.cave.id] || 0, dun.floor + 1);
   G.titles.includes('Wächterbrecher') || unlockTitle('Wächterbrecher', '+5 % Schaden gegen Bosse');
   addItem('stahl', 2);
@@ -89,11 +89,12 @@ function onBossKilled(e){
 function dunNear(){
   if (!dun) return null;
   for (const c of dunChests) if (!c.open && Math.hypot(player.pos.x-c.x, player.pos.z-c.z) < 1.9) return {label:'Vorratskiste öffnen', fn:() => openChest(c)};
-  if (Math.hypot(player.pos.x-dun.exit.x, player.pos.z-dun.exit.z) < 2.2) return {label:'Nach oben', fn:() => leaveDungeon()};
+  if (Math.hypot(player.pos.x-dun.exit.x, player.pos.z-dun.exit.z) < 2.2) return {label:dun.cave.hoch ? 'Hinunter und hinaus' : 'Nach oben', fn:() => leaveDungeon()};
   if (Math.hypot(player.pos.x-dun.stairs.x, player.pos.z-dun.stairs.z) < 2.2){
+    if (dun.cave.hoch && dun.cave.tief === dun.floor) return {label:dun.bossDead ? akt3(3) ? 'Antennenkabel anschließen' : 'Den Sender ansehen' : 'Erst den Wächter besiegen', fn:() => dun.bossDead ? aktSender() : message('Solange der Wächter lebt, kommst du nicht in Ruhe an den Sender.', '#ffb08a')};
     if (dun.cave.tief === dun.floor) return {label:dun.bossDead ? 'Brandts Aufzeichnungen lesen' : 'Erst den Wächter besiegen', fn:() => dun.bossDead ? aktArchiv() : message('Solange der Wächter lebt, kommst du nicht in Ruhe an die Akten.', '#ffb08a')};
     if (dun.boss && !dun.bossDead) return {label:'Versperrt – besiege den Wächter', fn:() => message('Eine Stahlplatte versperrt die Treppe. Erst muss der Wächter besiegt sein.', '#ffb08a')};
-    return {label:`Tiefer: Ebene ${dun.floor+1}`, fn:() => enterDungeon(dun.cave, dun.floor+1)};
+    return {label:dun.cave.hoch ? `Hinauf: ${ebText(dun.cave, dun.floor + 1)}` : `Tiefer: Ebene ${dun.floor+1}`, fn:() => enterDungeon(dun.cave, dun.floor+1)};
   }
   return null;
 }
@@ -118,13 +119,13 @@ function drawDunMap(c, W, local){
 }
 
 // ---------- Schacht: nach jedem besiegten Wächter kann man direkt zur Ebene dahinter springen
-function caveWarps(cave){ const d = (G.depth || {})[cave.id] || 0; if (cave.tief) return d >= cave.tief ? [{floor:cave.tief, text:'Archiv'}] : []; return Object.keys(BOSSES).map(Number).filter(f => d > f).map(f => ({floor:f + 1, boss:BOSSES[f].n})); }
+function caveWarps(cave){ const d = (G.depth || {})[cave.id] || 0; if (cave.tief) return d >= cave.tief ? [{floor:cave.tief, text:cave.hoch ? 'Sender' : 'Archiv'}] : []; return Object.keys(BOSSES).map(Number).filter(f => d > f).map(f => ({floor:f + 1, boss:BOSSES[f].n})); }
 function caveGate(cave){
   const W = caveWarps(cave);
   if (!W.length) return enterDungeon(cave);
   openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc;
-  talkEl.innerHTML = `<div class="who">Alter Schacht <span class="dim">· ${esc(cave.name)}</span></div>
-    <p>Neben der Treppe führt ein Schacht mit Seil in die Tiefe. Wie weit willst du hinab?${cave.tief ? '' : ' Jeder besiegte Wächter macht den Weg zur Ebene dahinter frei.'}</p>
-    <div class="menu row" style="flex-wrap:wrap"><button class="btn" data-warp="1">Eingang · Ebene 1</button>${W.map(w => `<button class="btn" data-warp="${w.floor}">Ebene ${w.floor} <small style="opacity:.75">(${esc(w.text || 'nach ' + w.boss)})</small></button>`).join('')}<button class="btn ghost" data-bye>Abbrechen</button></div>`;
-  talkEl.querySelectorAll('[data-warp]').forEach(b => b.onclick = e => { e.stopPropagation(); const f = +b.dataset.warp; closeOverlay(); if (f > 1){ sfx('stairs'); message(`Du seilst dich bis Ebene ${f} ab.`, '#d8d0b9'); } enterDungeon(cave, f); });
+  talkEl.innerHTML = `<div class="who">${cave.hoch ? 'Treppenhaus' : 'Alter Schacht'} <span class="dim">· ${esc(cave.name)}</span></div>
+    <p>${cave.hoch ? 'Den Weg nach oben kennst du schon. Wie weit willst du hinauf?' : 'Neben der Treppe führt ein Schacht mit Seil in die Tiefe. Wie weit willst du hinab?'}${cave.tief ? '' : ' Jeder besiegte Wächter macht den Weg zur Ebene dahinter frei.'}</p>
+    <div class="menu row" style="flex-wrap:wrap"><button class="btn" data-warp="1">Eingang · ${ebText(cave, 1)}</button>${W.map(w => `<button class="btn" data-warp="${w.floor}">${ebText(cave, w.floor)} <small style="opacity:.75">(${esc(w.text || 'nach ' + w.boss)})</small></button>`).join('')}<button class="btn ghost" data-bye>Abbrechen</button></div>`;
+  talkEl.querySelectorAll('[data-warp]').forEach(b => b.onclick = e => { e.stopPropagation(); const f = +b.dataset.warp; closeOverlay(); if (f > 1){ sfx('stairs'); message(cave.hoch ? `Du steigst bis zum ${f}. Stock hinauf.` : `Du seilst dich bis Ebene ${f} ab.`, '#d8d0b9'); } enterDungeon(cave, f); });
 }

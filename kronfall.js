@@ -13,7 +13,9 @@ const campWeg = (x, z, R) => { for (let i = camps.length - 1; i >= 0; i--) if (!
 
 // ---------- Der Bunker: steht nicht in CAVES, damit Dorfaufträge und alte Spielstände gleich bleiben. tief = letzte Ebene, dort liegt das Archiv
 const KRON = (() => { const C = OLDC.find(c => c.name === 'Kronfall'), p = C && altPlatz(C, 9, 0.62); return p && {x:p.x, z:p.z - 3, name:'Bunker unter Kronfall', lvl:9, id:'kronfall', art:'bunker', tief:3, stadt:C, boss:{k:'minotaurus', n:'Der Nachtwächter von Kronfall'}}; })();
-const TIEFEN = KRON ? [...CAVES, KRON] : CAVES;   // für Karte und Entdeckung
+// Der Fernsehturm in der Mitte von Astravia: gleiche Mechanik, nur nach oben. Aussehen in turm.js
+const TURM = (() => { const C = OLDC.find(c => c.capital); return C && {x:C.x, z:C.z + 3.6, name:'Fernsehturm Astravia', lvl:16, id:'turm', art:'labor', tief:3, hoch:1, stadt:C, boss:{k:'troll', n:'Der Türmer von Astravia'}}; })();
+const TIEFEN = [...CAVES, KRON, TURM].filter(Boolean);   // für Karte und Entdeckung
 const tiefBoss = (cave, floor) => cave.tief ? floor === cave.tief ? cave.boss : null : BOSSES[floor];
 if (KRON){
   const {x, z} = KRON, y = terrH(x, z), B = bauer(91), bet = 0x9a968a; campWeg(x, z, 34);

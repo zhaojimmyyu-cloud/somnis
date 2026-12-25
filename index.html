@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Somnis Prototyp v88</title>
+<title>Somnis Prototyp v89</title>
 <meta name="claude:search" content="Somnis ist ein deutsches Low-Poly-Abenteuer-RPG im Browser. Man erkundet eine offene 3D-Welt mit Dörfern, verlassenen Städten, Autobahnen und Höhlen, kämpft, sammelt, stellt Ausrüstung her und forscht im Labor. Action-Rollenspiel, Open World, 3D-Spiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -374,7 +374,7 @@ svg{display:block;width:100%;height:100%}
 </div></div>
 <div class="ov" id="menu"><div class="card" style="text-align:center">
   <h2>Menü</h2>
-  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">88</b></div>
+  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">89</b></div>
   <div class="menu">
     <button class="btn" id="mResume">Weiterspielen</button>
     <button class="btn" id="mSave">Spiel speichern</button>
@@ -707,7 +707,7 @@ body.title #ctl,body.cutting #ctl{display:none!important}
   <div class="menu" id="startMenu"></div>
   <div class="sopt" id="startOpt" style="display:none"></div>
   <div class="foot" id="loading">Lade 3D-Engine …</div>
-  <div class="ver">Prototyp · Version <b class="vnum">88</b></div>
+  <div class="ver">Prototyp · Version <b class="vnum">89</b></div>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
@@ -4749,6 +4749,7 @@ const FOLK_T = new Map(), FOLK_SPEC = {
   cook:{style:'traeger', top:'#e0d8c4', jacket:'kein', pstyle:'lang', bottom:'#5a4a3c', shoe:'halb', shoes:'#4a3528', hat:'kappe', extra:'kein', bw:1.2, gloves:'kein'}, tailor:{sex:'w', style:'kimono', top:'#8a6a94', top2:'#d8c49a', jacket:'kein', pstyle:'rock', bottom:'#5a4a66', shoe:'leicht', hair:'knoten', extra:'schal', hat:'kein'},
   bowyer:{style:'schnuer', top:'#6a7a52', jacket:'weste', jackC:'#5a4230', pstyle:'eng', bottom:'#4a4234', shoe:'hoch', shoes:'#4a3222', hat:'kapuze', extra:'rolle', gloves:'finger'}, shop:{style:'hemd', top:'#c4a86a', jacket:'weste', jackC:'#6a3a34', pstyle:'lang', bottom:'#443c36', shoe:'halb', hat:'stroh', extra:'tasche', beard:'schnauz'},
   mira:{sex:'w', style:'tunika', top:'#7a4a6a', jacket:'mantel', jackC:'#5a4a5e', pstyle:'rock', bottom:'#4a3e4a', shoe:'halb', shoes:'#3a2f28', hair:'knoten', hairC:'#b8b2aa', extra:'schal', hat:'kein'}, gerd:{style:'hemd', top:'#d8d0bc', jacket:'weste', jackC:'#6a5a46', pstyle:'lang', bottom:'#5a5246', shoe:'halb', beard:'voll', hairC:'#8a7a68', hat:'kappe', extra:'kein', bw:1.18}, ilka:{sex:'w', style:'schnuer', top:'#5a6a48', jacket:'feldjacke', jackC:'#4f5f42', pstyle:'cargo', bottom:'#4a4234', shoe:'hoch', shoes:'#3f3024', hair:'zopf', hairC:'#8a8078', extra:'tasche', hat:'kein'},
+  emil:{style:'hemd', top:'#8a7f66', jacket:'weste', jackC:'#4f5a4a', pstyle:'lang', bottom:'#4a4438', shoe:'halb', beard:'voll', hair:'kurz', hairC:'#dcd8d0', extra:'schal', hat:'kein', bw:0.94},
   nele:{sex:'w', face:2, style:'schnuer', top:'#c8a45a', jacket:'kein', pstyle:'knoechel', bottom:'#5a6a72', shoe:'leicht', hair:'wellig', hairC:'#9a5a32', skin:'#f0c8a4', extra:'kein', hat:'kein'}, pfleg:{sex:'w', style:'tunika', top:'#87977b', jacket:'kein', pstyle:'lang', bottom:'#6a6256', shoe:'halb', hair:'knoten', hairC:'#4a3426', extra:'kein', hat:'kein'}, pfleger:{sex:'m', style:'hemd', top:'#c8c0a8', jacket:'weste', jackC:'#526b52', pstyle:'lang', bottom:'#4a4438', shoe:'halb', hair:'kurz', beard:'stoppel', extra:'kein', hat:'kein'},
   quest:{style:'rolli', jacket:'feldjacke', jackC:'#5f6a4c', pstyle:'cargo', bottom:'#4a4438', shoe:'wander', hat:'muetze', extra:'rucksack'}, kutscher:{style:'hemd', top:'#b0a488', jacket:'jacke', jackC:'#3f5a48', pstyle:'lang', bottom:'#4c4034', shoe:'hoch', hat:'stroh', beard:'schnauz', extra:'kein'},
   wache:{style:'rolli', top:'#4a4e54', jacket:'kein', pstyle:'lang', bottom:'#3c4046', shoe:'stiefel', extra:'kein', hat:'kein', eq:{head:'eisenhelm', chest:'kettenhemd', legs:'beinschienen', feet:'lederstiefel'}, wp:'speer'}, abenteurer:{style:'schnuer', top:'#9a8a6a', jacket:'kein', extra:'rucksack', hat:'kein', eq:{chest:'lederwams', feet:'lederstiefel', belt:'ledergurt'}, wp:'langschwert'},
@@ -6433,9 +6434,10 @@ function doInteract(){
   else if (n.type === 'labor'){ markBuilding('labor', n.t, n.x, n.z); openLab(); }
   else if (n.type === 'ruin') openRuinChest(n.ruin);
   else if (n.type === 'lager') openLager(n.lager);
+  else if (n.type === 'fund') fundNehmen(n.fund);
   else if (n.type === 'enter'){ if (n.kind !== 'home' || n.inn) markBuilding(n.st || (n.inn ? 'inn' : n.kind), n.t, n.x, n.z); enterBuilding(n); }
 }
-const intLabel = n => n.type === 'labor' ? 'Labor öffnen' : n.hut ? 'Deine Hütte betreten' : n.type === 'ruin' ? 'Alte Vorräte durchsuchen' : n.type === 'lager' ? lagerDa(n.lager) ? 'Am Lager rasten' : 'Platz für ein Lager' : n.kind === 'civic' ? `${CIV[n.civ].n} betreten` : n.type === 'fish' ? 'Angeln' : n.kind === 'smithy' ? 'Schmiede betreten' : n.kind === 'lab' ? 'Alchemielabor betreten' : n.type === 'coach' ? 'Auf den Pferdewagen steigen' : n.type === 'coachman' ? 'Mit dem Fuhrmann reden' : n.type === 'enter' ? (n.kind === 'guild' ? 'Gilde betreten' : n.kind === 'hall' ? 'Rathaus betreten' : n.kind === 'schlaf' ? 'Schlafhalle betreten' : n.inn ? 'Gasthaus betreten' : 'Haus betreten') : n.type === 'npc' ? `Mit ${n.name} reden` : n.type === 'station' ? `${STATIONS[n.st].n} öffnen` : `${n.cave.name} betreten (ab Lv ${n.cave.lvl})`;
+const intLabel = n => n.type === 'labor' ? 'Labor öffnen' : n.hut ? 'Deine Hütte betreten' : n.type === 'ruin' ? 'Alte Vorräte durchsuchen' : n.type === 'fund' ? n.fund.tun : n.type === 'lager' ? lagerDa(n.lager) ? 'Am Lager rasten' : 'Platz für ein Lager' : n.kind === 'civic' ? `${CIV[n.civ].n} betreten` : n.type === 'fish' ? 'Angeln' : n.kind === 'smithy' ? 'Schmiede betreten' : n.kind === 'lab' ? 'Alchemielabor betreten' : n.type === 'coach' ? 'Auf den Pferdewagen steigen' : n.type === 'coachman' ? 'Mit dem Fuhrmann reden' : n.type === 'enter' ? (n.kind === 'guild' ? 'Gilde betreten' : n.kind === 'hall' ? 'Rathaus betreten' : n.kind === 'schlaf' ? 'Schlafhalle betreten' : n.inn ? 'Gasthaus betreten' : 'Haus betreten') : n.type === 'npc' ? `Mit ${n.name} reden` : n.type === 'station' ? `${STATIONS[n.st].n} öffnen` : `${n.cave.name} betreten (ab Lv ${n.cave.lvl})`;
 
 // Besondere Beute benutzen: Masken anlegen, alte Waffe auspacken, Schatzkarte lesen
 function useSpecial(k){
@@ -7266,7 +7268,7 @@ function enterDungeon(cave, floor=1){
   hemi.intensity = 0.34; sun.intensity = 0.14; torch.intensity = 1.5;
   player.pos.set(dun.exit.x + 2, 0, dun.exit.z + 2); player.safe = null; camSnap = true;
   G.depth = G.depth || {}; G.depth[cave.id] = Math.max(G.depth[cave.id] || 0, floor);
-  sys(`${cave.name} · Ebene ${floor}${boss ? ' · Ein mächtiger Wächter erwartet dich!' : ''}`);
+  sys(`${cave.name} · ${ebText(cave, floor)}${boss ? ' · Ein mächtiger Wächter erwartet dich!' : ''}`);
   playMusic('dun'); sfx('stairs');
 }
 function leaveDungeon(){
@@ -7279,7 +7281,7 @@ function leaveDungeon(){
 function onBossKilled(e){
   if (mode !== 'dun' || !dun) return;
   dun.bossDead = true; fightT = 0; fightKind = ''; jingle('sieg', 0.2); { const d0 = dun; setTimeout(() => { if (dun === d0 && mode === 'dun') jingle('seele'); }, 13500); } if (dun.deckel) dun.deckel.visible = false; dun.glow.intensity = 0.9;
-  if (dun.cave.tief) sys('Der Weg ist frei. Hinten im Raum stehen ein Schreibtisch und alte Aktenschränke.'); else sys(`Abkürzung frei: ${dun.cave.name}. Am Eingang kannst du dich ab jetzt durch den alten Schacht direkt zu Ebene ${dun.floor + 1} abseilen.`);
+  if (dun.cave.hoch) sys('Der Weg ist frei. Hinten im Raum brennt eine kleine Lampe. Der Sender läuft noch.'); else if (dun.cave.tief) sys('Der Weg ist frei. Hinten im Raum stehen ein Schreibtisch und alte Aktenschränke.'); else sys(`Abkürzung frei: ${dun.cave.name}. Am Eingang kannst du dich ab jetzt durch den alten Schacht direkt zu Ebene ${dun.floor + 1} abseilen.`);
   G.depth = G.depth || {}; G.depth[dun.cave.id] = Math.max(G.depth[dun.cave.id] || 0, dun.floor + 1);
   G.titles.includes('Wächterbrecher') || unlockTitle('Wächterbrecher', '+5 % Schaden gegen Bosse');
   addItem('stahl', 2);
@@ -7287,11 +7289,12 @@ function onBossKilled(e){
 function dunNear(){
   if (!dun) return null;
   for (const c of dunChests) if (!c.open && Math.hypot(player.pos.x-c.x, player.pos.z-c.z) < 1.9) return {label:'Vorratskiste öffnen', fn:() => openChest(c)};
-  if (Math.hypot(player.pos.x-dun.exit.x, player.pos.z-dun.exit.z) < 2.2) return {label:'Nach oben', fn:() => leaveDungeon()};
+  if (Math.hypot(player.pos.x-dun.exit.x, player.pos.z-dun.exit.z) < 2.2) return {label:dun.cave.hoch ? 'Hinunter und hinaus' : 'Nach oben', fn:() => leaveDungeon()};
   if (Math.hypot(player.pos.x-dun.stairs.x, player.pos.z-dun.stairs.z) < 2.2){
+    if (dun.cave.hoch && dun.cave.tief === dun.floor) return {label:dun.bossDead ? akt3(3) ? 'Antennenkabel anschließen' : 'Den Sender ansehen' : 'Erst den Wächter besiegen', fn:() => dun.bossDead ? aktSender() : message('Solange der Wächter lebt, kommst du nicht in Ruhe an den Sender.', '#ffb08a')};
     if (dun.cave.tief === dun.floor) return {label:dun.bossDead ? 'Brandts Aufzeichnungen lesen' : 'Erst den Wächter besiegen', fn:() => dun.bossDead ? aktArchiv() : message('Solange der Wächter lebt, kommst du nicht in Ruhe an die Akten.', '#ffb08a')};
     if (dun.boss && !dun.bossDead) return {label:'Versperrt – besiege den Wächter', fn:() => message('Eine Stahlplatte versperrt die Treppe. Erst muss der Wächter besiegt sein.', '#ffb08a')};
-    return {label:`Tiefer: Ebene ${dun.floor+1}`, fn:() => enterDungeon(dun.cave, dun.floor+1)};
+    return {label:dun.cave.hoch ? `Hinauf: ${ebText(dun.cave, dun.floor + 1)}` : `Tiefer: Ebene ${dun.floor+1}`, fn:() => enterDungeon(dun.cave, dun.floor+1)};
   }
   return null;
 }
@@ -7316,15 +7319,15 @@ function drawDunMap(c, W, local){
 }
 
 // ---------- Schacht: nach jedem besiegten Wächter kann man direkt zur Ebene dahinter springen
-function caveWarps(cave){ const d = (G.depth || {})[cave.id] || 0; if (cave.tief) return d >= cave.tief ? [{floor:cave.tief, text:'Archiv'}] : []; return Object.keys(BOSSES).map(Number).filter(f => d > f).map(f => ({floor:f + 1, boss:BOSSES[f].n})); }
+function caveWarps(cave){ const d = (G.depth || {})[cave.id] || 0; if (cave.tief) return d >= cave.tief ? [{floor:cave.tief, text:cave.hoch ? 'Sender' : 'Archiv'}] : []; return Object.keys(BOSSES).map(Number).filter(f => d > f).map(f => ({floor:f + 1, boss:BOSSES[f].n})); }
 function caveGate(cave){
   const W = caveWarps(cave);
   if (!W.length) return enterDungeon(cave);
   openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc;
-  talkEl.innerHTML = `<div class="who">Alter Schacht <span class="dim">· ${esc(cave.name)}</span></div>
-    <p>Neben der Treppe führt ein Schacht mit Seil in die Tiefe. Wie weit willst du hinab?${cave.tief ? '' : ' Jeder besiegte Wächter macht den Weg zur Ebene dahinter frei.'}</p>
-    <div class="menu row" style="flex-wrap:wrap"><button class="btn" data-warp="1">Eingang · Ebene 1</button>${W.map(w => `<button class="btn" data-warp="${w.floor}">Ebene ${w.floor} <small style="opacity:.75">(${esc(w.text || 'nach ' + w.boss)})</small></button>`).join('')}<button class="btn ghost" data-bye>Abbrechen</button></div>`;
-  talkEl.querySelectorAll('[data-warp]').forEach(b => b.onclick = e => { e.stopPropagation(); const f = +b.dataset.warp; closeOverlay(); if (f > 1){ sfx('stairs'); message(`Du seilst dich bis Ebene ${f} ab.`, '#d8d0b9'); } enterDungeon(cave, f); });
+  talkEl.innerHTML = `<div class="who">${cave.hoch ? 'Treppenhaus' : 'Alter Schacht'} <span class="dim">· ${esc(cave.name)}</span></div>
+    <p>${cave.hoch ? 'Den Weg nach oben kennst du schon. Wie weit willst du hinauf?' : 'Neben der Treppe führt ein Schacht mit Seil in die Tiefe. Wie weit willst du hinab?'}${cave.tief ? '' : ' Jeder besiegte Wächter macht den Weg zur Ebene dahinter frei.'}</p>
+    <div class="menu row" style="flex-wrap:wrap"><button class="btn" data-warp="1">Eingang · ${ebText(cave, 1)}</button>${W.map(w => `<button class="btn" data-warp="${w.floor}">${ebText(cave, w.floor)} <small style="opacity:.75">(${esc(w.text || 'nach ' + w.boss)})</small></button>`).join('')}<button class="btn ghost" data-bye>Abbrechen</button></div>`;
+  talkEl.querySelectorAll('[data-warp]').forEach(b => b.onclick = e => { e.stopPropagation(); const f = +b.dataset.warp; closeOverlay(); if (f > 1){ sfx('stairs'); message(cave.hoch ? `Du steigst bis zum ${f}. Stock hinauf.` : `Du seilst dich bis Ebene ${f} ab.`, '#d8d0b9'); } enterDungeon(cave, f); });
 }
 // ============================================================ Unter der Erde: U-Bahn, Bunker, Labor (Aussehen von dungeon.js, Eingänge in der Welt)
 // cave.art aus game1.js: 'ubahn' | 'bunker' | 'labor'. Kein Strom: Licht nur von Öllampen und durch den Treppenschacht.
@@ -7400,7 +7403,7 @@ function buildDungeon(){
   // Treppe nach oben (Ausgang): Tageslicht fällt durch den Schacht
   for (let k = 0; k < 6; k++) B.box('stein', ex0, 0.12 + k*0.17, ez0 - 0.1 - k*0.32, 2.5, 0.24 + k*0.34, 0.34, 0x9a968a); for (const a of [-1, 1]){ B.cyl('blech', ex0 + a*1.32, 1.35, ez0 - 0.9, 0.035, 2.2, 0x6a7a70, -1.08, 0, 0, 6); B.cyl('blech', ex0 + a*1.32, 0.5, ez0 + 0.05, 0.035, 1.0, 0x6a7a70, 0, 0, 0, 6); } ob(ex0, ez0 - 1.0, 1.35, 1.0);
   // Treppe nach unten: Schacht mit Geländer. Solange der Wächter lebt, liegt eine Stahlplatte darauf
-  const X = dun.stairs.x, Z = dun.stairs.z, ende = cave.tief === dun.floor; if (ende) tiefArchiv(B, X, Z, ob); else { for (let k = 0; k < 6; k++) B.box('stein', X, 0.05 - k*0.004, Z + 1.0 - k*0.4, 2.0, 0.02, 0.38, bauTon(0x8d897e, 1 - k*0.18)); for (const [a, b, sx, sz] of [[-1.15, 0, 0.06, 2.6], [1.15, 0, 0.06, 2.6], [0, -1.3, 2.36, 0.06]]) for (const y of [0.55, 1.0]) B.box('blech', X + a, y, Z + b, sx, 0.06, sz, 0xa8924e); for (const [a, b] of [[-1.15, 1.3], [1.15, 1.3], [-1.15, -1.3], [1.15, -1.3]]) B.box('blech', X + a, 0.5, Z + b, 0.08, 1.05, 0.08, 0xa8924e); }
+  const X = dun.stairs.x, Z = dun.stairs.z, ende = cave.tief === dun.floor; if (ende) (cave.hoch ? turmSender : tiefArchiv)(B, X, Z, ob); else { for (let k = 0; k < 6; k++) B.box('stein', X, 0.05 - k*0.004, Z + 1.0 - k*0.4, 2.0, 0.02, 0.38, bauTon(0x8d897e, 1 - k*0.18)); for (const [a, b, sx, sz] of [[-1.15, 0, 0.06, 2.6], [1.15, 0, 0.06, 2.6], [0, -1.3, 2.36, 0.06]]) for (const y of [0.55, 1.0]) B.box('blech', X + a, y, Z + b, sx, 0.06, sz, 0xa8924e); for (const [a, b] of [[-1.15, 1.3], [1.15, 1.3], [-1.15, -1.3], [1.15, -1.3]]) B.box('blech', X + a, 0.5, Z + b, 0.08, 1.05, 0.08, 0xa8924e); }
   const G = B.done(0, 0, 0, 0, dunGroup); G.traverse(o => { if (o.isMesh && !o.isInstancedMesh) o.userData.weg = 1; });
   if (dun.boss && !ende){ dun.deckel = add(new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.12, 2.5), tiefM('deckel', () => new THREE.MeshLambertMaterial({color:0x4a5054})))); dun.deckel.position.set(X, 0.13, Z); }
   const glasM = tiefM('glas', () => new THREE.MeshBasicMaterial({color:0xffc070})); lampen.forEach(([x, y, z, di, dj], k) => { const f = add(new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.28, 0.13), glasM)); f.position.set(x, y, z); if (k % 3 === 0 && k < 9){ const l = new THREE.PointLight(0xffa860, 1.1, 14, 1.6); l.position.set(x - di*0.6, 2.3, z - dj*0.6); dunGroup.add(l); } });
@@ -7408,7 +7411,7 @@ function buildDungeon(){
   const tag = new THREE.PointLight(0xdce8ea, 1.3, 9, 1.4); tag.position.set(ex0, 2.6, ez0 - 0.6); dunGroup.add(tag); { const p = add(new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.9), tiefM('tag', () => new THREE.MeshBasicMaterial({color:0xcfd9d6})))); p.position.set(ex0, 2.3, ez0 - 1.97); }
   dun.glow = new THREE.PointLight(0xffd8a0, dun.boss ? 0 : 0.9, 9); dun.glow.position.set(X, 1.8, Z); dunGroup.add(dun.glow);
   // Schilder mit dem Namen des Ortes
-  { const m = tiefM('schild', () => new THREE.MeshLambertMaterial()); if (m.map) m.map.dispose(); m.map = tiefSchild(art, cave.name, `Ebene ${dun.floor}`); const g = new THREE.PlaneGeometry(3.4, 0.74); let n = 0; for (const r of rooms) for (let i = r.x + (r.w>>1), q = 0; q < r.w; q++, i = r.x + (i + 1 - r.x) % r.w){ if (offen(i, r.z - 1) || r === s && i === s.x + 1 || voll.has(i + ',' + r.z) || n > 5) continue; const p = add(new THREE.Mesh(g, m)); p.position.set(cellC(i), 2.2, cellC(r.z) - 1.94); n++; break; } }
+  { const m = tiefM('schild', () => new THREE.MeshLambertMaterial()); if (m.map) m.map.dispose(); m.map = tiefSchild(art, cave.name, ebText(cave, dun.floor)); const g = new THREE.PlaneGeometry(3.4, 0.74); let n = 0; for (const r of rooms) for (let i = r.x + (r.w>>1), q = 0; q < r.w; q++, i = r.x + (i + 1 - r.x) % r.w){ if (offen(i, r.z - 1) || r === s && i === s.x + 1 || voll.has(i + ',' + r.z) || n > 5) continue; const p = add(new THREE.Mesh(g, m)); p.position.set(cellC(i), 2.2, cellC(r.z) - 1.94); n++; break; } }
   // Schlafblumen: je tiefer, desto mehr hat sich die Krankheit ausgebreitet
   { const rand2 = tiles.filter(([i, j]) => (!offen(i - 1, j) || !offen(i + 1, j)) && (!offen(i, j - 1) || !offen(i, j + 1)) && !voll.has(i + ',' + j) && frei(cellC(i), cellC(j))), n = Math.min(rand2.length, 3 + dun.floor), g = new THREE.ConeGeometry(0.11, 0.34, 5, 1, true); g.translate(0, 0.17, 0); if (n){ const I = add(new THREE.InstancedMesh(g, tiefM('blume', () => new THREE.MeshLambertMaterial({color:0x9b8ab8, emissive:0x2a2040, side:THREE.DoubleSide})), n*9)), q = new THREE.Quaternion(), E2 = new THREE.Euler(), S1 = new THREE.Vector3(), P1 = new THREE.Vector3(); for (let k = 0; k < n; k++){ const [i, j] = rand2.splice(Math.floor(R()*rand2.length), 1)[0], di = offen(i - 1, j) ? 1 : -1, dj = offen(i, j - 1) ? 1 : -1; for (let b = 0; b < 9; b++){ const w = R(0.7, 1.7); mx.compose(P1.set(cellC(i) + di*R(0.7, 1.8), 0.02, cellC(j) + dj*R(0.7, 1.8)), q.setFromEuler(E2.set(R(-0.5, 0.5), R(0, 6), R(-0.5, 0.5))), S1.set(w, w, w)); I.setMatrixAt(k*9 + b, mx); } } I.frustumCulled = false; } }
   placeDunNodes(tiles, walls); placeDunChests(tiles, walls); for (const c of dunNodes.concat(dunChests)) if (c.g) c.g.traverse(o => { if (o.isMesh) o.userData.weg = 1; });
@@ -7441,7 +7444,9 @@ const campWeg = (x, z, R) => { for (let i = camps.length - 1; i >= 0; i--) if (!
 
 // ---------- Der Bunker: steht nicht in CAVES, damit Dorfaufträge und alte Spielstände gleich bleiben. tief = letzte Ebene, dort liegt das Archiv
 const KRON = (() => { const C = OLDC.find(c => c.name === 'Kronfall'), p = C && altPlatz(C, 9, 0.62); return p && {x:p.x, z:p.z - 3, name:'Bunker unter Kronfall', lvl:9, id:'kronfall', art:'bunker', tief:3, stadt:C, boss:{k:'minotaurus', n:'Der Nachtwächter von Kronfall'}}; })();
-const TIEFEN = KRON ? [...CAVES, KRON] : CAVES;   // für Karte und Entdeckung
+// Der Fernsehturm in der Mitte von Astravia: gleiche Mechanik, nur nach oben. Aussehen in turm.js
+const TURM = (() => { const C = OLDC.find(c => c.capital); return C && {x:C.x, z:C.z + 3.6, name:'Fernsehturm Astravia', lvl:16, id:'turm', art:'labor', tief:3, hoch:1, stadt:C, boss:{k:'troll', n:'Der Türmer von Astravia'}}; })();
+const TIEFEN = [...CAVES, KRON, TURM].filter(Boolean);   // für Karte und Entdeckung
 const tiefBoss = (cave, floor) => cave.tief ? floor === cave.tief ? cave.boss : null : BOSSES[floor];
 if (KRON){
   const {x, z} = KRON, y = terrH(x, z), B = bauer(91), bet = 0x9a968a; campWeg(x, z, 34);
@@ -8001,7 +8006,7 @@ function openBoard(t){
 function guildTrophies(){
   const out = [];
   for (const c of CAVES){ const d = (G.depth || {})[c.id] || 0; for (const f of Object.keys(BOSSES).map(Number)) if (d > f) out.push({cave:c.name, floor:f, n:BOSSES[f].n}); }
-  if (KRON && ((G.depth || {})[KRON.id] || 0) > KRON.tief) out.push({cave:KRON.name, floor:KRON.tief, n:KRON.boss.n});
+  for (const c of [KRON, TURM]) if (c && ((G.depth || {})[c.id] || 0) > c.tief) out.push({cave:c.name, floor:c.tief, n:c.boss.n});
   return out;
 }
 const RIVALS = ['Brakk Eisenfaust','Selia Morgentau','Odo der Fuchs','Yrsa Sturmklinge','Fenno Brückenwart','Magda Rabenfeder','Til Kettenbrecher','Ilse von Grauweiler','Jorvik Bärenherz','Nele Funkenwurf'];
@@ -8888,17 +8893,18 @@ const FILME_AKT1 = [
   {id:'schlafhalle', n:'Die Schlafhalle', d:'Bei Jona am Bett', wann:'Akt 1, Aufgabe 2: in der Schlafhalle zu Jona setzen', build:buildFilmHalle, innen:1},
   {id:'atemzug', n:'Der erste Atemzug', d:'Die Linderung wirkt', wann:'Akt 1, Aufgabe 4: Jona die Linderung bringen', build:buildFilmAtem, innen:1},
 ];
+const FILME_AKT3 = [{id:'funker', n:'Erinnerung des Funkers', d:'Ein Junge am Funkgerät', wann:'Akt 3, Aufgabe 1: mit Funker Emil in Stillwasser reden', build:() => buildFilmFunker(), innen:1}, {id:'funkspruch', n:'Der Funkspruch', d:'Die Stimme von Dr. Brandt', wann:'Akt 3, Aufgabe 4: oben im Fernsehturm das Antennenkabel anschließen', build:() => buildFilmFunkspruch(), innen:1}];
 const FILME_AKT2 = [{id:'erwachen', n:'Das erste Erwachen', d:'Das Weckmittel', wann:'Akt 2, Aufgabe 5: Jona das Weckmittel bringen', build:buildFilmErwachen, innen:1}];
 // Alle Filme in der Reihenfolge der Geschichte. innen = eigene Bühne, läuft auch in Gebäuden. when = startet von selbst, sobald es zutrifft (einmal)
 const FILME = [
   {id:'somnis', n:'Somnis', d:'Wie die Welt einschlief', wann:'neues Spiel, direkt nach der Charaktererstellung', build:buildOpening},
   ...FILME_AKT1,
   {id:'schlafzone', n:'Die Schlafzone', d:'Die erste alte Stadt', wann:'wenn du zum ersten Mal tief in eine alte Stadt gehst', build:buildSchlafzone, when:() => redZone(player.pos.x, player.pos.z) > 0.3},
-  ...FILME_AKT2,
+  ...FILME_AKT2, ...FILME_AKT3,
 ];
 const filmSeen = id => !!(G.film && G.film[id]);
 function playFilm(id, after){
-  const F = FILME.find(f => f.id === id); if (!F || CUT.on || !(mode === 'over' || F.innen && mode === 'int')){ if (after) after(); return; }
+  const F = FILME.find(f => f.id === id); if (!F || CUT.on || !(mode === 'over' || F.innen)){ if (after) after(); return; }
   closeOverlay(); audioInit(); csEl(); CUT.saved = {music:musicMode, pos:camera.position.clone()};
   let S; try { S = F.build(); } catch (e){ console.error(e); if (after) after(); return; }   // lieber ohne Film weiterspielen als hängen bleiben
   S.id = id; S.after = after; CUT.scene = S; CUT.t = 0; CUT.last = performance.now(); CUT.at = S.at || null; CUT.clock = S.clock; CUT.on = true; overlay = 'cut'; attackHeld = false;
@@ -8918,7 +8924,7 @@ function csEnd(){
   for (const k in S.parts || {}){ const q = S.parts[k], own = new Set([OLDV.leaf, ...NAT.T.flatMap(t => [...t.wood, ...t.leaf])]), keep = new Set([VEG.white, NAT.wood, NAT.leaf, NAT.leafB, CAR_M]); for (const f of q.figs || []){ f.parent && f.parent.remove(f); freeFig(f); }
     q.scene.traverse(o => { if (o.geometry && !own.has(o.geometry)) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); for (const m of [].concat(o.material || [])) if (!keep.has(m)){ for (const u of ['map', 'emissiveMap']) if (m[u] && m[u] !== RDUST.material.map) m[u].dispose(); if (m.uniforms) for (const u in m.uniforms) if (m.uniforms[u].value && m.uniforms[u].value.isTexture) m.uniforms[u].value.dispose(); m.dispose(); } }); }
   if (CUT.score){ const sc = CUT.score; CUT.score = null; sc.bus.gain.cancelScheduledValues(AC.currentTime); sc.bus.gain.setTargetAtTime(0.0001, AC.currentTime, 0.25); setTimeout(() => { for (const n of sc.nodes) try { n.stop(); } catch (e){} sc.bus.disconnect(); }, 1500); }
-  if (musBus && AC){ const back = musicHoldMode || CUT.saved.music || 'over'; musicHold = false; theme = null; musicMode = null; setVolumes(); setTimeout(() => { if (!CUT.on) playMusic(mode === 'over' || mode === 'int' ? back : musicMode || 'over'); }, 900); }
+  if (musBus && AC){ const back = musicHoldMode || CUT.saved.music || 'over'; musicHold = false; theme = null; musicMode = null; setVolumes(); setTimeout(() => { if (!CUT.on) playMusic(mode === 'over' || mode === 'int' ? back : mode === 'dun' ? 'dun' : musicMode || 'over'); }, 900); }
   $('cut').style.display = 'none'; document.body.classList.remove('cutting'); overlay = null; camSnap = true; if (S.at) streamChunks(99);
   const neu = !filmSeen(S.id); G.film = G.film || {}; G.film[S.id] = 1; if (S.after) S.after(); else if (neu) message('Neu im Filmarchiv (Menü)', '#d8d0b9'); saveGame(false);
 }
@@ -8931,7 +8937,87 @@ function filmTick(dt){ filmT -= dt; if (filmT > 0) return; filmT = 0.5; if (!sta
   filmRuhe += 0.5; if (filmRuhe >= 1.5){ filmRuhe = 0; playFilm(F.id); } }
 function openFilmarchiv(){ openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc; const L = FILME.filter(f => filmSeen(f.id));
   talkEl.innerHTML = `<div class="who">🎬 Filmarchiv</div><p>${L.length ? 'Hier kannst du gesehene Szenen noch einmal ansehen.' : 'Noch keine Szenen gesehen.'} Weitere kommen mit der Geschichte dazu.</p><div class="menu row" style="flex-wrap:wrap">${L.map(f => `<button class="btn" data-film="${f.id}">${f.n}<br><small>${f.d}</small></button>`).join('')}<button class="btn ghost" data-bye>Schließen</button></div>`;
-  talkEl.querySelectorAll('[data-film]').forEach(b => b.onclick = e => { e.stopPropagation(); const F = FILME.find(f => f.id === b.dataset.film); if (!(mode === 'over' || F.innen && mode === 'int') || riding || player.inCoach) return message('Diesen Film kannst du nur draußen und zu Fuß ansehen.', '#ffd84d'); playFilm(F.id); }); }
+  talkEl.querySelectorAll('[data-film]').forEach(b => b.onclick = e => { e.stopPropagation(); const F = FILME.find(f => f.id === b.dataset.film); if (!(mode === 'over' || F.innen) || riding || player.inCoach) return message('Diesen Film kannst du nur draußen und zu Fuß ansehen.', '#ffd84d'); playFilm(F.id); }); }
+// ============================================================ Akt 3: Fernsehturm von Astravia (TURM steht in kronfall.js), Fundorte für das Funkgerät, Film 7 und 8
+// hoch: Die Ebenen heißen Stockwerke und führen nach oben. Auf dem letzten steht der Sender
+const ebText = (cave, f) => cave.hoch ? `${f}. Stock` : `Ebene ${f}`;
+if (TURM){
+  const {x, z} = TURM.stadt, B = bauer(303), y = terrH(x, z), bet = 0xb2b0a6; campWeg(x, z, 30); opPoly([[x - 4, z + 4], [x + 4, z + 4], [x + 5, z + 12], [x - 5, z + 12]], '#8f8b80');
+  // Sockel mit Vordach und Glastür, daneben ein umgestürzter Kartenautomat
+  for (const s of [-1, 1]){ B.box('stein', s*2.5, 1.7, 5.4, 1.5, 3.4, 2.2, bet); B.box('blech', s*1.62, 1.35, 6.4, 0.1, 2.7, 0.1, 0x6f7f7a); B.box('scherbe', s*1.1, 1.1, 6.35, 0.9, 1.9, 0.04, 0x9cb4aa); }
+  B.box('stein', 0, 3.6, 6.2, 7.6, 0.4, 4.0, bauTon(bet, 0.9)); B.box('stein', 0, 0.06, 7.4, 6.4, 0.12, 2.6, bauTon(bet, 0.8)); B.ivy(-3.3, 6.55, -1.8, 6.55, 3.3, 14); B.ivy(1.9, 6.55, 3.3, 6.55, 2.9, 12); for (let k = 0; k < 9; k++) B.leaf(B.r(-3.6, 3.6), 3.9, B.r(4.6, 8), B.r(0.3, 0.6), [0x4f7038, 0x5f8242, 0x456632][k % 3]);
+  B.box('blech', 4.6, 0.4, 8.0, 0.8, 0.8, 1.7, 0x5d7468, 0, 0.5); B.box('glas', 4.6, 0.82, 7.8, 0.5, 0.03, 0.6, 0x2a3234, 0, 0.5); B.rock('stein', -4.6, 0.15, 7.4, 0.5, 0x85817a, 0.6); B.rock('stein', -5.1, 0.1, 8.4, 0.3, 0x85817a, 0.6);
+  const g = B.done(x, z, 0, y - 0.03), loch = new THREE.Mesh(new THREE.PlaneGeometry(3.5, 3.0), new THREE.MeshBasicMaterial({color:0x0b0c0c})); loch.position.set(0, 1.5, 5.6); g.add(loch);
+  const sch = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 0.81), new THREE.MeshLambertMaterial({map:tiefSchild('labor', TURM.name, 'Aussichtsturm')})); sch.position.set(0, 4.25, 8.1); g.add(sch); for (const s of [-1, 1]){ const p = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.5, 0.08), new THREE.MeshLambertMaterial({color:0x6f7f7a})); p.position.set(s*1.4, 3.9, 8.05); g.add(p); }
+  addOb(x - 2.6, z + 5.4, 1.3); addOb(x + 2.6, z + 5.4, 1.3); addOb(x + 4.6, z + 8, 0.9); addOb(x - 4.7, z + 7.6, 0.6);
+  TURM.label = label(`${TURM.name}\nab Level ${TURM.lvl}`, '#d8d0b9', x, y + 6.4, z + 5, 4.5); TURM.label.visible = false; interact.push({type:'cave', cave:TURM, x, z:TURM.z + 3.4});
+}
+// Letztes Stockwerk: der Sender mit Bandgerät, Kabel zum Dach und Batterien der Solaranlage
+function turmSender(B, X, Z, ob){
+  B.frame(X, 0, Z); B.box('blech', 0, 0.74, 0, 2.3, 0.08, 0.9, 0x5a625e); for (const s of [-1, 1]) B.box('blech', s*0.95, 0.36, 0, 0.3, 0.72, 0.8, 0x47504c); B.box('blech', -0.45, 1.06, -0.1, 0.95, 0.56, 0.5, 0x3a4340); for (const s of [-1, 1]) B.cyl('blech', -0.45 + s*0.22, 1.12, 0.17, 0.17, 0.04, 0xb9ad94, Math.PI/2, 0, 0, 16); B.box('blech', 0.6, 0.96, -0.1, 0.7, 0.36, 0.45, 0x4f5a55); for (let i = 0; i < 4; i++) B.cyl('blech', 0.38 + i*0.15, 0.98, 0.14, 0.035, 0.05, 0xc8b070, Math.PI/2, 0, 0, 8);
+  for (let i = 0; i < 4; i++){ B.box('blech', -1.5 + i*1.0, 1.0, -1.5, 0.92, 2.0, 0.55, [0x59645e, 0x626d66][i % 2]); for (let k = 0; k < 4; k++) B.box('blech', -1.5 + i*1.0, 0.4 + k*0.44, -1.21, 0.76, 0.3, 0.04, 0x323a38); } for (let i = 0; i < 4; i++) B.box('blech', 1.75, 0.2, -0.5 + i*0.42, 0.36, 0.4, 0.34, 0x3c4a52);
+  B.cyl('blech', 1.2, 1.5, -1.15, 0.05, 2.6, 0x2a2e2c, 0, 0, 0.12, 6); B.cyl('blech', 0.95, 0.06, 0.8, 0.045, 1.5, 0x2a2e2c, 0, 0.4, Math.PI/2, 6); B.end(); ob(X, Z, 1.2, 0.5); ob(X, Z - 1.5, 2.1, 0.32); ob(X + 1.75, Z + 0.1, 0.25, 0.9);
+}
+
+// ---------- Fundorte: drei Teile für das Funkgerät. G.akt.teile = {0:1, 1:1, 2:1}
+const FUNDE = (() => { const o = [], D = [['Sankt Lethe', 0.62, 'wagen', 'Autoradio ausbauen', 'Lautsprecher', 'Das Radio klemmt, dann gibt es nach. Der <b>Lautsprecher</b> dahinter ist heil geblieben.'], ['Sankt Lethe', 0.3, 'kiosk', 'Werkzeugkiste durchsuchen', 'Kupferdraht', 'Unter rostigen Zangen liegt eine ganze Rolle <b>Kupferdraht</b>. Jemand hat sie in Wachspapier gewickelt.'], ['Kronfall', 0.45, 'laden', 'Funkwagen durchsuchen', 'Drehkondensator', 'Im Fach hinter dem Sitz steckt ein altes Funkgerät. Es ist hin, aber der <b>Drehkondensator</b> dreht sich noch.']];
+  const schon = [...(KRON ? [KRON] : []), ...LAGER]; for (const [stadt, f, art, tun, n, text] of D){ const C = OLDC.find(c => c.name === stadt), p = C && altPlatz(C, 4.5, f, schon); if (!p) continue; const q = {i:o.length, x:p.x, z:p.z, stadt, art, tun, n, text}; schon.push(q); o.push(q); } return o; })();
+for (const f of FUNDE){
+  const B = bauer(700 + f.i), {x, z} = f; campWeg(x, z, 12); opCircle(x, z, 3.6, '#9a8f78');
+  if (f.art === 'kiosk'){ B.kiste(-1.3, 0, -0.7, 0.8, 0x7a5a3a, 0.2); B.kiste(-0.4, 0, -1.0, 0.7, 0x6d5236, -0.2); B.box('blech', 0.35, 0.16, 0, 0.8, 0.32, 0.4, 0x8a3f30, 0, 0.3); B.box('blech', 0.28, 0.42, -0.2, 0.8, 0.04, 0.34, 0x7a382b, -1.1, 0.3); B.cyl('blech', 1.2, 0.14, 0.3, 0.16, 0.26, 0xb07040, 0, 0, 0, 12); B.cyl('holz', -1.9, 1.2, 0.5, 0.06, 2.4, 0x5a4a38, 0, 0, 0.08, 6); }
+  else { bauWrack(B, 0, 0, -0.4, f.art === 'laden' ? 0.4 : -0.3, f.art === 'laden' ? 0x4f6a58 : 0x7a6a52); if (f.art === 'laden') B.cyl('blech', -1.4, 1.9, 0.2, 0.02, 1.6, 0x2a2e2c, 0, 0, 0.1, 5); B.rock('stein', 2.6, 0.08, 1.2, 0.3, 0x85817a, 0.6); }
+  B.ivy(-1.8, -1.2, 1.6, -1.3, 1.0, 9); B.done(x, z, 0, terrH(x, z)); if (f.art === 'kiosk') addOb(x - 0.8, z - 0.8, 0.9); else { addOb(x - 1.1, z - 0.6, 1.0); addOb(x + 1.1, z - 0.2, 1.0); }
+  interact.push(f.int = {type:'fund', x, z:z + 1.6, fund:f, off:true});
+}
+const fundOffen = f => akt3(1) && !(G.akt.teile || {})[f.i];
+const fundZahl = () => FUNDE.filter(f => (G.akt.teile || {})[f.i]).length;
+function fundNehmen(f){ if (!fundOffen(f)) return; if (lagerGefahr()) return message('Hier streifen noch Gegner umher. Erst muss Ruhe sein.', '#ffb08a');
+  sfx('talk'); aktRede('Du', f.stadt, [f.text], null, 'Einpacken'); (G.akt.teile = G.akt.teile || {})[f.i] = 1; sys(`Gefunden: ${f.n} (${fundZahl()}/${FUNDE.length})`); tutT = 0; saveGame(false); }
+
+// ============================================================ Film 7: Erinnerung des Funkers. Die Funkstube im Frühjahr 2050 und heute
+const EMIL_LOOK = {sex:'m', style:'hemd', top:'#8a7f66', jacket:'weste', jackC:'#4f5a4a', bottom:'#4a4438', hair:'kurz', hairC:'#dcd8d0', beard:'voll', skin:'#e2bfa2'};
+function funkBau(){
+  const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, innerWidth/innerHeight, 0.05, 80), S = {figs:[], scene:sc, cam, hoch:1.7}, L = c => new THREE.MeshLambertMaterial({color:c}), M = c => new THREE.MeshBasicMaterial({color:c});
+  S.box = (w, h, d, m, x, y, z, par = sc) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof m === 'number' ? L(m) : m); o.position.set(x, y, z); par.add(o); return o; }; S.rund = (r, h, m, x, y, z, rx = 0, par = sc) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 18), typeof m === 'number' ? L(m) : m); o.position.set(x, y, z); o.rotation.x = rx; par.add(o); return o; }; S.M = M;
+  S.sicht = (a, b, k) => { const q = i => a[i] + (b[i] - a[i])*k; cam.position.set(q(0), q(1), q(2)); cam.lookAt(q(3), q(4), q(5)); }; return S;
+}
+function buildFilmFunker(){
+  const S = funkBau(), {box, rund, M} = S, sc = S.scene; sc.background = new THREE.Color(0x0b0e12); const hemi = new THREE.HemisphereLight(0x8fa0b4, 0x2a221a, 0.42), kl = new THREE.PointLight(0xffa64a, 1.1, 5); kl.position.set(-0.62, 1.35, -0.1); sc.add(hemi, kl); const sk = new THREE.PointLight(0xffc060, 0, 2.4); sk.position.set(0.42, 1.15, -0.05); sc.add(sk);
+  for (let i = 0; i < 12; i++) box(0.5, 0.05, 6, [0x4c3a2a, 0x54402e, 0x46352a][i % 3], -2.75 + i*0.5, -0.03, 0); box(6, 3, 0.1, 0x5f5a4c, 0, 1.5, 2.4); box(0.1, 3, 6, 0x575244, -2.4, 1.5, 0); box(0.1, 3, 6, 0x575244, 2.4, 1.5, 0); box(6, 3, 0.1, 0x57523f, 0, 1.5, -2.6);
+  // Fenster hinter dem Funker, Regal mit Röhren und Spulen, eine Karte
+  const himmel = M(0x1a2740); box(1.1, 1.0, 0.04, himmel, -1.1, 1.75, 2.33); for (const [w, h, x, y] of [[1.2, 0.07, -1.1, 2.27], [1.2, 0.07, -1.1, 1.23], [0.05, 1.05, -1.1, 1.75], [0.07, 1.05, -1.66, 1.75], [0.07, 1.05, -0.54, 1.75]]) box(w, h, 0.08, 0x4a3626, x, y, 2.3); const sterne = []; for (let i = 0; i < 9; i++) sterne.push(box(0.014, 0.014, 0.01, M(0xe8ecf4), -1.55 + (i*0.37) % 0.95, 1.4 + (i*0.23) % 0.75, 2.3));
+  for (const y of [1.1, 1.55, 2.0]) box(1.3, 0.04, 0.3, 0x5a3e28, 1.1, y, 2.2); for (let i = 0; i < 12; i++) i % 3 ? rund(0.05 + (i % 2)*0.03, 0.16, [0x8a7a4a, 0x6a7478, 0x9a5a3a][i % 3], 0.6 + (i % 4)*0.32, 1.21 + Math.floor(i/4)*0.45, 2.2) : box(0.2, 0.18, 0.16, 0x4f5a55, 0.6 + (i % 4)*0.32, 1.22 + Math.floor(i/4)*0.45, 2.2);
+  // Tisch mit Funkgerät, Skala, Taste, Mikrofon, Kerze und Uhr
+  box(2.0, 0.07, 0.8, 0x6a4a30, 0, 0.76, 0.05); for (const a of [-0.92, 0.92]) for (const b of [-0.25, 0.38]) box(0.07, 0.74, 0.07, 0x4a3626, a, 0.38, b); box(0.62, 0.4, 0.34, 0x3e4a45, 0.55, 1.0, -0.12); const skala = box(0.3, 0.12, 0.01, M(0x3a2f1c), 0.5, 1.08, 0.056), lamp = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), M(0x3a1512)); lamp.position.set(0.76, 1.08, 0.055); sc.add(lamp); for (let i = 0; i < 3; i++) rund(0.034, 0.03, 0xb9a070, 0.4 + i*0.15, 0.9, 0.06, Math.PI/2); const nadel = box(0.008, 0.1, 0.012, M(0xd84a30), 0.4, 1.08, 0.063);
+  const mi = new THREE.Group(); rund(0.05, 0.02, 0x2a2e2c, 0, 0.01, 0, 0, mi); rund(0.01, 0.2, 0x8a8a84, 0, 0.11, 0, 0, mi); rund(0.034, 0.08, 0x6a706c, 0, 0.23, 0, 0, mi); mi.position.set(0.12, 0.795, 0.12); sc.add(mi); box(0.3, 0.012, 0.22, 0xd8d0b9, -0.25, 0.8, 0.2).rotation.y = 0.2; rund(0.035, 0.14, 0xefe4c4, -0.62, 0.865, 0); const fl = new THREE.Mesh(new THREE.SphereGeometry(0.024, 8, 8), M(0xffd27a)); fl.scale.y = 1.9; fl.position.set(-0.62, 0.975, 0); sc.add(fl);
+  const sitz = (o, hy, z, g = 1) => { const p = filmFigur(o, S); if (g !== 1) p.root.scale.multiplyScalar(g); filmSitz(p, 0, z, 0, hy); sc.add(p.root); p.arms.forEach((a, i) => { a.rotation.set(0.75, 0, i ? -0.22 : 0.22); p.elbows[i].rotation.x = 0.95; }); return p; }; box(0.42, 0.06, 0.42, 0x7a5638, 0, 0.47, 0.88); for (const a of [-0.17, 0.17]) for (const b of [0.71, 1.05]) box(0.05, 0.45, 0.05, 0x4a3626, a, 0.22, b);
+  const kiss = box(0.38, 0.14, 0.38, 0x8a4a3a, 0, 0.56, 0.88), HA = '#7a5232', kind = sitz({sex:'m', size:'klein', style:'rolli', top:'#4f6a7a', bottom:'#4a4438', hair:'wild', hairC:HA, skin:'#efcdb0'}, 0.62, 0.86, 0.74), mann = sitz({sex:'m', style:'hemd', top:'#8a7f66', jacket:'weste', jackC:'#4f5a4a', bottom:'#4a4438', hair:'seite', hairC:HA, beard:'schnauz', skin:'#e8c4a6'}, 0.5, 0.9), alt = sitz(EMIL_LOOK, 0.5, 0.92);
+  return {len:24.5, parts:{h:S}, score:() => { const T = leiseMusik([[64, 1], [60, 3.4], [62, 6.6], [57, 8.6], [69, 11.2], [72, 12.4], [76, 13.6], [74, 15.6], [72, 17.4], [69, 20.6], [64, 22.4]], 24.5)(); if (T){ T.noise(0.5, 10.4, 0.05, 1900, 1500); T.noise(10.4, 8, 0.02, 1500, 1200); for (let i = 0; i < 3; i++) T.voice('sine', 84, 6.4 + i*1.2, 0.09, 0.012, 0.01, 4000, 0.05); } return T; },
+    update(t){ csText(t, [[0.8, 5.6, 'Frühjahr 2050. Ein Junge sitzt allein am Funkgerät seines Vaters.'], [6.2, 10, 'Er ruft, Nacht für Nacht. Niemand antwortet.'], [10.8, 13.8, 'Dann, eines Nachts, eine Stimme.'], [14.4, 19.4, 'Eine Ärztin. Sie sendete viele Jahre lang, jeden Abend um acht.'], [20.2, 23.4, 'Bis es eines Abends still blieb.']]);
+      const f = 1 + Math.sin(t*9)*0.05 + Math.sin(t*23)*0.03, hoert = t > 10.8 && t < 19.8, wach = hoert ? csm(cseg(t, 10.8, 11.6)) : 0; kl.intensity = (t > 19.8 ? 0.75 : 1.1)*f; fl.scale.set(1, 1.9*f, 1); sk.intensity = 0.9*wach*(0.85 + Math.sin(t*17)*0.15); skala.material.color.setRGB(0.23 + wach*0.72, 0.18 + wach*0.5, 0.11 + wach*0.2); lamp.material.color.setHex(wach > 0.5 && Math.sin(t*13) > -0.4 ? 0xff5a3a : 0x3a1512); nadel.position.x = 0.4 + (t < 10.8 ? (Math.sin(t*0.9)*0.5 + 0.5)*0.2 : 0.14) + (hoert ? Math.sin(t*21)*0.004 : 0);
+      const abend = t > 14 && t < 19.8; himmel.color.setHex(abend ? 0x8a5a4a : 0x1a2740); for (const s of sterne) s.visible = !abend; hemi.intensity = abend ? 0.6 : 0.42; kiss.visible = kind.root.visible = t < 14; mann.root.visible = abend; alt.root.visible = t > 19.8;
+      { const r = csm(cseg(t, 6, 6.8)) - csm(cseg(t, 9.4, 10.2)), auf = csm(cseg(t, 10.9, 11.5)); filmNicken(kind, -0.34 + r*0.16 + auf*0.38 + Math.sin(t*3.2)*0.02*r, 0.05 - auf*0.1); kind.arms[1].rotation.x = 0.75 + r*0.15; kind.elbows[1].rotation.x = 0.95 + r*0.55; } filmNicken(mann, -0.12 + Math.sin(t*1.3)*0.03, -0.1); filmNicken(alt, -0.16 - csm(cseg(t, 20.6, 22.8))*0.26, -0.04); alt.arms[0].rotation.x = 0.75 + csm(cseg(t, 20, 21))*0.12;
+      if (t < 6) S.sicht([-1.75, 1.75, -1.75, 0, 1.05, 0.5], [-1.2, 1.55, -1.5, 0, 1.08, 0.6], csm(cseg(t, 0, 6.2))); else if (t < 10.4) S.sicht([-0.62, 1.62, 1.95, 0.36, 1.0, -0.1], [-0.42, 1.5, 1.6, 0.4, 1.0, -0.1], csm(cseg(t, 5.8, 10.6))); else if (t < 14) S.sicht([-0.38, 1.3, -0.62, 0, 1.16, 0.8], [-0.24, 1.26, -0.4, 0, 1.17, 0.8], csm(cseg(t, 10.2, 14))); else if (t < 19.8) S.sicht([1.5, 1.95, -1.5, 0, 1.1, 0.5], [1.05, 1.85, -1.35, 0, 1.1, 0.6], csm(cseg(t, 13.8, 20))); else S.sicht([-0.6, 1.42, -0.75, 0.05, 1.22, 0.8], [-1.1, 1.62, -1.5, 0.1, 1.08, 0.6], csm(cseg(t, 19.6, 24.5)));
+      filmFade(t, 24.5, [6, 14, 19.8]); return S; }};
+}
+// ============================================================ Film 8: Der Funkspruch. Der Senderaum hoch über Astravia
+function buildFilmFunkspruch(){
+  const S = funkBau(), {box, rund, M} = S, sc = S.scene; sc.background = new THREE.Color(0xb98a78); sc.fog = new THREE.Fog(0xb98a78, 16, 70); sc.add(new THREE.HemisphereLight(0xd8c0b4, 0x3a3230, 0.55)); const so = new THREE.DirectionalLight(0xffb080, 0.6); so.position.set(3, 3, -8); sc.add(so); const gl = new THREE.PointLight(0x8affa0, 0, 2.2); gl.position.set(-0.3, 1.45, 0); sc.add(gl);
+  // Fensterband nach Osten, davor die Stadt tief unten
+  box(9, 0.08, 6, 0x565b57, 0, -0.04, 0); box(9, 0.75, 0.16, 0x6a716c, 0, 0.375, -2.5); box(9, 0.5, 0.16, 0x6a716c, 0, 2.85, -2.5); for (let i = -4; i <= 4; i++) box(0.09, 2.0, 0.14, 0x4a514d, i*1.05, 1.7, -2.5); box(9, 0.08, 6, 0x4b504c, 0, 3.1, 0); box(0.12, 3.1, 6, 0x666c66, -3.6, 1.55, 0); box(0.12, 3.1, 6, 0x666c66, 3.6, 1.55, 0); box(9, 3.1, 0.12, 0x5e645f, 0, 1.55, 3);
+  { const r = filmRng(88), m = [0x6a5a5e, 0x74626a, 0x5e5058].map(c => new THREE.MeshLambertMaterial({color:c})); for (let i = 0; i < 90; i++){ const z = -12 - r(0, 46), h = r(4, 15); box(r(1.5, 4), h, r(1.5, 4), m[i % 3], r(-34, 34), -14 + h/2, z); } box(120, 0.1, 80, 0x5a5650, 0, -14, -40); } const sonne = new THREE.Mesh(new THREE.CircleGeometry(2.4, 32), new THREE.MeshBasicMaterial({color:0xffd8a8, fog:false})); sonne.position.set(9, 1.2, -66); sc.add(sonne);
+  // Gestell mit Bandgerät, darüber Kontrolllampe; rechts Schränke und das Kabel zur Antenne
+  box(2.3, 0.08, 0.85, 0x5a625e, 0, 0.78, 0); for (const s of [-1, 1]) box(0.3, 0.74, 0.75, 0x47504c, s*0.95, 0.37, 0); box(1.05, 0.66, 0.34, 0x3a4340, -0.5, 1.16, -0.1); const rollen = [-1, 1].map(s => { const g = new THREE.Group(); rund(0.19, 0.03, 0xb9ad94, 0, 0, 0, Math.PI/2, g); rund(0.12, 0.034, 0x4a3026, 0, 0, 0, Math.PI/2, g); for (let k = 0; k < 3; k++){ const b = box(0.05, 0.3, 0.036, 0xcfc6ae, 0, 0, 0.002, g); b.rotation.z = k*2.094; } g.position.set(-0.5 + s*0.24, 1.26, 0.09); sc.add(g); return g; }); box(0.5, 0.012, 0.012, 0x3a2620, -0.5, 1.02, 0.1); box(0.12, 0.07, 0.05, 0x6f7873, -0.5, 1.0, 0.09);
+  const lampe = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), M(0x16301c)); lampe.position.set(-0.08, 0.94, 0.08); sc.add(lampe); box(0.75, 0.42, 0.34, 0x4f5a55, 0.62, 1.04, -0.1); for (let i = 0; i < 4; i++) rund(0.03, 0.03, 0xc8b070, 0.4 + i*0.14, 0.95, 0.08, Math.PI/2); const zeig = box(0.22, 0.12, 0.01, M(0x2a2a20), 0.55, 1.14, 0.075), nadel = box(0.007, 0.09, 0.012, M(0xd84a30), 0.5, 1.13, 0.082); for (let i = 0; i < 3; i++) box(0.85, 1.9, 0.5, [0x59645e, 0x626d66][i % 2], -2.9, 0.95, -1.4 + i*0.9);
+  box(0.28, 0.012, 0.2, 0xe0d8c0, 0.1, 0.83, 0.22).rotation.y = -0.2; rund(0.045, 1.8, 0x23302a, 1.35, 2.26, 0.12); const stecker = new THREE.Group(); rund(0.045, 0.16, 0xb0a070, 0, 0, 0, 0, stecker); rund(0.032, 0.5, 0x23302a, 0, -0.32, 0, 0, stecker); sc.add(stecker);
+  const L0 = G.look || LOOK_DEFAULT, du = filmFigur(Object.assign({}, L0, {hat:'kein', size:'mittel'}), S); du.root.position.set(1.32, 0, 0.75); du.root.rotation.y = 0; sc.add(du.root);
+  return {len:30, parts:{h:S}, score:() => { const T = leiseMusik([[57, 1], [60, 3], [64, 5.4], [69, 9], [67, 11.4], [64, 14.6], [65, 17], [60, 19.8], [64, 22], [69, 24.2], [72, 25.6], [76, 27.2]], 30)(); if (T){ T.noise(4.8, 24, 0.035, 1700, 1300); T.voice('square', 50, 4.7, 0.05, 0.03, 0.005, 700, 0.05); } return T; },
+    update(t){ csText(t, [[0.8, 4.2, 'Viele Jahre lang hat niemand zugehört.'], [5, 8.2, 'Dann beginnt die Aufnahme von vorn.'], [9, 14, 'Dr. Brandt: „Hier spricht Doktor Ilka Brandt. Falls jemand wach ist, bitte hören Sie zu.“'], [14.6, 19, '„Es gibt ein Mittel, das schützt. Schreiben Sie mit.“'], [19.6, 23.2, '„Für das Heilmittel reicht meine Zeit nicht mehr.“'], [23.8, 28.6, '„Kommen Sie nach Port Vesper. Suchen Sie das Schiff.“']]);
+      const st = csm(cseg(t, 1.4, 4.2)), an = csm(cseg(t, 4.5, 5.2)), W = an*(t - 4.6)*1.5; stecker.position.set(1.35 - (1 - st)*0.16, 1.28 - (1 - st)*0.3, 0.12 + (1 - st)*0.12); stecker.rotation.x = (1 - st)*0.7; rollen.forEach(g => g.rotation.z = -W); lampe.material.color.setHex(an > 0.5 ? 0x8affa0 : 0x16301c); gl.intensity = an*0.6; zeig.material.color.setRGB(0.17 + an*0.6, 0.17 + an*0.5, 0.13 + an*0.25); nadel.rotation.z = 0.7 - an*(0.7 + Math.sin(t*7)*0.25 + Math.sin(t*17)*0.14);
+      const weg = csm(cseg(t, 4.6, 6)); du.arms.forEach((a, i) => { a.rotation.set((0.95 + st*0.3)*(1 - weg), 0, i ? -0.1 : 0.1); du.elbows[i].rotation.x = 0.7*(1 - weg) + 0.1; }); filmNicken(du, -0.22 + weg*0.16, weg*0.1); if (t > 14.3){ du.root.position.set(1.0, 0, -1.55); } else du.root.position.set(1.32, 0, 0.75);
+      if (t < 4.8) S.sicht([-0.9, 1.7, 2.75, 0.85, 1.2, 0.1], [-0.55, 1.62, 2.5, 0.95, 1.22, 0.1], csm(cseg(t, 0, 5))); else if (t < 14.3) S.sicht([0.35, 1.45, 1.15, -0.4, 1.18, 0], [-0.25, 1.32, 0.85, -0.46, 1.18, 0], csm(cseg(t, 4.6, 14.5))); else if (t < 23.5) S.sicht([-1.9, 1.75, 2.3, 0.6, 1.35, -1.6], [-1.1, 1.65, 1.7, 0.7, 1.4, -1.8], csm(cseg(t, 14.1, 23.8))); else S.sicht([0.4, 1.75, -0.5, 2.0, 1.55, -6], [0.4, 1.72, -2.2, 2.4, 0.9, -8], csm(cseg(t, 23.3, 30)));
+      if (t > 23.5) du.root.visible = false; else du.root.visible = true; filmFade(t, 30, [4.8, 14.3, 23.5]); return S; }};
+}
 // ============================================================ Geschichte: Akt 1 in Morgenrot, die begehbare Schlafhalle, Jona, Nele und das Notizbuch
 // G.akt = {n:Akt, schritt:Aufgabe im Akt, wahl:Entscheidung in Akt 3}. mira = Mira hat vom Weg erzählt, zu = Hinweis für diesen Schritt ausgeblendet
 ITEMS.notizbuch = {n:'Dr. Brandts Notizbuch', d:'Das Buch einer Ärztin aus dem Jahr 2050. Öffne es, um darin zu lesen.', c:'#7a4a3a', p:0, use:'buch', fest:true};
@@ -8939,7 +9025,10 @@ const AKT1 = ['Erste Schritte', 'Die Schlafhalle', 'Was in ihnen steckt', 'Der e
 const AKT1_LOHN = [null, {xp:40}, {xp:60, gold:80}, {xp:120}, {xp:150, gold:60}, {xp:250, gold:120}];
 const AKT2 = ['Am gelben Schild', 'Ein Lager in den Ruinen', 'Der Bunker von Kronfall', 'Das Weckmittel', 'Das erste Erwachen'];
 const AKT2_LOHN = [{xp:200}, {xp:200}, {xp:900, gold:150}, {xp:400}, {xp:900, gold:200}];
-const AKT_N = {1:AKT1, 2:AKT2}, AKT_TITEL = {1:'Akt 1: Morgenrot', 2:'Akt 2: Die Schlafzone', 3:'Akt 3: Die Stimme'};
+const AKT3 = ['Der Funker', 'Teile für das Funkgerät', 'Astravia', 'Der Funkspruch', 'Das Schutzmittel'];
+const AKT3_LOHN = [{xp:400}, {xp:900, gold:200}, {xp:1600, gold:300}, {xp:1200, gold:600}, {xp:2200, gold:400}];
+const AKT_N = {1:AKT1, 2:AKT2, 3:AKT3}, AKT_LOHN = {1:AKT1_LOHN, 2:AKT2_LOHN, 3:AKT3_LOHN}, AKT_TITEL = {1:'Akt 1: Morgenrot', 2:'Akt 2: Die Schlafzone', 3:'Akt 3: Die Stimme'};
+const akt3 = s => !!G && G.akt && G.akt.n === 3 && G.akt.schritt === s;
 const akt2 = s => G.akt && G.akt.n === 2 && G.akt.schritt === s, LUNA = OLDC.find(c => c.name === 'Lunavelle'), LUNA_LAGER = LAGER.find(l => l.n === 'Lunavelle');
 // Die Dosis für die Geschichte darf nicht nebenbei im Labor verbraucht werden
 const aktBrauchtWeck = () => (akt2(3) || akt2(4)) && have('weckmittel') < 2;
@@ -8956,6 +9045,9 @@ const aktProben = () => Math.min(3, Object.keys(lab().known).length);
 { const t = townById('birkenfeld'), gerd = aktNpc('birkenfeld'), frei = t.npcSpots.filter(p => Math.hypot(p[0] - gerd.x, p[1] - gerd.z) > 2).sort((a, b) => Math.hypot(a[0] - gerd.x, a[1] - gerd.z) - Math.hypot(b[0] - gerd.x, b[1] - gerd.z))[0], [x, z] = frei;
   const g = person(x, z, 0xc8a45a, null, 'nele'); g.rotation.y = Math.atan2(t.x - x, t.z - z) + Math.PI; interact.push({type:'npc', id:'birkenfeld_nele', name:'Nele', x, z, t, story:true, mark:questMark(x, z), g}); }
 const NELE_NPC = aktNpc('birkenfeld', 'nele');
+// Funker Emil, Neles Urgroßvater, 89 Jahre alt. Er war 2050 der Junge am Funkgerät
+{ const t = townById('seewinkel'), j = aktNpc('seewinkel'), [x, z] = t.npcSpots.filter(p => Math.hypot(p[0] - j.x, p[1] - j.z) > 2).sort((a, b) => Math.hypot(a[0] - j.x, a[1] - j.z) - Math.hypot(b[0] - j.x, b[1] - j.z))[0];
+  const g = person(x, z, 0x8a7f66, null, 'emil'); g.rotation.y = Math.atan2(t.x - x, t.z - z) + Math.PI; interact.push({type:'npc', id:'seewinkel_emil', name:'Funker Emil', x, z, t, story:true, mark:questMark(x, z), g}); }
 // Nele ist nicht in Windherz, solange sie in der Schlafhalle liegt oder sich dort erholt
 const neleWeg = () => !!G.akt && G.akt.n === 2 && !!G.akt.nele;
 
@@ -8968,7 +9060,7 @@ function aktRede(wer, ort, seiten, ende, schluss = 'Gut'){
   sfx('talk'); zeig();
 }
 function aktWeiter(){
-  let A = G.akt; const l = (A.n === 1 ? AKT1_LOHN : AKT2_LOHN)[A.schritt], alt = AKT_N[A.n][A.schritt]; A.schritt++; delete A.zu;
+  let A = G.akt; const l = AKT_LOHN[A.n][A.schritt], alt = AKT_N[A.n][A.schritt]; A.schritt++; delete A.zu;
   if (l){ if (l.gold) G.gold += l.gold; sys(`Geschichte: »${alt}« geschafft${l.gold ? ` (+${l.gold} Gold)` : ''}`); sfx('quest'); }
   if (A.schritt >= AKT_N[A.n].length){ if (A.merk) A = G.akt = Object.assign(A.merk, {alt:0, buch:1}); else { A.n++; A.schritt = 0; } }   // merk: Akt 1 wurde nachgeholt, danach geht es weiter wie vorher
   if (l) addXp(l.xp); aktStart(); updateMarks(); tutT = 0; saveGame(false);
@@ -8984,12 +9076,15 @@ function aktRedet(npc){
     aktRede(npc.name, npc.t.name, ['Du hast gute Arbeit geleistet. Setz dich einen Moment. Es geht um Jona.', 'Drei Wochen schläft dein Geschwister jetzt. Wir haben Jona in die <b>Schlafhalle</b> gebracht, zu den anderen. Dort ist es warm, und es ist immer jemand da.', 'Die Halle war früher eine Scheune. Du erkennst sie am Schild mit dem Bett. Geh ruhig vor, ich komme nach.'], () => { A.mira = 1; updateMarks(); tutT = 0; saveGame(false); }, 'Ich gehe zu Jona'); return true; }
   if (npc.id === 'gruenau_0' && akt2(3) && !A.m2){
     aktRede(npc.name, npc.t.name, ['Du warst wirklich unter Kronfall? Zeig her. Diese Schrift … das ist sie.', 'Hier steht, wie man jemanden weckt. Achtzig Jahre lag das in einem Aktenschrank, und wir haben Brühe gelöffelt.', 'Geh ins <b>Labor</b>. Du brauchst Stufe 2 und viele Proben. Nimm das Gold aus der Dorfkasse, dafür ist es da.', 'Und sei bitte nicht zu sicher. Jona schläft jetzt schon lange.'], () => { if (A.m2) return; A.m2 = 1; G.gold += 250; sys('Mira gibt dir 250 Gold für das Labor.'); updateMarks(); tutT = 0; saveGame(false); }, 'Ich fange an'); return true; }
+  if (npc.id === 'seewinkel_emil'){ aktEmil(npc); return true; }
+  if ((npc.id === 'gruenau_0' || npc.id === 'birkenfeld_0') && aktSchutz(npc)) return true;
   if (npc.id === 'birkenfeld_0' && neleWeg()){
     aktRede(npc.name, npc.t.name, A.schritt > 3 || A.wach ? ['Ich habe es gehört. Hedda schläft noch, aber seit heute decke ich wieder für zwei.'] : ['Nele wollte gestern Brot backen. Heute Morgen war der Ofen kalt.', 'Sie haben sie auf den Wagen gelegt und nach Morgenrot gebracht. Zu euch, in die Halle. Bitte beeil dich.'], null, 'Ich gehe zu ihr'); return true; }
   if (npc.id === 'birkenfeld_0' && akt1(4)){
     if (!have('linderung')){ aktRede(npc.name, npc.t.name, ['Mira hat geschrieben, dass ihr ein Mittel habt. Meine Frau Hedda schläft oben in der Kammer, und ihr Atem wird jeden Tag flacher.', 'Du hast keine Linderung dabei? Dann bitte ich dich: Stell noch eine Dosis her und komm wieder.'], null, 'Ich komme wieder'); return true; }
     aktRede(npc.name, npc.t.name, ['Mira hat geschrieben, dass ihr ein Mittel habt. Meine Frau Hedda schläft oben in der Kammer, seit dem Winter.', ['Du', 'Du gibst Gerd die Linderung. Er verschwindet im Haus. Nach einer Weile knarrt die Treppe.'], 'Sie atmet ruhig. Zum ersten Mal habe ich sie nicht zählen müssen, die Atemzüge. Danke.', 'Rede noch mit <b>Nele</b>, drüben am Brunnen. Sie hat keinen roten Schimmer in den Augen. Und trotzdem lacht hier keiner so viel wie sie.'], () => { if (!have('linderung')) return; takeItems({linderung:1}); A.gerd = 1; aktGerd(); }, 'Ich suche Nele'); return true; }
   if (npc.id === 'birkenfeld_nele'){
+    if (akt3(0)){ aktRede('Nele', npc.t.name, ['Mein Urgroßvater Emil wohnt in <b>Stillwasser</b>. Er ist neunundachtzig und behauptet, er hätte als Kind mit einer Ärztin gefunkt.', 'Wir haben immer genickt und an etwas anderes gedacht. Geh hin. Und sag ihm, es tut mir leid.'], null, 'Ich richte es aus'); return true; }
     if (A.n > 2){ aktRede('Nele', npc.t.name, ['Alle fragen, wie es war. Wie ein Feld voller violetter Blüten, sage ich dann. Und ganz still.', 'Mein Urgroßvater hat genickt, als ich das erzählt habe. Als würde er es kennen.'], null, 'Pass auf dich auf'); return true; }
     if (akt1(4) && !A.gerd){ aktRede('Nele', npc.t.name, ['Du kommst aus Morgenrot, das sieht man an den Stiefeln. Gerd wartet auf dich. Er tut so, als würde er Mehl sieben.'], null, 'Bis gleich'); return true; }
     if (akt1(4)){ aktRede('Nele', npc.t.name, ['Du schaust mir in die Augen. Das machen alle. Nein, da ist kein Rot. Ich kann morgen einschlafen oder in vierzig Jahren.', 'Früher hatte ich Angst davor. Dann habe ich gemerkt, dass ich die Tage zähle statt sie zu haben. Seitdem backe ich lieber.', 'Du suchst ein Mittel, stimmt’s? Dann geh nach <b>Glimmermoor</b> zur Försterin Ilka. Ihre Großmutter war Ärztin, als alles anfing. Ilka hat noch ein Buch von ihr.', 'Und wenn ihr es findet, weckt mich als Erste. Ich will nichts verpassen.'], aktWeiter, 'Versprochen'); return true; }
@@ -9000,7 +9095,7 @@ function aktRedet(npc){
 }
 function aktGerd(){ updateMarks(); tutT = 0; saveGame(false); }
 // Gelbes Ausrufezeichen über den Figuren der Geschichte
-function aktMarke(n){ const A = G.akt; if (!A) return false; if (A.n === 2) return n.id === 'gruenau_0' && A.schritt === 3 && !A.m2; if (A.n !== 1) return false; return n.id === 'gruenau_0' ? A.schritt === 1 && !A.mira : n.id === 'birkenfeld_0' ? A.schritt === 4 && !A.gerd : n.id === 'birkenfeld_nele' ? A.schritt === 4 && !!A.gerd : n.id === 'moorhain_0' ? A.schritt === 5 : false; }
+function aktMarke(n){ const A = G.akt; if (!A) return false; if (n.id === 'seewinkel_emil') return akt3(0) || akt3(1) && fundZahl() >= FUNDE.length; if (n.id === 'gruenau_0' || n.id === 'birkenfeld_0'){ const s = schutzFuer(n); if (s) return s === 1; } if (A.n === 2) return n.id === 'gruenau_0' && A.schritt === 3 && !A.m2; if (A.n !== 1) return false; return n.id === 'gruenau_0' ? A.schritt === 1 && !A.mira : n.id === 'birkenfeld_0' ? A.schritt === 4 && !A.gerd : n.id === 'birkenfeld_nele' ? A.schritt === 4 && !!A.gerd : n.id === 'moorhain_0' ? A.schritt === 5 : false; }
 
 // ---------- Das Notizbuch
 const NOTIZEN = [
@@ -9026,7 +9121,7 @@ function aktArchiv(){
 // ---------- Ziele: Hinweis oben (tut), Punkt auf der Karte, Pfeil auf der kleinen Karte
 function aktSchritt(){   // {n:Name, text, ziel:{x,z}} des laufenden Schritts oder null
   const A = G.akt; if (!A || !AKT_N[A.n]) return null; const s = A.schritt, N = AKT_N[A.n][s], npc = (id, i) => { const n = aktNpc(id, i); return n && {x:n.x, z:n.z, t:n.t}; };
-  if (A.n === 2) return aktSchritt2(s, N, npc);
+  if (A.n === 2) return aktSchritt2(s, N, npc); if (A.n === 3) return aktSchritt3(s, N, npc);
   if (s === 0) return {n:N, text:'Hilf <b>Dorfälteste Mira</b> und besiege 3 Schleimlinge.', ziel:npc('gruenau')};
   if (s === 1) return A.mira ? {n:N, text:'Besuche <b>Jona</b> in der Schlafhalle von Morgenrot (Schild mit dem Bett).', ziel:HALLE, bett:true} : {n:N, text:'Sprich mit <b>Dorfälteste Mira</b> am Brunnen. Es geht um Jona.', ziel:npc('gruenau')};
   const lager = w => { let b = null, bd = 1e9; const P = mode === 'int' ? inside.door : player.pos; for (const c of camps) if (c.comp.includes(QUELLE[w][0])){ const d = Math.hypot(c.x - P.x, c.z - P.z); if (d < bd){ bd = d; b = c; } } return b; };
@@ -9062,7 +9157,7 @@ function aktKarte(){
   const A = G.akt; if (!A) return ''; const box = (t, h) => `<div class="quest"><span class="qi">${svgWrap(IC.book('#c8a060'))}</span><div><b>${t}</b>${h}</div></div>`;
   const nachholen = A.alt && A.n > 1 ? `<div class="dim" style="margin-top:8px">Akt 1 hast du noch nicht gespielt. Du kannst ihn nachholen und machst danach hier weiter.</div><button class="btn small" data-aktneu>Akt 1 nachholen</button>` : '';
   if (AKT_N[A.n]) return box('Geschichte · ' + AKT_TITEL[A.n], `<div>${aktSchritt().text}</div><div style="margin-top:6px">${AKT_N[A.n].map((n, i) => `<div class="${i < A.schritt ? 'ok' : i === A.schritt ? '' : 'dim'}">${i < A.schritt ? '✓' : i === A.schritt ? '➤' : '·'} ${n}</div>`).join('')}</div>` + nachholen);
-  return box('Geschichte · Akt 3: Die Stimme', '<div>Neles Urgroßvater in Stillwasser erinnert sich an eine Ärztin im Radio. Wie es weitergeht, erfährst du in einer der nächsten Versionen.</div>' + nachholen);
+  return box('Geschichte · Akt 4: Das Heilmittel', `<div>${A.wahl && !(G.schutz || {})[schutzAnder()] ? `<b>${townById(schutzAnder()).name}</b> wartet noch auf das Schutzmittel. Du kannst es jederzeit herstellen und hinbringen.<br>` : ''}Dr. Brandts Spur führt nach Port Vesper, zu einem Schiff. Wie es weitergeht, erfährst du in einer der nächsten Versionen.</div>` + nachholen);
 }
 $('inv').addEventListener('click', e => { if (!e.target.closest('[data-aktneu]')) return; e.stopPropagation(); G.akt = {n:1, schritt:1, wahl:null, merk:G.akt}; closeOverlay(); updateMarks(); sys('Akt 1 beginnt: Sprich mit Dorfälteste Mira in Morgenrot.'); saveGame(false); }, true);
 
@@ -9070,9 +9165,9 @@ $('inv').addEventListener('click', e => { if (!e.target.closest('[data-aktneu]')
 let aktT = 0;
 function aktTick(dt){
   aktT -= dt; if (aktT > 0) return; aktT = 0.5; if (!started || CUT.on || overlay || player.dead || !G.akt) return;
-  { const w = neleWeg(); if (!!NELE_NPC.off !== w){ NELE_NPC.off = w; NELE_NPC.g.visible = !w; updateMarks(); } } if (!AKT_N[G.akt.n]) return;
+  { const w = neleWeg(); if (!!NELE_NPC.off !== w){ NELE_NPC.off = w; NELE_NPC.g.visible = !w; updateMarks(); } } for (const f of FUNDE) f.int.off = !fundOffen(f); if (!AKT_N[G.akt.n]) return;
   if (akt1(0) && G.done.gruenau_0_0) aktWeiter();
-  else if (G.akt.n === 2) aktTick2();
+  else if (G.akt.n === 2) aktTick2(); else if (G.akt.n === 3) aktTick3();
   else if (akt1(2) && aktProben() >= 3){ aktWeiter(); setTimeout(() => sys('Mira gibt dir 80 Gold aus der Dorfkasse. Stelle damit im Labor die Linderung her.'), 900); }
 }
 function aktTick2(){
@@ -9083,6 +9178,51 @@ function aktTick2(){
   else if (akt2(3)){
     if (!A.nele && (have('weckmittel') || lab().slots.some(q => q.kind === 'exp' && q.med === 'weckmittel'))){ A.nele = 1; sys('Nachricht aus Windherz: Nele ist gestern eingeschlafen. Man hat sie in die Schlafhalle von Morgenrot gebracht.'); saveGame(false); }
     else if (have('weckmittel')){ A.m2 = 1; aktWeiter(); } }
+}
+// ---------- Akt 3
+function aktEmil(npc){
+  const A = G.akt, ort = npc.t.name;
+  if (akt3(0)) return aktRede('Funker Emil', ort, ['Nele schickt dich? Sie ist wach? … Entschuldige. Der Wind treibt mir das Wasser in die Augen.', 'Du fragst nach der Ärztin. Setz dich. Das erzähle ich nicht oft, denn es glaubt mir keiner.'], () => playFilm('funker', () => aktRede('Funker Emil', ort, ['Ihr Name war Brandt. Meine Schwester war eingeschlafen, und sie hat sie geweckt. Danach kam ihre Stimme jeden Abend um acht aus dem Kasten, viele Jahre lang.', 'Ich glaube, der Sender läuft noch. Wenn es nachts ganz still ist, rauscht es an einer Stelle anders. Aber mein Gerät ist zu alt, um mehr zu hören.', 'Bring mir einen <b>Lautsprecher</b>, <b>Kupferdraht</b> und einen <b>Drehkondensator</b>. So etwas liegt in Sankt Lethe und Kronfall herum. Ich habe dir die Stellen auf der Karte markiert.'], () => { if (akt3(0)) aktWeiter(); }, 'Ich suche die Teile')), 'Erzähl es mir');
+  if (akt3(1) && fundZahl() >= FUNDE.length) return aktRede('Funker Emil', ort, ['Alles da. Sogar der Kondensator dreht sich. Gib mir einen Moment, meine Hände sind langsam, aber sie wissen es noch.', ['Du', 'Emil lötet über einer Kerze und kurbelt an einem kleinen Dynamo. Aus dem Lautsprecher kommt Rauschen, dann ein Knacken. Immer im gleichen Abstand.'], 'Hörst du das? Ein Band, das sich dreht. Es kommt vom <b>Fernsehturm in Astravia</b>. Aber ohne Antenne, deshalb ist es so leise.', 'Oben muss das Kabel ab sein. Nimm das kleine Gerät mit, dann höre ich dich. Und pass auf dich auf. Astravia ist die größte Schlafzone, die es gibt.'], () => { if (akt3(1)) aktWeiter(); }, 'Ich gehe nach Astravia');
+  if (akt3(1)) return aktRede('Funker Emil', ort, [`Es fehlt noch: ${FUNDE.filter(fundOffen).map(f => `<b>${f.n}</b> (${f.stadt})`).join(', ')}. Lass dir Zeit. Ich warte schon ein paar Jahrzehnte.`], null, 'Bis bald');
+  if (akt3(2) || akt3(3)) return aktRede('Funker Emil', ort, ['Der Turm steht mitten in Astravia, man sieht ihn von weit her. Ganz oben ist der Senderaum. Ich sitze hier und höre zu.'], null, 'Ich melde mich');
+  if (A.n > 3 || akt3(4)) return aktRede('Funker Emil', ort, ['Jeden Abend um acht schalte ich jetzt wieder ein. Es ist dieselbe Aufnahme, ich kenne jedes Wort. Trotzdem.', 'Sie hat gesagt, wir sollen kommen. Fahr hin, für mich mit.'], null, 'Das mache ich');
+  aktRede('Funker Emil', ort, ['Funker nennen sie mich. Dabei ist mein Gerät seit Jahren stumm. Aber wegwerfen? Niemals.'], null, 'Bis bald');
+}
+function aktSender(){
+  if (!akt3(3)) return aktRede('Der Sender', 'Fernsehturm Astravia', [G.akt.n > 3 || akt3(4) ? 'Die Spulen drehen sich. Dr. Brandts Stimme geht hinaus über die leere Stadt, und in Stillwasser hört jemand zu.' : 'Ein Bandgerät dreht sich, gespeist von einer Solaranlage auf dem Dach. Das Kabel zur Antenne hängt lose herunter. Du weißt noch nicht, wofür das gut ist.'], null, 'Weggehen');
+  playFilm('funkspruch', () => { if (akt3(3)) aktWeiter(); aktRede('Funker Emil', 'über das Funkgerät', ['Hallo? Hörst du mich? Ich habe sie gehört. Es ist ihre Stimme. Ich habe alles mitgeschrieben, jede Zahl.', 'Das <b>Schutzmittel</b>: Schutz 10, Klar 6, Wach 5. Wer es nimmt, schläft nicht mehr ein. Auch die ohne das rote Gen. Auch Nele.', 'Ich habe herumgefunkt: Drei Dörfer legen Gold zusammen, der Bote bringt es dir. Stell das Mittel her. Und danach reden wir über <b>Port Vesper</b>.'], null, 'Ich fange an'); });
+}
+// Schutzmittel für ein Dorf. 1 = jetzt abgeben, 2 = wartet noch. Das zweite Dorf kann man jederzeit nachholen
+const SCHUTZ_ORT = {gruenau_0:'gruenau', birkenfeld_0:'birkenfeld'}, schutzAnder = () => G.akt.wahl === 'gruenau' ? 'birkenfeld' : 'gruenau';
+function schutzFuer(n){ const t = SCHUTZ_ORT[n.id], A = G.akt; if (!t || !A || (G.schutz || {})[t]) return 0; if (akt3(4)) return A.wahl === t && have('schutzmittel') ? 1 : 2; return A.n > 3 && A.wahl && have('schutzmittel') ? 1 : 0; }
+function schutzGeben(t){ if (!have('schutzmittel') || (G.schutz || {})[t]) return; takeItems({schutzmittel:1}); G.schutz = G.schutz || {}; G.schutz[t] = 1; sys(`${townById(t).name} ist geschützt. Hier schläft niemand mehr ein.`); sfx('level');
+  if (akt3(4)){ G.akt.wahl = t; aktWeiter(); } else { G.gold += 600; addXp(1500); sys('Danke aus ' + townById(t).name + ': +600 Gold'); updateMarks(); saveGame(false); } }
+function aktSchutz(npc){
+  if (schutzFuer(npc) !== 1) return false; const t = SCHUTZ_ORT[npc.id], erst = akt3(4);
+  aktRede(npc.name, npc.t.name, t === 'gruenau' ? [erst ? 'Du bringst es zuerst zu uns? Dann beginnen wir bei den Kindern. Siebzehn sind es. Bei jedem von ihnen habe ich abends auf den Atem gehört.' : 'Da ist es. Ich habe den Kindern gesagt, dass du kommst. Du hältst, was du versprichst.', ['Du', 'Ein Tropfen auf jede Zunge. Der Jüngste verzieht das Gesicht, dann lachen alle.'], erst ? 'Heute Nacht schläft Morgenrot. Einfach so. Bring Windherz auch eine Dosis, wenn du kannst. Sie warten gern ein paar Tage, hat Gerd geschrieben.' : 'Jetzt fehlt nur noch, dass Jona aufwacht.']
+    : [erst ? 'Für uns? Vor Morgenrot? Dann hole ich alle an den Brunnen. Nele zuerst, sonst gibt sie keine Ruhe.' : 'Ich habe es Nele gesagt: Wenn einer sein Wort hält, dann du.', ['Nele', 'Bitter. Als hätte jemand Rinde gekocht. Also nichts mehr mit violetten Feldern?'], erst ? 'Heute Nacht bleibt in Windherz keiner aus Angst wach. Mira lässt dir sagen, dass Morgenrot warten kann. Vergiss sie aber nicht.' : 'Zwei Dörfer. Vor einem Jahr hätte ich das keinem geglaubt.'], () => schutzGeben(t), 'Passt auf euch auf'); return true;
+}
+function aktWahl(){
+  if (!akt3(4)) return; openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc; sfx('talk');
+  talkEl.innerHTML = '<div class="who">Eine Dosis <span class="dim">· Das Schutzmittel</span></div><p>Das Schutzmittel reicht für ein ganzes Dorf. Zwei brauchen es dringend. In <b>Morgenrot</b> schlafen viele Kinder ohne das rote Gen ein. In <b>Windherz</b> lebt Nele, und dort hat fast niemand das Gen.</p><div class="dim">Das andere Dorf bekommt später auch eine Dosis. Niemand ist dir böse.</div><div class="menu row" style="flex-wrap:wrap"><button class="btn" data-wahl="gruenau">Zuerst Morgenrot</button><button class="btn" data-wahl="birkenfeld">Zuerst Windherz</button></div>';
+  talkEl.querySelectorAll('[data-wahl]').forEach(b => b.onclick = e => { e.stopPropagation(); if (akt3(4)) G.akt.wahl = b.dataset.wahl; closeOverlay(); updateMarks(); tutT = 0; saveGame(false); });
+}
+function aktTick3(){
+  const A = G.akt; if (akt3(2) && mode === 'dun' && dun.cave === TURM && dun.floor === TURM.tief && dun.bossDead || akt3(2) && ((G.depth || {}).turm || 0) > TURM.tief) aktWeiter();
+  else if (akt3(4) && !A.wahl && mode !== 'dun' && have('schutzmittel')) aktWahl();
+}
+const MED3 = MEDS.find(m => m.id === 'schutzmittel');
+function aktSchritt3(s, N, npc){
+  if (s === 0) return {n:N, text:'Besuche <b>Funker Emil</b> in Stillwasser. Er ist Neles Urgroßvater.', ziel:npc('seewinkel', 'emil')};
+  if (s === 1){ const F = FUNDE.filter(fundOffen); if (!F.length) return {n:N, text:'Bring die Teile zu <b>Funker Emil</b> nach Stillwasser.', ziel:npc('seewinkel', 'emil')}; const P = player.pos, f = F.sort((a, b) => Math.hypot(a.x - P.x, a.z - P.z) - Math.hypot(b.x - P.x, b.z - P.z))[0]; return {n:N, text:`Suche Teile für das Funkgerät (${fundZahl()}/${FUNDE.length}). Am nächsten: <b>${f.n}</b> in ${f.stadt}.`, ziel:{x:f.x, z:f.z + 1.6}}; }
+  if (s === 2) return {n:N, text:`Geh nach <b>Astravia</b> und steige auf den <b>Fernsehturm</b> (ab Level ${TURM.lvl}). Oben wartet ein Wächter.${lagerDa(LAGER.find(l => l.n === 'Astravia') || {}) ? '' : ' In der Stadt gibt es einen Platz für ein Lager.'}`, ziel:{x:TURM.x, z:TURM.z + 3.4}};
+  if (s === 3) return {n:N, text:'Schließe ganz oben im <b>Fernsehturm</b> das Antennenkabel wieder an den Sender an.', ziel:{x:TURM.x, z:TURM.z + 3.4}};
+  if (have('schutzmittel')) return G.akt.wahl ? {n:N, text:`Bring das <b>Schutzmittel</b> zu ${G.akt.wahl === 'gruenau' ? '<b>Dorfälteste Mira</b> nach Morgenrot' : '<b>Müller Gerd</b> nach Windherz'}.`, ziel:npc(G.akt.wahl)} : {n:N, text:'Entscheide, welches Dorf das <b>Schutzmittel</b> zuerst bekommt.'};
+  const L = lab(); if (L.slots.some(q => q.kind === 'exp' && q.med === 'schutzmittel')) return {n:N, text:'Das <b>Schutzmittel</b> entsteht im Labor. Das dauert ungefähr eine halbe Stunde.'};
+  if (L.lvl < MED3.lvl) return {n:N, text:L.slots.some(q => q.kind === 'up') ? `Dein Labor wird auf Stufe ${L.lvl + 1} ausgebaut.` : `Baue dein <b>Labor</b> auf Stufe ${MED3.lvl} aus (Knopf „Labor“ oder Taste L).`};
+  const vor = ['linderung', 'weckmittel'].find(k => !L.done[k]); if (vor) return {n:N, text:`Stelle im <b>Labor</b> zuerst ${vor === 'linderung' ? 'die Linderung' : 'das Weckmittel'} her. Darauf baut das Schutzmittel auf.`};
+  return {n:N, text:`Untersuche Proben und stelle im <b>Labor</b> das Schutzmittel her: Schutz ${MED3.need.schutz}, Klar ${MED3.need.klar}, Wach ${MED3.need.wach} und ${MED3.gold} Gold. Schutz steckt in Panzern, Leder und Fell.`};
 }
 // Laden: neue Felder anlegen. Alte Spielstände steigen passend zu ihrem Level ein
 function aktLaden(saved){
@@ -9320,7 +9460,7 @@ const hudText = (el, v) => { v = String(v); if (el.textContent !== v) el.textCon
 function updateHud(){
   hudText($('lvl'), `Lv ${G.level}` + (G.pts > 0 ? `  (+${G.pts})` : ''));
   hudText($('ttl'), `${G.gold} Gold` + (G.title && !settings.touch ? ` · »${G.title}«` : ''));
-  hudText($('zone'), mode === 'int' ? `${inside.kind === 'guild' ? 'Abenteurergilde' : inside.kind === 'hall' ? 'Rathaus' : inside.kind === 'schlaf' ? 'Schlafhalle' : inside.door.inn ? 'Gasthaus' : inside.door.hut ? 'Deine Hütte' : 'Wohnhaus'}${inside.door.hut ? '' : ' · ' + inside.t.name}${G.rank !== undefined ? ' · Rang ' + RANKS[G.rank] : ''}` : mode === 'dun' ? `${dun.cave.name} · Ebene ${dun.floor}` : player.safe ? `${player.safe.name} · sicherer Ort` : (powerT > 0 ? `Kraft ${Math.ceil(powerT)} s` : ''));
+  hudText($('zone'), mode === 'int' ? `${inside.kind === 'guild' ? 'Abenteurergilde' : inside.kind === 'hall' ? 'Rathaus' : inside.kind === 'schlaf' ? 'Schlafhalle' : inside.door.inn ? 'Gasthaus' : inside.door.hut ? 'Deine Hütte' : 'Wohnhaus'}${inside.door.hut ? '' : ' · ' + inside.t.name}${G.rank !== undefined ? ' · Rang ' + RANKS[G.rank] : ''}` : mode === 'dun' ? `${dun.cave.name} · ${ebText(dun.cave, dun.floor)}` : player.safe ? `${player.safe.name} · sicherer Ort` : (powerT > 0 ? `Kraft ${Math.ceil(powerT)} s` : ''));
   const mh = maxHp(), ms = maxSt();
   $('hpb').firstElementChild.style.width = (player.hp/mh*100)+'%'; hudText($('hpb').lastElementChild, `${Math.ceil(player.hp)} / ${mh}`);
   $('stb').firstElementChild.style.width = (player.st/ms*100)+'%'; hudText($('stb').lastElementChild, `Ausdauer ${Math.floor(player.st)}`);
@@ -9743,7 +9883,7 @@ function devLevel(n){
 }
 
 // ---------- Springen: nächster freier, trockener Platz am Ziel
-function devFrei(x, z){ const E = HALF - 20; for (let d = 0; d < 90; d += 1.5) for (let k = 0, n = Math.max(1, Math.round(d*2)); k < n; k++){ const a = k/n*6.283, p = {x:x + Math.cos(a)*d, z:z + Math.sin(a)*d}; if (Math.abs(p.x) > E || Math.abs(p.z) > E || inRiver(p.x, p.z, 1) || inLake(p.x, p.z, 1)) continue; const q = {x:p.x, z:p.z}; resolve(q, 0.6); if (Math.hypot(q.x - p.x, q.z - p.z) < 0.02) return p; } return {x, z}; }
+function devFrei(x, z){ const E = HALF - 20; for (let d = 0; d < 90; d += 1.5) for (let k = 0, n = Math.max(1, Math.round(d*2)); k < n; k++){ const a = k/n*6.283, p = {x:x + Math.cos(a)*d, z:z + Math.sin(a)*d}; if (Math.abs(p.x) > E || Math.abs(p.z) > E || inRiver(p.x, p.z, 1) || inLake(p.x, p.z, 1)) continue; const q = {x:p.x, z:p.z}; if (oldSolidAt(p.x, p.z)) continue; resolve(q, 0.6); if (Math.hypot(q.x - p.x, q.z - p.z) < 0.02) return p; } return {x, z}; }
 function devHin(x, z, wo){
   if (CUT.on || riding || player.inCoach || player.dead){ message('Steig erst aus dem Pferdewagen aus.', '#ffd84d'); return false; }
   devSichern(); closeOverlay(); if (mode === 'dun') leaveDungeon(); if (mode === 'int') leaveBuilding(); if (player.mounted) setMounted(false);
@@ -9768,6 +9908,7 @@ function devAkt(n, s){
   if (ab(1, 1)) G.done.gruenau_0_0 = G.done.gruenau_0_0 || 1; if (ab(1, 2)) A.mira = 1; if (ab(1, 4)){ L.done.linderung = true; if (n === 1) gib('linderung', 1); } if (ab(2, 0)){ A.gerd = A.buch = 1; gib('notizbuch'); }
   if (n === 2 && s === 1) for (const k in LAGER_NEED) gib(k, LAGER_NEED[k]);
   if (ab(2, 2)) G.lager = Object.assign({Lunavelle:1}, G.lager); if (ab(2, 3)) L.lvl = Math.max(2, L.lvl); if (ab(2, 4)){ A.m2 = A.nele = 1; L.done.weckmittel = true; if (n === 2) gib('weckmittel'); } if (ab(3, 0)) A.wach = 1;
+  if (!ab(4, 0)){ delete L.done.schutzmittel; delete G.items.schutzmittel; L.slots = L.slots.filter(q => q.med !== 'schutzmittel'); if (G.schutz) G.schutz = {}; } if (ab(3, 2)) A.teile = {0:1, 1:1, 2:1}; if (ab(3, 3)) (G.depth = G.depth || {}).turm = Math.max(G.depth.turm || 0, TURM.tief + 1); else if (G.depth) delete G.depth.turm; if (n === 3 && s === 4) L.lvl = Math.max(3, L.lvl);
   if (n === 1 && s === 0) delete G.done.gruenau_0_0;
   aktStart(); aktT = 0; tutT = 0; updateMarks(); saveGame(false);
 }
@@ -9779,6 +9920,10 @@ const DEV_FILM = {
   schlafzone:() => devHin(LUNA.x, LUNA.z, 'Lunavelle'),
   erwachen:() => { devAkt(2, 4); G.film.schlafhalle = 1; devHalle(); },
 };
+Object.assign(DEV_FILM, {
+  funker:() => { devAkt(3, 0); const e = aktNpc('seewinkel', 'emil'); devHin(e.x, e.z + 2, 'Funker Emil'); },
+  funkspruch:() => { devAkt(3, 3); if (!devHin(TURM.x, TURM.z + 5)) return; enterDungeon(TURM, TURM.tief); for (const e of [...enemies]) e.remove(); dun.bossDead = true; player.pos.set(dun.stairs.x, 0, dun.stairs.z + 1.6); message('Schließe das Antennenkabel an, dann startet der Film.', '#cfe8ff'); },
+});
 function devHalle(){ if (!devHin(HALLE.x, HALLE.z + 2)) return; enterBuilding(HALLE); player.pos.set(0, 0, -1.4); player.face.set(0, 0, -1); message('Setz dich zu Jona, dann startet der Film.', '#cfe8ff'); }
 
 function openDev(){
@@ -9795,7 +9940,7 @@ craftEl.addEventListener('click', e => {
   const a = k.dataset.dev, m = a.slice(1), num = +m; if (a === 'zu') return closeOverlay(); if (a === 'zurueck'){ if (DEV.arm2 && Date.now() - DEV.arm2 < 5000) return devZurueck(); DEV.arm2 = Date.now(); DEV.arm = true; return openDev(); }
   if (a === 'map') return openOverlay('map'); if (a === 'ziel'){ const z = aktPunkt(); return z && devHin(z.x, z.z + 2, 'Ziel der Geschichte'); }
   if (/^t\d/.test(a)) return devHin(TOWNS[num].x, TOWNS[num].z + 8, TOWNS[num].name); if (/^o\d/.test(a)) return devHin(OLDC[num].x, OLDC[num].z, OLDC[num].name); if (/^c\d/.test(a)) return devHin(TIEFEN[num].x, TIEFEN[num].z + 6, TIEFEN[num].name);
-  if (/^p:/.test(a)){ const id = a.slice(2), F = FILME.find(f => f.id === id), alt = filmSeen(id); if (mode === 'dun' || mode === 'int' && !F.innen) return message('Diesen Film kannst du nur draußen ansehen.', '#ffd84d'); return playFilm(id, () => { if (!alt && G.film) delete G.film[id]; }); }
+  if (/^p:/.test(a)){ const id = a.slice(2), F = FILME.find(f => f.id === id), alt = filmSeen(id); if (mode !== 'over' && !F.innen) return message('Diesen Film kannst du nur draußen ansehen.', '#ffd84d'); return playFilm(id, () => { if (!alt && G.film) delete G.film[id]; }); }
   if (/^a:/.test(a)){ const id = a.slice(2); devSichern(); closeOverlay(); DEV_FILM[id](); delete G.film[id]; filmRuhe = 0; saveGame(false); return; }
   if (/^s\d/.test(a)){ const [n, s] = m.split('.').map(Number); devAkt(n, s); closeOverlay(); sys(`Geschichte: ${AKT_TITEL[n]}, Aufgabe ${s + 1}`); return; }
   if (/^lv/.test(a)){ const v = +a.slice(3); devLevel(a[2] === '+' ? G.level + v : a[2] === '-' ? G.level - v : v); return openDev(); }
@@ -9994,7 +10139,7 @@ function frame(now){
   mmT -= dt; if (mmT <= 0 || mmYaw !== camView.yaw && mmT < 0.066){ mmT = 0.1; mmYaw = camView.yaw; drawMinimap(); }   // beim Drehen der Kamera öfter
 }
 requestAnimationFrame(frame);
-window.__fb = {dev:{DEV, openDev, devHin, devLevel, devAkt, devFrei, devAlt, devZurueck, DEV_FILM}, camView, drawMinimap, weaponModel, limbs, body, dump:() => ({ITEMS, GEAR, WT, MEDS, POTION_RECIPES, STATIONS, ENCH, GRP, IC:Object.keys(IC), WT_ICON, SLOTS_EQ, INV_CATS}), LO:LOOK_OPTS, POST, RU, drawFrame, mus:() => ({cur:curTrack, vol:curNode && +curNode.g.gain.value.toFixed(2), mode:musicMode, h:+hourOf(G.clock).toFixed(1), ac:AC && AC.state}), chunks, folk:{FOLK, FOLK_T, AIR, FISCH, DUST}, makeHorse, houses, get cullN(){ return cullN; }, get rushV(){ return rushV; }, set rushV(v){ rushV = v; }, get mountMesh(){ return mountMesh; }, buildBody, buildWeapon, paintOps, hazards, castPattern, PATTERNS, get G(){ return G; }, setMounted: typeof setMounted === 'function' ? setMounted : null, grid, tgrid, bigObs, GRID, scene, renderer, ITEMS, POTION_RECIPES, STATIONS, roadPath, inLake, segDist, resolve, film:{FILME, playFilm, openFilmarchiv, csEnd}, kron:{KRON, LAGER, TIEFEN, openLager, lagerDa, lagerBau, altPlatz, redZone}, aktx:{AKT2, aktArchiv, NELE_NPC, halleNeu, aktLaden, aktSchritt, aktZiel, aktTick, aktRedet, aktJona, HALLE, AKT1, aktNpc}, get inside(){ return inside; }, labx:{lab, openLab, labTick, sampleProps, MEDS}, oldw:{OLDC, OLDB, DECKS, oldBlockAt, ABSEG, RIVERS, inWater, LAKES, inRiver, oldDeckAt}, RUINS, mapCanvas, HOME, HALF, TOWNS, LAKES, openRuinChest, camps, get musicHold(){ return musicHold; }, get musicMode(){ return musicMode; }, openClerk, openTrophies, openLibrary, rollDamage, xpNext, maxHp, get camera(){ return camera; }, CUT, caveGate, buildBody, openEnchant, shots, rangedAttack, GOPS, FENCE_OBS, get TUT_CAMP(){ return TUT_CAMP; }, tutStep, questsFor, setMounted, buildMount, Enemy, applyStart, playMusic, audioInit, get AC(){ return AC; }, get theme(){ return theme; }, get master(){ return master; }, player, enemies, camps, act, damagePlayer, openOverlay, closeOverlay, saveGame, readSave, TOWNS, CAVES, MOUNTAINS, discovered, interact, enterDungeon, leaveDungeon, get dun(){ return dun; }, addItem, openStation, talkTo, doInteract, get overlay(){ return overlay; }, get mode(){ return mode; }, MON, Enemy, COACH, openCoach, startRide, get riding(){ return riding; }, get bat(){ return bat; }, harvestHit, tgrid, terrH, groundH, chunks, gkey, GRID, camera, RANGES, LAKES, TITAN, HOCH, rentRoom, newDay, applySky, enterBuilding, leaveBuilding, openCivic, setMounted, get DOCKS(){ return DOCKS; }, buildInteriorFloor, doInteract, coachmanTalk, get dunChests(){ return dunChests; }, openChest, nightSpawns, isNight, get overlay(){ return overlay; }, inTown, inLake, buildBody, setPv:(r,z)=>{ pvRot=r; pvZoom=z; pvIdle=-999; }, econ:{have, canPay, takeItems, ITEMS, GEAR, MON, POTION_RECIPES}};
+window.__fb = {a3:{FUNDE, TURM, fundNehmen, aktSender, aktMarke, schutzFuer, aktNpc, dun:() => dun}, dev:{DEV, openDev, devHin, devLevel, devAkt, devFrei, devAlt, devZurueck, DEV_FILM}, camView, drawMinimap, weaponModel, limbs, body, dump:() => ({ITEMS, GEAR, WT, MEDS, POTION_RECIPES, STATIONS, ENCH, GRP, IC:Object.keys(IC), WT_ICON, SLOTS_EQ, INV_CATS}), LO:LOOK_OPTS, POST, RU, drawFrame, mus:() => ({cur:curTrack, vol:curNode && +curNode.g.gain.value.toFixed(2), mode:musicMode, h:+hourOf(G.clock).toFixed(1), ac:AC && AC.state}), chunks, folk:{FOLK, FOLK_T, AIR, FISCH, DUST}, makeHorse, houses, get cullN(){ return cullN; }, get rushV(){ return rushV; }, set rushV(v){ rushV = v; }, get mountMesh(){ return mountMesh; }, buildBody, buildWeapon, paintOps, hazards, castPattern, PATTERNS, get G(){ return G; }, setMounted: typeof setMounted === 'function' ? setMounted : null, grid, tgrid, bigObs, GRID, scene, renderer, ITEMS, POTION_RECIPES, STATIONS, roadPath, inLake, segDist, resolve, film:{FILME, playFilm, openFilmarchiv, csEnd}, kron:{KRON, LAGER, TIEFEN, openLager, lagerDa, lagerBau, altPlatz, redZone}, aktx:{AKT2, aktArchiv, NELE_NPC, halleNeu, aktLaden, aktSchritt, aktZiel, aktTick, aktRedet, aktJona, HALLE, AKT1, aktNpc}, get inside(){ return inside; }, labx:{lab, openLab, labTick, sampleProps, MEDS}, oldw:{OLDC, OLDB, DECKS, oldBlockAt, ABSEG, RIVERS, inWater, LAKES, inRiver, oldDeckAt}, RUINS, mapCanvas, HOME, HALF, TOWNS, LAKES, openRuinChest, camps, get musicHold(){ return musicHold; }, get musicMode(){ return musicMode; }, openClerk, openTrophies, openLibrary, rollDamage, xpNext, maxHp, get camera(){ return camera; }, CUT, caveGate, buildBody, openEnchant, shots, rangedAttack, GOPS, FENCE_OBS, get TUT_CAMP(){ return TUT_CAMP; }, tutStep, questsFor, setMounted, buildMount, Enemy, applyStart, playMusic, audioInit, get AC(){ return AC; }, get theme(){ return theme; }, get master(){ return master; }, player, enemies, camps, act, damagePlayer, openOverlay, closeOverlay, saveGame, readSave, TOWNS, CAVES, MOUNTAINS, discovered, interact, enterDungeon, leaveDungeon, get dun(){ return dun; }, addItem, openStation, talkTo, doInteract, get overlay(){ return overlay; }, get mode(){ return mode; }, MON, Enemy, COACH, openCoach, startRide, get riding(){ return riding; }, get bat(){ return bat; }, harvestHit, tgrid, terrH, groundH, chunks, gkey, GRID, camera, RANGES, LAKES, TITAN, HOCH, rentRoom, newDay, applySky, enterBuilding, leaveBuilding, openCivic, setMounted, get DOCKS(){ return DOCKS; }, buildInteriorFloor, doInteract, coachmanTalk, get dunChests(){ return dunChests; }, openChest, nightSpawns, isNight, get overlay(){ return overlay; }, inTown, inLake, buildBody, setPv:(r,z)=>{ pvRot=r; pvZoom=z; pvIdle=-999; }, econ:{have, canPay, takeItems, ITEMS, GEAR, MON, POTION_RECIPES}};
 // Prüfbogen: viele Figuren auf einmal (nur für Tests)
 window.__fb.sheet = (list, W = 1500, H = 1500, cols = 5) => { ensurePreview(); const sc = new THREE.Scene(); sc.background = new THREE.Color(0x6f8f78); sc.add(new THREE.HemisphereLight(0xcfe3ff, 0x4a5a3a, 0.58)); const d = new THREE.DirectionalLight(0xfff3df, 0.78); d.position.set(-2, 3, 3); sc.add(d); const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'), s = Math.floor(W/cols), cam = new THREE.PerspectiveCamera(24, 1, 0.1, 20); list = list || Array.from({length:cols*cols}, (_, i) => ({})); pvR.setPixelRatio(1); pvR.setSize(s, s, false); pvR._w = -1; list.forEach((o, i) => { const p = makeCharacter(Object.assign({}, LOOK_DEFAULT, o), o.eq || {}); p.root.rotation.y = Math.PI + (o.ry ?? 0.35); if (o.pose) o.pose(p); sc.add(p.root); const z = o.z || 0; cam.position.set(0, (o.cy ?? (z ? 1.75 : 0.98)) + 0.08, z || 5.2); cam.lookAt(0, o.cy ?? (z ? 1.75 : 0.98), 0); pvR.render(sc, cam); c.drawImage(pvR.domElement, (i % cols)*s, Math.floor(i/cols)*s); sc.remove(p.root); freeFig(p.root); }); pvR.setPixelRatio(Math.min(2, devicePixelRatio)); return cv.toDataURL(); };
 }
