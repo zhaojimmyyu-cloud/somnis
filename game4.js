@@ -328,7 +328,7 @@ function guardOverwrite(newData){
 function saveData(){
   let bits = ''; for (let k=0;k<RV*RV;k+=6){ let v = 0; for (let b=0;b<6;b++) v = v*2 + (revealed[k+b] ? 1 : 0); bits += String.fromCharCode(48+v); }
   const pos = mode === 'dun' ? [dun.cave.x, dun.cave.z + 5] : mode === 'int' ? [inside.door.x, inside.door.z] : [player.pos.x, player.pos.z];
-  return {v:3, wv:WORLD_V, G, pos, hp:player.hp, respawn:player.respawn, discovered, fog:bits, at:Date.now()};
+  return {v:3, wv:WORLD_V, dorf:90, G, pos, hp:player.hp, respawn:player.respawn, discovered, fog:bits, at:Date.now()};
 }
 let lastSaveOk = 0;
 function saveGame(manual){
@@ -393,6 +393,7 @@ function loadGame(d){
   for (const k in discovered.bld) if (discovered.bld[k].k === 'mage') delete discovered.bld[k];
   { const q = {x:player.pos.x, z:player.pos.z}; for (let i = 0; i < 12; i++) resolve(q, 0.5, false); player.pos.x = q.x; player.pos.z = q.z; }   // Städte wurden umgebaut: nie in einem Haus aufwachen
   if ((d.wv || 1) < WORLD_V) migrateWorld(d);
+  dorfUmzug(d);
   for (const I of INNS) if (discovered.towns[I.t.id]) markBuilding('inn', I.t, I.x, I.z, true);
   for (const t of TOWNS) if (discovered.towns[t.id]) markTownAll(t);
   revealed.fill(0);
@@ -400,6 +401,13 @@ function loadGame(d){
   if (!G.film){ G.film = {somnis:1}; if (redZone(player.pos.x, player.pos.z) > 0.3) G.film.schlafzone = 1; setTimeout(() => sys('Neu: Das Opening liegt im Filmarchiv (Menü).'), 4200); }   // alte Spielstände: nicht von selbst abspielen
   aktLaden(d.G.akt);
   redrawFog(); buildBody(); buildWeapon(); buildGearLook(); updateMarks(); player.safe = null; player.mounted = false; buildMount(); updateMountBtn();
+}
+// Seit Version 90 haben die Dörfer einen neuen Ortsplan: Karteneinträge, eigenes Haus, Zimmer und Bett ziehen an die neue Stelle
+function dorfUmzug(d){
+  if (d.dorf >= 90) return; for (const k in discovered.bld){ const t = townById(discovered.bld[k].t); if (t && !t.city) delete discovered.bld[k]; }   // markTownAll trägt gleich alles neu ein
+  for (const t of TOWNS){ if (t.city) continue; const alt = Object.keys(G.homes || {}).filter(k => k.startsWith(t.id + '_')), h = interact.find(n => n.type === 'enter' && n.civ === 'house' && n.t === t), inn = INNS.find(i => i.t === t);
+    if (alt.length && h){ for (const k of alt) delete G.homes[k]; G.homes[t.id + '_' + Math.round(h.x)] = true; }
+    if (G.bed && G.bed.t === t.id && !G.bed.hut && !G.bed.lager){ const z = alt.length && !G.room && h || inn || h; if (z){ G.bed.x = z.x; G.bed.z = z.z; } } if (G.room && G.room.t === t.id) G.room = null; }
 }
 // Alter Spielstand aus der früheren Welt: Fortschritt bleibt, Orte haben sich verschoben → vor die eigene Hütte, Ortsbezogenes bereinigen
 function migrateWorld(d){

@@ -4,6 +4,13 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## Neu in Version 90: Dörfer mit Ortsplan
+- `villageLayout` (town.js) baut jedes Dorf in einem gedrehten Raster (`W(u, v)`): Hauptstraße von Tor zu Tor, rechteckiger Marktplatz mit Brunnen, Querstraße, zwei Nebengassen und zwei Verbindungswege. Häuser stehen in Reihen mit der Tür zum Weg.
+- Reihenfolge der Plätze: Rathaus, Schlafhalle (nur Morgenrot), Gilde und Gasthaus am Markt, dann Werkstätten an der Hauptstraße, dann Wohnhäuser, zuletzt Gehege, Beete und Bäume.
+- Die Palisade ist ein abgerundetes Rechteck (`dorfRand`), nie größer als `t.r`.
+- `ORT_SEED`: fester Zufallsstand vor und nach jedem Ort. Dadurch bleibt die übrige Welt gleich, auch wenn ein Dorf umgebaut wird. Diese Zahlen nie ändern.
+- `dorfUmzug` (game4.js, Feld `dorf:90` im Spielstand): Karteneinträge, eigenes Haus, Zimmer und Bett ziehen einmalig an die neue Stelle.
+
 ## Neu in Version 89: Akt 3
 - `src/turm.js` (nach film.js, vor akt.js): Fernsehturm in Astravia, drei Fundorte (`FUNDE`), Film 7 `funker` und Film 8 `funkspruch`. `TURM` selbst steht in kronfall.js (gleiche Mechanik wie der Bunker, `hoch:1` = Stockwerke statt Ebenen, `ebText`).
 - akt.js: `AKT3`, `aktEmil`, `aktSender`, `aktWahl`, `aktSchutz`, `aktSchritt3`, `aktTick3`. `G.akt.teile` = gefundene Teile, `G.akt.wahl` = erstes Dorf (`gruenau` oder `birkenfeld`), `G.schutz` = geschützte Dörfer. Das zweite Dorf kann nach dem Akt jederzeit versorgt werden.
@@ -129,7 +136,7 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 7. Kommunikation: Deutsch, kurz, mit Bild, direkte Empfehlungen.
 
 ## Offene Punkte
-- Version 90: Dörfer mit Ortsplan (Hauptstraße, Marktplatz, Häuser an Wegen). Version 91 nach `Somnis-Storyline.md`: Akt 4. Früherer Plan: Akt 3 mit dem Funker und dem Fernsehturm in Astravia
+- Version 91 nach `Somnis-Storyline.md`: Akt 4. Früherer Plan: Akt 3 mit dem Funker und dem Fernsehturm in Astravia
 - Vorschlag: Bushaltestellen, Telefonzellen
 
 ## Neu in Version 74
