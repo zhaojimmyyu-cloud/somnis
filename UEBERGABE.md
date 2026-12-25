@@ -4,6 +4,12 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## Neu in Version 91: Akt 4, Finale und freies Spiel
+- `src/schiff.js` (nach turm.js, vor akt.js): Forschungsschiff Morgenstern in Port Vesper, Aussehen `schiff` unter Deck, Brandts Kabine (`dunMoebel`, Deck 2), erste Blüte (`schiffBluete`, Deck 3), Film 9 `morgen`. `SCHIFF` steht in kronfall.js neben `TURM` (`schiff:1` = Decks). Der Platz wird vor den Lagern gesucht, die Fundorte aus Akt 3 bleiben gleich.
+- `src/akt.js`: `AKT4`, `aktTick4`, `aktSchritt4`, `aktKabine`, `aktBluete`. Die Blüte (`ITEMS.bluete`) ist nur für das erste Heilmittel nötig, danach nicht mehr.
+- Nach dem Finale ist `G.akt.n` gleich 5. Jona steht am Dorfplatz (`JONA_NPC`). Eine Dosis Heilmittel je Ort geht an den ersten Ansprechpartner (`heilFuer`, Feld `G.geheilt`). Bei 2, 4 und 6 wachen Orten ziehen Siedler nach Lunavelle (`SIEDLER`).
+- Labor: Ausbau auf Stufe 4 dauert 15 Minuten, Stufe 5 dauert 20 Minuten, das erste Heilmittel höchstens 30 Minuten.
+
 ## Neu in Version 90: Dörfer mit Ortsplan
 - `villageLayout` (town.js) baut jedes Dorf in einem gedrehten Raster (`W(u, v)`): Hauptstraße von Tor zu Tor, rechteckiger Marktplatz mit Brunnen, Querstraße, zwei Nebengassen und zwei Verbindungswege. Häuser stehen in Reihen mit der Tür zum Weg.
 - Reihenfolge der Plätze: Rathaus, Schlafhalle (nur Morgenrot), Gilde und Gasthaus am Markt, dann Werkstätten an der Hauptstraße, dann Wohnhäuser, zuletzt Gehege, Beete und Bäume.
@@ -136,7 +142,7 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 7. Kommunikation: Deutsch, kurz, mit Bild, direkte Empfehlungen.
 
 ## Offene Punkte
-- Version 91 nach `Somnis-Storyline.md`: Akt 4. Früherer Plan: Akt 3 mit dem Funker und dem Fernsehturm in Astravia
+- Die Geschichte ist mit Version 91 komplett. Offen: Erzählstimme für die Filme 2 bis 9, Bushaltestellen und Telefonzellen
 - Vorschlag: Bushaltestellen, Telefonzellen
 
 ## Neu in Version 74

@@ -7,7 +7,11 @@ const AKT2 = ['Am gelben Schild', 'Ein Lager in den Ruinen', 'Der Bunker von Kro
 const AKT2_LOHN = [{xp:200}, {xp:200}, {xp:900, gold:150}, {xp:400}, {xp:900, gold:200}];
 const AKT3 = ['Der Funker', 'Teile für das Funkgerät', 'Astravia', 'Der Funkspruch', 'Das Schutzmittel'];
 const AKT3_LOHN = [{xp:400}, {xp:900, gold:200}, {xp:1600, gold:300}, {xp:1200, gold:600}, {xp:2200, gold:400}];
-const AKT_N = {1:AKT1, 2:AKT2, 3:AKT3}, AKT_LOHN = {1:AKT1_LOHN, 2:AKT2_LOHN, 3:AKT3_LOHN}, AKT_TITEL = {1:'Akt 1: Morgenrot', 2:'Akt 2: Die Schlafzone', 3:'Akt 3: Die Stimme'};
+const AKT4 = ['Port Vesper', 'Brandts Kabine', 'Die erste Blüte', 'Das Heilmittel', 'Der Morgen'];
+const AKT4_LOHN = [{xp:800, gold:300}, {xp:1500, gold:500}, {xp:4000, gold:500}, {xp:2500}, {xp:6000, gold:2000}];
+const AKT_N = {1:AKT1, 2:AKT2, 3:AKT3, 4:AKT4}, AKT_LOHN = {1:AKT1_LOHN, 2:AKT2_LOHN, 3:AKT3_LOHN, 4:AKT4_LOHN}, AKT_TITEL = {1:'Akt 1: Morgenrot', 2:'Akt 2: Die Schlafzone', 3:'Akt 3: Die Stimme', 4:'Akt 4: Das Heilmittel'};
+ITEMS.bluete = {n:'Die erste Blüte', d:'Helle Blätter, ein violettes Herz. Sie wuchs im Bauch des Forschungsschiffs in Port Vesper. Dr. Brandt hat sie nie gesehen.', c:'#e8dff0', p:0, fest:true};
+const akt4 = s => !!G && !!G.akt && G.akt.n === 4 && G.akt.schritt === s;
 const akt3 = s => !!G && G.akt && G.akt.n === 3 && G.akt.schritt === s;
 const akt2 = s => G.akt && G.akt.n === 2 && G.akt.schritt === s, LUNA = OLDC.find(c => c.name === 'Lunavelle'), LUNA_LAGER = LAGER.find(l => l.n === 'Lunavelle');
 // Die Dosis für die Geschichte darf nicht nebenbei im Labor verbraucht werden
@@ -28,6 +32,14 @@ const NELE_NPC = aktNpc('birkenfeld', 'nele');
 // Funker Emil, Neles Urgroßvater, 89 Jahre alt. Er war 2050 der Junge am Funkgerät
 { const t = townById('seewinkel'), j = aktNpc('seewinkel'), [x, z] = t.npcSpots.filter(p => Math.hypot(p[0] - j.x, p[1] - j.z) > 2).sort((a, b) => Math.hypot(a[0] - j.x, a[1] - j.z) - Math.hypot(b[0] - j.x, b[1] - j.z))[0];
   const g = person(x, z, 0x8a7f66, null, 'emil'); g.rotation.y = Math.atan2(t.x - x, t.z - z) + Math.PI; interact.push({type:'npc', id:'seewinkel_emil', name:'Funker Emil', x, z, t, story:true, mark:questMark(x, z), g}); }
+// Jona steht nach dem Finale am Dorfplatz von Morgenrot
+{ const t = townById('gruenau'), m = aktNpc('gruenau'), belegt = interact.filter(n => n.type === 'npc' && n.t === t), [x, z] = t.npcSpots.filter(p => belegt.every(n => Math.hypot(p[0] - n.x, p[1] - n.z) > 2)).sort((a, b) => Math.hypot(a[0] - m.x, a[1] - m.z) - Math.hypot(b[0] - m.x, b[1] - m.z))[0] || [m.x + 2.4, m.z + 0.6];
+  const g = person(x, z, 0xd8d0b9, null, 'jona'); g.rotation.y = Math.atan2(t.x - x, t.z - z) + Math.PI; g.visible = false; interact.push({type:'npc', id:'gruenau_jona', name:'Jona', x, z, t, off:true, story:true, mark:questMark(x, z), g}); }
+const JONA_NPC = aktNpc('gruenau', 'jona');
+// Die ersten Siedler in Lunavelle: Sie kommen, wenn Dörfer das Heilmittel haben
+const SIEDLER = LUNA_LAGER ? [['Siedlerin Wenke', 2, 1.9, 1.7, 'cook'], ['Siedler Tammo', 4, -2.1, 1.5, 'bowyer'], ['Siedlerin Runa', 6, 0.4, 3.0, 'tailor']].map(([name, ab, dx, dz, spec], i) => { const x = LUNA_LAGER.x + dx, z = LUNA_LAGER.z + dz, g = person(x, z, 0x87977b, null, spec), t = {id:'lunavelle', name:'Lunavelle', x:LUNA.x, z:LUNA.z}; g.rotation.y = Math.atan2(-dx, -dz) + Math.PI; g.visible = false; const n = {type:'npc', id:'lunavelle_' + i, name, x, z, t, off:true, story:true, mark:questMark(x, z), g, ab}; interact.push(n); return n; }) : [];
+// Nele wacht im letzten Akt an Jonas Bett
+const neleWacht = () => akt4(3) || akt4(4);
 // Nele ist nicht in Windherz, solange sie in der Schlafhalle liegt oder sich dort erholt
 const neleWeg = () => !!G.akt && G.akt.n === 2 && !!G.akt.nele;
 
@@ -49,6 +61,7 @@ function aktWeiter(){
 function aktStart(){
   if (akt1(3) && lab().done.linderung && have('linderung') < 2){ addItem('linderung', 2 - have('linderung'), true); sys('Du hast die Linderung schon erforscht. Mira gibt dir zwei Dosen davon.'); }
   if (akt2(3) && lab().done.weckmittel && !have('weckmittel')){ addItem('weckmittel', 1, true); sys('Du hast das Weckmittel schon erforscht. Mira gibt dir eine Dosis davon.'); }
+  if (akt4(3) && lab().done.heilmittel && !have('heilmittel')){ addItem('heilmittel', 1, true); sys('Mit der Blüte ist das Heilmittel fertig. Du hast eine Dosis.'); }
 }
 function aktRedet(npc){
   const A = G.akt; if (!A) return false;
@@ -57,6 +70,9 @@ function aktRedet(npc){
   if (npc.id === 'gruenau_0' && akt2(3) && !A.m2){
     aktRede(npc.name, npc.t.name, ['Du warst wirklich unter Kronfall? Zeig her. Diese Schrift … das ist sie.', 'Hier steht, wie man jemanden weckt. Achtzig Jahre lag das in einem Aktenschrank, und wir haben Brühe gelöffelt.', 'Geh ins <b>Labor</b>. Du brauchst Stufe 2 und viele Proben. Nimm das Gold aus der Dorfkasse, dafür ist es da.', 'Und sei bitte nicht zu sicher. Jona schläft jetzt schon lange.'], () => { if (A.m2) return; A.m2 = 1; G.gold += 250; sys('Mira gibt dir 250 Gold für das Labor.'); updateMarks(); tutT = 0; saveGame(false); }, 'Ich fange an'); return true; }
   if (npc.id === 'seewinkel_emil'){ aktEmil(npc); return true; }
+  if (npc.id === 'gruenau_jona'){ aktJonaWach(npc); return true; }
+  if (SIEDLER.includes(npc)){ aktSiedler(npc); return true; }
+  if (heilFuer(npc) === 1){ aktHeil(npc); return true; }
   if ((npc.id === 'gruenau_0' || npc.id === 'birkenfeld_0') && aktSchutz(npc)) return true;
   if (npc.id === 'birkenfeld_0' && neleWeg()){
     aktRede(npc.name, npc.t.name, A.schritt > 3 || A.wach ? ['Ich habe es gehört. Hedda schläft noch, aber seit heute decke ich wieder für zwei.'] : ['Nele wollte gestern Brot backen. Heute Morgen war der Ofen kalt.', 'Sie haben sie auf den Wagen gelegt und nach Morgenrot gebracht. Zu euch, in die Halle. Bitte beeil dich.'], null, 'Ich gehe zu ihr'); return true; }
@@ -65,6 +81,7 @@ function aktRedet(npc){
     aktRede(npc.name, npc.t.name, ['Mira hat geschrieben, dass ihr ein Mittel habt. Meine Frau Hedda schläft oben in der Kammer, seit dem Winter.', ['Du', 'Du gibst Gerd die Linderung. Er verschwindet im Haus. Nach einer Weile knarrt die Treppe.'], 'Sie atmet ruhig. Zum ersten Mal habe ich sie nicht zählen müssen, die Atemzüge. Danke.', 'Rede noch mit <b>Nele</b>, drüben am Brunnen. Sie hat keinen roten Schimmer in den Augen. Und trotzdem lacht hier keiner so viel wie sie.'], () => { if (!have('linderung')) return; takeItems({linderung:1}); A.gerd = 1; aktGerd(); }, 'Ich suche Nele'); return true; }
   if (npc.id === 'birkenfeld_nele'){
     if (akt3(0)){ aktRede('Nele', npc.t.name, ['Mein Urgroßvater Emil wohnt in <b>Stillwasser</b>. Er ist neunundachtzig und behauptet, er hätte als Kind mit einer Ärztin gefunkt.', 'Wir haben immer genickt und an etwas anderes gedacht. Geh hin. Und sag ihm, es tut mir leid.'], null, 'Ich richte es aus'); return true; }
+    if (A.n > 4){ aktRede('Nele', npc.t.name, ['Jona hat drei Brote gegessen. Drei! Und dann gefragt, ob es noch Suppe gibt.', geheiltZahl() > 3 ? 'Im Nachbarhaus ist letzte Nacht ein Kind geboren. Sie haben es schlafen lassen. Einfach so, ohne jemanden, der zählt.' : 'Ich habe mich heute Mittag kurz hingelegt. Einfach, weil ich müde war. Kannst du dir das vorstellen?'], null, 'Schlaf gut'); return true; }
     if (A.n > 2){ aktRede('Nele', npc.t.name, ['Alle fragen, wie es war. Wie ein Feld voller violetter Blüten, sage ich dann. Und ganz still.', 'Mein Urgroßvater hat genickt, als ich das erzählt habe. Als würde er es kennen.'], null, 'Pass auf dich auf'); return true; }
     if (akt1(4) && !A.gerd){ aktRede('Nele', npc.t.name, ['Du kommst aus Morgenrot, das sieht man an den Stiefeln. Gerd wartet auf dich. Er tut so, als würde er Mehl sieben.'], null, 'Bis gleich'); return true; }
     if (akt1(4)){ aktRede('Nele', npc.t.name, ['Du schaust mir in die Augen. Das machen alle. Nein, da ist kein Rot. Ich kann morgen einschlafen oder in vierzig Jahren.', 'Früher hatte ich Angst davor. Dann habe ich gemerkt, dass ich die Tage zähle statt sie zu haben. Seitdem backe ich lieber.', 'Du suchst ein Mittel, stimmt’s? Dann geh nach <b>Glimmermoor</b> zur Försterin Ilka. Ihre Großmutter war Ärztin, als alles anfing. Ilka hat noch ein Buch von ihr.', 'Und wenn ihr es findet, weckt mich als Erste. Ich will nichts verpassen.'], aktWeiter, 'Versprochen'); return true; }
@@ -75,7 +92,7 @@ function aktRedet(npc){
 }
 function aktGerd(){ updateMarks(); tutT = 0; saveGame(false); }
 // Gelbes Ausrufezeichen über den Figuren der Geschichte
-function aktMarke(n){ const A = G.akt; if (!A) return false; if (n.id === 'seewinkel_emil') return akt3(0) || akt3(1) && fundZahl() >= FUNDE.length; if (n.id === 'gruenau_0' || n.id === 'birkenfeld_0'){ const s = schutzFuer(n); if (s) return s === 1; } if (A.n === 2) return n.id === 'gruenau_0' && A.schritt === 3 && !A.m2; if (A.n !== 1) return false; return n.id === 'gruenau_0' ? A.schritt === 1 && !A.mira : n.id === 'birkenfeld_0' ? A.schritt === 4 && !A.gerd : n.id === 'birkenfeld_nele' ? A.schritt === 4 && !!A.gerd : n.id === 'moorhain_0' ? A.schritt === 5 : false; }
+function aktMarke(n){ const A = G.akt; if (!A) return false; if (heilFuer(n) === 1) return true; if (n.id === 'seewinkel_emil') return akt3(0) || akt3(1) && fundZahl() >= FUNDE.length; if (n.id === 'gruenau_0' || n.id === 'birkenfeld_0'){ const s = schutzFuer(n); if (s) return s === 1; } if (A.n === 2) return n.id === 'gruenau_0' && A.schritt === 3 && !A.m2; if (A.n !== 1) return false; return n.id === 'gruenau_0' ? A.schritt === 1 && !A.mira : n.id === 'birkenfeld_0' ? A.schritt === 4 && !A.gerd : n.id === 'birkenfeld_nele' ? A.schritt === 4 && !!A.gerd : n.id === 'moorhain_0' ? A.schritt === 5 : false; }
 
 // ---------- Das Notizbuch
 const NOTIZEN = [
@@ -101,7 +118,7 @@ function aktArchiv(){
 // ---------- Ziele: Hinweis oben (tut), Punkt auf der Karte, Pfeil auf der kleinen Karte
 function aktSchritt(){   // {n:Name, text, ziel:{x,z}} des laufenden Schritts oder null
   const A = G.akt; if (!A || !AKT_N[A.n]) return null; const s = A.schritt, N = AKT_N[A.n][s], npc = (id, i) => { const n = aktNpc(id, i); return n && {x:n.x, z:n.z, t:n.t}; };
-  if (A.n === 2) return aktSchritt2(s, N, npc); if (A.n === 3) return aktSchritt3(s, N, npc);
+  if (A.n === 2) return aktSchritt2(s, N, npc); if (A.n === 3) return aktSchritt3(s, N, npc); if (A.n === 4) return aktSchritt4(s, N);
   if (s === 0) return {n:N, text:'Hilf <b>Dorfälteste Mira</b> und besiege 3 Schleimlinge.', ziel:npc('gruenau')};
   if (s === 1) return A.mira ? {n:N, text:'Besuche <b>Jona</b> in der Schlafhalle von Morgenrot (Schild mit dem Bett).', ziel:HALLE, bett:true} : {n:N, text:'Sprich mit <b>Dorfälteste Mira</b> am Brunnen. Es geht um Jona.', ziel:npc('gruenau')};
   const lager = w => { let b = null, bd = 1e9; const P = mode === 'int' ? inside.door : player.pos; for (const c of camps) if (c.comp.includes(QUELLE[w][0])){ const d = Math.hypot(c.x - P.x, c.z - P.z); if (d < bd){ bd = d; b = c; } } return b; };
@@ -137,7 +154,8 @@ function aktKarte(){
   const A = G.akt; if (!A) return ''; const box = (t, h) => `<div class="quest"><span class="qi">${svgWrap(IC.book('#c8a060'))}</span><div><b>${t}</b>${h}</div></div>`;
   const nachholen = A.alt && A.n > 1 ? `<div class="dim" style="margin-top:8px">Akt 1 hast du noch nicht gespielt. Du kannst ihn nachholen und machst danach hier weiter.</div><button class="btn small" data-aktneu>Akt 1 nachholen</button>` : '';
   if (AKT_N[A.n]) return box('Geschichte · ' + AKT_TITEL[A.n], `<div>${aktSchritt().text}</div><div style="margin-top:6px">${AKT_N[A.n].map((n, i) => `<div class="${i < A.schritt ? 'ok' : i === A.schritt ? '' : 'dim'}">${i < A.schritt ? '✓' : i === A.schritt ? '➤' : '·'} ${n}</div>`).join('')}</div>` + nachholen);
-  return box('Geschichte · Akt 4: Das Heilmittel', `<div>${A.wahl && !(G.schutz || {})[schutzAnder()] ? `<b>${townById(schutzAnder()).name}</b> wartet noch auf das Schutzmittel. Du kannst es jederzeit herstellen und hinbringen.<br>` : ''}Dr. Brandts Spur führt nach Port Vesper, zu einem Schiff. Wie es weitergeht, erfährst du in einer der nächsten Versionen.</div>` + nachholen);
+  const gh = G.geheilt || {}, ns = SIEDLER.filter(n => geheiltZahl() >= n.ab).length;
+  return box('Geschichte · Nach dem Morgen', `<div>Jona ist wach. In den Dörfern und Städten schlafen noch viele. Stelle im <b>Labor</b> weitere Dosen Heilmittel her und bring sie den Dorfältesten (${geheiltZahl()}/${TOWNS.length}).</div><div style="margin-top:6px">${TOWNS.map(t => `<div class="${gh[t.id] ? 'ok' : 'dim'}">${gh[t.id] ? '✓' : '·'} ${t.name}</div>`).join('')}</div>${A.wahl && !(G.schutz || {})[schutzAnder()] ? `<div style="margin-top:6px"><b>${townById(schutzAnder()).name}</b> wartet außerdem noch auf das Schutzmittel.</div>` : ''}<div class="dim" style="margin-top:6px">${ns ? `In Lunavelle ${ns === 1 ? 'ist die erste Siedlerin' : `sind ${ns} Siedler`} eingezogen.` : 'Wenn zwei Orte wach sind, wollen die Ersten nach Lunavelle ziehen.'}</div>` + nachholen);
 }
 $('inv').addEventListener('click', e => { if (!e.target.closest('[data-aktneu]')) return; e.stopPropagation(); G.akt = {n:1, schritt:1, wahl:null, merk:G.akt}; closeOverlay(); updateMarks(); sys('Akt 1 beginnt: Sprich mit Dorfälteste Mira in Morgenrot.'); saveGame(false); }, true);
 
@@ -145,9 +163,10 @@ $('inv').addEventListener('click', e => { if (!e.target.closest('[data-aktneu]')
 let aktT = 0;
 function aktTick(dt){
   aktT -= dt; if (aktT > 0) return; aktT = 0.5; if (!started || CUT.on || overlay || player.dead || !G.akt) return;
-  { const w = neleWeg(); if (!!NELE_NPC.off !== w){ NELE_NPC.off = w; NELE_NPC.g.visible = !w; updateMarks(); } } for (const f of FUNDE) f.int.off = !fundOffen(f); if (!AKT_N[G.akt.n]) return;
+  { const j = G.akt.n < 5; if (JONA_NPC.off !== j){ JONA_NPC.off = j; JONA_NPC.g.visible = !j; updateMarks(); } for (const n of SIEDLER){ const o = j || geheiltZahl() < n.ab; if (n.off !== o){ n.off = o; n.g.visible = !o; } } }
+  { const w = neleWeg() || neleWacht(); if (!!NELE_NPC.off !== w){ NELE_NPC.off = w; NELE_NPC.g.visible = !w; updateMarks(); } } for (const f of FUNDE) f.int.off = !fundOffen(f); if (!AKT_N[G.akt.n]) return;
   if (akt1(0) && G.done.gruenau_0_0) aktWeiter();
-  else if (G.akt.n === 2) aktTick2(); else if (G.akt.n === 3) aktTick3();
+  else if (G.akt.n === 2) aktTick2(); else if (G.akt.n === 3) aktTick3(); else if (G.akt.n === 4) aktTick4();
   else if (akt1(2) && aktProben() >= 3){ aktWeiter(); setTimeout(() => sys('Mira gibt dir 80 Gold aus der Dorfkasse. Stelle damit im Labor die Linderung her.'), 900); }
 }
 function aktTick2(){
@@ -166,6 +185,9 @@ function aktEmil(npc){
   if (akt3(1) && fundZahl() >= FUNDE.length) return aktRede('Funker Emil', ort, ['Alles da. Sogar der Kondensator dreht sich. Gib mir einen Moment, meine Hände sind langsam, aber sie wissen es noch.', ['Du', 'Emil lötet über einer Kerze und kurbelt an einem kleinen Dynamo. Aus dem Lautsprecher kommt Rauschen, dann ein Knacken. Immer im gleichen Abstand.'], 'Hörst du das? Ein Band, das sich dreht. Es kommt vom <b>Fernsehturm in Astravia</b>. Aber ohne Antenne, deshalb ist es so leise.', 'Oben muss das Kabel ab sein. Nimm das kleine Gerät mit, dann höre ich dich. Und pass auf dich auf. Astravia ist die größte Schlafzone, die es gibt.'], () => { if (akt3(1)) aktWeiter(); }, 'Ich gehe nach Astravia');
   if (akt3(1)) return aktRede('Funker Emil', ort, [`Es fehlt noch: ${FUNDE.filter(fundOffen).map(f => `<b>${f.n}</b> (${f.stadt})`).join(', ')}. Lass dir Zeit. Ich warte schon ein paar Jahrzehnte.`], null, 'Bis bald');
   if (akt3(2) || akt3(3)) return aktRede('Funker Emil', ort, ['Der Turm steht mitten in Astravia, man sieht ihn von weit her. Ganz oben ist der Senderaum. Ich sitze hier und höre zu.'], null, 'Ich melde mich');
+  if (A.n > 4) return aktRede('Funker Emil', ort, ['Ich habe ihr geantwortet. Viele Jahre zu spät, aber ich habe es gesagt: Es hat funktioniert, Frau Doktor.', geheiltZahl() > 3 ? 'Gestern kam eine Stimme aus Lunavelle über das Gerät. Eine lebende. Ich musste mich erst einmal setzen.' : 'Danach war es still. Aber es war eine gute Stille.'], null, 'Bis morgen um acht');
+  if (akt4(1) || akt4(2)) return aktRede('Funker Emil', ort, ['Du warst auf dem Schiff? Dann stimmt es also. Sie hat immer gesagt, sie wohnt auf einem Schiff ohne Wasser. Ich hielt das für einen Witz.'], null, 'Bis bald');
+  if (neleWacht()) return aktRede('Funker Emil', ort, ['Nele ist in Morgenrot, bei deinem Geschwister. Sie hat gesagt, sie geht da nicht weg. So stur war meine Schwester auch.'], null, 'Ich beeile mich');
   if (A.n > 3 || akt3(4)) return aktRede('Funker Emil', ort, ['Jeden Abend um acht schalte ich jetzt wieder ein. Es ist dieselbe Aufnahme, ich kenne jedes Wort. Trotzdem.', 'Sie hat gesagt, wir sollen kommen. Fahr hin, für mich mit.'], null, 'Das mache ich');
   aktRede('Funker Emil', ort, ['Funker nennen sie mich. Dabei ist mein Gerät seit Jahren stumm. Aber wegwerfen? Niemals.'], null, 'Bis bald');
 }
@@ -204,6 +226,52 @@ function aktSchritt3(s, N, npc){
   const vor = ['linderung', 'weckmittel'].find(k => !L.done[k]); if (vor) return {n:N, text:`Stelle im <b>Labor</b> zuerst ${vor === 'linderung' ? 'die Linderung' : 'das Weckmittel'} her. Darauf baut das Schutzmittel auf.`};
   return {n:N, text:`Untersuche Proben und stelle im <b>Labor</b> das Schutzmittel her: Schutz ${MED3.need.schutz}, Klar ${MED3.need.klar}, Wach ${MED3.need.wach} und ${MED3.gold} Gold. Schutz steckt in Panzern, Leder und Fell.`};
 }
+// ---------- Akt 4
+const MED4 = MEDS.find(m => m.id === 'heilmittel');
+function aktTick4(){
+  const A = G.akt, P = player.pos;
+  if (akt4(0) && (mode === 'dun' && dun.cave === SCHIFF || mode === 'over' && Math.hypot(P.x - SCHIFF.x, P.z - SCHIFF.z) < 26)){ if (mode === 'dun') return aktWeiter(); aktRede('Du', 'Port Vesper', ['Ein Schiff, und weit und breit kein Meer. Es steht auf Holzblöcken in einem Trockendock, als wollte es jeden Moment losfahren.', 'Am Bug steht <b>MORGENSTERN</b>. Unten am Rumpf ist eine Luke offen.'], () => { if (akt4(0)) aktWeiter(); }, 'Hineingehen'); }
+  else if (akt4(3) && have('heilmittel')) aktWeiter();
+}
+function aktSchritt4(s, N){
+  const Z = {x:SCHIFF.x, z:SCHIFF.z + 3.2};
+  if (s === 0) return {n:N, text:`Folge Dr. Brandts Stimme nach <b>Port Vesper</b> und finde ihr Schiff (ab Level ${SCHIFF.lvl}).${lagerDa(LAGER.find(l => l.n === 'Port Vesper') || {}) ? '' : ' In der Stadt gibt es einen Platz für ein Lager.'}`, ziel:Z};
+  if (s === 1) return {n:N, text:'Finde im <b>Forschungsschiff</b> Dr. Brandts Kabine. Sie liegt auf Deck 2.', ziel:Z};
+  if (s === 2) return {n:N, text:`Im Laderaum (Deck ${SCHIFF.tief}) wächst etwas. Besiege den Wächter und hol die <b>erste Blüte</b>.`, ziel:Z};
+  if (s === 4) return have('heilmittel') ? {n:N, text:'Bring das <b>Heilmittel</b> zu Jona in die Schlafhalle von Morgenrot.', ziel:HALLE, bett:true} : {n:N, text:'Du hast kein Heilmittel mehr. Stelle im <b>Labor</b> noch eine Dosis her.'};
+  const L = lab(); if (L.slots.some(q => q.kind === 'exp' && q.med === 'heilmittel')) return {n:N, text:'Das <b>Heilmittel</b> entsteht im Labor. Das dauert ungefähr eine halbe Stunde. Nele wacht so lange bei Jona.'};
+  if (L.lvl < MED4.lvl) return {n:N, text:L.slots.some(q => q.kind === 'up') ? `Dein Labor wird auf Stufe ${L.lvl + 1} ausgebaut.` : `Baue dein <b>Labor</b> auf Stufe ${MED4.lvl} aus, jetzt Stufe ${L.lvl} (Knopf „Labor“ oder Taste L).`};
+  const vor = ['linderung', 'weckmittel', 'schutzmittel'].find(k => !L.done[k]); if (vor) return {n:N, text:`Stelle im <b>Labor</b> zuerst ${vor === 'linderung' ? 'die Linderung' : vor === 'weckmittel' ? 'das Weckmittel' : 'das Schutzmittel'} her. Darauf baut das Heilmittel auf.`};
+  return {n:N, text:`Stelle im <b>Labor</b> das Heilmittel her: Wach ${MED4.need.wach}, Klar ${MED4.need.klar}, Stark ${MED4.need.stark}, Schutz ${MED4.need.schutz} und ${MED4.gold} Gold. Die Blüte hast du schon.`};
+}
+const KABINE = [
+  ['Ein Foto', 'Eine Frau im Kittel, ein Mann, ein kleines Mädchen mit Zahnlücke. Auf der Rückseite steht: <i>„Für Mama. Damit du weißt, wie wir aussehen, wenn wir wach sind.“</i>'],
+  ['3. Mai 2071', 'Meine Tochter ist wach und hat selbst Kinder. Sie lebt im Wald und schimpft, weil ich nicht nachkomme. Aber jemand muss hier die Pflanzen messen.'],
+  ['Das letzte Rezept', 'Wach 14, Klar 12, Stark 10, Schutz 12. Damit wacht jeder auf, egal wie lange er schläft. Auf dem Papier.<br><br>Eine Zutat fehlt. Kein Tier hat sie und keine Pflanze. <b>Noch nicht.</b>'],
+  ['Das Funkbuch', '„20 Uhr. Station Nord meldet sich zum ersten Mal seit Jahren. Sie sagen, sie wissen jetzt, woher es kommt. Sie sagen, es war nie …“<br><br>Danach steht nur noch: <i>Rauschen.</i>'],
+  ['Die letzte Zeile', '„Die Pflanzen verändern sich. Sie lernen, mit uns zu leben. Vielleicht in hundert Jahren.“<br><br>Der Stuhl ist ordentlich an den Tisch geschoben. Dr. Brandts Mantel fehlt am Haken.'],
+];
+function aktKabine(){
+  const A = G.akt, neu = A.n === 4 && A.schritt < 2; aktRede('Brandts Schreibtisch', 'Forschungsschiff Morgenstern', KABINE.map(([d, t]) => ['Brandts Schreibtisch', `<b>${d}</b><br>${t}`]).concat(neu ? [['Du', 'Das ist lange her. Durch die Ritzen im Boden kommt ein schwacher Geruch nach Blüten. Von unten, aus dem Laderaum.']] : []), () => { if (!neu || G.akt !== A || A.schritt > 1) return; A.schritt = 1; A.foto = 1; aktWeiter(); }, neu ? 'Nach unten gehen' : 'Zurücklegen');
+}
+function aktBluete(){
+  const A = G.akt; if (!akt4(2)) return aktRede('Die Pflanze', 'Laderaum', [A.n > 4 || akt4(3) || akt4(4) ? 'Wo die Blüte war, sitzen schon drei neue Knospen. Die Pflanze lebt weiter.' : 'Eine Pflanze mit einer einzigen hellen Blüte wächst durch den Schiffsboden. So eine hast du noch nie gesehen. In Brandts Kabine weiter oben steht vielleicht mehr darüber.'], null, 'Weggehen');
+  aktRede('Die erste Blüte', 'Laderaum', ['Alle Blüten da draußen sind violett. Diese hier ist hell, nur ihr Herz hat noch die alte Farbe. Du wartest darauf, müde zu werden. Nichts passiert.', 'Achtzig Jahre hat sie gebraucht. Dr. Brandt hatte recht, sie war nur zu früh dran.', ['Funker Emil', 'Hörst du mich? Nele ist nach Morgenrot gefahren. Mira hat geschrieben, dass Jona sehr schwach geworden ist. Beeil dich bitte.'], ['Funker Emil', 'Alle Dörfer und Städte haben Gold zusammengelegt, für dein Labor. Der Bote ist schon unterwegs.']], () => { if (!akt4(2)) return; if (!have('bluete')) addItem('bluete', 1, true); if (dun && dun.bluete) dun.bluete.visible = false; G.gold += 6000; sys('Dörfer und Städte geben dir 6000 Gold für das Labor.'); aktWeiter(); }, 'Die Blüte mitnehmen');
+}
+// Nach dem Finale: eine Dosis Heilmittel je Dorf, beim ersten Ansprechpartner. 1 = kann jetzt abgegeben werden
+const geheiltZahl = () => Object.keys(G.geheilt || {}).length;
+function heilFuer(n){ return G.akt && G.akt.n > 4 && n.t && n.id === n.t.id + '_0' && TOWNS.includes(n.t) && !(G.geheilt || {})[n.t.id] ? have('heilmittel') ? 1 : 2 : 0; }
+const HEIL_DANK = {gruenau:'Wir sind von Bett zu Bett gegangen, Adda, Korbin und ich. Beim letzten musste ich mich hinsetzen. Die Halle ist leer.', birkenfeld:'Hedda hat gefragt, warum ich so alt geworden bin. Dann hat sie gelacht. Dieses Lachen!'};
+const HEIL_ALLG = ['Meine Mutter hat die Augen geöffnet und gefragt, wer den Tisch so hässlich gestrichen hat. Das war ich. Ich habe geweint.', 'Elf Leute. Elf Stühle, die wieder gebraucht werden. Wir müssen anbauen!', 'Sie sitzen alle am Brunnen in der Sonne und wollen gar nicht mehr hinein.', 'Der alte Schreiner ist wach und sucht seit einer Stunde sein Werkzeug. Keiner traut sich, es ihm zu sagen.'];
+function aktHeil(npc){
+  const t = npc.t; aktRede(npc.name, t.name, ['Ist es das? Wirklich das Heilmittel?', ['Du', 'Ein Tropfen für jeden Schläfer. Ihr wartet zusammen, bis es hell wird.'], HEIL_DANK[t.id] || HEIL_ALLG[TOWNS.indexOf(t) % HEIL_ALLG.length]], () => {
+    if (heilFuer(npc) !== 1) return; takeItems({heilmittel:1}); G.geheilt = G.geheilt || {}; G.geheilt[t.id] = 1; const z = geheiltZahl(); if (t.id === 'gruenau') halleLeeren(); G.gold += 3500; addXp(3000); sfx('level'); sys(`${t.name} ist wach! (+3500 Gold)`);
+    const s = SIEDLER.find(q => q.ab === z); if (s) sys(z === 2 ? 'In Lunavelle brennt wieder Licht. Die erste Siedlerin ist eingezogen.' : `${s.name} ist nach Lunavelle gezogen.`); if (z === 4) sys('In Windherz ist ein Kind geboren. Es schläft, und niemand hat Angst.'); if (z === TOWNS.length) setTimeout(() => sys('Alle Dörfer und Städte sind wach. Zum ersten Mal seit achtzig Jahren.'), 1500);
+    updateMarks(); saveGame(false); }, 'Guten Morgen'); }
+// Die übrigen Schläfer von Morgenrot wachen auf, einige helfen gleich im Labor
+function halleLeeren(){ const L = lab(); while (L.sleepers > 0 && L.staff.length < labCap()){ const used = L.staff.map(s => s.name), name = RS_NAMES.find(n => !used.includes(n)); if (!name) break; L.sleepers--; L.staff.push({name, skill:Object.keys(RS_SKILL)[L.staff.length % 3], st:1, job:'labor', col:L.staff.length}); } L.sleepers = 0; }
+function aktJonaWach(npc){ const z = geheiltZahl(); aktRede('Jona', npc.t.name, z >= TOWNS.length ? ['Alle Dörfer und Städte. Weißt du noch, wie du gesagt hast: Ich finde etwas? Ich habe es gehört. Ganz weit weg.', 'Morgen will ich nach Lunavelle und mir ein Haus aussuchen. Eins mit Fenster nach Osten.'] : z > 1 ? ['Ich übe Treppen. Heute drei Stufen, morgen die ganze Mühle.', 'Wenke und die anderen räumen in Lunavelle auf. Sie haben einen Apfelbaum gefunden, mitten auf der Kreuzung.'] : ['Meine Beine sind wie Pudding. Aber ich stehe. Siehst du? Ich stehe.', 'Da war dieses Feld, voller violetter Blüten. Am Ende war eine helle dabei. Danach war ich wach.', 'Die anderen träumen noch davon. Hol sie auch zurück, ja?'], null, 'Bis später'); }
+function aktSiedler(n){ const i = SIEDLER.indexOf(n); aktRede(n.name, 'Lunavelle', [['Ich komme aus den Dörfern im Süden. Meine Schwester zieht nach, sobald das Dach dicht ist. Behauptet sie.', 'Im dritten Stock steht noch Geschirr auf dem Tisch. Ich habe es abgewaschen und stehen lassen. Es gehört ja jemandem.'], ['Zwei Dächer sind dicht, das dritte ist in Arbeit. Holz gibt es genug, es wächst ja durch die Häuser.'], ['Ich nähe Vorhänge. Alle lachen darüber. Aber wer Vorhänge hat, der bleibt.', 'Und du? Es ist noch ein Haus frei.']][i], null, 'Viel Glück'); }
 // Laden: neue Felder anlegen. Alte Spielstände steigen passend zu ihrem Level ein
 function aktLaden(saved){
   if (!saved){ const l = G.level || 1; G.akt = l < 8 ? {n:1, schritt:G.done.gruenau_0_0 || l >= 3 ? 1 : 0, wahl:null} : {n:2, schritt:l < 16 ? 0 : 2, wahl:null, alt:1}; setTimeout(() => sys(l < 8 ? 'Neu: Die Geschichte beginnt. Sprich mit Dorfälteste Mira in Morgenrot.' : 'Neu: Akt 2 der Geschichte. Akt 1 kannst du im Questbuch nachholen (Status → Quests).'), 5200); }
@@ -216,13 +284,13 @@ function aktLaden(saved){
 // ============================================================ Die Schlafhalle von innen
 let halleCache = null;
 function halleBetten(){   // Betten und Schläfer einmal bauen und wiederverwenden
-  const n = Math.max(0, Math.min(5, lab().sleepers)), da = G.akt.n > 1 ? !G.akt.alt : G.akt.schritt > 1, nl = neleWeg() && !G.akt.wach, sig = [n, G.akt.n, da, nl].join(); if (halleCache && halleCache.sig === sig) return halleCache;
+  const n = Math.max(0, Math.min(5, lab().sleepers)), da = G.akt.n > 1 ? !G.akt.alt : G.akt.schritt > 1, nl = neleWeg() && !G.akt.wach, jw = G.akt.n > 4, sig = [n, G.akt.n, da, nl].join(); if (halleCache && halleCache.sig === sig) return halleCache;
   if (halleCache){ for (const f of halleCache.figs){ f.parent && f.parent.remove(f); freeFig(f); } halleCache.g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
   const g = new THREE.Group(), figs = [], L = c => new THREE.MeshLambertMaterial({color:c}), wool = [L(0x526b52), L(0x6d6256), L(0x5a6670)], decken = [];
-  const jd = schlafBett(g, 0, -4.2, wool[0]); schlafLieg(g, figs, 0, -4.2, jonaLook(G.akt.n), 0.28); decken.push([jd, G.akt.n > 1 || G.akt.schritt > 3 ? 1.25 : 3.2]);
+  const jd = schlafBett(g, 0, -4.2, wool[0]); if (!jw) schlafLieg(g, figs, 0, -4.2, jonaLook(G.akt.n), 0.28); if (!jw) decken.push([jd, G.akt.n > 1 || G.akt.schritt > 3 ? 1.25 : 3.2]);
   HALLE_BETT.forEach(([x, z], i) => { const m = schlafBett(g, x, z, wool[(i + 1) % 3]); if (i === 5) g.userData.neleDecke = m; if (i < n){ schlafLieg(g, figs, x, z, SCHLAEFER[i], -0.1); decken.push([m, 1.3 + i*0.13]); } });
   { const [x, z] = HALLE_BETT[5]; if (nl){ schlafLieg(g, figs, x, z, NELE_LOOK, 0.12); decken.push([g.userData.neleDecke, 1.4]); } }
-  if (da) schalLegen(g, 0, -3.5);   // Jonas Schal
+  if (da && !jw) schalLegen(g, 0, -3.5);   // Jonas Schal
   return halleCache = {sig, g, figs, decken};
 }
 const A2wach = () => !!G.akt.wach;
@@ -242,21 +310,24 @@ function buildSchlaf(){
   ib(new THREE.BoxGeometry(0.42, 0.5, 0.42), 0x7a5638, -1.62, 0.25, -4.4); const ada = intPerson(-1.62, -4.4, 0x87977b, Math.PI/2, true, 'pfleg'), ko = intPerson(4.9, -1.2, 0x526b52, -Math.PI/2 + 0.01, false, 'pfleger'); ob(-1.62, -4.4, 0.3, 0.3); ob(4.9, -1.2, 0.3, 0.3);
   { const b = ib(cyl(0.12, 0.07, 0.09, 12), 0x8a5a33, -1.98, 0.98, -4.42); b.castShadow = false; ib(cyl(0.1, 0.1, 0.012, 12), 0xc89a4a, -1.98, 1.02, -4.42); }
   if (akt1(1)){ intPerson(1.5, -2.6, 0x7a4a6a, Math.atan2(-1.5, -1.4) + Math.PI, false, 'mira'); ob(1.5, -2.6, 0.3, 0.3); }
+  if (neleWacht()){ ib(new THREE.BoxGeometry(0.4, 0.46, 0.4), 0x7a5638, 1.25, 0.23, -3.3); intPerson(1.25, -3.3, 0xc8a45a, -Math.PI/2, true, 'nele'); ob(1.25, -3.3, 0.3, 0.3); inside.spots.push({x:1.9, z:-2.4, label:'Mit Nele reden', fn:() => aktRede('Nele', 'Schlafhalle', ['Pscht. Ich zähle mit. Zwischen zwei Atemzügen kann man jetzt bis neun zählen.', have('heilmittel') ? 'Ist es das? Dann komm. Komm schnell.' : 'Du hast mich zurückgeholt, also bleibe ich, bis du fertig bist. So ist das. Geh, mach dein Mittel.'], null, 'Danke, Nele')}); }
   if (neleWeg()){ const [x, z] = HALLE_BETT[5]; if (A2wach()){ intPerson(x - 1.0, z + 0.2, 0xc8a45a, Math.PI/2, false, 'nele'); ob(x - 1.0, z + 0.2, 0.3, 0.3); }
     inside.spots.push({x:x - 1.6, z:z + 0.4, label:A2wach() ? 'Mit Nele reden' : 'Zu Nele setzen', fn:() => A2wach() ? aktRede('Nele', 'Schlafhalle', ['Ich darf noch nicht weg, sagt Adda. Dabei habe ich genug geschlafen.'], null, 'Ruh dich aus') : aktRede('Nele', 'Schlafhalle', ['Mehl klebt noch an ihrem Ärmel. Sie sieht aus, als würde sie gleich etwas Freches sagen.', 'Du denkst an ihre Worte: „Wenn ihr es findet, weckt mich als Erste.“'], null, 'Aufstehen')}); }
-  inside.spots.push({x:0, z:-2.5, label:'Zu Jona setzen', fn:aktJona}, {x:-1.7, z:-2.7, label:'Mit Pflegerin Adda reden', fn:() => aktRede('Pflegerin Adda', 'Schlafhalle', [G.akt.n > 1 || G.akt.schritt > 3 ? 'Seit der Linderung ist es hier nachts still. Kein Keuchen mehr. Du weißt nicht, was das für uns bedeutet.' : 'Ein Löffel Brühe, warten, bis geschluckt wird, noch ein Löffel. Alle zwei Stunden, bei jedem. Trotzdem werden sie jede Woche ein bisschen dünner.'], null, 'Danke, Adda')},
-    {x:4.2, z:-0.6, label:'Mit Pfleger Korbin reden', fn:() => aktRede('Pfleger Korbin', 'Schlafhalle', [lab().sleepers > 0 ? `${lab().sleepers === 1 ? 'Eine Person liegt' : lab().sleepers + ' Leute liegen'} hier außer Jona. Ich drehe sie jeden Morgen um und rede dabei mit ihnen. Mira sagt, das schadet nicht.` : 'Die anderen Betten sind leer. Du hast sie geweckt. Ich habe trotzdem alle frisch bezogen, man weiß ja nie.'], null, 'Bis später')},
+  inside.spots.push({x:0, z:-2.5, label:G.akt.n > 4 ? 'Jonas leeres Bett' : 'Zu Jona setzen', fn:aktJona}, {x:-1.7, z:-2.7, label:'Mit Pflegerin Adda reden', fn:() => aktRede('Pflegerin Adda', 'Schlafhalle', [G.akt.n > 4 ? (G.geheilt || {}).gruenau ? 'Leere Betten. Ich weiß gar nicht, wohin mit meinen Händen. Korbin sagt, wir sollten ein Gasthaus aufmachen.' : 'Jona war heute schon zweimal hier und hat mit den Schläfern geredet. Über Suppe. Bring uns noch eine Dosis, ja?' : neleWacht() ? 'Jona schluckt kaum noch. Nele lässt sich nicht ablösen. Ich habe ihr eine Decke gebracht, mehr lässt sie nicht zu.' : G.akt.n > 1 || G.akt.schritt > 3 ? 'Seit der Linderung ist es hier nachts still. Kein Keuchen mehr. Du weißt nicht, was das für uns bedeutet.' : 'Ein Löffel Brühe, warten, bis geschluckt wird, noch ein Löffel. Alle zwei Stunden, bei jedem. Trotzdem werden sie jede Woche ein bisschen dünner.'], null, 'Danke, Adda')},
+    {x:4.2, z:-0.6, label:'Mit Pfleger Korbin reden', fn:() => aktRede('Pfleger Korbin', 'Schlafhalle', [lab().sleepers > 0 ? `${lab().sleepers === 1 ? 'Eine Person liegt' : lab().sleepers + ' Leute liegen'} hier${G.akt.n > 4 ? '' : ' außer Jona'}. Ich drehe sie jeden Morgen um und rede dabei mit ihnen. Mira sagt, das schadet nicht.` : 'Die anderen Betten sind leer. Du hast sie geweckt. Ich habe trotzdem alle frisch bezogen, man weiß ja nie.'], null, 'Bis später')},
     {x:0, z:D/2 - 0.6, label:'Schlafhalle verlassen', fn:() => leaveBuilding()});
   inside.start = [0, D/2 - 1.6];
 }
 function aktJona(){
   const A = G.akt;
+  if (A.n > 4) return aktRede('Jonas Bett', 'Schlafhalle', ['Die Decke ist zurückgeschlagen, das Kissen noch eingedrückt. Den roten Schal hat Jona mitgenommen.'], null, 'Aufstehen');
+  if (akt4(4) && have('heilmittel')) return playFilm('morgen', () => { if (!akt4(4)) return; takeItems({heilmittel:1}); aktWeiter(); halleNeu(); aktRede('Jona', 'Schlafhalle', ['Du siehst schrecklich aus. Wie lange hast du nicht geschlafen?', ['Nele', 'Das fragst ausgerechnet du? … Hallo. Ich bin Nele. Ich habe dir tagelang von Brot erzählt.'], 'Dann kenne ich dich schon. Du hast eine Brezel verbrannt.', ['Dorfälteste Mira', 'Draußen stehen alle vor der Tür. Siebzehn Kinder und das halbe Dorf. Lass sie noch einen Moment warten.'], ['Dorfälteste Mira', 'In den Dörfern schlafen noch viele. Du kannst jetzt mehr davon herstellen. Aber heute … heute geh nach Hause und schlaf dich aus.']], () => sys('Du hast die Geschichte von Somnis geschafft. Das Spiel geht frei weiter: Bring das Heilmittel in alle Dörfer und Städte.'), 'Guten Morgen, Jona'); });
   if (akt1(1)){ A.mira = 1; return playFilm('schlafhalle', () => aktRede('Dorfälteste Mira', 'Schlafhalle', ['Früher dachten wir, man müsste nur warten. Heute weiß ich: Die Brühe reicht nicht für immer. Aber wir sind nicht hilflos.', 'In den Tieren und Pflanzen da draußen steckt etwas, das der Krankheit widersteht. Sammle Proben und untersuche sie im <b>Labor</b>.', 'Drei verschiedene genügen für den Anfang. Nimm vor allem, was wach, klar und stark macht: <b>Glimmsäcke</b>, <b>Wolkenstelzer</b> und <b>Orgelrücken</b>.'], () => { aktWeiter(); halleNeu(); }, 'Ich fange an')); }
   if (akt1(3) && have('linderung')) return playFilm('atemzug', () => { takeItems({linderung:1}); aktWeiter(); halleNeu(); aktRede('Dorfälteste Mira', 'Schlafhalle', ['Hörst du das? Nein? Genau. So ruhig war es hier noch nie.', 'Eine Dosis ist noch übrig. In <b>Windherz</b> schläft die Frau von Müller Gerd. Bringst du sie ihm?'], null, 'Ich mache mich auf den Weg'); });
   if (!filmSeen('schlafhalle')) return playFilm('schlafhalle', () => { if (akt2(4) && have('weckmittel')) aktJona(); });
   if (akt2(4) && have('weckmittel')) return playFilm('erwachen', () => { takeItems({weckmittel:1}); A.wach = 1; halleNeu(); aktRede('Nele', 'Schlafhalle', ['Eine ganze Nacht und einen Tag? Dann ist das Brot im Ofen wohl hin.', 'Es war nicht dunkel. Da war ein Feld, so weit man sehen kann, voller violetter Blüten. Ich wollte gar nicht weg.', ['Dorfälteste Mira', 'Du hast jemanden zurückgeholt. Das hat seit achtzig Jahren niemand geschafft.'], ['Dorfälteste Mira', 'Aber Jona schläft schon zu lange, dafür reicht das Mittel nicht. Es muss ein stärkeres geben.'], 'Mein Urgroßvater in Stillwasser hat früher von einer Ärztin im Radio erzählt. Ich dachte immer, das wäre ein Märchen.'], () => { if (akt2(4)) aktWeiter(); }, 'Ich gebe nicht auf'); });
   const ruhig = A.n > 1 || A.schritt > 3;
-  aktRede('Jona', 'Schlafhalle', [ruhig ? 'Jona atmet ruhig und gleichmäßig. Die Hand ist warm. Du erzählst von unterwegs, bis die Kerze ein Stück kürzer ist.' : 'Jonas Atem geht flach und schnell. Du ziehst die Decke höher. „Ich finde etwas“, sagst du. „Versprochen.“'], null, 'Aufstehen');
+  aktRede('Jona', 'Schlafhalle', [neleWacht() ? 'Jonas Gesicht ist schmal geworden. Der Atem kommt langsam, mit langen Pausen. Nele hält die andere Hand und sagt nichts.' : ruhig ? 'Jona atmet ruhig und gleichmäßig. Die Hand ist warm. Du erzählst von unterwegs, bis die Kerze ein Stück kürzer ist.' : 'Jonas Atem geht flach und schnell. Du ziehst die Decke höher. „Ich finde etwas“, sagst du. „Versprochen.“'], null, 'Aufstehen');
 }
 function halleNeu(){ if (!inside || inside.kind !== 'schlaf') return; const p = player.pos.clone(), f = player.face.clone(); buildInteriorFloor(1); player.pos.copy(p); player.face.copy(f); }
 function halleTick(){ if (mode === 'int' && inside && inside.decken) for (const [m, v] of inside.decken) m.scale.z = 1 + Math.sin(worldT*v + m.position.x)*(v > 2 ? 0.016 : 0.035); }
@@ -266,5 +337,5 @@ function jonasBett(){
   const x = -3.6, z = 0.9, leer = G.akt.n > 1 ? !G.akt.alt : G.akt.schritt > 1; ib(new THREE.BoxGeometry(2.0, 0.5, 1.2), 0x6a4426, x, 0.25, z); ib(new THREE.BoxGeometry(1.8, 0.16, 1.1), 0x87977b, x + 0.1, 0.55, z); ib(new THREE.BoxGeometry(0.5, 0.18, 0.9), 0xe8e0cc, x - 0.65, 0.62, z);
   if (!leer){ ib(new THREE.BoxGeometry(0.22, 0.05, 1.0), 0x9a3a2e, x + 0.35, 0.655, z, 0.12); ib(new THREE.BoxGeometry(0.2, 0.045, 0.5), 0x8a3228, x + 0.52, 0.65, z + 0.3, 0.7); }
   inside.obs.push({x, z, r:0, box:true, hw:1.1, hd:0.7, c:1, s:0});
-  inside.spots.push({x:x + 1.5, z:z + 0.4, label:'Jonas leeres Bett', fn:() => aktRede('Jonas Bett', 'Deine Hütte', [leer ? 'Das Bett ist gemacht. Der Schal liegt jetzt in der Schlafhalle, bei Jona.' : 'Jonas roter Schal liegt noch auf der Decke. Seit drei Wochen hat ihn niemand angefasst. An dem Abend hatte Jona nur gesagt: „Ich lege mich kurz hin.“'], null, 'Weiter')});
+  inside.spots.push({x:x + 1.5, z:z + 0.4, label:G.akt.n > 4 ? 'Jonas Bett' : 'Jonas leeres Bett', fn:() => aktRede('Jonas Bett', 'Deine Hütte', [G.akt.n > 4 ? 'Das Kissen ist zerdrückt, Krümel liegen auf der Decke. Jona wohnt wieder hier.' : leer ? 'Das Bett ist gemacht. Der Schal liegt jetzt in der Schlafhalle, bei Jona.' : 'Jonas roter Schal liegt noch auf der Decke. Seit drei Wochen hat ihn niemand angefasst. An dem Abend hatte Jona nur gesagt: „Ich lege mich kurz hin.“'], null, 'Weiter')});
 }

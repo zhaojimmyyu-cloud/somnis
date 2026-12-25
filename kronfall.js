@@ -15,7 +15,9 @@ const campWeg = (x, z, R) => { for (let i = camps.length - 1; i >= 0; i--) if (!
 const KRON = (() => { const C = OLDC.find(c => c.name === 'Kronfall'), p = C && altPlatz(C, 9, 0.62); return p && {x:p.x, z:p.z - 3, name:'Bunker unter Kronfall', lvl:9, id:'kronfall', art:'bunker', tief:3, stadt:C, boss:{k:'minotaurus', n:'Der Nachtwächter von Kronfall'}}; })();
 // Der Fernsehturm in der Mitte von Astravia: gleiche Mechanik, nur nach oben. Aussehen in turm.js
 const TURM = (() => { const C = OLDC.find(c => c.capital); return C && {x:C.x, z:C.z + 3.6, name:'Fernsehturm Astravia', lvl:16, id:'turm', art:'labor', tief:3, hoch:1, stadt:C, boss:{k:'troll', n:'Der Türmer von Astravia'}}; })();
-const TIEFEN = [...CAVES, KRON, TURM].filter(Boolean);   // für Karte und Entdeckung
+// Das Institutsschiff auf dem Trockendock von Port Vesper. Ebenen heißen Decks und führen nach unten. Aussehen in schiff.js
+const SCHIFF = (() => { const C = OLDC.find(c => c.name === 'Port Vesper'), p = C && (altPlatz(C, 18, 0.5) || altPlatz(C, 14, 0.5)); return p && {x:p.x, z:p.z + 1, name:'Forschungsschiff Morgenstern', lvl:26, id:'schiff', art:'schiff', tief:3, schiff:1, stadt:C, boss:{k:'waldschrat', n:'Der Gärtner von Port Vesper'}}; })();
+const TIEFEN = [...CAVES, KRON, TURM, SCHIFF].filter(Boolean);   // für Karte und Entdeckung
 const tiefBoss = (cave, floor) => cave.tief ? floor === cave.tief ? cave.boss : null : BOSSES[floor];
 if (KRON){
   const {x, z} = KRON, y = terrH(x, z), B = bauer(91), bet = 0x9a968a; campWeg(x, z, 34);
@@ -38,7 +40,7 @@ function tiefArchiv(B, X, Z, ob){
 
 // ---------- Lager: in jeder alten Stadt ein Platz, an dem man ein Zelt aufstellen kann. G.lager = {Stadtname:1}
 const LAGER_NEED = {holz:3, stein:2};
-const LAGER = OLDC.map(C => { const p = altPlatz(C, 5, 0.62, KRON ? [{x:KRON.x, z:KRON.z}] : []); return p && {C, n:C.name, x:p.x, z:p.z, g:null, da:null}; }).filter(Boolean);
+const LAGER = OLDC.map(C => { const p = altPlatz(C, 5, 0.62, [KRON, SCHIFF].filter(Boolean)); return p && {C, n:C.name, x:p.x, z:p.z, g:null, da:null}; }).filter(Boolean);
 for (const l of LAGER){ campWeg(l.x, l.z, 30); opCircle(l.x, l.z, 4.2, '#b89a68'); addOb(l.x - 1.9, l.z - 1.9, 1.15); addOb(l.x + 0.9, l.z + 0.7, 0.45); interact.push(l.int = {type:'lager', x:l.x + 0.6, z:l.z + 1, lager:l}); }
 const lagerDa = l => !!(G && G.lager && G.lager[l.n]);
 const lagerNah = (d = 22) => LAGER.some(l => lagerDa(l) && Math.hypot(l.x - player.pos.x, l.z - player.pos.z) < d);
