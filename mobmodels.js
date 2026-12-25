@@ -435,30 +435,35 @@ function krone(mark = false){
   return g;
 }
 
+// alles zu einem Netz je bewegtem Teil zusammenfassen: main (steht), spin (rollt), flL/flR (Flügel). Leuchtendes und Durchsichtiges je Material ein eigenes Netz
 function bake(root){
   root.updateMatrixWorld(true);
-  const sets = {main:{pos:[], nor:[], col:[]}, spin:{pos:[], nor:[], col:[]}}, extra = []; let spinNode = null;
-  root.traverse(o => { if (o.name === 'spin') spinNode = o; });
+  const NAMEN = ['spin', 'flL', 'flR'], sets = {}, nodes = {}, extra = new Map(); for (const k of ['main', ...NAMEN]) sets[k] = {pos:[], nor:[], col:[]};
+  root.traverse(o => { if (NAMEN.includes(o.name)) nodes[o.name] = o; });
   const inv = new _T.Matrix4(), tmpC = new _T.Color();
   root.traverse(m => {
     if (!m.isMesh) return; const mat = m.material;
-    let inSpin = false; for (let p = m.parent; p; p = p.parent) if (p === spinNode) inSpin = true;
+    let teil = 'main'; for (let p = m.parent; p; p = p.parent) if (NAMEN.includes(p.name)) teil = p.name;
     const glowy = mat.isMeshBasicMaterial || mat.transparent || (mat.emissive && mat.emissiveIntensity > 0.05 && (mat.emissive.r + mat.emissive.g + mat.emissive.b) > 0.15);
-    let g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+    const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
     if (!g.attributes.normal) g.computeVertexNormals();
-    const M4 = m.matrixWorld.clone(); if (inSpin){ inv.copy(spinNode.matrixWorld).invert(); M4.premultiply(inv); }
-    g.applyMatrix4(M4);
-    if (glowy){ extra.push({geo:g, mat, spin:inSpin}); return; }
-    const S = inSpin ? sets.spin : sets.main, p = g.attributes.position, n = g.attributes.normal, c = g.attributes.color, base = mat.color || new _T.Color(1, 1, 1);
+    const M4 = m.matrixWorld.clone(); if (teil !== 'main'){ inv.copy(nodes[teil].matrixWorld).invert(); M4.premultiply(inv); }
+    g.applyMatrix4(M4); const p = g.attributes.position, n = g.attributes.normal, c = g.attributes.color;
+    if (glowy){ if (c && mat.vertexColors){ extra.set(m.uuid, {geo:g, mat, teil}); return; }
+      const k = [teil, mat.type, mat.color.getHex(), mat.emissive ? mat.emissive.getHex() : '', mat.emissiveIntensity, mat.opacity, mat.side, mat.shininess].join(), e = extra.get(k) || {pos:[], nor:[], mat, teil}; extra.set(k, e); for (let i=0;i<p.count;i++){ e.pos.push(p.getX(i), p.getY(i), p.getZ(i)); e.nor.push(n.getX(i), n.getY(i), n.getZ(i)); } return; }
+    const S = sets[teil], base = mat.color || new _T.Color(1, 1, 1);
     for (let i=0;i<p.count;i++){ S.pos.push(p.getX(i), p.getY(i), p.getZ(i)); S.nor.push(n.getX(i), n.getY(i), n.getZ(i)); if (c && mat.vertexColors) tmpC.setRGB(c.getX(i)*base.r, c.getY(i)*base.g, c.getZ(i)*base.b); else tmpC.copy(base); S.col.push(Math.min(1, tmpC.r), Math.min(1, tmpC.g), Math.min(1, tmpC.b)); }
   });
-  const mk = S => { if (!S.pos.length) return null; const g = new _T.BufferGeometry(); g.setAttribute('position', new _T.Float32BufferAttribute(S.pos, 3)); g.setAttribute('normal', new _T.Float32BufferAttribute(S.nor, 3)); g.setAttribute('color', new _T.Float32BufferAttribute(S.col, 3)); g.computeBoundingSphere(); return g; };
-  const box = new _T.Box3().setFromObject(root);
-  return {main:mk(sets.main), spin:mk(sets.spin), extra, spinPos:spinNode ? new _T.Vector3().setFromMatrixPosition(spinNode.matrixWorld) : null, height:box.max.y - Math.max(0, box.min.y), tris:(sets.main.pos.length + sets.spin.pos.length)/9};
+  const mk = S => { if (!S.pos.length) return null; const g = new _T.BufferGeometry(); g.setAttribute('position', new _T.Float32BufferAttribute(S.pos, 3)); g.setAttribute('normal', new _T.Float32BufferAttribute(S.nor, 3)); if (S.col) g.setAttribute('color', new _T.Float32BufferAttribute(S.col, 3)); g.computeBoundingSphere(); return g; };
+  const box = new _T.Box3().setFromObject(root), teile = {}; for (const k of NAMEN) if (nodes[k]) teile[k] = {geo:mk(sets[k]), pos:new _T.Vector3().setFromMatrixPosition(nodes[k].matrixWorld)};
+  const ex = [...extra.values()].map(e => ({geo:e.geo || mk(e), mat:e.mat, teil:e.teil}));
+  return {main:mk(sets.main), teile, extra:ex, height:box.max.y - Math.max(0, box.min.y), max:box.max.y, tris:(Object.values(sets).reduce((a, S) => a + S.pos.length, 0) + ex.reduce((a, e) => a + e.geo.attributes.position.count*3, 0))/9};
 }
 const MAP = {slime:() => slime(1), wolf:() => hetzer(false), wicht:() => wicht(false), pilz:() => pilz(false), sonnensau:() => glimm(0), brute:() => brecher(false), schaf:() => stelzer(false), kuh:() => orgel(false), igel:() => rad(false), ziege:() => krone(false)};
 const cache = {};
 function get(kind){ if (!MAP[kind]) return null; if (!cache[kind]) cache[kind] = bake(MAP[kind]()); return cache[kind]; }
-return {has:k => !!MAP[k], get};
+const EINS = new Set();   // Modelle in echten Spielmetern
+function add(k, f){ MAP[k] = f; EINS.add(k); }
+return {has:k => !!MAP[k], get, add, fertig:k => !!cache[k], eins:k => EINS.has(k), T:{THREE, M, loft, sweep, relief, paint, VC, lam, phong, glow, ghost, mix, eye, petalGeo, noise3, hash3, fbm, keys, V3, TAU}};
 })();
 window.__MOB = MOBMODEL;

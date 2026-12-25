@@ -9,10 +9,11 @@ const TIERS = {
 };
 // Rüstung über die größten Körperteile legen, Stacheln obendrauf, Details (Augen usw.) nach außen schieben
 function dressEnemy(en, tier){
-  const T = TIERS[tier], kids = [...en.v.children];
+  const T = TIERS[tier], kids = en.v.children.filter(m => m.isMesh);
   const vol = m => { const g = m.geometry; if (!g.boundingBox) g.computeBoundingBox(); const s = new THREE.Vector3(); g.boundingBox.getSize(s); return s.x*s.y*s.z*m.scale.x*m.scale.y*m.scale.z; };
   const body = kids.filter(m => m.material === en.mat).sort((a,b) => vol(b) - vol(a));
-  if (!body.length) return;
+  if (en.cust && T.tint) en.mat.color.setHex(0xffffff).lerp(new THREE.Color(T.tint), 0.35);   // neue Modelle: Stufe zeigt sich in der Farbe und im Ring am Boden
+  if (!body.length && !en.cust) return;
   if (T.tint){ en.color = new THREE.Color(en.color).lerp(new THREE.Color(T.tint), 0.45).getHex(); en.mat.color.setHex(en.color); }
   const plateM = new THREE.MeshLambertMaterial({color:T.plate, flatShading:true}), trimM = new THREE.MeshLambertMaterial({color:T.trim, flatShading:true, emissive: tier === 3 ? 0x3a1060 : 0x000000});
   const covered = body.slice(0, tier >= 2 ? 2 : 1);
@@ -104,10 +105,11 @@ class Enemy {
     const MM = typeof MOBMODEL !== 'undefined' && MOBMODEL.has(kind) ? MOBMODEL.get(kind) : null;
     if (MM){ // neue Kreaturen: zusammengefasstes Modell, eigenes Material zum Aufblitzen
       this.cust = true; this.mat = new THREE.MeshLambertMaterial({vertexColors:true, side:THREE.DoubleSide});
-      const hold = new THREE.Group(); hold.rotation.y = Math.PI; hold.scale.setScalar((D.mh || D.h*0.8)/MM.height);
+      const hold = new THREE.Group(); hold.rotation.y = Math.PI; if (!MOBMODEL.eins(kind)) hold.scale.setScalar((D.mh || D.h*0.8)/MM.height); const T = this.teile = {};
       if (MM.main){ const mm = new THREE.Mesh(MM.main, this.mat); mm.castShadow = true; hold.add(mm); }
-      if (MM.spin){ const sp = new THREE.Group(); sp.position.copy(MM.spinPos); const sm = new THREE.Mesh(MM.spin, this.mat); sm.castShadow = true; sp.add(sm); hold.add(sp); this.spinNode = sp; }
-      for (const e of MM.extra){ const em = new THREE.Mesh(e.geo, e.mat); if (e.spin && this.spinNode) this.spinNode.add(em); else hold.add(em); }
+      for (const k in MM.teile){ const q = MM.teile[k], t = T[k] = new THREE.Group(); t.position.copy(q.pos); if (q.geo){ const m = new THREE.Mesh(q.geo, this.mat); m.castShadow = true; t.add(m); } hold.add(t); }
+      for (const q of MM.extra) (T[q.teil] || hold).add(new THREE.Mesh(q.geo, q.mat));
+      this.spinNode = T.spin; this.flT = Math.random()*6;
       if (this.fly) hold.position.y += this.fly; this.v.add(hold); this.hold = hold;
     } else for (const [f, d, c, p, rot, s] of D.parts){
       const m = c === 'B' ? new THREE.Mesh(partGeo(f,d), this.mat) : mesh(partGeo(f,d), c);
@@ -240,6 +242,7 @@ class Enemy {
     for (const o of enemies){ if (o !== this && !o.dead){ const ex = this.pos.x-o.pos.x, ez = this.pos.z-o.pos.z, d = Math.hypot(ex,ez), m = this.r+o.r; if (d < m && d > 1e-4){ const pu = (m-d)/2; this.pos.x += ex/d*pu; this.pos.z += ez/d*pu; } } }
     this.g.position.copy(this.pos);
     const now = performance.now();
+    if (this.teile && this.teile.flL){ this.flT += dt*(this.fl || (this.fl = Math.max(4, Math.min(13, 9/Math.sqrt(this.h))))); const w = Math.sin(this.flT)*0.5 + 0.12; this.teile.flL.rotation.z = w; this.teile.flR.rotation.z = -w; }
     if (this.spinNode) this.spinNode.rotation.x -= dt*(this.state === 'dash' || this.state === 'spin' ? 16 : (mx || mz) ? 4 : 0);
     if (this.fly) this.g.position.y = this.pos.y + Math.sin(now*0.004 + this.wx)*0.25;
     if (this.kind === 'slime' && this.state !== 'windup') this.v.scale.y = 1 + Math.sin(now*0.01 + this.wx)*0.08;
