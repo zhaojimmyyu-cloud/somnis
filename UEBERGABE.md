@@ -1,8 +1,14 @@
-# Somnis (früher Forgebound) – Übergabe (Stand 25.12.2026, Version 92)
+# Somnis (früher Forgebound) – Übergabe (Stand 25.12.2026, Version 93)
 
 Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spielstand-Schlüssel: `forgebound_save_v6`.
 
 
+
+## Neu in Version 93: alle Somniden im selben Stil
+- `src/mobmodels2.js` (direkt nach mobmodels.js): 28 neue Modelle, jedes nach seiner Herkunft in `SOM_ART`. Werkzeuge kommen aus `MOBMODEL.T`, Bausteine sind `vier` (Vierbeiner), `riese` (Aufrechte), `haut` (Farbe mit Moos), `rohr`, `kugel`, `brocken`. Maße in Spielmetern, Blick nach +z. Die alten `parts` in data.js sind nur noch Reserve.
+- Neue Art: `add('kennung', () => { ...; return g; })`. Teile mit Namen `flL`/`flR` schlagen als Flügel, `spin` rollt.
+- `bake` fasst leuchtende Teile je Material zusammen, das spart Zeichenaufrufe. `mobVor` baut die Modelle auf dem Startbildschirm und in Menüs vor.
+- Stufen (Rüstung) zeigen sich bei allen Modellen als Farbton und Ring am Boden (`dressEnemy`).
 
 ## Neu in Version 92: Somniden, Schrank, Karte, Labor
 - **Somniden** heißt alles, was früher „Monster“ hieß. `src/somniden.js` (nach akt.js): Gruppen `SOM_GRP` (Gewandelte, Umgeformte, Erwachte), Herkunft je Art `SOM_ART`, `somQuelle` (wer lässt was fallen), `mobBild` (Bild einer Art aus dem Spielmodell), Lexikon in der Bibliothek. Kennungen in `MON` bleiben gleich, nur Anzeigenamen wurden geändert.
@@ -152,7 +158,6 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 ## Offene Punkte
 - Die Geschichte ist mit Version 91 komplett. Offen: Erzählstimme für die Filme 2 bis 10 (Texte in `Somnis-Sprechertexte.md`)
-- Alle übrigen Somniden im Stil von `mobmodels.js` neu bauen (alte Klötzchen-Modelle in `MON[..].parts`)
 
 ## Neu in Version 74
 - Charaktererstellung als Vollbildmenü (`look.js`: `renderLook`, `lookCam`, Kulisse `buildStudio`), Outfits (`OUTFITS`, eigene in `G.outfits`), Beschreibungen in `CLO`
