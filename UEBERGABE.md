@@ -4,6 +4,13 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## Neu in Version 88: Entwickler-Optionen
+- `src/dev.js` (nach game4.js). Einschalten: Startbildschirm → Optionen → Entwickler-Optionen (`settings.dev`), danach im Spielmenü „Entwickler“.
+- Vor der ersten Änderung sichert `devSichern` den echten Stand unter `somnis_vor_test_<gid>` und setzt `G.dev = 1`. `devZurueck` holt ihn zurück.
+- `devLevel` (Statuspunkte ziehen mit), `devHin` (Sprung auf freien, trockenen Platz), Tippen auf die große Karte, `devAkt(n, s)` (Anfang einer Aufgabe samt Voraussetzungen), `DEV_FILM` (bringt zum Auslöser eines Films).
+- Neue Filme: in `FILME` das Feld `wann` (Auslöser in Worten) angeben und in `DEV_FILM` eintragen. Neue Akte: `devAkt` um die Voraussetzungen ergänzen.
+- `Somnis-Sprechertexte.md`: Texte für die Erzählstimme, Film 2 bis 9.
+
 ## Neu in Version 87: Erzähler im Opening
 - Aufnahme `music/15-erzaehler-opening.mp3` (vom Nutzer mit ElevenLabs v4 erzeugt, Stimme „Robert Ranger“), geschnitten und im Pegel angeglichen. `STIMME.teile` in film.js enthält je Zeile von `OPEN_TXT` Anfang und Länge. Wer Texte oder Zeiten ändert, muss beides anpassen.
 - Lautstärke: Optionen → Erzähler. Die Musik wird leiser, solange gesprochen wird.
@@ -117,7 +124,7 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 7. Kommunikation: Deutsch, kurz, mit Bild, direkte Empfehlungen.
 
 ## Offene Punkte
-- Version 88 nach `Somnis-Storyline.md`: Akt 3 mit dem Funker und dem Fernsehturm in Astravia
+- Version 89 nach `Somnis-Storyline.md`: Akt 3 mit dem Funker und dem Fernsehturm in Astravia
 - Vorschlag: Bushaltestellen, Telefonzellen
 
 ## Neu in Version 74

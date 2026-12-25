@@ -202,6 +202,7 @@ function masterStock(t, st){
 }
 const sellPrice = (k, town) => ITEMS[k].wert && town && town.city ? ITEMS[k].p : Math.ceil(ITEMS[k].p*0.5);
 function renderCraft(){
+  if (craftEl.dataset.mode === 'dev') return;
   const {st, town} = curStation, S = STATIONS[st];
   let main, side = '';
   if (st === 'shop' || st === 'tavern'){

@@ -291,16 +291,16 @@ function buildFilmErwachen(){ const h = buildHalle({besuch:1, nele:1}); h.schal.
     h.duF.root.visible = t < 5.4 || t > 8.8 && t < 18.6; h.pf.root.visible = t < 5.4 || t > 8.8 && t < 12.8; h.mi.root.visible = t > 8.8 && t < 12.8; filmFade(t, 27, [5.4, 8.8, 12.8, 18.6]); return h; }}; }
 
 const FILME_AKT1 = [
-  {id:'ankunft', n:'Ankunft in Morgenrot', d:'Das erste Dorf', build:buildAnkunft, when:() => Math.hypot(player.pos.x - TOWNS[0].x, player.pos.z - TOWNS[0].z) < TOWNS[0].r - 3},
-  {id:'schlafhalle', n:'Die Schlafhalle', d:'Bei Jona am Bett', build:buildFilmHalle, innen:1},
-  {id:'atemzug', n:'Der erste Atemzug', d:'Die Linderung wirkt', build:buildFilmAtem, innen:1},
+  {id:'ankunft', n:'Ankunft in Morgenrot', d:'Das erste Dorf', wann:'wenn du Morgenrot zum ersten Mal betrittst', build:buildAnkunft, when:() => Math.hypot(player.pos.x - TOWNS[0].x, player.pos.z - TOWNS[0].z) < TOWNS[0].r - 3},
+  {id:'schlafhalle', n:'Die Schlafhalle', d:'Bei Jona am Bett', wann:'Akt 1, Aufgabe 2: in der Schlafhalle zu Jona setzen', build:buildFilmHalle, innen:1},
+  {id:'atemzug', n:'Der erste Atemzug', d:'Die Linderung wirkt', wann:'Akt 1, Aufgabe 4: Jona die Linderung bringen', build:buildFilmAtem, innen:1},
 ];
-const FILME_AKT2 = [{id:'erwachen', n:'Das erste Erwachen', d:'Das Weckmittel', build:buildFilmErwachen, innen:1}];
+const FILME_AKT2 = [{id:'erwachen', n:'Das erste Erwachen', d:'Das Weckmittel', wann:'Akt 2, Aufgabe 5: Jona das Weckmittel bringen', build:buildFilmErwachen, innen:1}];
 // Alle Filme in der Reihenfolge der Geschichte. innen = eigene Bühne, läuft auch in Gebäuden. when = startet von selbst, sobald es zutrifft (einmal)
 const FILME = [
-  {id:'somnis', n:'Somnis', d:'Wie die Welt einschlief', build:buildOpening},
+  {id:'somnis', n:'Somnis', d:'Wie die Welt einschlief', wann:'neues Spiel, direkt nach der Charaktererstellung', build:buildOpening},
   ...FILME_AKT1,
-  {id:'schlafzone', n:'Die Schlafzone', d:'Die erste alte Stadt', build:buildSchlafzone, when:() => redZone(player.pos.x, player.pos.z) > 0.3},
+  {id:'schlafzone', n:'Die Schlafzone', d:'Die erste alte Stadt', wann:'wenn du zum ersten Mal tief in eine alte Stadt gehst', build:buildSchlafzone, when:() => redZone(player.pos.x, player.pos.z) > 0.3},
   ...FILME_AKT2,
 ];
 const filmSeen = id => !!(G.film && G.film[id]);
