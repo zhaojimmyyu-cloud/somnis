@@ -4,6 +4,12 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## Neu in Version 97: Somniden mit viel mehr Details
+- `mobdetail.js` (direkt nach mobmodels2.js) legt über jede Grundform ein „Kleid“: Zotteln, Federn, Schuppen oder Platten in mehreren Helligkeiten (`streu`), dazu klare Facetten statt weicher Verläufe (`facette`), Mäuler mit Zahnreihen (`rachen`), Brauen und geringelte Hörner. Je Art ein Eintrag in `KLEID`: `bau` = zusätzliche Teile, `fac` = [Streuung, flach], `kleid` = Schichten auf dem Körper, `fl` = Schichten auf den Flügeln.
+- Eine Schicht: `n` Anzahl, `ab` Mindestabstand, `len`/`br`/`dick` Maße, `hub` Abstehen, `lage` Wuchsrichtung, `wo(p, n, c, k)` Bereich (Ort, Normale, Farbe, Ort im Kopf), `ton` Helligkeiten, `akz` Akzentfarben. Gesichter und Hörner in `wo` immer aussparen.
+- Alles landet in derselben Geometrie, also gleich viele Zeichenaufrufe wie vorher. Schleim und Irrlicht bleiben glatt, sie sind durchsichtig.
+- Film „Somniden“: Die Verwandlung nutzt die glatte Grundform (`MOBMODEL.roh`), Fell, Platten, Rinde und Laub sprießen am Ende aus ihrem Wurzelpunkt (`userData.fuss`).
+
 ## Neu in Version 96: Filme nach deinen Rückmeldungen
 - **Hals** (`figure.js` bei `biegHals`, `halsBiegen` in `film.js`): glattes Netz, reicht jetzt in den Schädel hinein und biegt sich über die ganze Länge. Vorher stand seine obere Kante als Buckel am Hinterkopf heraus. Drehpunkt des Kopfes liegt tiefer (1,355).
 - **Sitzen am Bett:** `filmHock(p, x, z, rot, w)` stellt die Füße auf den Boden und neigt den Oberkörper. `mundVon(p)` liefert Jonas Mund, `S.fuettern(k)` und `S.du(k)` führen Löffel und Flasche dorthin (`S.trinkt` = wer sie bekommt, `S.setzen(x, z, rot, w)` = Platz am Bett).
