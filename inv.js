@@ -68,7 +68,7 @@ function popHtml(){
     rows = ipRow('Im Besitz', '×' + have(k)) + (it.fest ? '' : ipRow('Wert', it.p + ' Gold')) + (pr ? ipRow('Wirkstoffe', kn ? Object.entries(pr).map(([w, n]) => `<i class="ipw" style="--c:${WIRK[w][1]}">${WIRK[w][0]} ${n}</i>`).join('') : 'im Labor untersuchen') : '') + (us.length ? ipRow('Gebraucht für', esc(us.slice(0, 4).join(', ')) + (us.length > 4 ? ` und ${us.length - 4} weitere` : '')) : '') + ipRow('Zu finden', esc(it.use && !it.t && POTION_RECIPES[k] ? 'Herstellen: ' + STATIONS[POTION_RECIPES[k].st].n : sourceOf(k)));
     if (it.use) btn = `<button class="btn ipm" data-use="${k}">Benutzen</button>`;
   } else {
-    const g = gearById(sel.uid); if (!g) return ''; const T = GEAR[g.t], alt = T.slot === 'weapon' && g.uid === G.altW, eq = isEquipped(g), cur = eq ? null : gearById(G.equip[T.slot]), a = gearStats(g), b = cur ? gearStats(cur) : {}, w = T.wt ? WT[T.wt] : null, pct = q => q === 'spd' || q === 'crit', sh = (q, v) => pct(q) ? Math.round(v*100) + ' %' : Math.round(v);
+    const g = gearById(sel.uid); if (!g) return ''; const T = GEAR[g.t], alt = T.slot === 'weapon' && g.uid === G.altW, eq = isEquipped(g), cur = eq ? null : gearById(G.equip[T.slot]), a = gearStats(g), b = cur ? gearStats(cur) : {}, w = T.wt ? wtVon(T) : null, pct = q => q === 'spd' || q === 'crit', sh = (q, v) => pct(q) ? Math.round(v*100) + ' %' : Math.round(v);
     ic = gearIcon(g.t); name = g.n || T.n; col = RARITIES[g.r][1]; cls = 'r' + g.r; sub = `${RARITIES[g.r][0]} · ${w ? w.n : SLOTS_EQ.find(q => q[0] === T.slot)[1]}${T.lvl > 1 ? ' · ab Level ' + T.lvl : ''}`; desc = GEAR_D[g.t] || '';
     for (const q of [...new Set([...Object.keys(a), ...Object.keys(b)])]){ const v = a[q] || 0, d = v - (b[q] || 0); if (!v && !d) continue; rows += ipRow(statLabel[q], (v ? '+' : '') + sh(q, v) + (cur && Math.abs(d) >= 0.005 ? ` <em class="${d > 0 ? 'ok' : 'no'}">${d > 0 ? '▲' : '▼'} ${sh(q, Math.abs(d))}</em>` : '')); }
     if (!rows) rows = ipRow('Werte', 'keine'); if (w) rows += ipRow('Angriff', w.ranged ? 'Fernkampf mit Pfeilen' : `${String(w.reach).replace('.', ',')} m weit, ${w.arc}° breit`) + ipRow('Tempo', w.spd >= 1.3 ? 'sehr schnell' : w.spd >= 1.05 ? 'schnell' : w.spd >= 0.95 ? 'normal' : w.spd >= 0.78 ? 'langsam' : 'sehr langsam') + (WT_SKILL[T.wt] ? ipRow('Besonders', esc(WT_SKILL[T.wt])) : ''); if (g.perk) rows += ipRow('Eigenschaft', '✦ ' + esc(g.perk), 'gold'); const en = typeof enchLine === 'function' ? enchLine(g) : ''; if (en) rows += `<div class="ipr">${en}</div>`; if (cur) rows += `<div class="ipn">Vergleich mit: ${esc(cur.n || GEAR[cur.t].n)}</div>`;
@@ -114,7 +114,7 @@ function recipeCard(id, g, craft){
   const need = Object.entries(g.need).map(([k,n]) => `<span class="${have(k) >= n ? 'ok' : 'no'}">${esc(needName(k))} ${have(k)}/${n}</span>`).join(' ');
   const base = Object.entries(g.s).map(([k,v]) => fmtStat(k,v)).join(' · ');
   const lvlOk = G.level >= g.lvl, ok = canPay(g.need, g.g) && lvlOk;
-  return `<div class="rc ic"><div class="rci">${gearIcon(id)}</div><div><b>${esc(g.n)}</b> <span class="dim">${SLOTS_EQ.find(s => s[0] === g.slot)[1]}${g.wt ? ' · '+WT[g.wt].n : ''} · ab Lv ${g.lvl}</span><div class="dim">${base}${g.wt && WT[g.wt].reach ? ` · Reichweite ${WT[g.wt].reach} m, Winkel ${WT[g.wt].arc}°` : g.wt ? ' · Fernkampf' : ''}</div><div class="need">${need} <span class="${G.gold >= g.g ? 'ok' : 'no'}">${g.g} Gold</span></div>${craft ? `<button class="btn" data-craft="${id}" ${ok ? '' : 'disabled'}>${lvlOk ? 'Herstellen' : 'Level zu niedrig'}</button>` : ''}</div></div>`;
+  return `<div class="rc ic"><div class="rci">${gearIcon(id)}</div><div><b>${esc(g.n)}</b> <span class="dim">${SLOTS_EQ.find(s => s[0] === g.slot)[1]}${g.wt ? ' · '+WT[g.wt].n : ''} · ab Lv ${g.lvl}</span><div class="dim">${base}${g.wt && wtVon(g).reach ? ` · Reichweite ${String(wtVon(g).reach).replace('.', ',')} m, Winkel ${wtVon(g).arc}°` : g.wt ? ' · Fernkampf' : ''}</div><div class="need">${need} <span class="${G.gold >= g.g ? 'ok' : 'no'}">${g.g} Gold</span></div>${craft ? `<button class="btn" data-craft="${id}" ${ok ? '' : 'disabled'}>${lvlOk ? 'Herstellen' : 'Level zu niedrig'}</button>` : ''}</div></div>`;
 }
 function potionCard(rid, r, craft){
   const id = r.out || rid;
@@ -167,7 +167,7 @@ const needList = (need, gold) => Object.entries(need).map(([k,n]) => `<div class
 function statLines(g, b){
   const out = Object.entries(g.s || {}).map(([k,v]) => `<span>${fmtStat(k, v)}</span>`);
   if (b) for (const [k,v] of Object.entries(b)) out.push(`<span class="bon">${fmtStat(k, v)}</span>`);
-  if (g.wt){ const W = WT[g.wt]; out.push(`<span>Tempo ${Math.round(W.spd*100)} %</span>`); if (W.reach) out.push(`<span>Reichweite ${W.reach} · ${W.arc}°</span>`); }
+  if (g.wt){ const W = wtVon(g); out.push(`<span>Tempo ${Math.round(W.spd*100)} %</span>`); if (W.reach) out.push(`<span>Reichweite ${String(W.reach).replace('.', ',')} m · ${W.arc}°</span>`); }
   return out.join('');
 }
 function gearCardHTML(id, g, opts){

@@ -25,7 +25,7 @@ const RMULT = [1, 1.15, 1.32, 1.52, 1.78, 2.1, 2.5];
 function gearStats(g){ const base = GEAR[g.t].s, out = {}; for (const k in base) out[k] = base[k]*RMULT[g.r]; for (const k in g.b) out[k] = (out[k]||0) + g.b[k]; return out; }
 const gearById = uid => G.gear.find(g => g.uid === uid);
 function gearStat(k){ let v = 0; for (const s in G.equip){ const g = gearById(G.equip[s]); if (g){ const st = gearStats(g); v += st[k] || 0; } } return v; }
-const weaponType = () => { const g = gearById(G.equip.weapon), w = WT[g ? GEAR[g.t].wt : 'schwert'], E = g && g.ench; if (!E || w.ranged || !E.schwung) return w; return Object.assign({}, w, {reach:w.reach + E.schwung*0.3, arc:w.arc + E.schwung*25}); };
+const weaponType = () => { const g = gearById(G.equip.weapon), w = g ? wtVon(GEAR[g.t]) : WT.schwert, E = g && g.ench; if (!E || w.ranged || !E.schwung) return w; return Object.assign({}, w, {reach:w.reach + E.schwung*0.3, arc:w.arc + E.schwung*25}); };
 const clsIs = k => G.cls === k;
 // Werte: alle starten bei 1, je Stufe 1 Punkt; intern zählt ein Punkt fünffach (gleiche Stärke wie früher)
 const stv = k => (G.stats[k] || 0)*5;

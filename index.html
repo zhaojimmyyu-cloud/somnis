@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Somnis Prototyp v99</title>
+<title>Somnis Prototyp v100</title>
 <meta name="claude:search" content="Somnis ist ein deutsches Low-Poly-Abenteuer-RPG im Browser. Man erkundet eine offene 3D-Welt mit Dörfern, verlassenen Städten, Autobahnen und Höhlen, kämpft, sammelt, stellt Ausrüstung her und forscht im Labor. Action-Rollenspiel, Open World, 3D-Spiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -374,7 +374,7 @@ svg{display:block;width:100%;height:100%}
 </div></div>
 <div class="ov" id="menu"><div class="card" style="text-align:center">
   <h2>Menü</h2>
-  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">99</b></div>
+  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">100</b></div>
   <div class="menu">
     <button class="btn" id="mResume">Weiterspielen</button>
     <button class="btn" id="mSave">Spiel speichern</button>
@@ -572,7 +572,7 @@ button.wc.ench-w.on{outline-color:var(--ma);box-shadow:0 0 0 2px rgba(183,185,15
 .lab .l-e.wach{background:#b7b99a33;color:#d8d0b9}.lab .l-e.klar{background:#7f9db833;color:#b4c8d8}.lab .l-e.stark{background:#c97b6833;color:#e0a898}.lab .l-e.schutz{background:#9dbb7e33;color:#c4d8ae}.lab .l-e.unk{background:#ffffff14;color:var(--md)}
 .lab .l-tg{display:flex;gap:6px;flex-wrap:wrap}.lab .l-tg .on{background:var(--ma);color:var(--mb);border-color:var(--ma)}
 .lab .l-pick{display:flex;flex-direction:column;gap:6px}.lab .l-pk{display:flex;gap:8px;align-items:center}.lab .l-pk .btn{margin-left:auto}
-.lab .l-need{display:grid;grid-template-columns:62px 1fr 52px;gap:6px 8px;align-items:center;font-size:12.5px}
+.lab .l-need{display:grid;grid-template-columns:84px 1fr 52px;gap:6px 8px;align-items:center;font-size:12.5px}
 .lab .l-nb{height:8px;background:#2c3a3a;border-radius:4px;overflow:hidden}.lab .l-nb i{display:block;height:100%}
 .lab .l-ok{color:#9dbb7e;font-weight:600}.lab .l-no{color:var(--warn);font-weight:600}
 .lab .l-cost{color:var(--md);font-size:13px}.lab .l-cost b{color:var(--mt)}
@@ -706,6 +706,10 @@ body.title #ctl,body.cutting #ctl{display:none!important}
 .cr-ok{left:12px;right:12px;bottom:7px;width:auto;min-height:48px}.cr-zoom{left:auto;right:10px;bottom:calc(54% + 10px);transform:none;flex-direction:column}}
 @media(max-width:900px) and (max-height:520px){.cr-nav{top:22%}.cr-scroll{top:calc(22% + 58px)}}
 .crea h4+.lrow:has(.lsl){grid-template-columns:1fr!important}#look .crea .lrow:has(.chips){grid-template-columns:1fr!important;gap:5px}.crea .lrow:has(.chips)>span{font:500 15px Alegreya,Georgia,serif;color:#e6dfca}#look .crea.t-face .lrow:has(.lsl){grid-template-columns:92px minmax(0,1fr)!important}
+/* Symbole auf Knöpfen */
+.sy{display:none;background:url(icons/symbole.webp) 0 0/800% 400% no-repeat;pointer-events:none}.symok .sy{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.28em}
+.symok .tb .sy{position:absolute;left:50%;top:44%;width:58%;height:58%;transform:translate(-50%,-50%);display:block}.symok .tb .sy + span{position:absolute;left:0;right:0;bottom:7%;text-align:center;font-size:10px;line-height:1;text-shadow:0 1px 3px #000,0 0 3px #000}.symok #tA .sy + span{font-size:12px;bottom:9%}.symok #tP b{right:5px;bottom:auto;top:5px}
+.symok .slot .sy{position:absolute;left:50%;top:43%;width:32px;height:32px;transform:translate(-50%,-50%);display:block}.symok .slot .lb{position:absolute;left:1px;right:1px;bottom:3px;text-align:center;font-size:10px;line-height:1;white-space:nowrap;overflow:hidden}.symok .slot .n{bottom:auto;top:3px}
 </style>
 <div id="start"><div class="sframe">
   <div class="slogo"><svg viewBox="0 0 64 64" class="crest"><circle cx="32" cy="32" r="29" fill="#2a1a0e" stroke="#d8b048" stroke-width="3"/><path d="M20 46L42 16l4 3-22 30z" fill="#dfe4ea" stroke="#2a1a0e" stroke-width="1.5"/><path d="M17 43l6 6M15 49l4-4" stroke="#d8b048" stroke-width="3"/><path d="M40 44l-9-9 4-4 9 9zM28 32l-6-6 8-8 6 6z" fill="#8a5a33" stroke="#2a1a0e" stroke-width="1.5"/><circle cx="32" cy="32" r="29" fill="none" stroke="#ff9a4d" stroke-opacity=".35" stroke-width="7"/></svg>
@@ -713,7 +717,7 @@ body.title #ctl,body.cutting #ctl{display:none!important}
   <div class="menu" id="startMenu"></div>
   <div class="sopt" id="startOpt" style="display:none"></div>
   <div class="foot" id="loading">Lade 3D-Engine …</div>
-  <div class="ver">Prototyp · Version <b class="vnum">99</b></div>
+  <div class="ver">Prototyp · Version <b class="vnum">100</b></div>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
@@ -883,6 +887,9 @@ const WT = {
   dolch:{n:'Dolche', reach:1.8, arc:95, spd:1.6, dmg:0.7},
   bogen:{n:'Bogen', ranged:'arrow', spd:0.9, dmg:1.1},
 };
+// Jede Waffe hat zusätzlich ihr eigenes Maß (Feld w in GEAR): kurze Klingen sind schneller, lange reichen weiter. klinge = Länge in der Hand
+const WT_LANG = {schwert:1.2, lang:1.18, krumm:1.18, axt:1.1, speer:1.1, dolch:1.15}, wtMap = new Map();
+const wtVon = T => { let w = wtMap.get(T); if (!w) wtMap.set(T, w = Object.assign({klinge:WT_LANG[T.wt] || 1}, WT[T.wt], T.w)); return w; };
 // Ausrüstung: slot, Werte, Station, Rezept
 const GEAR = {
   silberring:{n:'Silberring', slot:'ring', s:{spd:0.05}, st:'jewel', need:{silbererz:2, eisen:1}, g:60, lvl:2},
@@ -891,16 +898,16 @@ const GEAR = {
   lebensamulett:{n:'Lebensamulett', slot:'amulet', s:{hp:30}, st:'jewel', need:{silbererz:2, kraut:3}, g:90, lvl:3},
   mondamulett:{n:'Mondamulett', slot:'amulet', s:{st:25, arm:3}, st:'jewel', need:{mondkristall:2, silbererz:2}, g:180, lvl:8},
   rost:{n:'Rostschwert', slot:'weapon', wt:'schwert', s:{dmg:2}, st:null},
-  ritualdolch:{n:'Ritualdolch', slot:'weapon', wt:'dolch', s:{dmg:1}, st:'smith', need:{eisen:1, holz:1}, g:12, lvl:1},
-  kurzschwert:{n:'Kurzschwert', slot:'weapon', wt:'schwert', s:{dmg:1}, st:'smith', need:{eisen:2}, g:10, lvl:1},
-  eisenschwert:{n:'Eisenschwert', slot:'weapon', wt:'schwert', s:{dmg:4}, st:'smith', need:{eisen:3, holz:1}, g:20, lvl:1},
-  langschwert:{n:'Langschwert', slot:'weapon', wt:'lang', s:{dmg:6}, st:'smith', need:{eisen:5, holz:1, wolfsfell:2}, g:45, lvl:3},
-  krumm:{n:'Wüstensäbel', slot:'weapon', wt:'krumm', s:{dmg:5, crit:0.03}, st:'smith', need:{eisen:4, stachel:3}, g:50, lvl:3},
+  ritualdolch:{n:'Ritualdolch', slot:'weapon', wt:'dolch', w:{reach:1.9, spd:1.5}, s:{dmg:1}, st:'smith', need:{eisen:1, holz:1}, g:12, lvl:1},
+  kurzschwert:{n:'Kurzschwert', slot:'weapon', wt:'schwert', w:{reach:2.1, spd:1.2, klinge:1.15}, s:{dmg:1}, st:'smith', need:{eisen:2}, g:10, lvl:1},
+  eisenschwert:{n:'Eisenschwert', slot:'weapon', wt:'schwert', w:{reach:2.6}, s:{dmg:4}, st:'smith', need:{eisen:3, holz:1}, g:20, lvl:1},
+  langschwert:{n:'Langschwert', slot:'weapon', wt:'lang', w:{reach:3.3}, s:{dmg:6}, st:'smith', need:{eisen:5, holz:1, wolfsfell:2}, g:45, lvl:3},
+  krumm:{n:'Wüstensäbel', slot:'weapon', wt:'krumm', w:{reach:2.5}, s:{dmg:5, crit:0.03}, st:'smith', need:{eisen:4, stachel:3}, g:50, lvl:3},
   axt:{n:'Brecheraxt', slot:'weapon', wt:'axt', s:{dmg:9}, st:'smith', need:{eisen:4, holz:2, brecherhorn:2}, g:70, lvl:5},
-  speer:{n:'Jagdspeer', slot:'weapon', wt:'speer', s:{dmg:5}, st:'smith', need:{eisen:2, holz:3, feder:2}, g:55, lvl:4},
+  speer:{n:'Jagdspeer', slot:'weapon', wt:'speer', w:{reach:4.1}, s:{dmg:5}, st:'smith', need:{eisen:2, holz:3, feder:2}, g:55, lvl:4},
   dolche:{n:'Zwillingsdolche', slot:'weapon', wt:'dolch', s:{dmg:3, crit:0.06}, st:'smith', need:{eisen:3, kroetenhaut:2}, g:50, lvl:3},
   stahlklinge:{n:'Stahlklinge', slot:'weapon', wt:'lang', s:{dmg:14}, st:'smith', need:{stahl:4, trollhaar:2}, g:160, lvl:10},
-  golemhammer:{n:'Golemhammer', slot:'weapon', wt:'axt', s:{dmg:22}, st:'smith', need:{stahl:4, golemkern:1}, g:300, lvl:12},
+  golemhammer:{n:'Golemhammer', slot:'weapon', wt:'axt', w:{reach:2.6, spd:0.62, arc:150}, s:{dmg:22}, st:'smith', need:{stahl:4, golemkern:1}, g:300, lvl:12},
   jagdbogen:{n:'Jagdbogen', slot:'weapon', wt:'bogen', s:{dmg:4}, st:'bowyer', need:{holz:4, faden:3}, g:30, lvl:2},
   sturmbogen:{n:'Sturmbogen', slot:'weapon', wt:'bogen', s:{dmg:10, crit:0.04}, st:'bowyer', need:{holz:5, feder:4, spinnenseide:2}, g:120, lvl:8},
   lederkappe:{n:'Lederkappe', slot:'head', s:{arm:3}, st:'tailor', need:{kuhleder:2, faden:2}, g:15, lvl:1},
@@ -1081,6 +1088,12 @@ let picsOk = false;
 const pic = k => { const i = picsOk ? PIC_AT[k] : undefined; return i === undefined ? '' : `<svg class="pic" viewBox="${i % 16 * 128} ${(i >> 4) * 128} 128 128" aria-hidden="true"><clipPath id="pc${i}"><rect x="${i % 16 * 128 + 1}" y="${(i >> 4) * 128 + 1}" width="126" height="126"/></clipPath><image href="${PIC_SRC}" width="${PIC_W}" height="${PIC_H}" clip-path="url(#pc${i})"/></svg>`; };
 const picGear = t => pic('waffe_' + t) || pic('ruestung_' + t) || pic('schmuck_' + t);
 { const im = new Image(); im.onload = () => { picsOk = true; document.querySelectorAll('[data-pic]').forEach(e => { e.innerHTML = pic(e.dataset.pic); }); }; im.src = PIC_SRC; }
+// Einfarbige Symbole für Knöpfe, Karte und Labor: icons/symbole.webp, Kacheln 128 px, 8 je Reihe (ChatGPT-Bögen 24 bis 26). Fehlt die Datei, bleiben Text und alte Zeichen
+const SYM = 'ui_musik ui_effekte skill_schlag skill_schwer skill_wirbel skill_schild skill_rolle skill_heilung skill_wechsel zone_infektion zone_sicher ort_schmiede ort_schneiderei ort_bogenbauer ort_alchemist ort_haendler ort_kueche ort_gasthaus ort_gilde ort_rathaus ort_hoehle ort_boss ort_pferd wirk_wach wirk_klar wirk_stark wirk_schutz'.split(' ');
+const symPos = k => { const i = SYM.indexOf(k); return `background-position:${(i % 8)/7*100}% ${(i >> 3)/3*100}%`; }, sym = k => `<i class="sy" style="${symPos(k)}" aria-hidden="true"></i>`;
+const SYM_IM = new Image(); let symOk = false; SYM_IM.onload = () => { symOk = true; document.body.classList.add('symok'); }; SYM_IM.src = 'icons/symbole.webp';
+const symMal = (c, k, x, y, s) => { if (!symOk) return false; const i = SYM.indexOf(k); c.drawImage(SYM_IM, i % 8*128, (i >> 3)*128, 128, 128, x - s/2, y - s/2, s, s); return true; };
+for (const [id, k] of [['tA', 'skill_schlag'], ['tH', 'skill_schwer'], ['tQ', 'skill_wirbel'], ['tE', 'skill_schild'], ['tD', 'skill_rolle'], ['tP', 'skill_heilung'], ['tR', 'ort_pferd']]) document.getElementById(id).querySelector('span').insertAdjacentHTML('beforebegin', sym(k));
 // ============================================================ Symbole (SVG, eigene Zeichnungen)
 const IC = {
   potion:(c) => `<path d="M12 3h8v3l-1 1v4.2a9 9 0 1 1-6 0V7l-1-1z" fill="#dfefff" stroke="#203040" stroke-width="1.4"/><path d="M8.2 18a7.8 7.8 0 0 0 15.6 0z" fill="${c}"/><circle cx="20.5" cy="17" r="1.4" fill="#fff" opacity=".7"/><rect x="11.5" y="1.5" width="9" height="3" rx="1" fill="#a0703c" stroke="#3a2410"/>`,
@@ -2304,7 +2317,7 @@ const RMULT = [1, 1.15, 1.32, 1.52, 1.78, 2.1, 2.5];
 function gearStats(g){ const base = GEAR[g.t].s, out = {}; for (const k in base) out[k] = base[k]*RMULT[g.r]; for (const k in g.b) out[k] = (out[k]||0) + g.b[k]; return out; }
 const gearById = uid => G.gear.find(g => g.uid === uid);
 function gearStat(k){ let v = 0; for (const s in G.equip){ const g = gearById(G.equip[s]); if (g){ const st = gearStats(g); v += st[k] || 0; } } return v; }
-const weaponType = () => { const g = gearById(G.equip.weapon), w = WT[g ? GEAR[g.t].wt : 'schwert'], E = g && g.ench; if (!E || w.ranged || !E.schwung) return w; return Object.assign({}, w, {reach:w.reach + E.schwung*0.3, arc:w.arc + E.schwung*25}); };
+const weaponType = () => { const g = gearById(G.equip.weapon), w = g ? wtVon(GEAR[g.t]) : WT.schwert, E = g && g.ench; if (!E || w.ranged || !E.schwung) return w; return Object.assign({}, w, {reach:w.reach + E.schwung*0.3, arc:w.arc + E.schwung*25}); };
 const clsIs = k => G.cls === k;
 // Werte: alle starten bei 1, je Stufe 1 Punkt; intern zählt ein Punkt fünffach (gleiche Stärke wie früher)
 const stv = k => (G.stats[k] || 0)*5;
@@ -5157,9 +5170,9 @@ const holster = new THREE.Group(); body.add(holster);   // die Waffe, die gerade
 const headGear = new THREE.Group(), backGear = new THREE.Group(); body.add(headGear, backGear);
 function buildWeapon(){
   weapon.clear();
-  weaponL.clear(); const g = gearById(G.equip.weapon), t = g ? g.t : 'rost', m = weaponModel(t, g ? g.r : 0); weapon.add(m); if (t === 'dolche') weaponL.add(weaponModel(t, g.r));
+  weaponL.clear(); const g = gearById(G.equip.weapon), t = g ? g.t : 'rost', m = weaponModel(t, g ? g.r : 0); const kl = g ? wtVon(GEAR[t]).klinge : 1; m.scale.z = kl; weapon.add(m); if (t === 'dolche'){ const l = weaponModel(t, g.r); l.scale.z = kl; weaponL.add(l); }
   weapon.rotation.y = 0.6;
-  holster.clear(); { const a = G.gear && altWeapon(); if (a && !(G.hide || {}).weapon){ const T = GEAR[a.t], bow = !!WT[T.wt].ranged, bk = G.equip.back && !(G.hide || {}).back, m2 = weaponModel(a.t, a.r), t1 = new THREE.Group(); m2.rotation.x = bow ? 0 : -Math.PI/2; t1.add(m2); t1.rotation.z = bow ? 0.55 : -0.62; t1.position.set(bow ? 0 : 0.2, bow ? 1.24 : 1.42, bk ? 0.34 : 0.21); holster.add(t1); } }
+  holster.clear(); { const a = G.gear && altWeapon(); if (a && !(G.hide || {}).weapon){ const T = GEAR[a.t], bow = !!WT[T.wt].ranged, bk = G.equip.back && !(G.hide || {}).back, m2 = weaponModel(a.t, a.r), kl = m2.scale.z = wtVon(T).klinge, t1 = new THREE.Group(); m2.rotation.x = bow ? 0 : -Math.PI/2; t1.add(m2); t1.rotation.z = bow ? 0.55 : -0.62; t1.position.set(bow ? 0 : 0.2, bow ? 1.24 : 1.42, bk ? 0.34 : 0.21); holster.add(t1); } }
   refreshPreview();
   weapon.visible = weaponL.visible = !(G.hide || {}).weapon && !G.schrank;
 }
@@ -5215,7 +5228,7 @@ function updateShots(dt){
     let wallHit = Math.hypot(probe.x-nx, probe.z-nz) > 0.05;
     if (wallHit && s.bounce > 0){ // Abpraller: an der Wand spiegeln
       let n1 = probe.x - nx, n2 = probe.z - nz; const nl = Math.hypot(n1, n2) || 1; n1 /= nl; n2 /= nl; const dd = s.dx*n1 + s.dz*n2;
-      s.dx -= 2*dd*n1; s.dz -= 2*dd*n2; s.bounce--; s.life += s.base*0.1/s.spd; wallHit = false;   // jeder Abprall: +10 % Flugweite sfx('thud'); if (s.m.rotation && s.arrow) s.m.rotation.y = Math.atan2(-s.dx, -s.dz); s.hitSet.clear(); continue;
+      s.dx -= 2*dd*n1; s.dz -= 2*dd*n2; s.bounce--; s.life += s.base*0.1/s.spd; sfx('thud'); if (s.arrow) s.m.rotation.y = Math.atan2(-s.dx, -s.dz); s.hitSet.clear(); continue;   // jeder Abprall: +10 % Flugweite
     }
     if (s.home){ let best = null, bd = 5 + s.home*3; for (const e of enemies){ if (e.dead || e.neutralIdle || s.hitSet.has(e)) continue; const ex = e.pos.x - s.x, ez = e.pos.z - s.z, d = Math.hypot(ex, ez); if (d < bd && (ex*s.dx + ez*s.dz) > 0){ bd = d; best = [ex/d, ez/d]; } } if (best){ const k = Math.min(1, dt*(2 + s.home*2.5)); s.dx += (best[0] - s.dx)*k; s.dz += (best[1] - s.dz)*k; const l = Math.hypot(s.dx, s.dz) || 1; s.dx /= l; s.dz /= l; if (s.arrow) s.m.rotation.y = Math.atan2(-s.dx, -s.dz); } }
     s.x = nx; s.z = nz; s.m.position.x = nx; s.m.position.z = nz;
@@ -5253,6 +5266,22 @@ function rangedAttack(power, spread){
     sfx('magic');
   }
   return true;
+}
+// Ziellinie mit dem Bogen: zeigt am Boden, wohin der Pfeil fliegt. Sie endet an der Wand, am ersten Gegner (roter Ring) oder am Ende der Flugweite. Gleiche Prüfung wie updateShots
+const ZIEL_N = 44, ZIEL_S = 0.5, zielM = new THREE.MeshBasicMaterial({vertexColors:true, transparent:true, opacity:0.75, depthWrite:false, side:THREE.DoubleSide});
+const zielG = new THREE.BufferGeometry(); zielG.setAttribute('position', new THREE.BufferAttribute(new Float32Array(ZIEL_N*18), 3)); zielG.setAttribute('color', new THREE.BufferAttribute(new Float32Array(ZIEL_N*18), 3));
+const zielLinie = new THREE.Mesh(zielG, zielM), zielRing = new THREE.Mesh(new THREE.RingGeometry(0.82, 1, 28).rotateX(-Math.PI/2), new THREE.MeshBasicMaterial({color:0xff6a4a, transparent:true, opacity:0.9, depthWrite:false, side:THREE.DoubleSide}));
+for (const m of [zielLinie, zielRing]){ m.frustumCulled = false; m.renderOrder = 6; m.visible = false; scene.add(m); }
+function updateZiel(){
+  const p = player, an = weaponType().ranged === 'arrow' && G.items.pfeil && !p.dead && !p.safe && !p.mounted && !p.swim && !p.inCoach && !riding && !CUT.on && (mode === 'over' || mode === 'dun') && !(G.hide || {}).weapon;
+  zielLinie.visible = !!an; if (!an){ zielRing.visible = false; return; }
+  const d = aimDir(), P = zielG.attributes.position.array, C = zielG.attributes.color.array, y = (x, z) => (mode === 'over' ? terrH(x, z) : 0) + 0.14; let n = 0, ziel = null, wand = false, len = 0;
+  for (let i = 1; i <= ZIEL_N && !ziel && !wand; i++){ len = i*ZIEL_S; const x = p.pos.x + d.x*len, z = p.pos.z + d.z*len, q = {x, z}; resolve(q, 0.1, false); if (Math.hypot(q.x - x, q.z - z) > 0.05){ wand = true; break; } let bd = 1e9; for (const e of enemies){ if (e.dead) continue; const dl = Math.hypot(e.pos.x - x, e.pos.z - z); if (dl < e.r + 0.5 && dl < bd){ bd = dl; ziel = e; } } }
+  for (let k = 0; k*0.75 + 1 < len; k++){ const a = k*0.75 + 1, b = Math.min(len, a + 0.45), w = ziel ? 0.075 : 0.06, sx = -d.z*w, sz = d.x*w, x0 = p.pos.x + d.x*a, z0 = p.pos.z + d.z*a, x1 = p.pos.x + d.x*b, z1 = p.pos.z + d.z*b, y0 = y(x0, z0), y1 = y(x1, z1), j = n*18;
+    P.set([x0 - sx, y0, z0 - sz, x0 + sx, y0, z0 + sz, x1 + sx, y1, z1 + sz, x0 - sx, y0, z0 - sz, x1 + sx, y1, z1 + sz, x1 - sx, y1, z1 - sz], j); for (let v = 0; v < 6; v++) C.set(ziel ? [1, 0.45, 0.3] : [1, 0.92, 0.7], j + v*3); n++; }
+  zielG.setDrawRange(0, n*6); zielG.attributes.position.needsUpdate = zielG.attributes.color.needsUpdate = true; zielM.opacity = ziel ? 0.9 : 0.5;
+  zielRing.visible = !!ziel || wand; if (ziel){ zielRing.position.set(ziel.pos.x, y(ziel.pos.x, ziel.pos.z), ziel.pos.z); zielRing.scale.setScalar(ziel.r + 0.35); } else if (wand){ zielRing.position.set(p.pos.x + d.x*len, y(p.pos.x + d.x*len, p.pos.z + d.z*len), p.pos.z + d.z*len); zielRing.scale.setScalar(0.22); }
+  zielRing.material.color.setHex(ziel ? 0xff6a4a : 0xffe8b0);
 }
 const lunge = s => { player.lx = player.face.x*s; player.lz = player.face.z*s; };
 const act = {
@@ -6494,7 +6523,7 @@ function popHtml(){
     rows = ipRow('Im Besitz', '×' + have(k)) + (it.fest ? '' : ipRow('Wert', it.p + ' Gold')) + (pr ? ipRow('Wirkstoffe', kn ? Object.entries(pr).map(([w, n]) => `<i class="ipw" style="--c:${WIRK[w][1]}">${WIRK[w][0]} ${n}</i>`).join('') : 'im Labor untersuchen') : '') + (us.length ? ipRow('Gebraucht für', esc(us.slice(0, 4).join(', ')) + (us.length > 4 ? ` und ${us.length - 4} weitere` : '')) : '') + ipRow('Zu finden', esc(it.use && !it.t && POTION_RECIPES[k] ? 'Herstellen: ' + STATIONS[POTION_RECIPES[k].st].n : sourceOf(k)));
     if (it.use) btn = `<button class="btn ipm" data-use="${k}">Benutzen</button>`;
   } else {
-    const g = gearById(sel.uid); if (!g) return ''; const T = GEAR[g.t], alt = T.slot === 'weapon' && g.uid === G.altW, eq = isEquipped(g), cur = eq ? null : gearById(G.equip[T.slot]), a = gearStats(g), b = cur ? gearStats(cur) : {}, w = T.wt ? WT[T.wt] : null, pct = q => q === 'spd' || q === 'crit', sh = (q, v) => pct(q) ? Math.round(v*100) + ' %' : Math.round(v);
+    const g = gearById(sel.uid); if (!g) return ''; const T = GEAR[g.t], alt = T.slot === 'weapon' && g.uid === G.altW, eq = isEquipped(g), cur = eq ? null : gearById(G.equip[T.slot]), a = gearStats(g), b = cur ? gearStats(cur) : {}, w = T.wt ? wtVon(T) : null, pct = q => q === 'spd' || q === 'crit', sh = (q, v) => pct(q) ? Math.round(v*100) + ' %' : Math.round(v);
     ic = gearIcon(g.t); name = g.n || T.n; col = RARITIES[g.r][1]; cls = 'r' + g.r; sub = `${RARITIES[g.r][0]} · ${w ? w.n : SLOTS_EQ.find(q => q[0] === T.slot)[1]}${T.lvl > 1 ? ' · ab Level ' + T.lvl : ''}`; desc = GEAR_D[g.t] || '';
     for (const q of [...new Set([...Object.keys(a), ...Object.keys(b)])]){ const v = a[q] || 0, d = v - (b[q] || 0); if (!v && !d) continue; rows += ipRow(statLabel[q], (v ? '+' : '') + sh(q, v) + (cur && Math.abs(d) >= 0.005 ? ` <em class="${d > 0 ? 'ok' : 'no'}">${d > 0 ? '▲' : '▼'} ${sh(q, Math.abs(d))}</em>` : '')); }
     if (!rows) rows = ipRow('Werte', 'keine'); if (w) rows += ipRow('Angriff', w.ranged ? 'Fernkampf mit Pfeilen' : `${String(w.reach).replace('.', ',')} m weit, ${w.arc}° breit`) + ipRow('Tempo', w.spd >= 1.3 ? 'sehr schnell' : w.spd >= 1.05 ? 'schnell' : w.spd >= 0.95 ? 'normal' : w.spd >= 0.78 ? 'langsam' : 'sehr langsam') + (WT_SKILL[T.wt] ? ipRow('Besonders', esc(WT_SKILL[T.wt])) : ''); if (g.perk) rows += ipRow('Eigenschaft', '✦ ' + esc(g.perk), 'gold'); const en = typeof enchLine === 'function' ? enchLine(g) : ''; if (en) rows += `<div class="ipr">${en}</div>`; if (cur) rows += `<div class="ipn">Vergleich mit: ${esc(cur.n || GEAR[cur.t].n)}</div>`;
@@ -6540,7 +6569,7 @@ function recipeCard(id, g, craft){
   const need = Object.entries(g.need).map(([k,n]) => `<span class="${have(k) >= n ? 'ok' : 'no'}">${esc(needName(k))} ${have(k)}/${n}</span>`).join(' ');
   const base = Object.entries(g.s).map(([k,v]) => fmtStat(k,v)).join(' · ');
   const lvlOk = G.level >= g.lvl, ok = canPay(g.need, g.g) && lvlOk;
-  return `<div class="rc ic"><div class="rci">${gearIcon(id)}</div><div><b>${esc(g.n)}</b> <span class="dim">${SLOTS_EQ.find(s => s[0] === g.slot)[1]}${g.wt ? ' · '+WT[g.wt].n : ''} · ab Lv ${g.lvl}</span><div class="dim">${base}${g.wt && WT[g.wt].reach ? ` · Reichweite ${WT[g.wt].reach} m, Winkel ${WT[g.wt].arc}°` : g.wt ? ' · Fernkampf' : ''}</div><div class="need">${need} <span class="${G.gold >= g.g ? 'ok' : 'no'}">${g.g} Gold</span></div>${craft ? `<button class="btn" data-craft="${id}" ${ok ? '' : 'disabled'}>${lvlOk ? 'Herstellen' : 'Level zu niedrig'}</button>` : ''}</div></div>`;
+  return `<div class="rc ic"><div class="rci">${gearIcon(id)}</div><div><b>${esc(g.n)}</b> <span class="dim">${SLOTS_EQ.find(s => s[0] === g.slot)[1]}${g.wt ? ' · '+WT[g.wt].n : ''} · ab Lv ${g.lvl}</span><div class="dim">${base}${g.wt && wtVon(g).reach ? ` · Reichweite ${String(wtVon(g).reach).replace('.', ',')} m, Winkel ${wtVon(g).arc}°` : g.wt ? ' · Fernkampf' : ''}</div><div class="need">${need} <span class="${G.gold >= g.g ? 'ok' : 'no'}">${g.g} Gold</span></div>${craft ? `<button class="btn" data-craft="${id}" ${ok ? '' : 'disabled'}>${lvlOk ? 'Herstellen' : 'Level zu niedrig'}</button>` : ''}</div></div>`;
 }
 function potionCard(rid, r, craft){
   const id = r.out || rid;
@@ -6593,7 +6622,7 @@ const needList = (need, gold) => Object.entries(need).map(([k,n]) => `<div class
 function statLines(g, b){
   const out = Object.entries(g.s || {}).map(([k,v]) => `<span>${fmtStat(k, v)}</span>`);
   if (b) for (const [k,v] of Object.entries(b)) out.push(`<span class="bon">${fmtStat(k, v)}</span>`);
-  if (g.wt){ const W = WT[g.wt]; out.push(`<span>Tempo ${Math.round(W.spd*100)} %</span>`); if (W.reach) out.push(`<span>Reichweite ${W.reach} · ${W.arc}°</span>`); }
+  if (g.wt){ const W = wtVon(g); out.push(`<span>Tempo ${Math.round(W.spd*100)} %</span>`); if (W.reach) out.push(`<span>Reichweite ${String(W.reach).replace('.', ',')} m · ${W.arc}°</span>`); }
   return out.join('');
 }
 function gearCardHTML(id, g, opts){
@@ -7681,7 +7710,7 @@ function drawDunMap(c, W, local){
   const dot = (x,z,col,r) => { c.fillStyle = col; c.beginPath(); c.arc((x-ox)*k, (z-oz)*k, r, 0, Math.PI*2); c.fill(); };
   if (dun.seen[Math.floor(dun.stairs.z/CS+DW/2)*DW + Math.floor(dun.stairs.x/CS+DW/2)]) dot(dun.stairs.x, dun.stairs.z, '#d8b060', 6);
   if (dun.kabine) dot(dun.kabine.x, dun.kabine.z, '#ffd84a', 6); dot(dun.exit.x, dun.exit.z, '#cfe0da', 5);
-  for (const e of enemies) if (!e.dead && dun.seen[Math.floor(e.pos.z/CS+DW/2)*DW + Math.floor(e.pos.x/CS+DW/2)]) dot(e.pos.x, e.pos.z, '#ff4a3a', e.boss ? 8 : 4);
+  for (const e of enemies) if (!e.dead && dun.seen[Math.floor(e.pos.z/CS+DW/2)*DW + Math.floor(e.pos.x/CS+DW/2)]) { if (!(e.boss && symMal(c, 'ort_boss', (e.pos.x-ox)*k, (e.pos.z-oz)*k, local ? 20 : 26))) dot(e.pos.x, e.pos.z, '#ff4a3a', e.boss ? 8 : 4); }
   return [x => (x-ox)*k, z => (z-oz)*k];
 }
 
@@ -8707,7 +8736,7 @@ function openLab(){
   for (const k in labPick) if (!L.known[k] || (G.items[k] || 0) < labPick[k]) delete labPick[k];
   const avail = medsAvail(); if (!labTarget || !avail.find(m => m.id === labTarget)) labTarget = (avail.find(m => !L.done[m.id]) || avail[0] || MEDS[0]).id;
   const M = MEDS.find(m => m.id === labTarget), sum = pickSum(), meets = Object.entries(M.need).every(([w, n]) => sum[w] >= n), lvlOk = L.lvl >= M.lvl;
-  const chip = (w, n) => `<span class="l-e ${w}">${WIRK[w][0]} ${n}</span>`;
+  const chip = (w, n) => `<span class="l-e ${w}">${sym('wirk_' + w)}${WIRK[w][0]} ${n}</span>`;
   const props = k => L.known[k] ? Object.entries(sampleProps(k)).map(([w, n]) => chip(w, n)).join('') : '<span class="l-e unk">neu</span>';
   const slotCard = s => { const tot = s.end - s.start, left = s.end - t, pct = Math.min(100, 100*(1 - left/tot)), cost = Math.ceil(left/1800);
     const title = s.kind === 'scan' ? `Probe untersuchen · ${ITEMS[s.item].n}` : s.kind === 'up' ? `Ausbau auf Stufe ${s.to}` : `${MEDS.find(m => m.id === s.med).n}${L.done[s.med] ? ' herstellen' : ' · Versuch'}`;
@@ -8719,7 +8748,7 @@ function openLab(){
   const person = (s, i) => `<div class="l-person"><div class="l-av" style="background:${RS_COL[s.col % RS_COL.length]}">${s.name[0]}</div><div><div class="n">${esc(s.name)}</div><div class="r">${RS_SKILL[s.skill][0]} ${'★'.repeat(s.st)} · ${RS_SKILL[s.skill][1]}</div></div><div class="l-jobs">${[['labor', 'Labor'], ['garten', 'Garten'], ['frei', 'Pause']].map(([j, n]) => `<button class="l-job${s.job === j ? ' on' : ''}" data-job="${i},${j}">${n}</button>`).join('')}</div><div class="l-tut">${s.job === 'labor' ? `Alle Experimente 15 % schneller${s.skill === 'analyse' ? `, Untersuchen noch einmal ${s.st*15} %` : s.skill === 'brauen' ? `, +${s.st} % Erfolg` : ''}.` : s.job === 'garten' ? `Zieht Pflanzenproben. Nächste in <span data-end="${L.gardenT/1000 + gartenTakt()}">${fmtT(L.gardenT/1000 + gartenTakt() - t)}</span>.` : 'Macht gerade nichts. Gib eine Aufgabe.'}</div></div>`;
   const braucht = k => L.known[k] && Object.keys(sampleProps(k)).some(w => M.need[w] && sum[w] < M.need[w]);
   const pick = Object.entries(labPick).map(([k, n]) => `<div class="l-pk"><div class="l-ic">${itemIcon(k)}</div><div><div class="l-nm">${esc(ITEMS[k].n)} ×${n}</div><div class="l-eff">${Object.entries(sampleProps(k)).map(([w, v]) => chip(w, v*n)).join('')}</div></div><button class="btn small" data-unpick="${k}">−</button></div>`).join('') || '<div class="dim">Tippe unten auf Proben, um sie hinzuzufügen.</div>';
-  const needRows = Object.entries(M.need).map(([w, n]) => `<button class="l-e ${w}" data-info="w:${w}" title="Was ist das und wo finde ich es?">${WIRK[w][0]} ?</button><div class="l-nb"><i style="width:${Math.min(100, 100*sum[w]/n)}%;background:${WIRK[w][1]}"></i></div><span class="${sum[w] >= n ? 'l-ok' : 'l-no'}">${sum[w]} / ${n}</span>`).join('');
+  const needRows = Object.entries(M.need).map(([w, n]) => `<button class="l-e ${w}" data-info="w:${w}" title="Was ist das und wo finde ich es?">${sym('wirk_' + w)}${WIRK[w][0]} ?</button><div class="l-nb"><i style="width:${Math.min(100, 100*sum[w]/n)}%;background:${WIRK[w][1]}"></i></div><span class="${sum[w] >= n ? 'l-ok' : 'l-no'}">${sum[w]} / ${n}</span>`).join('');
   const missing = Object.entries(M.need).filter(([w, n]) => sum[w] < n).map(([w]) => WIRK[w][0]);
   const why = M.id === 'heilmittel' && !L.done.heilmittel && !have('bluete') ? 'Eine Zutat fehlt. Dr. Brandt hat sie nie gefunden.' : !lvlOk ? `Braucht Labor-Stufe ${M.lvl}.` : free <= 0 ? 'Alle Plätze sind belegt.' : missing.length ? `Fehlt noch: ${missing.join(', ')}. Tippe oben auf das Wort, dann siehst du, wo du es findest.` : G.gold < M.gold ? 'Zu wenig Gold.' : '';
   const path = MEDS.map((m, i) => `${i ? '<span class="l-arr">→</span>' : ''}<div class="l-step ${L.done[m.id] ? 'done' : m === nextMed() ? 'cur' : 'off'}"><span class="l-dot">${L.done[m.id] ? '✓' : i + 1}</span><div><b>${m.n}</b><div class="d">${L.done[m.id] ? 'erforscht' : 'Labor-Stufe ' + m.lvl}</div></div></div>`).join('');
@@ -9399,7 +9428,7 @@ function filmTick(dt){ filmT -= dt; if (filmT > 0) return; filmT = 0.5; if (!sta
   const F = FILME.find(f => f.when && !filmSeen(f.id) && f.when()); if (!F || enemies.some(e => !e.dead && e.state !== 'idle' && e.state !== 'dying' && Math.hypot(e.pos.x - player.pos.x, e.pos.z - player.pos.z) < 25)){ filmRuhe = 0; return; }
   filmRuhe += 0.5; if (filmRuhe >= 1.5){ filmRuhe = 0; playFilm(F.id); } }
 // Vorübergehend zum Prüfen: true zeigt alle Filme in der Reihenfolge der Geschichte. Für das fertige Spiel auf false, dann stehen nur gesehene darin
-const ARCHIV_OFFEN = true, FILM_FOLGE = ['somnis', 'ankunft', 'schlafhalle', 'somniden', 'atemzug', 'schlafzone', 'erwachen', 'funker', 'funkspruch', 'morgen'];
+const ARCHIV_OFFEN = false, FILM_FOLGE = ['somnis', 'ankunft', 'schlafhalle', 'somniden', 'atemzug', 'schlafzone', 'erwachen', 'funker', 'funkspruch', 'morgen'];
 function openFilmarchiv(){ openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc; const L = FILM_FOLGE.map(id => FILME.find(f => f.id === id)).filter(f => ARCHIV_OFFEN || filmSeen(f.id));
   talkEl.innerHTML = `<div class="who">🎬 Filmarchiv</div><p>${ARCHIV_OFFEN ? 'Zum Testen sind alle Filme offen. In der Geschichte kommen sie trotzdem noch an ihrer Stelle.' : (L.length ? 'Hier kannst du gesehene Szenen noch einmal ansehen.' : 'Noch keine Szenen gesehen.') + ' Weitere kommen mit der Geschichte dazu.'}</p><div class="menu" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">${L.map((f, i) => `<button class="btn" data-film="${f.id}">${ARCHIV_OFFEN ? i + 1 + '. ' : ''}${f.n}<br><small>${f.d}</small></button>`).join('')}<button class="btn ghost" data-bye>Schließen</button></div>`;
   talkEl.querySelectorAll('[data-film]').forEach(b => b.onclick = e => { e.stopPropagation(); const F = FILME.find(f => f.id === b.dataset.film); if (!(mode === 'over' || F.innen) || riding || player.inCoach) return message('Diesen Film kannst du nur draußen und zu Fuß ansehen.', '#ffd84d'); const alt = filmSeen(F.id); playFilm(F.id, () => { if (!alt && G.film) delete G.film[F.id]; openFilmarchiv(); }); }); }
@@ -10234,13 +10263,15 @@ function closeOverlay(){
   if (OV[overlay]) $(OV[overlay]).style.display = 'none';
   overlay = null; $('paused').style.display = 'none';
 }
-function updateSoundBtns(){ $('mMusic').textContent = `Musik: ${settings.music === false ? 'aus' : 'an'}`; $('mSfx').textContent = `Effekte: ${settings.sfx === false ? 'aus' : 'an'}`; }
+function updateSoundBtns(){ $('mMusic').innerHTML = `${sym('ui_musik')} Musik: ${settings.music === false ? 'aus' : 'an'}`; $('mSfx').innerHTML = `${sym('ui_effekte')} Effekte: ${settings.sfx === false ? 'aus' : 'an'}`; }
 $('mMusic').onclick = () => { settings.music = settings.music === false; saveSettings(); setVolumes(); updateSoundBtns(); };
 $('mSfx').onclick = () => { settings.sfx = settings.sfx === false; saveSettings(); setVolumes(); updateSoundBtns(); };
 
 // ============================================================ HUD
+let hudSy = '';
+const SLOT_SY = {attack:'skill_schlag', heavy:'skill_schwer', q:'skill_wirbel', e:'skill_schild', dodge:'skill_rolle', pot:'skill_heilung', swap:'skill_wechsel'};
 const SLOTS = [['attack','LMB','Angriff'],['heavy','RMB','Schwer'],['q','Q','Spezial'],['e','E','Schild'],['dodge','Space','Rolle'],['pot','1','Heilung'],['swap','X','Wechseln']];
-$('skills').innerHTML = SLOTS.map(([k,h,t]) => `<div class="slot out" data-k="${k}"><small>${h}</small><span class="lb">${t}</span><div class="sh"></div><div class="cd"></div>${k === 'pot' ? '<span class="n" id="potN"></span>' : ''}</div>`).join('');
+$('skills').innerHTML = SLOTS.map(([k,h,t]) => `<div class="slot out" data-k="${k}"><small>${h}</small>${sym(SLOT_SY[k])}<span class="lb">${t}</span><div class="sh"></div><div class="cd"></div>${k === 'pot' ? '<span class="n" id="potN"></span>' : ''}</div>`).join('');
 const slotEls = SLOTS.map(([k]) => [k, document.querySelector(`.slot[data-k="${k}"]`)]);
 const touchCd = [['heavy','tH'],['q','tQ'],['e','tE'],['dodge','tD']].map(([k,id]) => [k, $(id).querySelector('.sh')]);
 let hudT = 0;
@@ -10258,7 +10289,7 @@ function updateHud(){
   for (const [k,el] of slotEls){ if (k === 'attack' || k === 'swap') continue; const left = player.cd[k], tot = CD[k]; el.querySelector('.sh').style.height = (Math.min(1,left/tot)*100)+'%'; hudText(el.querySelector('.cd'), left <= 0.05 ? '' : left < 1 ? left.toFixed(1) : Math.ceil(left)); }
   for (const [k,sh] of touchCd) sh.style.height = (Math.min(1, player.cd[k]/CD[k])*100)+'%';
   hudText($('potN'), have('heiltrank')); hudText($('tPn'), have('heiltrank'));
-  hudT -= 1; if (hudT <= 0){ hudT = 20; const w = weaponType(); document.querySelector('.slot[data-k="attack"] .lb').textContent = w.n; document.querySelector('.slot[data-k="q"] .lb').textContent = w.ranged === 'magic' ? 'Sterne' : 'Wirbel'; document.querySelector('.slot[data-k="dodge"] .lb').textContent = player.mounted ? 'Sporen' : 'Rolle'; $('tD').querySelector('span').textContent = player.mounted ? 'Sporen' : 'Rolle'; const aw = altWeapon(); document.querySelector('.slot[data-k="swap"] .lb').textContent = aw ? WT[GEAR[aw.t].wt].n : 'Wechseln'; $('tW').style.display = aw && settings.touch ? '' : 'none'; const ik = aw ? aw.t : ''; if ($('tW').dataset.k !== ik){ $('tW').dataset.k = ik; $('tW').querySelector('span').innerHTML = aw ? `<i class="swi">${gearIcon(aw.t)}</i><b class="sws">⇄</b>` : '⇄'; } }
+  hudT -= 1; if (hudT <= 0){ hudT = 20; const w = weaponType(); { const k = w.ranged ? 'ort_bogenbauer' : 'skill_schlag'; if (hudSy !== k){ hudSy = k; for (const q of ['#tA .sy', '.slot[data-k="attack"] .sy']) document.querySelector(q).style.cssText = symPos(k); } } document.querySelector('.slot[data-k="attack"] .lb').textContent = w.n; document.querySelector('.slot[data-k="q"] .lb').textContent = w.ranged === 'magic' ? 'Sterne' : 'Wirbel'; document.querySelector('.slot[data-k="dodge"] .lb').textContent = player.mounted ? 'Sporen' : 'Rolle'; $('tD').querySelector('span').textContent = player.mounted ? 'Sporen' : 'Rolle'; const aw = altWeapon(); document.querySelector('.slot[data-k="swap"] .lb').textContent = aw ? WT[GEAR[aw.t].wt].n : 'Wechseln'; $('tW').style.display = aw && settings.touch ? '' : 'none'; const ik = aw ? aw.t : ''; if ($('tW').dataset.k !== ik){ $('tW').dataset.k = ik; $('tW').querySelector('span').innerHTML = aw ? `<i class="swi">${gearIcon(aw.t)}</i><b class="sws">⇄</b>` : '⇄'; } }
   // Interaktion
   let label = null;
   if (mode === 'dun'){ const n = dunNear(); label = n && n.label; }
@@ -10279,6 +10310,7 @@ resetFog();
 const discovered = {towns:{}, caves:{}, bld:{}};
 const BLD_ICON = {schlaf:['bed','#d8d0b9'], guild:['guild','#c0392b'], hall:['hall','#4a7ac0'], inn:['mug','#e8b040'], smith:['hammer','#9aa3ad'], tailor:['spool','#e8dfc8'], bowyer:['bow','#8a5a2a'], alch:['potion','#5ec45e'], labor:['potion','#e8c56e'], mage:['staff','#9ab0ff'], shop:['coin','#ffd84a'], cook:['steak','#d0564a'], coach:['coach','#c8a060'], temple:['sun','#ffe08a'], library:['book','#c8d8ff'], jewel:['gem','#9ae8ff'], bank:['chest','#e8c890'], stable:['horseshoe','#d8b080'], barracks:['swords','#ffb0a0'], arena:['swords','#ff9a6a'], thieves:['mask','#b0a0c8'], house:['key','#c8f0a0']};
 const BLD_NAME = {schlaf:'Schlafhalle', guild:'Gilde', hall:'Rathaus', inn:'Gasthaus', coach:'Wagenstation', temple:'Tempel', library:'Bibliothek', jewel:'Juwelier', bank:'Lagerhaus', stable:'Stall', barracks:'Kaserne', arena:'Arena', thieves:'Diebesgilde', house:'Haus', labor:'Labor'};
+const BLD_SY = {guild:'ort_gilde', hall:'ort_rathaus', inn:'ort_gasthaus', smith:'ort_schmiede', tailor:'ort_schneiderei', bowyer:'ort_bogenbauer', alch:'ort_alchemist', shop:'ort_haendler', cook:'ort_kueche', stable:'ort_pferd'};
 const bldImg = {};
 for (const k in BLD_ICON){ const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${IC[BLD_ICON[k][0]](BLD_ICON[k][1])}</svg>`); bldImg[k] = im; }
 // Ankunft in einem Ort: alle wichtigen Gebäude kommen sofort auf die Karte
@@ -10310,7 +10342,7 @@ function drawIcons(c, toX, toY, big){
   if (big) for (const T of [...TITAN, ...HOCH]){ const x = toX(T.x, T.z), y = toY(T.z, T.x); c.font = '700 italic 12px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.6)'; c.strokeText(T.name, x, y); c.fillStyle = '#c8f0b0'; c.fillText(T.name, x, y); }
   if (big) for (const R of RANGES){ const x = toX(R.x, R.z), y = toY(R.z, R.x); c.font = '700 italic 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.6)'; c.strokeText(R.name, x, y); c.fillStyle = '#f2eee4'; c.fillText(R.name, x, y); }
   if (false) for (const m of MOUNTAINS){ const x = toX(m.x, m.z), y = toY(m.z, m.x), s = m.r*(big ? 0.55 : 1)*Math.abs(toX(1)-toX(0)); if (s < 1) continue; c.beginPath(); c.moveTo(x-s, y+s*0.5); c.lineTo(x, y-s*0.7); c.lineTo(x+s, y+s*0.5); c.closePath(); c.fill(); c.stroke(); }
-  if (big && typeof OLDC !== 'undefined') for (const C of OLDC){ const x = toX(C.x, C.z), y = toY(C.z, C.x); c.font = '700 italic 15px Georgia, serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.7)'; const n = C.name; c.strokeText(n, x, y); c.fillStyle = '#c3b4dc'; c.fillText(n, x, y); }   // Ruinenstädte: Violett = Krankheit
+  if (big && typeof OLDC !== 'undefined') for (const C of OLDC){ const x = toX(C.x, C.z), y = toY(C.z, C.x); c.font = '700 italic 15px Georgia, serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.7)'; const n = C.name; c.strokeText(n, x, y); c.fillStyle = '#c3b4dc'; c.fillText(n, x, y); symMal(c, 'zone_infektion', x, y - 26, 26); }   // Ruinenstädte: Violett = Krankheit
   for (const t of TOWNS){
     const known = discovered.towns[t.id]; if (!known && !big) continue;
     const x = toX(t.x, t.z), y = toY(t.z, t.x);
@@ -10319,23 +10351,24 @@ function drawIcons(c, toX, toY, big){
     if (big){ c.font = `700 ${t.city ? 16 : 13}px Inter, sans-serif`; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; const n = known ? t.name : '?'; c.strokeText(n, x, y-13); c.fillStyle = '#ece4cd'; c.fillText(n, x, y-13); }
   }
   { const x = toX(HOME.x, HOME.z), y = toY(HOME.z, HOME.x), s = big ? 7 : 5;   // eigene Hütte
-    c.fillStyle = '#b08a5c'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - s, y + s*0.8); c.lineTo(x - s, y - s*0.1); c.lineTo(x, y - s); c.lineTo(x + s, y - s*0.1); c.lineTo(x + s, y + s*0.8); c.closePath(); c.fill(); c.stroke();
-    if (big){ c.font = '700 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; c.strokeText('Deine Hütte', x, y - 12); c.fillStyle = '#ffe0b0'; c.fillText('Deine Hütte', x, y - 12); } }
+    if (!symMal(c, 'zone_sicher', x, y, big ? 24 : 17)){ c.fillStyle = '#b08a5c'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - s, y + s*0.8); c.lineTo(x - s, y - s*0.1); c.lineTo(x, y - s); c.lineTo(x + s, y - s*0.1); c.lineTo(x + s, y + s*0.8); c.closePath(); c.fill(); c.stroke(); }
+    if (big){ c.font = '700 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; c.strokeText('Deine Hütte', x, y - 17); c.fillStyle = '#ffe0b0'; c.fillText('Deine Hütte', x, y - 17); } }
   for (const l of LAGER) if (lagerDa(l)){ const x = toX(l.x, l.z), y = toY(l.z, l.x), q = big ? 8 : 6; c.fillStyle = '#747a5e'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y - q); c.lineTo(x + q, y + q*0.8); c.lineTo(x - q, y + q*0.8); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#20282b'; c.beginPath(); c.moveTo(x, y - q*0.2); c.lineTo(x + q*0.35, y + q*0.8); c.lineTo(x - q*0.35, y + q*0.8); c.fill(); if (big){ c.font = '700 12px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; c.strokeText('Dein Lager', x, y + 22); c.fillStyle = '#e6dcc0'; c.fillText('Dein Lager', x, y + 22); } }
   for (const cv of TIEFEN){
     const known = discovered.caves[cv.id];
     if (!known && !big) continue;
     const x = toX(cv.x, cv.z), y = toY(cv.z, cv.x); if (!known && Object.values(G.quests).some(q => q.type === 'visit' && !q.reached && q.place === 'cave:' + cv.id)) continue;   // das Questziel hat seine eigene Marke mit Namen
     if (!known){ c.globalAlpha = 0.55; c.fillStyle = '#87977b'; c.beginPath(); c.moveTo(x, y-6); c.lineTo(x+6, y+5); c.lineTo(x-6, y+5); c.closePath(); c.fill(); c.font = '700 12px Inter, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#cdd4b8'; c.fillText('Eingang?', x, y-10); c.globalAlpha = 1; continue; }
-    c.fillStyle = '#87977b'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y-7); c.lineTo(x+7, y+6); c.lineTo(x-7, y+6); c.closePath(); c.fill(); c.stroke();
-    if (big){ c.font = '700 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; const n = `${cv.name} (Lv ${cv.lvl})`; c.strokeText(n, x, y-12); c.fillStyle = '#cdd4b8'; c.fillText(n, x, y-12); }
+    if (symOk){ const q = big ? 24 : 18; c.fillStyle = 'rgba(32,40,43,.88)'; c.strokeStyle = '#87977b'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, q*0.62, 0, Math.PI*2); c.fill(); c.stroke(); symMal(c, 'ort_hoehle', x, y, q); }
+    else { c.fillStyle = '#87977b'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y-7); c.lineTo(x+7, y+6); c.lineTo(x-7, y+6); c.closePath(); c.fill(); c.stroke(); }
+    if (big){ c.font = '700 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; const n = `${cv.name} (Lv ${cv.lvl})`; c.strokeText(n, x, y-18); c.fillStyle = '#cdd4b8'; c.fillText(n, x, y-18); }
   }
   // Besuchte Gebäude
   for (const b of Object.values(discovered.bld)){
     const x = toX(b.x, b.z), y = toY(b.z, b.x), sz = big ? 18 : 22, im = bldImg[b.k];
     if (x < -20 || y < -20 || x > c.canvas.width + 20 || y > c.canvas.height + 20) continue;
     c.fillStyle = 'rgba(32,40,43,.88)'; c.strokeStyle = '#b7b99a'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, sz*0.62, 0, Math.PI*2); c.fill(); c.stroke();
-    if (im.complete) c.drawImage(im, x - sz/2, y - sz/2, sz, sz);
+    if (!(BLD_SY[b.k] && symMal(c, BLD_SY[b.k], x, y, sz*1.02)) && im.complete) c.drawImage(im, x - sz/2, y - sz/2, sz, sz);
   }
   // Quest-Ziele
   const pulse = 0.5 + 0.5*Math.sin(performance.now()/260);
@@ -10927,8 +10960,9 @@ function frame(now){
     updateRipples(dt);
     for (let i=enemies.length-1;i>=0;i--) enemies[i].update(dt);
     updateArcs(dt); updateHazards(dt);
-    updateShots(dt); updateFx(dt); updateCamps(dt); updateRuins(dt);
+    updateShots(dt); updateZiel(); updateFx(dt); updateCamps(dt); updateRuins(dt);
   }
+  if (isPaused() || riding || player.inCoach) zielLinie.visible = zielRing.visible = false;
   updateWorld(isPaused() ? 0 : dt);
   yaw.position.copy(player.pos);
   const k = camSnap ? 1 : Math.min(1, dt*6 || 0.1); camSnap = false;

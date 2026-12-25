@@ -61,6 +61,9 @@ const WT = {
   dolch:{n:'Dolche', reach:1.8, arc:95, spd:1.6, dmg:0.7},
   bogen:{n:'Bogen', ranged:'arrow', spd:0.9, dmg:1.1},
 };
+// Jede Waffe hat zusätzlich ihr eigenes Maß (Feld w in GEAR): kurze Klingen sind schneller, lange reichen weiter. klinge = Länge in der Hand
+const WT_LANG = {schwert:1.2, lang:1.18, krumm:1.18, axt:1.1, speer:1.1, dolch:1.15}, wtMap = new Map();
+const wtVon = T => { let w = wtMap.get(T); if (!w) wtMap.set(T, w = Object.assign({klinge:WT_LANG[T.wt] || 1}, WT[T.wt], T.w)); return w; };
 // Ausrüstung: slot, Werte, Station, Rezept
 const GEAR = {
   silberring:{n:'Silberring', slot:'ring', s:{spd:0.05}, st:'jewel', need:{silbererz:2, eisen:1}, g:60, lvl:2},
@@ -69,16 +72,16 @@ const GEAR = {
   lebensamulett:{n:'Lebensamulett', slot:'amulet', s:{hp:30}, st:'jewel', need:{silbererz:2, kraut:3}, g:90, lvl:3},
   mondamulett:{n:'Mondamulett', slot:'amulet', s:{st:25, arm:3}, st:'jewel', need:{mondkristall:2, silbererz:2}, g:180, lvl:8},
   rost:{n:'Rostschwert', slot:'weapon', wt:'schwert', s:{dmg:2}, st:null},
-  ritualdolch:{n:'Ritualdolch', slot:'weapon', wt:'dolch', s:{dmg:1}, st:'smith', need:{eisen:1, holz:1}, g:12, lvl:1},
-  kurzschwert:{n:'Kurzschwert', slot:'weapon', wt:'schwert', s:{dmg:1}, st:'smith', need:{eisen:2}, g:10, lvl:1},
-  eisenschwert:{n:'Eisenschwert', slot:'weapon', wt:'schwert', s:{dmg:4}, st:'smith', need:{eisen:3, holz:1}, g:20, lvl:1},
-  langschwert:{n:'Langschwert', slot:'weapon', wt:'lang', s:{dmg:6}, st:'smith', need:{eisen:5, holz:1, wolfsfell:2}, g:45, lvl:3},
-  krumm:{n:'Wüstensäbel', slot:'weapon', wt:'krumm', s:{dmg:5, crit:0.03}, st:'smith', need:{eisen:4, stachel:3}, g:50, lvl:3},
+  ritualdolch:{n:'Ritualdolch', slot:'weapon', wt:'dolch', w:{reach:1.9, spd:1.5}, s:{dmg:1}, st:'smith', need:{eisen:1, holz:1}, g:12, lvl:1},
+  kurzschwert:{n:'Kurzschwert', slot:'weapon', wt:'schwert', w:{reach:2.1, spd:1.2, klinge:1.15}, s:{dmg:1}, st:'smith', need:{eisen:2}, g:10, lvl:1},
+  eisenschwert:{n:'Eisenschwert', slot:'weapon', wt:'schwert', w:{reach:2.6}, s:{dmg:4}, st:'smith', need:{eisen:3, holz:1}, g:20, lvl:1},
+  langschwert:{n:'Langschwert', slot:'weapon', wt:'lang', w:{reach:3.3}, s:{dmg:6}, st:'smith', need:{eisen:5, holz:1, wolfsfell:2}, g:45, lvl:3},
+  krumm:{n:'Wüstensäbel', slot:'weapon', wt:'krumm', w:{reach:2.5}, s:{dmg:5, crit:0.03}, st:'smith', need:{eisen:4, stachel:3}, g:50, lvl:3},
   axt:{n:'Brecheraxt', slot:'weapon', wt:'axt', s:{dmg:9}, st:'smith', need:{eisen:4, holz:2, brecherhorn:2}, g:70, lvl:5},
-  speer:{n:'Jagdspeer', slot:'weapon', wt:'speer', s:{dmg:5}, st:'smith', need:{eisen:2, holz:3, feder:2}, g:55, lvl:4},
+  speer:{n:'Jagdspeer', slot:'weapon', wt:'speer', w:{reach:4.1}, s:{dmg:5}, st:'smith', need:{eisen:2, holz:3, feder:2}, g:55, lvl:4},
   dolche:{n:'Zwillingsdolche', slot:'weapon', wt:'dolch', s:{dmg:3, crit:0.06}, st:'smith', need:{eisen:3, kroetenhaut:2}, g:50, lvl:3},
   stahlklinge:{n:'Stahlklinge', slot:'weapon', wt:'lang', s:{dmg:14}, st:'smith', need:{stahl:4, trollhaar:2}, g:160, lvl:10},
-  golemhammer:{n:'Golemhammer', slot:'weapon', wt:'axt', s:{dmg:22}, st:'smith', need:{stahl:4, golemkern:1}, g:300, lvl:12},
+  golemhammer:{n:'Golemhammer', slot:'weapon', wt:'axt', w:{reach:2.6, spd:0.62, arc:150}, s:{dmg:22}, st:'smith', need:{stahl:4, golemkern:1}, g:300, lvl:12},
   jagdbogen:{n:'Jagdbogen', slot:'weapon', wt:'bogen', s:{dmg:4}, st:'bowyer', need:{holz:4, faden:3}, g:30, lvl:2},
   sturmbogen:{n:'Sturmbogen', slot:'weapon', wt:'bogen', s:{dmg:10, crit:0.04}, st:'bowyer', need:{holz:5, feder:4, spinnenseide:2}, g:120, lvl:8},
   lederkappe:{n:'Lederkappe', slot:'head', s:{arm:3}, st:'tailor', need:{kuhleder:2, faden:2}, g:15, lvl:1},

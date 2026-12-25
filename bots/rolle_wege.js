@@ -1,0 +1,5 @@
+// Läuft zu Fuß von Ort zu Ort, so wie die Pfeile am Boden führen. Teil n von 4
+(teil => { const B = BOT, e = B.ev, T = e('TOWNS'), P = e('player'), n = +teil, Z0 = B.echtZeit(), aus = []; B.bereit(); e('DEV').gott = true; e('G').tut = 99; e('devLevel')(20);
+  const paare = []; T.forEach((a, i) => { const N = T.map((b, j) => [Math.hypot(a.x - b.x, a.z - b.z), j]).filter(q => q[1] !== i).sort((x, y) => x[0] - y[0]).slice(0, 2); for (const [d, j] of N) if (!paare.some(q => q[0] === j && q[1] === i)) paare.push([i, j, d]); });
+  paare.filter((q, i) => i % 4 === n).forEach(([i, j, d]) => { if (B.echtZeit() - Z0 > 90000){ aus.push(`${T[i].name} → ${T[j].name}: nicht mehr geschafft (Zeit)`); return; } e('devHin')(T[i].x, T[i].z + 5); B.schritt(10); const t = B.V.t, r = B.reise(T[j].x, T[j].z, {nah:7, sek:Math.max(120, d/2), kampf:false}); aus.push(`${T[i].name} → ${T[j].name}: ${r}, ${Math.round(d)} m, ${Math.round((B.V.t - t)/1000)} s`); if (r !== 'da') B.fund('Weg zwischen Orten', `${T[i].name} → ${T[j].name}: ${r}`, B.wo()); });
+  return aus; })
