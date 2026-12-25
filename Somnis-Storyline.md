@@ -1,4 +1,4 @@
-# Somnis – Storyline (Entwurf 5, passend zu Version 86)
+# Somnis – Storyline (Entwurf 5, passend zu Version 87)
 
 Ersetzt „Forgebound v80 – Storyline und neues Opening“. Abgestimmt am 24.12.2026. **[NEU]** markiert Einzelheiten, die Claude ergänzt hat und die sich noch leicht ändern lassen.
 
@@ -196,10 +196,11 @@ Im Film ist man unverwundbar, Gegner stehen still. Kein Film startet im Kampf (G
 2. **Version 82 (fertig):** Schlafhalle innen, Jona und Akt 1 komplett. Alte Spielstände ab Level 8 stehen bei Akt 2 und können Akt 1 im Quest-Reiter nachholen.
 3. **Version 83 (fertig):** Höhlen zu U-Bahn, Bunker und Labor, neue Innenräume, Gegner am Ufer, Schwimmen kostet Ausdauer
 4. **Version 84 (fertig):** Opening erklärt, wer überlebt hat und warum
-5. **Version 85 (fertig):** Einschlafen im Opening, 91 %, Karte dreht sich mit. Der Erzähler folgt, sobald die Stimme passt
+5. **Version 85 (fertig):** Einschlafen im Opening, 91 %, Karte dreht sich mit
 6. **Version 86 (fertig):** Akt 2 mit Bunker unter Kronfall, Lagern in allen alten Städten und Film 6
-7. **Version 87:** Akt 3 mit Fernsehturm
-8. **Version 88:** Akt 4, Finale und freies Spiel
+7. **Version 87 (fertig):** Erzählstimme im Opening
+8. **Version 88:** Akt 3 mit Fernsehturm
+9. **Version 89:** Akt 4, Finale und freies Spiel
 
 ### Version 81 ist fertig, wenn …
 - [x] Neues Spiel → Charaktererstellung → Opening → Hütte → Tutorial ohne Bruch läuft
