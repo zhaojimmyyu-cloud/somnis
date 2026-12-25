@@ -4,6 +4,11 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## Neu in Version 99: Monster bewegen sich, Filmtiere mit Fell
+- Beine, Arme, Unterkiefer und Fell bewegt der Grafikchip (`MOBMODEL.T.bewegt` in mobdetail.js). Jeder Punkt trägt `bw` = [Art, Takt, Gewicht, Wehen], je Gegner gibt es nur einen Regler `this.bw` (Schrittphase, Schrittstärke, Angriff, Zeit), gesetzt in `Enemy.regen`. Kein zusätzlicher Zeichenaufruf.
+- `gelenke` erkennt Beine selbst (reichen zum Boden, sitzen neben der Mitte). Ausnahmen stehen in `OHNE`, Arme in `ARM`, Sonderfälle in `BEIN`. Die Schrittlänge `schritt` passt zum Tempo, damit die Füße nicht rutschen.
+- Filmtiere (`filmTier` in somniden.js): Fell, Schnauze, geschlossene Lider, Geweih mit Enden, Flecken beim Rind. `MOBMODEL.T.pelz` fasst jede Gruppe zu einem Netz zusammen. Das Schaf, das sich verwandelt, trägt seine Wolle von Anfang an.
+
 ## Neu in Version 98: Steuerungsleiste nur im neuen Spiel
 - Die Leiste mit WASD, F, Leertaste und X (`showControls`) erscheint nur noch nach „Neues Abenteuer“, nicht mehr beim Weiterspielen. Nachlesen geht weiter über Optionen → Steuerung.
 

@@ -104,7 +104,7 @@ class Enemy {
     this.g = new THREE.Group(); this.v = new THREE.Group(); this.g.add(this.v); this.v.scale.setScalar(sc); scene.add(this.g);
     const MM = typeof MOBMODEL !== 'undefined' && MOBMODEL.has(kind) ? MOBMODEL.get(kind) : null;
     if (MM){ // neue Kreaturen: zusammengefasstes Modell, eigenes Material zum Aufblitzen
-      this.cust = true; this.mat = new THREE.MeshLambertMaterial({vertexColors:true, side:THREE.DoubleSide});
+      this.cust = true; this.mat = new THREE.MeshLambertMaterial({vertexColors:true, side:THREE.DoubleSide}); this.bw = MOBMODEL.T.bewegt(this.mat, MM); this.mbew = MM.bew; this.mSk = MOBMODEL.eins(kind) ? 1 : (D.mh || D.h*0.8)/MM.height; this.bw.w = Math.random()*20;
       const hold = new THREE.Group(); hold.rotation.y = Math.PI; if (!MOBMODEL.eins(kind)) hold.scale.setScalar((D.mh || D.h*0.8)/MM.height); const T = this.teile = {};
       if (MM.main){ const mm = new THREE.Mesh(MM.main, this.mat); mm.castShadow = true; hold.add(mm); }
       for (const k in MM.teile){ const q = MM.teile[k], t = T[k] = new THREE.Group(); t.position.copy(q.pos); if (q.geo){ const m = new THREE.Mesh(q.geo, this.mat); m.castShadow = true; t.add(m); } hold.add(t); }
@@ -243,10 +243,19 @@ class Enemy {
     this.g.position.copy(this.pos);
     const now = performance.now();
     if (this.teile && this.teile.flL){ this.flT += dt*(this.fl || (this.fl = Math.max(4, Math.min(13, 9/Math.sqrt(this.h))))); const w = Math.sin(this.flT)*0.5 + 0.12; this.teile.flL.rotation.z = w; this.teile.flR.rotation.z = -w; }
+    if (this.bw) this.regen(dt, Math.hypot(mx, mz));
     if (this.spinNode) this.spinNode.rotation.x -= dt*(this.state === 'dash' || this.state === 'spin' ? 16 : (mx || mz) ? 4 : 0);
     if (this.fly) this.g.position.y = this.pos.y + Math.sin(now*0.004 + this.wx)*0.25;
     if (this.kind === 'slime' && this.state !== 'windup') this.v.scale.y = 1 + Math.sin(now*0.01 + this.wx)*0.08;
     if ((mx || mz) && !this.fly && this.kind !== 'slime') this.v.position.y = Math.abs(Math.sin(now*0.015 + this.wz))*0.06;
+  }
+  // Schritt, Angriff und Fell: nur vier Zahlen für den Grafikchip
+  regen(dt, v){
+    const B = this.bw, weit = this.mbew.schritt*this.mSk*this.v.scale.x, st = this.state, holt = st === 'windup' || st === 'cast'; B.w += dt;
+    B.y += ((v > 0.05 ? 1 : 0) - B.y)*Math.min(1, dt*7); B.x += dt*Math.min(15, v/weit);
+    const ziel = holt ? 1 : st === 'recover' && this.schwung > 0 ? -0.4 : st === 'dash' || st === 'leap' ? 0.8 : 0; if (holt) this.schwung = 0.28; else this.schwung = Math.max(0, (this.schwung || 0) - dt);
+    B.z += (ziel - B.z)*Math.min(1, dt*(ziel > 0.5 ? 5 : 16));
+    if (!this.fly){ this.hold.rotation.x = B.z*0.1; this.hold.rotation.z = Math.sin(B.x)*0.035*B.y; this.hold.scale.y = this.hold.scale.x*(1 + Math.sin(B.w*1.9)*0.012); }
   }
   windup(a, nx, nz){
     this.lastA = a; a = Object.assign({}, a, {wind:a.wind*(1 - Math.min(0.22, this.lvl*0.006))}); this.state = 'windup'; this.cur = a; this.t = a.wind; this.tdx = nx; this.tdz = nz;
