@@ -80,7 +80,7 @@ Nele (junge Frau, frech und warm, hier noch verschlafen):
 Erzähler:
 
 ```text
-[quietly] [mysterious] Achtzig Jahre lang hat niemand zugehört.
+[quietly] [mysterious] Viele Jahre lang hat niemand zugehört.
 
 [long pause] [softly] Dann beginnt die Aufnahme von vorn.
 ```

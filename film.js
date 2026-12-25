@@ -295,17 +295,18 @@ const FILME_AKT1 = [
   {id:'schlafhalle', n:'Die Schlafhalle', d:'Bei Jona am Bett', wann:'Akt 1, Aufgabe 2: in der Schlafhalle zu Jona setzen', build:buildFilmHalle, innen:1},
   {id:'atemzug', n:'Der erste Atemzug', d:'Die Linderung wirkt', wann:'Akt 1, Aufgabe 4: Jona die Linderung bringen', build:buildFilmAtem, innen:1},
 ];
+const FILME_AKT3 = [{id:'funker', n:'Erinnerung des Funkers', d:'Ein Junge am Funkgerät', wann:'Akt 3, Aufgabe 1: mit Funker Emil in Stillwasser reden', build:() => buildFilmFunker(), innen:1}, {id:'funkspruch', n:'Der Funkspruch', d:'Die Stimme von Dr. Brandt', wann:'Akt 3, Aufgabe 4: oben im Fernsehturm das Antennenkabel anschließen', build:() => buildFilmFunkspruch(), innen:1}];
 const FILME_AKT2 = [{id:'erwachen', n:'Das erste Erwachen', d:'Das Weckmittel', wann:'Akt 2, Aufgabe 5: Jona das Weckmittel bringen', build:buildFilmErwachen, innen:1}];
 // Alle Filme in der Reihenfolge der Geschichte. innen = eigene Bühne, läuft auch in Gebäuden. when = startet von selbst, sobald es zutrifft (einmal)
 const FILME = [
   {id:'somnis', n:'Somnis', d:'Wie die Welt einschlief', wann:'neues Spiel, direkt nach der Charaktererstellung', build:buildOpening},
   ...FILME_AKT1,
   {id:'schlafzone', n:'Die Schlafzone', d:'Die erste alte Stadt', wann:'wenn du zum ersten Mal tief in eine alte Stadt gehst', build:buildSchlafzone, when:() => redZone(player.pos.x, player.pos.z) > 0.3},
-  ...FILME_AKT2,
+  ...FILME_AKT2, ...FILME_AKT3,
 ];
 const filmSeen = id => !!(G.film && G.film[id]);
 function playFilm(id, after){
-  const F = FILME.find(f => f.id === id); if (!F || CUT.on || !(mode === 'over' || F.innen && mode === 'int')){ if (after) after(); return; }
+  const F = FILME.find(f => f.id === id); if (!F || CUT.on || !(mode === 'over' || F.innen)){ if (after) after(); return; }
   closeOverlay(); audioInit(); csEl(); CUT.saved = {music:musicMode, pos:camera.position.clone()};
   let S; try { S = F.build(); } catch (e){ console.error(e); if (after) after(); return; }   // lieber ohne Film weiterspielen als hängen bleiben
   S.id = id; S.after = after; CUT.scene = S; CUT.t = 0; CUT.last = performance.now(); CUT.at = S.at || null; CUT.clock = S.clock; CUT.on = true; overlay = 'cut'; attackHeld = false;
@@ -325,7 +326,7 @@ function csEnd(){
   for (const k in S.parts || {}){ const q = S.parts[k], own = new Set([OLDV.leaf, ...NAT.T.flatMap(t => [...t.wood, ...t.leaf])]), keep = new Set([VEG.white, NAT.wood, NAT.leaf, NAT.leafB, CAR_M]); for (const f of q.figs || []){ f.parent && f.parent.remove(f); freeFig(f); }
     q.scene.traverse(o => { if (o.geometry && !own.has(o.geometry)) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); for (const m of [].concat(o.material || [])) if (!keep.has(m)){ for (const u of ['map', 'emissiveMap']) if (m[u] && m[u] !== RDUST.material.map) m[u].dispose(); if (m.uniforms) for (const u in m.uniforms) if (m.uniforms[u].value && m.uniforms[u].value.isTexture) m.uniforms[u].value.dispose(); m.dispose(); } }); }
   if (CUT.score){ const sc = CUT.score; CUT.score = null; sc.bus.gain.cancelScheduledValues(AC.currentTime); sc.bus.gain.setTargetAtTime(0.0001, AC.currentTime, 0.25); setTimeout(() => { for (const n of sc.nodes) try { n.stop(); } catch (e){} sc.bus.disconnect(); }, 1500); }
-  if (musBus && AC){ const back = musicHoldMode || CUT.saved.music || 'over'; musicHold = false; theme = null; musicMode = null; setVolumes(); setTimeout(() => { if (!CUT.on) playMusic(mode === 'over' || mode === 'int' ? back : musicMode || 'over'); }, 900); }
+  if (musBus && AC){ const back = musicHoldMode || CUT.saved.music || 'over'; musicHold = false; theme = null; musicMode = null; setVolumes(); setTimeout(() => { if (!CUT.on) playMusic(mode === 'over' || mode === 'int' ? back : mode === 'dun' ? 'dun' : musicMode || 'over'); }, 900); }
   $('cut').style.display = 'none'; document.body.classList.remove('cutting'); overlay = null; camSnap = true; if (S.at) streamChunks(99);
   const neu = !filmSeen(S.id); G.film = G.film || {}; G.film[S.id] = 1; if (S.after) S.after(); else if (neu) message('Neu im Filmarchiv (Menü)', '#d8d0b9'); saveGame(false);
 }
@@ -338,4 +339,4 @@ function filmTick(dt){ filmT -= dt; if (filmT > 0) return; filmT = 0.5; if (!sta
   filmRuhe += 0.5; if (filmRuhe >= 1.5){ filmRuhe = 0; playFilm(F.id); } }
 function openFilmarchiv(){ openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc; const L = FILME.filter(f => filmSeen(f.id));
   talkEl.innerHTML = `<div class="who">🎬 Filmarchiv</div><p>${L.length ? 'Hier kannst du gesehene Szenen noch einmal ansehen.' : 'Noch keine Szenen gesehen.'} Weitere kommen mit der Geschichte dazu.</p><div class="menu row" style="flex-wrap:wrap">${L.map(f => `<button class="btn" data-film="${f.id}">${f.n}<br><small>${f.d}</small></button>`).join('')}<button class="btn ghost" data-bye>Schließen</button></div>`;
-  talkEl.querySelectorAll('[data-film]').forEach(b => b.onclick = e => { e.stopPropagation(); const F = FILME.find(f => f.id === b.dataset.film); if (!(mode === 'over' || F.innen && mode === 'int') || riding || player.inCoach) return message('Diesen Film kannst du nur draußen und zu Fuß ansehen.', '#ffd84d'); playFilm(F.id); }); }
+  talkEl.querySelectorAll('[data-film]').forEach(b => b.onclick = e => { e.stopPropagation(); const F = FILME.find(f => f.id === b.dataset.film); if (!(mode === 'over' || F.innen) || riding || player.inCoach) return message('Diesen Film kannst du nur draußen und zu Fuß ansehen.', '#ffd84d'); playFilm(F.id); }); }

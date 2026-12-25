@@ -501,7 +501,7 @@ function openBoard(t){
 function guildTrophies(){
   const out = [];
   for (const c of CAVES){ const d = (G.depth || {})[c.id] || 0; for (const f of Object.keys(BOSSES).map(Number)) if (d > f) out.push({cave:c.name, floor:f, n:BOSSES[f].n}); }
-  if (KRON && ((G.depth || {})[KRON.id] || 0) > KRON.tief) out.push({cave:KRON.name, floor:KRON.tief, n:KRON.boss.n});
+  for (const c of [KRON, TURM]) if (c && ((G.depth || {})[c.id] || 0) > c.tief) out.push({cave:c.name, floor:c.tief, n:c.boss.n});
   return out;
 }
 const RIVALS = ['Brakk Eisenfaust','Selia Morgentau','Odo der Fuchs','Yrsa Sturmklinge','Fenno Brückenwart','Magda Rabenfeder','Til Kettenbrecher','Ilse von Grauweiler','Jorvik Bärenherz','Nele Funkenwurf'];
