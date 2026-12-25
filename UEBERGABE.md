@@ -1,8 +1,12 @@
-# Somnis (früher Forgebound) – Übergabe (Stand 25.12.2026, Version 93)
+# Somnis (früher Forgebound) – Übergabe (Stand 25.12.2026, Version 94)
 
 Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spielstand-Schlüssel: `forgebound_save_v6`.
 
 
+
+## Neu in Version 94: Jona ist deine jüngere Schwester
+- Vorher war das offen. Jetzt „sie/ihre“ in allen Texten, Aussehen in `jonaLook` (film.js) und `LOOKS.jona` (leben.js) weiblich. Der Name bleibt Jona.
+- Alle Filme sind vertont. `STIMME[filmId] = {f, teile}` in film.js, je Untertitel ein Ausschnitt [Anfang, Länge] in Sekunden. `csText` startet die Stimme. Ist ein Satz länger als sein Untertitel, läuft der Film so lange langsamer (`q.tempo`). Wer Untertitel teilt, muss `teile` mit anpassen.
 
 ## Neu in Version 93: alle Somniden im selben Stil
 - `src/mobmodels2.js` (direkt nach mobmodels.js): 28 neue Modelle, jedes nach seiner Herkunft in `SOM_ART`. Werkzeuge kommen aus `MOBMODEL.T`, Bausteine sind `vier` (Vierbeiner), `riese` (Aufrechte), `haut` (Farbe mit Moos), `rohr`, `kugel`, `brocken`. Maße in Spielmetern, Blick nach +z. Die alten `parts` in data.js sind nur noch Reserve.
@@ -42,7 +46,7 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 - Vor der ersten Änderung sichert `devSichern` den echten Stand unter `somnis_vor_test_<gid>` und setzt `G.dev = 1`. `devZurueck` holt ihn zurück.
 - `devLevel` (Statuspunkte ziehen mit), `devHin` (Sprung auf freien, trockenen Platz), Tippen auf die große Karte, `devAkt(n, s)` (Anfang einer Aufgabe samt Voraussetzungen), `DEV_FILM` (bringt zum Auslöser eines Films).
 - Neue Filme: in `FILME` das Feld `wann` (Auslöser in Worten) angeben und in `DEV_FILM` eintragen. Neue Akte: `devAkt` um die Voraussetzungen ergänzen.
-- `Somnis-Sprechertexte.md`: Texte für die Erzählstimme, Film 2 bis 9.
+- `Somnis-Sprechertexte.md`: Texte der Sprecher, Film 2 bis 10 (alle aufgenommen).
 
 ## Neu in Version 87: Erzähler im Opening
 - Aufnahme `music/15-erzaehler-opening.mp3` (vom Nutzer mit ElevenLabs v4 erzeugt, Stimme „Robert Ranger“), geschnitten und im Pegel angeglichen. `STIMME.teile` in film.js enthält je Zeile von `OPEN_TXT` Anfang und Länge. Wer Texte oder Zeiten ändert, muss beides anpassen.
@@ -57,7 +61,7 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 - Das Weckmittel für die Geschichte kann im Labor nicht aus Versehen verbraucht werden (`aktBrauchtWeck`).
 
 ## Neu in Version 85
-- **Erzähler im Opening (Aufnahme seit Version 87):** Die erste Aufnahme (Flash v2.5) klang eintönig und wurde verworfen. Für die neue `STIMME.f` (Datei in `music/`) und `STIMME.teile` (je Zeile von `OPEN_TXT` Anfang und Länge) in `film.js` eintragen, dann erscheint auch der Regler in den Optionen. Modell v4 mit Regieanweisungen verwenden.
+- **Erzähler im Opening (Aufnahme seit Version 87):** Die erste Aufnahme (Flash v2.5) klang eintönig und wurde verworfen. Für eine neue `STIMME[id].f` (Datei in `music/`) und `STIMME.teile` (je Zeile von `OPEN_TXT` Anfang und Länge) in `film.js` eintragen, dann erscheint auch der Regler in den Optionen. Modell v4 mit Regieanweisungen verwenden.
 - **91 %:** `FILM_TOT`, es bleiben 869.400.000 Menschen, „Nur jeder Elfte überlebte“.
 - **Einschlafen:** `buildStrasse`, vier Köpfe mit immer schwereren Lidern (`lid`, `zu`), Oberkörper dreht an der Hüfte (`ober`).
 - **Schilder im Film aus:** Namen, Türschilder und Ausrufezeichen liegen auf Bildebene `SCHILD` (2). Ebene 1 gehört Boden und Wasser und wird von `render.js` immer eingeschaltet.
@@ -157,7 +161,7 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 7. Kommunikation: Deutsch, kurz, mit Bild, direkte Empfehlungen.
 
 ## Offene Punkte
-- Die Geschichte ist mit Version 91 komplett. Offen: Erzählstimme für die Filme 2 bis 10 (Texte in `Somnis-Sprechertexte.md`)
+- Die Geschichte ist mit Version 91 komplett. Seit Version 94 sind alle zehn Filme vertont
 
 ## Neu in Version 74
 - Charaktererstellung als Vollbildmenü (`look.js`: `renderLook`, `lookCam`, Kulisse `buildStudio`), Outfits (`OUTFITS`, eigene in `G.outfits`), Beschreibungen in `CLO`

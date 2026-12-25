@@ -1,4 +1,4 @@
-# Somnis – Storyline (Entwurf 5, passend zu Version 92)
+# Somnis – Storyline (Entwurf 5, passend zu Version 94)
 
 Ersetzt „Forgebound v80 – Storyline und neues Opening“. Abgestimmt am 24.12.2026. **[NEU]** markiert Einzelheiten, die Claude ergänzt hat und die sich noch leicht ändern lassen.
 
@@ -28,7 +28,7 @@ Ersetzt „Forgebound v80 – Storyline und neues Opening“. Abgestimmt am 24.1
 
 ## 2. Die Geschichte in drei Sätzen
 
-Vor 80 Jahren ließ die Schlafkrankheit Somnis mehr als neun von zehn Menschen einschlafen, und wer nicht gepflegt wurde, starb. Nur wer ein seltenes Gen trug, blieb wach, und die Nachkommen leben heute in kleinen Dörfern zwischen leeren Städten. Als dein jüngeres Geschwister Jona einschläft und immer schwächer wird, suchst du das Heilmittel, das auch die Menschheit retten kann.
+Vor 80 Jahren ließ die Schlafkrankheit Somnis mehr als neun von zehn Menschen einschlafen, und wer nicht gepflegt wurde, starb. Nur wer ein seltenes Gen trug, blieb wach, und die Nachkommen leben heute in kleinen Dörfern zwischen leeren Städten. Als deine jüngere Schwester Jona einschläft und immer schwächer wird, suchst du das Heilmittel, das auch die Menschheit retten kann.
 
 ## 3. Die Welt und ihre Regeln
 
@@ -81,7 +81,7 @@ Woher Somnis kam, wird **nie** aufgelöst. Es gibt nur drei Andeutungen **[NEU]*
 | Figur | Rolle |
 |---|---|
 | **Du** | Trägst das Gen und kannst nie einschlafen. Die Herkunft aus dem Editor bleibt (Förster, Sanitäter, Schrauber, Bote) |
-| **Jona** | Dein jüngeres Geschwister, 19, ohne das Gen. Ihr wusstet beide, dass es passieren kann, nur nicht wann. Schläft seit drei Wochen in der Schlafhalle und wird schwächer |
+| **Jona** | Deine jüngere Schwester, 19, ohne das Gen. Ihr wusstet beide, dass es passieren kann, nur nicht wann. Schläft seit drei Wochen in der Schlafhalle und wird schwächer |
 | **Dorfälteste Mira** | Leitet Morgenrot, die Schlafhalle und das Labor. Glaubt an das Heilmittel, als alle anderen aufgegeben haben |
 | **Nele [NEU]** | Junge Frau aus Windherz ohne das Gen. Schläft in Akt 2 ein und wird als Erste geweckt. Danach hilft sie im Labor |
 | **Der Funker** | Neles Urgroßvater, 97, ein Roter und der letzte Zeuge. Beim Ausbruch war er 17 und saß am Funkgerät |

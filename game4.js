@@ -462,7 +462,7 @@ function buildOptions(){
   o.innerHTML = `<h3 style="margin:0;color:#f0d49a">Optionen</h3>
     <label>Musik <input type="range" min="0" max="100" value="${settings.music === false ? 0 : pct(settings.mv)}" id="oMus"></label>
     <label>Effekte <input type="range" min="0" max="100" value="${settings.sfx === false ? 0 : pct(settings.sv)}" id="oSfx"></label>
-    ${STIMME.f ? `<label>Erzähler <input type="range" min="0" max="100" value="${pct(settings.ev)}" id="oErz"></label>` : ''}
+    <label>Erzähler <input type="range" min="0" max="100" value="${pct(settings.ev)}" id="oErz"></label>
     <label>Touch-Steuerung <button class="btn small" id="oTouch">${settings.touch ? 'an' : 'aus'}</button></label>
     <label>Grafik <button class="btn small" id="oGfx">${({niedrig:'Niedrig', mittel:'Mittel', hoch:'Hoch'})[settings.gfx] || 'Automatisch'}</button></label>
     <label>Bewegungsunschärfe zu Pferd <button class="btn small" id="oBlur">${settings.mblur === false ? 'aus' : 'an'}</button></label>
