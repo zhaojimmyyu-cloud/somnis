@@ -4,6 +4,11 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## v103: Decke mit Stoff, kürzere Verwandlung, Himmelsrichtungen
+- `deckeStoff(m)` (`film.js`): macht aus einer Bettdecke ein feines Netz, das über den Punkten aus `armPunkte` liegt. Hoch sofort, zurück langsam. Genutzt für Jonas Decke im Film „Morgen“.
+- Film „Somniden“: Verwandlungen wieder rund 3,8 Sekunden (Schaf 8,8 bis 12,6 in Szene 2). Aussehen und Sätze unverändert, Film 57 statt 64,5 Sekunden. So auf Wunsch lassen.
+- Große Karte: N, O, S, W über `kartenRose`. Kleine Karte bleibt rund, weil sie sich mit der Kamera dreht.
+
 ## v102: Erfahrung, Wächter-Hinweis, Karte
 - `AKT_ZIEL` (`akt.js`): Mindestlevel nach jedem Schritt der Geschichte, `aktXp` füllt fehlende Erfahrung auf. Wer weiter ist, bekommt den normalen Lohn.
 - `bossLevel`, `waechterAb` (`data.js`), `naechsterBoss` (`kronfall.js`): empfohlenes Level für Wächter. Nach Änderungen an Kampfwerten mit `bots/rolle_stufen.js` neu messen.

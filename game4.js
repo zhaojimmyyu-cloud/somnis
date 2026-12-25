@@ -173,9 +173,11 @@ function reveal(x, z, rad){
   }
 }
 function redrawFog(){ fogCtx.clearRect(0,0,RV,RV); fogCtx.fillStyle = FOG; fogCtx.fillRect(0,0,RV,RV); for (let k=0;k<RV*RV;k++) if (revealed[k]) fogCtx.clearRect(k%RV, Math.floor(k/RV), 1, 1); }
+// Himmelsrichtungen am Rand der großen Karte, wie auf der kleinen
+const kartenRose = (w, h) => [['N', w/2, 20], ['O', w - 20, h/2], ['S', w/2, h - 20], ['W', 20, h/2]];
 function drawIcons(c, toX, toY, big){
   // Namen erst sammeln, dann nach Wichtigkeit setzen: überlappt einer, rückt er nach oben oder unten
-  const belegt = big ? questTargets().map(p => [toX(p.x, p.z), toY(p.z, p.x), 16, 12]) : [], texte = [], schrift = (t, x, y, font, farbe, rand, rang) => texte.push({t, x, y, font, farbe, rand, rang});
+  const dp = big ? Math.min(2, devicePixelRatio || 1) : 1, belegt = big ? [...questTargets().map(p => [toX(p.x, p.z), toY(p.z, p.x), 16, 12]), ...kartenRose(c.canvas.width/dp, c.canvas.height/dp).map(q => [q[1], q[2], 13, 13])] : [], texte = [], schrift = (t, x, y, font, farbe, rand, rang) => texte.push({t, x, y, font, farbe, rand, rang});
   if (G.ruinMark != null && RUINS[G.ruinMark]){ const R = RUINS[G.ruinMark]; if (!ruinChestReady(R)) G.ruinMark = null; else { const x = toX(R.x, R.z), y = toY(R.z, R.x), s = big ? 9 : 6; c.lineWidth = 3; c.strokeStyle = '#e8c56e'; c.beginPath(); c.moveTo(x - s, y - s); c.lineTo(x + s, y + s); c.moveTo(x + s, y - s); c.lineTo(x - s, y + s); c.stroke(); } }
   // Gebirge immer als Umriss
   c.strokeStyle = 'rgba(220,215,200,.55)'; c.fillStyle = 'rgba(160,150,130,.28)'; c.lineWidth = 1.5;
@@ -306,14 +308,14 @@ function drawBigMap(){
   bc.save(); bc.scale(dpr, dpr); const toXd = x => toX(x)/dpr, toYd = z => toY(z)/dpr;
   drawIcons(bc, toXd, toYd, true); { const pp = mode === 'int' ? inside.door : player.pos; drawArrow(bc, toXd(pp.x), toYd(pp.z), 12); }
   // Ziele außerhalb des Ausschnitts: Pfeil am Rand mit Namen und Entfernung
-  { const w = W/dpr, h = H/dpr, pp = mode === 'int' ? inside.door : player.pos, da = [[w/2, 24, 90], [w - 40, 120, 90]]; for (const p of questTargets()){ const x = toXd(p.x), y = toYd(p.z); if (x > 14 && x < w - 14 && y > 26 && y < h - 14) continue; const a = Math.atan2(y - h/2, x - w/2), m = Math.min((w/2 - 26)/Math.max(1e-6, Math.abs(Math.cos(a))), (h/2 - 30)/Math.max(1e-6, Math.abs(Math.sin(a)))), X = w/2 + Math.cos(a)*m; let Y = h/2 + Math.sin(a)*m; for (let i = 0; i < 6 && da.some(q => Math.abs(q[0] - X) < q[2] && Math.abs(q[1] - Y) < 26); i++) Y += Y < h/2 ? 28 : -28; da.push([X, Y, 150]);
+  { const w = W/dpr, h = H/dpr, pp = mode === 'int' ? inside.door : player.pos, da = [[w - 40, 120, 90], ...kartenRose(w, h).map(q => [q[1], q[2], 90])]; for (const p of questTargets()){ const x = toXd(p.x), y = toYd(p.z); if (x > 14 && x < w - 14 && y > 26 && y < h - 14) continue; const a = Math.atan2(y - h/2, x - w/2), m = Math.min((w/2 - 26)/Math.max(1e-6, Math.abs(Math.cos(a))), (h/2 - 30)/Math.max(1e-6, Math.abs(Math.sin(a)))), X = w/2 + Math.cos(a)*m; let Y = h/2 + Math.sin(a)*m; for (let i = 0; i < 6 && da.some(q => Math.abs(q[0] - X) < q[2] && Math.abs(q[1] - Y) < 26); i++) Y += Y < h/2 ? 28 : -28; da.push([X, Y, 150]);
     bc.save(); bc.translate(X, Y); bc.rotate(a); bc.fillStyle = '#ffd84a'; bc.strokeStyle = '#3a2a00'; bc.lineWidth = 2; bc.beginPath(); bc.moveTo(14, 0); bc.lineTo(-8, -10); bc.lineTo(-8, 10); bc.closePath(); bc.fill(); bc.stroke(); bc.restore();
     const t = `${p.q.title} · ${ruf(Math.hypot(p.x - pp.x, p.z - pp.z))} Ruf`, li = X > w/2; bc.font = '700 13px Inter, sans-serif'; bc.textAlign = Math.abs(X - w/2) < w*0.3 ? 'center' : li ? 'right' : 'left'; const tx = bc.textAlign === 'center' ? X : li ? X - 18 : X + 18, ty = bc.textAlign === 'center' ? Y + (Y < h/2 ? 28 : -18) : Y + 5; bc.lineWidth = 4; bc.strokeStyle = 'rgba(20,12,4,.9)'; bc.strokeText(t, tx, ty); bc.fillStyle = '#ffe9a8'; bc.fillText(t, tx, ty); } }
   // Maßstab
   const Wd = W/dpr, Hd = H/dpr, kd = k/dpr, opts = [5,10,25,50,100,200], want = 120/kd/RUF, n = opts.find(o => o >= want) || 200, px = n*RUF*kd;
   bc.fillStyle = 'rgba(38,61,53,.88)'; bc.fillRect(10, Hd - 34, px + 20, 26); bc.strokeStyle = '#d8d0b9'; bc.lineWidth = 3; bc.beginPath(); bc.moveTo(20, Hd - 16); bc.lineTo(20 + px, Hd - 16); bc.moveTo(20, Hd - 22); bc.lineTo(20, Hd - 12); bc.moveTo(20 + px, Hd - 22); bc.lineTo(20 + px, Hd - 12); bc.stroke();
   bc.fillStyle = '#fbefd8'; bc.font = '700 12px Inter'; bc.textAlign = 'center'; bc.fillText(`${n} Ruf`, 20 + px/2, Hd - 21);
-  bc.font = '800 22px Cinzel, serif'; bc.lineWidth = 5; bc.strokeStyle = 'rgba(0,0,0,.7)'; bc.strokeText('N', Wd/2, 28); bc.fillStyle = '#e9d9a8'; bc.fillText('N', Wd/2, 28);
+  bc.font = '800 22px Cinzel, serif'; bc.lineWidth = 5; bc.strokeStyle = 'rgba(0,0,0,.7)'; bc.lineJoin = 'round'; for (const [t, x, y] of kartenRose(Wd, Hd)){ bc.strokeText(t, x, y + 8); bc.fillStyle = t === 'N' ? '#e9d9a8' : '#fff'; bc.fillText(t, x, y + 8); }
   bc.restore();
 }
 let mapZu = null, mapNr = 0;
