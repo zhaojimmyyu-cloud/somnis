@@ -1,6 +1,7 @@
 # Somnis: Sprechertexte zum Kopieren
 
 Für ElevenLabs v3 oder v4 (Feld mit den eckigen Klammern). Je Film eine Aufnahme, Datei am besten nach dem Film benennen.
+Alle Aufnahmen sind seit Version 94 im Spiel. Nele spricht Klara, Dr. Brandt spricht Kerstin, Jona spricht Emily.
 Der Erzähler ist immer **Robert Ranger**, damit alle Filme zusammenpassen. Andere Figuren brauchen eine eigene Stimme und eine eigene Datei.
 
 ## Film 2: Ankunft in Morgenrot (Erzähler)
@@ -123,7 +124,7 @@ Erzähler:
 [long pause] [calm] [proud] Somnis ist nicht vorbei. [pause] Aber jetzt wissen wir, wie es endet.
 ```
 
-Jona (19 Jahre, schwache, verschlafene Stimme):
+Jona (junge Frau, 19 Jahre, schwache, verschlafene Stimme):
 
 ```text
 [sleepy] [weak] Habe ich... lange geschlafen?
