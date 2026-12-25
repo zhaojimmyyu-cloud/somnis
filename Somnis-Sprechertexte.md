@@ -4,6 +4,8 @@ Für ElevenLabs v3 oder v4 (Feld mit den eckigen Klammern). Je Film eine Aufnahm
 Alle Aufnahmen sind seit Version 94 im Spiel. Nele spricht Klara, Dr. Brandt spricht Kerstin, Jona spricht Emily.
 Der Erzähler ist immer **Robert Ranger**, damit alle Filme zusammenpassen. Andere Figuren brauchen eine eigene Stimme und eine eigene Datei.
 
+**Hinweis (Version 95):** Unten stehen die Texte, wie sie aufgenommen wurden. Im Spiel sind einige Sätze kürzer geschnitten: Ankunft („ein Brunnen“ entfällt), Schlafhalle (ohne „Für eine Weile reicht das“ und „Neunzehn Jahre alt“), Atemzug (ohne „Eine Ärztin gibt es in Morgenrot nicht“, „Sie zählt“, „Kräftig und gleichmäßig“), Funker (ohne „Sie sendete viele Jahre lang“), Funkspruch (ohne „Falls jemand wach ist“ und „Schreiben Sie mit“).
+
 ## Film 2: Ankunft in Morgenrot (Erzähler)
 
 ```text
@@ -134,22 +136,24 @@ Jona (junge Frau, 19 Jahre, schwache, verschlafene Stimme):
 
 Läuft im Spiel in Akt 1, zwischen Film 3 und Film 4.
 
+Seit Version 95 gekürzt. Die Sätze stammen aus der vorhandenen Aufnahme.
+
 ```text
 [quietly] [serious] Somnis traf nicht nur die Menschen.
 
-[long pause] [sad] Auch die Tiere legten sich hin. [pause] Viele Arten gibt es seitdem nicht mehr.
+[long pause] [sad] Auch die Tiere legten sich hin.
 
-[long pause] [mysterious] Aber einige trugen ein eigenes Gen in sich. [pause] Schwächer als das der Roten.
+[long pause] [mysterious] Aber einige trugen ein eigenes Gen in sich.
 
-[long pause] [tense] Es hielt sie wach. [pause] Dafür veränderte die Krankheit ihren Körper.
+[long pause] [tense] Es hielt sie wach.
 
-[long pause] [serious] Manche bekamen eine völlig neue Gestalt.
+[pause] Dafür veränderte die Krankheit ihren Körper.
 
-[long pause] [mysterious] Und dann geschah etwas, womit niemand gerechnet hatte.
+[long pause] [mysterious] Während die Menschen einschliefen, wachten die Pflanzen auf.
 
-[long pause] [whispers] Während die Menschen einschliefen... [pause] wachten die Pflanzen auf.
+[long pause] [calm] Wir nennen sie Somniden.
 
-[long pause] [calm] Wir nennen sie... Somniden.
+[long pause] [warm] Sie haben gelernt, mit Somnis zu leben.
 
-[long pause] [warm] Sie haben gelernt, mit Somnis zu leben. [pause] [hopeful] Vielleicht lernen wir es von ihnen.
+[pause] [hopeful] Vielleicht lernen wir es von ihnen.
 ```
