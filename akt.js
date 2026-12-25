@@ -51,7 +51,9 @@ function aktRede(wer, ort, seiten, ende, schluss = 'Gut'){
     talkEl.querySelector('[data-akt]').onclick = e => { e.stopPropagation(); if (!last){ i++; zeig(); return; } closeOverlay(); if (ende) ende(); }; };
   sfx('talk'); zeig();
 }
+let aktRaus = null;   // Höhle, in der gerade ein Schritt fertig wurde: ab dann zeigt der Hinweis den Weg weiter
 function aktWeiter(){
+  if (mode === 'dun') aktRaus = dun.cave;
   let A = G.akt; const l = AKT_LOHN[A.n][A.schritt], alt = AKT_N[A.n][A.schritt]; A.schritt++; delete A.zu;
   if (l){ if (l.gold) G.gold += l.gold; sys(`Geschichte: »${alt}« geschafft${l.gold ? ` (+${l.gold} Gold)` : ''}`); sfx('quest'); }
   if (A.schritt >= AKT_N[A.n].length){ if (A.merk) A = G.akt = Object.assign(A.merk, {alt:0, buch:1}); else { A.n++; A.schritt = 0; } }   // merk: Akt 1 wurde nachgeholt, danach geht es weiter wie vorher
@@ -144,8 +146,9 @@ function aktSchritt2(s, N, npc){
 function aktPunkt(){ const s = aktSchritt(); return s && s.ziel && (G.akt.n > 1 || G.akt.schritt > 0) ? {x:s.ziel.x, z:s.ziel.z, q:{title:s.n}} : null; }
 // nurDanach: erst nach dem Tutorial zeigen. Pfeile am Boden nur in der Nähe des Ziels, sonst zeigt die kleine Karte die Richtung
 function aktZiel(nurDanach){
-  const A = G.akt; if (!A || !AKT_N[A.n] || A.n === 1 && A.schritt === 0 || mode === 'dun' || nurDanach && (G.tut < 99 || A.zu === A.schritt || tutEndPending || riding)) return null;
+  const A = G.akt; if (!A || !AKT_N[A.n] || A.n === 1 && A.schritt === 0 || mode === 'dun' && aktRaus !== dun.cave || nurDanach && (G.tut < 99 || A.zu === A.schritt || tutEndPending || riding)) return null;
   const s = aktSchritt(), z = s.ziel, text = (nurDanach ? `<b>${s.n}:</b> ` : '') + s.text;
+  if (mode === 'dun'){ const c = dun.cave, hier = z && Math.hypot(z.x - c.x, z.z - c.z) < 8; if (hier && dun.boss && !dun.bossDead) return {text}; const q = hier ? dun.stairs : dun.exit; return {x:q.x, z:q.z, text:hier ? text : `Hier ist alles erledigt. Geh zurück zum <b>Ausgang</b>${c.hoch ? ' und hinunter' : ' und nach oben'}.`}; }
   if (mode === 'int'){ if (s.bett && inside.kind === 'schlaf') return {x:0, z:-2.5, text:'Setz dich zu <b>Jona</b>, ganz hinten in der Mitte.'}; const ex = z && inside.spots.find(q => / verlassen$/.test(q.label)); return ex ? {x:ex.x, z:ex.z, text} : {text}; }
   if (!z) return {text}; return {x:z.x, z:z.z, text, fern:s.fern || Math.hypot(z.x - player.pos.x, z.z - player.pos.z) > 120};
 }

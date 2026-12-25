@@ -34,7 +34,15 @@ function followLine(L, px, pz){
 }
 const lineDist = (L, x, z) => { let d = 1e9; for (let i=0;i<L.length-1;i++) d = Math.min(d, segDist(x, z, [...L[i], ...L[i+1]])); return d; };
 // Weg zum Ziel: auf dem gemalten Weg bis zum Tor und im Ort über die Straßen, nie quer durch Wald, Zaun oder Mauer
+// In der Höhle durch die Gänge: Abstände einmal vom Ziel aus berechnen, dann bergab laufen
+function dunRoute(px, pz, tx, tz){
+  const F = v => Math.floor(v/CS + DW/2), zi = F(tz)*DW + F(tx); let M = dun.weg;
+  if (!M || M.zi !== zi){ M = dun.weg = {zi, d:new Int16Array(DW*DW).fill(-1)}; M.d[zi] = 0; const Q = [zi]; for (let h=0;h<Q.length;h++) for (const o of [1,-1,DW,-DW]){ const k = Q[h] + o; if (k >= 0 && k < DW*DW && dun.grid[k] && M.d[k] < 0){ M.d[k] = M.d[Q[h]] + 1; Q.push(k); } } }
+  const L = [[px, pz]]; let k = F(pz)*DW + F(px), n = 0; while (M.d[k] > 1 && n++ < 40){ k = [1,-1,DW,-DW].map(o => k + o).find(q => M.d[q] === M.d[k] - 1); if (k === undefined) break; L.push([cellC(k % DW), cellC((k/DW) | 0)]); }
+  if (n < 40) L.push([tx, tz]); return L;
+}
 function tutRoute(px, pz, tx, tz){
+  if (mode === 'dun') return dunRoute(px, pz, tx, tz);
   if (mode !== 'over') return [[px, pz], [tx, tz]];
   const tIn = TOWNS.find(t => Math.hypot(t.x-px, t.z-pz) < t.r), tTg = TOWNS.find(t => Math.hypot(t.x-tx, t.z-tz) < t.r), T = [tx, tz];
   if (tIn && tIn === tTg) return Math.hypot(tx-px, tz-pz) < 9 ? [[px, pz], T] : followLine([...streetRoute(tIn, [px, pz], T), T], px, pz);

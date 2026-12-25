@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Somnis Prototyp v100</title>
+<title>Somnis Prototyp v101</title>
 <meta name="claude:search" content="Somnis ist ein deutsches Low-Poly-Abenteuer-RPG im Browser. Man erkundet eine offene 3D-Welt mit Dörfern, verlassenen Städten, Autobahnen und Höhlen, kämpft, sammelt, stellt Ausrüstung her und forscht im Labor. Action-Rollenspiel, Open World, 3D-Spiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -374,7 +374,7 @@ svg{display:block;width:100%;height:100%}
 </div></div>
 <div class="ov" id="menu"><div class="card" style="text-align:center">
   <h2>Menü</h2>
-  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">100</b></div>
+  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">101</b></div>
   <div class="menu">
     <button class="btn" id="mResume">Weiterspielen</button>
     <button class="btn" id="mSave">Spiel speichern</button>
@@ -709,7 +709,7 @@ body.title #ctl,body.cutting #ctl{display:none!important}
 /* Symbole auf Knöpfen */
 .sy{display:none;background:url(icons/symbole.webp) 0 0/800% 400% no-repeat;pointer-events:none}.symok .sy{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.28em}
 .symok .tb .sy{position:absolute;left:50%;top:44%;width:58%;height:58%;transform:translate(-50%,-50%);display:block}.symok .tb .sy + span{position:absolute;left:0;right:0;bottom:7%;text-align:center;font-size:10px;line-height:1;text-shadow:0 1px 3px #000,0 0 3px #000}.symok #tA .sy + span{font-size:12px;bottom:9%}.symok #tP b{right:5px;bottom:auto;top:5px}
-.symok .slot .sy{position:absolute;left:50%;top:43%;width:32px;height:32px;transform:translate(-50%,-50%);display:block}.symok .slot .lb{position:absolute;left:1px;right:1px;bottom:3px;text-align:center;font-size:10px;line-height:1;white-space:nowrap;overflow:hidden}.symok .slot .n{bottom:auto;top:3px}
+.symok .slot .sy{position:absolute;left:50%;top:43%;width:32px;height:32px;transform:translate(-50%,-50%);display:block}.symok .slot .lb{position:absolute;left:1px;right:1px;bottom:3px;text-align:center;font-size:9.5px;letter-spacing:-.4px;line-height:1;white-space:nowrap;overflow:hidden}.symok .slot .n{bottom:auto;top:3px}
 </style>
 <div id="start"><div class="sframe">
   <div class="slogo"><svg viewBox="0 0 64 64" class="crest"><circle cx="32" cy="32" r="29" fill="#2a1a0e" stroke="#d8b048" stroke-width="3"/><path d="M20 46L42 16l4 3-22 30z" fill="#dfe4ea" stroke="#2a1a0e" stroke-width="1.5"/><path d="M17 43l6 6M15 49l4-4" stroke="#d8b048" stroke-width="3"/><path d="M40 44l-9-9 4-4 9 9zM28 32l-6-6 8-8 6 6z" fill="#8a5a33" stroke="#2a1a0e" stroke-width="1.5"/><circle cx="32" cy="32" r="29" fill="none" stroke="#ff9a4d" stroke-opacity=".35" stroke-width="7"/></svg>
@@ -717,7 +717,7 @@ body.title #ctl,body.cutting #ctl{display:none!important}
   <div class="menu" id="startMenu"></div>
   <div class="sopt" id="startOpt" style="display:none"></div>
   <div class="foot" id="loading">Lade 3D-Engine …</div>
-  <div class="ver">Prototyp · Version <b class="vnum">100</b></div>
+  <div class="ver">Prototyp · Version <b class="vnum">101</b></div>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
@@ -4045,7 +4045,7 @@ function addHouse(x, z, rot, w, d, h, wallC, roofC, o={}){
   const [dx, dz] = rotP(x, z, rot, 0, d/2 + 0.07); add('door', dx, 1.0, dz, 1.15, 2.0, 0.1, [0x7a4418,0x3a6a3a,0x8a2a1a,0x2a4a7a][Math.floor(hash(Math.round(x),5)*4)]);
   const [kx, kz] = rotP(x, z, rot, 0.38, d/2 + 0.14); add('knob', kx, 1.0, kz, 0.1, 0.1, 0.06, 0xd8b040);
   const [sx2, sz2] = rotP(x, z, rot, 0, d/2 + 0.45); add('step', sx2, 0.1, sz2, 1.8, 0.2, 0.7, 0x8a847a);
-  if (o.t && !o.noEnter){ const [ex, ez] = rotP(x, z, rot, 0, d/2 + 1.3); interact.push({type:'enter', kind:'home', t:o.t, x:ex, z:ez, rot, seed:Math.round(x*7 + z*13), inn:!!o.inn}); }
+  if (o.t && !o.noEnter){ const [ex, ez] = rotP(x, z, rot, 0, d/2 + 1.3); interact.push({type:'enter', kind:'home', t:o.t, x:ex, z:ez, rot, seed:Math.abs(Math.round(x*7 + z*13)), inn:!!o.inn}); }
   if (floors === 2 && w > 5.5 && !o.flat) for (const s of (w > 7 ? [-1, 1] : [1])){
     const [gx, gz] = rotP(x, z, rot, s*w*0.2, 0);
     add('dorm', gx, h + rh*0.32, gz, 1.3, 1.1, 1.1, 0xf0e6d0, rot + Math.PI/2*s);
@@ -5391,7 +5391,9 @@ function updatePlayer(dt){
   if (p.aim > 0 && !settings.touch && mouseSeen) p.face.copy(aimDir());
   else if (m.lengthSq() > 0.01 && p.dodge <= 0 && p.aim <= 0) p.face.lerp(m.clone().normalize(), Math.min(1, dt*14)).normalize();
   const ox = p.pos.x, oz = p.pos.z;
-  p.pos.x += p.vx*dt; p.pos.z += p.vz*dt;
+  // Große Schritte (Rolle bei wenig Bildern) teilen, sonst landet man in der Wand
+  const teile = flug ? 1 : Math.max(1, Math.ceil(Math.hypot(p.vx, p.vz)*dt/0.3)); for (let i = 1; i < teile; i++){ p.pos.x += p.vx*dt/teile; p.pos.z += p.vz*dt/teile; resolve(p.pos, 0.45, false); }
+  p.pos.x += p.vx*dt/teile; p.pos.z += p.vz*dt/teile;
   if (flug){ const E = HALF - 12; p.pos.x = Math.max(-E, Math.min(E, p.pos.x)); p.pos.z = Math.max(-E, Math.min(E, p.pos.z)); p.inv = Math.max(p.inv, 1); } else resolve(p.pos, 0.45, false);
   // Pferde gehen nicht ins Wasser: am Ufer bleibt man stehen (absteigen und schwimmen geht)
   if (p.mounted && inWater(p.pos.x, p.pos.z)){ if (inWater(ox, p.pos.z) === false){ p.pos.x = ox; } else if (inWater(p.pos.x, oz) === false){ p.pos.z = oz; } else { p.pos.x = ox; p.pos.z = oz; } p.vx *= 0.3; p.vz *= 0.3;
@@ -7600,7 +7602,14 @@ const torch = new THREE.PointLight(0xffb070, 0, 20, 1.4); scene.add(torch);
 const hemi = scene.children.find(o => o.isHemisphereLight);
 function dunCell(x, z){ const i = Math.floor(x/CS + DW/2), j = Math.floor(z/CS + DW/2); if (i < 0 || j < 0 || i >= DW || j >= DW) return 0; return dun.grid[j*DW+i]; }
 const cellC = (i) => (i - DW/2 + 0.5)*CS;
+// Mitten im Fels (Stoß, alter Fehler): in das nächste freie Feld setzen
+function dunFrei(p, r){
+  let b = null, bd = 1e9; for (let j=0;j<DW;j++) for (let i=0;i<DW;i++) if (dun.grid[j*DW+i]){
+    const x0 = (i - DW/2)*CS + r, z0 = (j - DW/2)*CS + r, x = Math.max(x0, Math.min(x0 + CS - 2*r, p.x)), z = Math.max(z0, Math.min(z0 + CS - 2*r, p.z)), d = (x-p.x)**2 + (z-p.z)**2; if (d < bd){ bd = d; b = [x, z]; } }
+  if (b){ p.x = b[0]; p.z = b[1]; }
+}
 function dunResolve(p, r){
+  if (!dunCell(p.x, p.z)) dunFrei(p, r);
   if (dun.obs) for (const o of dun.obs) pushOut(p, o, r);
   const ci = Math.floor(p.x/CS + DW/2), cj = Math.floor(p.z/CS + DW/2);
   for (let j=cj-1;j<=cj+1;j++) for (let i=ci-1;i<=ci+1;i++){
@@ -7609,6 +7618,7 @@ function dunResolve(p, r){
     const dx = p.x-cx, dz = p.z-cz, d = Math.hypot(dx,dz);
     if (d < r){ if (d > 1e-4){ p.x = cx + dx/d*r; p.z = cz + dz/d*r; } else { p.x = x0 + CS/2 + (p.x > x0+CS/2 ? CS/2+r : -CS/2-r); } }
   }
+  if (!dunCell(p.x, p.z)) dunFrei(p, r);   // von einem Möbelstück in die Wand geschoben
 }
 function genDungeon(floor, bossFloor){
   const grid = new Uint8Array(DW*DW), rooms = [];
@@ -7639,7 +7649,8 @@ function spawnDungeonFoes(){
   dun.camp = camp;
   if (dun.boss){
     const r = dun.rooms[1], B = tiefBoss(dun.cave, dun.floor);
-    new Enemy(B.k, lvl + (dun.cave.tief ? 1 : 2), cellC(r.x + (r.w>>1)), cellC(r.z + (r.h>>1)), camp, B.n);
+    const b = new Enemy(B.k, lvl + (dun.cave.tief ? 1 : 2), cellC(r.x + (r.w>>1)), cellC(r.z + (r.h>>1)), camp, B.n);
+    if (B === BOSSES[5]) b.hp = b.maxHp = Math.round(b.maxHp*2/3);   // der Steinwächter hielt dreimal so lange durch wie die Wächter der Geschichte
     for (let k=0;k<2;k++) new Enemy(pool[Math.floor(Math.random()*pool.length)], lvl, cellC(r.x+2+k*10), cellC(r.z+r.h-3), camp);
   } else {
     dun.rooms.slice(1).forEach(r => {
@@ -8893,7 +8904,15 @@ function followLine(L, px, pz){
 }
 const lineDist = (L, x, z) => { let d = 1e9; for (let i=0;i<L.length-1;i++) d = Math.min(d, segDist(x, z, [...L[i], ...L[i+1]])); return d; };
 // Weg zum Ziel: auf dem gemalten Weg bis zum Tor und im Ort über die Straßen, nie quer durch Wald, Zaun oder Mauer
+// In der Höhle durch die Gänge: Abstände einmal vom Ziel aus berechnen, dann bergab laufen
+function dunRoute(px, pz, tx, tz){
+  const F = v => Math.floor(v/CS + DW/2), zi = F(tz)*DW + F(tx); let M = dun.weg;
+  if (!M || M.zi !== zi){ M = dun.weg = {zi, d:new Int16Array(DW*DW).fill(-1)}; M.d[zi] = 0; const Q = [zi]; for (let h=0;h<Q.length;h++) for (const o of [1,-1,DW,-DW]){ const k = Q[h] + o; if (k >= 0 && k < DW*DW && dun.grid[k] && M.d[k] < 0){ M.d[k] = M.d[Q[h]] + 1; Q.push(k); } } }
+  const L = [[px, pz]]; let k = F(pz)*DW + F(px), n = 0; while (M.d[k] > 1 && n++ < 40){ k = [1,-1,DW,-DW].map(o => k + o).find(q => M.d[q] === M.d[k] - 1); if (k === undefined) break; L.push([cellC(k % DW), cellC((k/DW) | 0)]); }
+  if (n < 40) L.push([tx, tz]); return L;
+}
 function tutRoute(px, pz, tx, tz){
+  if (mode === 'dun') return dunRoute(px, pz, tx, tz);
   if (mode !== 'over') return [[px, pz], [tx, tz]];
   const tIn = TOWNS.find(t => Math.hypot(t.x-px, t.z-pz) < t.r), tTg = TOWNS.find(t => Math.hypot(t.x-tx, t.z-tz) < t.r), T = [tx, tz];
   if (tIn && tIn === tTg) return Math.hypot(tx-px, tz-pz) < 9 ? [[px, pz], T] : followLine([...streetRoute(tIn, [px, pz], T), T], px, pz);
@@ -9640,7 +9659,9 @@ function aktRede(wer, ort, seiten, ende, schluss = 'Gut'){
     talkEl.querySelector('[data-akt]').onclick = e => { e.stopPropagation(); if (!last){ i++; zeig(); return; } closeOverlay(); if (ende) ende(); }; };
   sfx('talk'); zeig();
 }
+let aktRaus = null;   // Höhle, in der gerade ein Schritt fertig wurde: ab dann zeigt der Hinweis den Weg weiter
 function aktWeiter(){
+  if (mode === 'dun') aktRaus = dun.cave;
   let A = G.akt; const l = AKT_LOHN[A.n][A.schritt], alt = AKT_N[A.n][A.schritt]; A.schritt++; delete A.zu;
   if (l){ if (l.gold) G.gold += l.gold; sys(`Geschichte: »${alt}« geschafft${l.gold ? ` (+${l.gold} Gold)` : ''}`); sfx('quest'); }
   if (A.schritt >= AKT_N[A.n].length){ if (A.merk) A = G.akt = Object.assign(A.merk, {alt:0, buch:1}); else { A.n++; A.schritt = 0; } }   // merk: Akt 1 wurde nachgeholt, danach geht es weiter wie vorher
@@ -9733,8 +9754,9 @@ function aktSchritt2(s, N, npc){
 function aktPunkt(){ const s = aktSchritt(); return s && s.ziel && (G.akt.n > 1 || G.akt.schritt > 0) ? {x:s.ziel.x, z:s.ziel.z, q:{title:s.n}} : null; }
 // nurDanach: erst nach dem Tutorial zeigen. Pfeile am Boden nur in der Nähe des Ziels, sonst zeigt die kleine Karte die Richtung
 function aktZiel(nurDanach){
-  const A = G.akt; if (!A || !AKT_N[A.n] || A.n === 1 && A.schritt === 0 || mode === 'dun' || nurDanach && (G.tut < 99 || A.zu === A.schritt || tutEndPending || riding)) return null;
+  const A = G.akt; if (!A || !AKT_N[A.n] || A.n === 1 && A.schritt === 0 || mode === 'dun' && aktRaus !== dun.cave || nurDanach && (G.tut < 99 || A.zu === A.schritt || tutEndPending || riding)) return null;
   const s = aktSchritt(), z = s.ziel, text = (nurDanach ? `<b>${s.n}:</b> ` : '') + s.text;
+  if (mode === 'dun'){ const c = dun.cave, hier = z && Math.hypot(z.x - c.x, z.z - c.z) < 8; if (hier && dun.boss && !dun.bossDead) return {text}; const q = hier ? dun.stairs : dun.exit; return {x:q.x, z:q.z, text:hier ? text : `Hier ist alles erledigt. Geh zurück zum <b>Ausgang</b>${c.hoch ? ' und hinunter' : ' und nach oben'}.`}; }
   if (mode === 'int'){ if (s.bett && inside.kind === 'schlaf') return {x:0, z:-2.5, text:'Setz dich zu <b>Jona</b>, ganz hinten in der Mitte.'}; const ex = z && inside.spots.find(q => / verlassen$/.test(q.label)); return ex ? {x:ex.x, z:ex.z, text} : {text}; }
   if (!z) return {text}; return {x:z.x, z:z.z, text, fern:s.fern || Math.hypot(z.x - player.pos.x, z.z - player.pos.z) > 120};
 }

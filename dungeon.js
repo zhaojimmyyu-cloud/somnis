@@ -6,7 +6,14 @@ const torch = new THREE.PointLight(0xffb070, 0, 20, 1.4); scene.add(torch);
 const hemi = scene.children.find(o => o.isHemisphereLight);
 function dunCell(x, z){ const i = Math.floor(x/CS + DW/2), j = Math.floor(z/CS + DW/2); if (i < 0 || j < 0 || i >= DW || j >= DW) return 0; return dun.grid[j*DW+i]; }
 const cellC = (i) => (i - DW/2 + 0.5)*CS;
+// Mitten im Fels (Stoß, alter Fehler): in das nächste freie Feld setzen
+function dunFrei(p, r){
+  let b = null, bd = 1e9; for (let j=0;j<DW;j++) for (let i=0;i<DW;i++) if (dun.grid[j*DW+i]){
+    const x0 = (i - DW/2)*CS + r, z0 = (j - DW/2)*CS + r, x = Math.max(x0, Math.min(x0 + CS - 2*r, p.x)), z = Math.max(z0, Math.min(z0 + CS - 2*r, p.z)), d = (x-p.x)**2 + (z-p.z)**2; if (d < bd){ bd = d; b = [x, z]; } }
+  if (b){ p.x = b[0]; p.z = b[1]; }
+}
 function dunResolve(p, r){
+  if (!dunCell(p.x, p.z)) dunFrei(p, r);
   if (dun.obs) for (const o of dun.obs) pushOut(p, o, r);
   const ci = Math.floor(p.x/CS + DW/2), cj = Math.floor(p.z/CS + DW/2);
   for (let j=cj-1;j<=cj+1;j++) for (let i=ci-1;i<=ci+1;i++){
@@ -15,6 +22,7 @@ function dunResolve(p, r){
     const dx = p.x-cx, dz = p.z-cz, d = Math.hypot(dx,dz);
     if (d < r){ if (d > 1e-4){ p.x = cx + dx/d*r; p.z = cz + dz/d*r; } else { p.x = x0 + CS/2 + (p.x > x0+CS/2 ? CS/2+r : -CS/2-r); } }
   }
+  if (!dunCell(p.x, p.z)) dunFrei(p, r);   // von einem Möbelstück in die Wand geschoben
 }
 function genDungeon(floor, bossFloor){
   const grid = new Uint8Array(DW*DW), rooms = [];
@@ -45,7 +53,8 @@ function spawnDungeonFoes(){
   dun.camp = camp;
   if (dun.boss){
     const r = dun.rooms[1], B = tiefBoss(dun.cave, dun.floor);
-    new Enemy(B.k, lvl + (dun.cave.tief ? 1 : 2), cellC(r.x + (r.w>>1)), cellC(r.z + (r.h>>1)), camp, B.n);
+    const b = new Enemy(B.k, lvl + (dun.cave.tief ? 1 : 2), cellC(r.x + (r.w>>1)), cellC(r.z + (r.h>>1)), camp, B.n);
+    if (B === BOSSES[5]) b.hp = b.maxHp = Math.round(b.maxHp*2/3);   // der Steinwächter hielt dreimal so lange durch wie die Wächter der Geschichte
     for (let k=0;k<2;k++) new Enemy(pool[Math.floor(Math.random()*pool.length)], lvl, cellC(r.x+2+k*10), cellC(r.z+r.h-3), camp);
   } else {
     dun.rooms.slice(1).forEach(r => {

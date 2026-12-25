@@ -4,6 +4,12 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## v101: Reparaturen aus der Bot-Fundliste
+- Hausnummer (`seed`) an Türen ist nie negativ (`town.js`), sonst findet `innenArt()` kein Zimmer. Zeile 38 (Fassade) bleibt wie sie war, damit Häuser gleich aussehen.
+- `player` bewegt sich in Teilschritten von höchstens 0,3 m (`game3.js`). `dunResolve` setzt alles, was im Fels steckt, über `dunFrei` ins nächste freie Feld.
+- Hinweis in Höhlen: `aktRaus` (`akt.js`) merkt sich die Höhle, in der ein Schritt fertig wurde. Pfeile laufen über `dunRoute` (`tutorial.js`).
+- Steinwächter (`BOSSES[5]`): zwei Drittel Leben, gesetzt in `spawnDungeonFoes`.
+
 ## v100: Waffentechnik, Ziellinie, neue Symbole, Testbots
 - Reichweite, Tempo und Klingenlänge je Waffe: `WT_LANG` und Feld `w` in `GEAR` (`data.js`), gelesen über `wtVon(T)`. Nie direkt `WT[...]` für die Hand nehmen.
 - Ziellinie des Bogens: `updateZiel()` in `game3.js`. Endet an Wand, erstem Gegner oder nach 22 m. Aus in Orten, beim Reiten, Schwimmen, im Film und ohne Pfeile.

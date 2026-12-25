@@ -260,7 +260,9 @@ function updatePlayer(dt){
   if (p.aim > 0 && !settings.touch && mouseSeen) p.face.copy(aimDir());
   else if (m.lengthSq() > 0.01 && p.dodge <= 0 && p.aim <= 0) p.face.lerp(m.clone().normalize(), Math.min(1, dt*14)).normalize();
   const ox = p.pos.x, oz = p.pos.z;
-  p.pos.x += p.vx*dt; p.pos.z += p.vz*dt;
+  // Große Schritte (Rolle bei wenig Bildern) teilen, sonst landet man in der Wand
+  const teile = flug ? 1 : Math.max(1, Math.ceil(Math.hypot(p.vx, p.vz)*dt/0.3)); for (let i = 1; i < teile; i++){ p.pos.x += p.vx*dt/teile; p.pos.z += p.vz*dt/teile; resolve(p.pos, 0.45, false); }
+  p.pos.x += p.vx*dt/teile; p.pos.z += p.vz*dt/teile;
   if (flug){ const E = HALF - 12; p.pos.x = Math.max(-E, Math.min(E, p.pos.x)); p.pos.z = Math.max(-E, Math.min(E, p.pos.z)); p.inv = Math.max(p.inv, 1); } else resolve(p.pos, 0.45, false);
   // Pferde gehen nicht ins Wasser: am Ufer bleibt man stehen (absteigen und schwimmen geht)
   if (p.mounted && inWater(p.pos.x, p.pos.z)){ if (inWater(ox, p.pos.z) === false){ p.pos.x = ox; } else if (inWater(p.pos.x, oz) === false){ p.pos.z = oz; } else { p.pos.x = ox; p.pos.z = oz; } p.vx *= 0.3; p.vz *= 0.3;
