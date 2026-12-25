@@ -101,13 +101,15 @@ function closeOverlay(){
   if (OV[overlay]) $(OV[overlay]).style.display = 'none';
   overlay = null; $('paused').style.display = 'none';
 }
-function updateSoundBtns(){ $('mMusic').textContent = `Musik: ${settings.music === false ? 'aus' : 'an'}`; $('mSfx').textContent = `Effekte: ${settings.sfx === false ? 'aus' : 'an'}`; }
+function updateSoundBtns(){ $('mMusic').innerHTML = `${sym('ui_musik')} Musik: ${settings.music === false ? 'aus' : 'an'}`; $('mSfx').innerHTML = `${sym('ui_effekte')} Effekte: ${settings.sfx === false ? 'aus' : 'an'}`; }
 $('mMusic').onclick = () => { settings.music = settings.music === false; saveSettings(); setVolumes(); updateSoundBtns(); };
 $('mSfx').onclick = () => { settings.sfx = settings.sfx === false; saveSettings(); setVolumes(); updateSoundBtns(); };
 
 // ============================================================ HUD
+let hudSy = '';
+const SLOT_SY = {attack:'skill_schlag', heavy:'skill_schwer', q:'skill_wirbel', e:'skill_schild', dodge:'skill_rolle', pot:'skill_heilung', swap:'skill_wechsel'};
 const SLOTS = [['attack','LMB','Angriff'],['heavy','RMB','Schwer'],['q','Q','Spezial'],['e','E','Schild'],['dodge','Space','Rolle'],['pot','1','Heilung'],['swap','X','Wechseln']];
-$('skills').innerHTML = SLOTS.map(([k,h,t]) => `<div class="slot out" data-k="${k}"><small>${h}</small><span class="lb">${t}</span><div class="sh"></div><div class="cd"></div>${k === 'pot' ? '<span class="n" id="potN"></span>' : ''}</div>`).join('');
+$('skills').innerHTML = SLOTS.map(([k,h,t]) => `<div class="slot out" data-k="${k}"><small>${h}</small>${sym(SLOT_SY[k])}<span class="lb">${t}</span><div class="sh"></div><div class="cd"></div>${k === 'pot' ? '<span class="n" id="potN"></span>' : ''}</div>`).join('');
 const slotEls = SLOTS.map(([k]) => [k, document.querySelector(`.slot[data-k="${k}"]`)]);
 const touchCd = [['heavy','tH'],['q','tQ'],['e','tE'],['dodge','tD']].map(([k,id]) => [k, $(id).querySelector('.sh')]);
 let hudT = 0;
@@ -125,7 +127,7 @@ function updateHud(){
   for (const [k,el] of slotEls){ if (k === 'attack' || k === 'swap') continue; const left = player.cd[k], tot = CD[k]; el.querySelector('.sh').style.height = (Math.min(1,left/tot)*100)+'%'; hudText(el.querySelector('.cd'), left <= 0.05 ? '' : left < 1 ? left.toFixed(1) : Math.ceil(left)); }
   for (const [k,sh] of touchCd) sh.style.height = (Math.min(1, player.cd[k]/CD[k])*100)+'%';
   hudText($('potN'), have('heiltrank')); hudText($('tPn'), have('heiltrank'));
-  hudT -= 1; if (hudT <= 0){ hudT = 20; const w = weaponType(); document.querySelector('.slot[data-k="attack"] .lb').textContent = w.n; document.querySelector('.slot[data-k="q"] .lb').textContent = w.ranged === 'magic' ? 'Sterne' : 'Wirbel'; document.querySelector('.slot[data-k="dodge"] .lb').textContent = player.mounted ? 'Sporen' : 'Rolle'; $('tD').querySelector('span').textContent = player.mounted ? 'Sporen' : 'Rolle'; const aw = altWeapon(); document.querySelector('.slot[data-k="swap"] .lb').textContent = aw ? WT[GEAR[aw.t].wt].n : 'Wechseln'; $('tW').style.display = aw && settings.touch ? '' : 'none'; const ik = aw ? aw.t : ''; if ($('tW').dataset.k !== ik){ $('tW').dataset.k = ik; $('tW').querySelector('span').innerHTML = aw ? `<i class="swi">${gearIcon(aw.t)}</i><b class="sws">⇄</b>` : '⇄'; } }
+  hudT -= 1; if (hudT <= 0){ hudT = 20; const w = weaponType(); { const k = w.ranged ? 'ort_bogenbauer' : 'skill_schlag'; if (hudSy !== k){ hudSy = k; for (const q of ['#tA .sy', '.slot[data-k="attack"] .sy']) document.querySelector(q).style.cssText = symPos(k); } } document.querySelector('.slot[data-k="attack"] .lb').textContent = w.n; document.querySelector('.slot[data-k="q"] .lb').textContent = w.ranged === 'magic' ? 'Sterne' : 'Wirbel'; document.querySelector('.slot[data-k="dodge"] .lb').textContent = player.mounted ? 'Sporen' : 'Rolle'; $('tD').querySelector('span').textContent = player.mounted ? 'Sporen' : 'Rolle'; const aw = altWeapon(); document.querySelector('.slot[data-k="swap"] .lb').textContent = aw ? WT[GEAR[aw.t].wt].n : 'Wechseln'; $('tW').style.display = aw && settings.touch ? '' : 'none'; const ik = aw ? aw.t : ''; if ($('tW').dataset.k !== ik){ $('tW').dataset.k = ik; $('tW').querySelector('span').innerHTML = aw ? `<i class="swi">${gearIcon(aw.t)}</i><b class="sws">⇄</b>` : '⇄'; } }
   // Interaktion
   let label = null;
   if (mode === 'dun'){ const n = dunNear(); label = n && n.label; }
@@ -146,6 +148,7 @@ resetFog();
 const discovered = {towns:{}, caves:{}, bld:{}};
 const BLD_ICON = {schlaf:['bed','#d8d0b9'], guild:['guild','#c0392b'], hall:['hall','#4a7ac0'], inn:['mug','#e8b040'], smith:['hammer','#9aa3ad'], tailor:['spool','#e8dfc8'], bowyer:['bow','#8a5a2a'], alch:['potion','#5ec45e'], labor:['potion','#e8c56e'], mage:['staff','#9ab0ff'], shop:['coin','#ffd84a'], cook:['steak','#d0564a'], coach:['coach','#c8a060'], temple:['sun','#ffe08a'], library:['book','#c8d8ff'], jewel:['gem','#9ae8ff'], bank:['chest','#e8c890'], stable:['horseshoe','#d8b080'], barracks:['swords','#ffb0a0'], arena:['swords','#ff9a6a'], thieves:['mask','#b0a0c8'], house:['key','#c8f0a0']};
 const BLD_NAME = {schlaf:'Schlafhalle', guild:'Gilde', hall:'Rathaus', inn:'Gasthaus', coach:'Wagenstation', temple:'Tempel', library:'Bibliothek', jewel:'Juwelier', bank:'Lagerhaus', stable:'Stall', barracks:'Kaserne', arena:'Arena', thieves:'Diebesgilde', house:'Haus', labor:'Labor'};
+const BLD_SY = {guild:'ort_gilde', hall:'ort_rathaus', inn:'ort_gasthaus', smith:'ort_schmiede', tailor:'ort_schneiderei', bowyer:'ort_bogenbauer', alch:'ort_alchemist', shop:'ort_haendler', cook:'ort_kueche', stable:'ort_pferd'};
 const bldImg = {};
 for (const k in BLD_ICON){ const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${IC[BLD_ICON[k][0]](BLD_ICON[k][1])}</svg>`); bldImg[k] = im; }
 // Ankunft in einem Ort: alle wichtigen Gebäude kommen sofort auf die Karte
@@ -177,7 +180,7 @@ function drawIcons(c, toX, toY, big){
   if (big) for (const T of [...TITAN, ...HOCH]){ const x = toX(T.x, T.z), y = toY(T.z, T.x); c.font = '700 italic 12px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.6)'; c.strokeText(T.name, x, y); c.fillStyle = '#c8f0b0'; c.fillText(T.name, x, y); }
   if (big) for (const R of RANGES){ const x = toX(R.x, R.z), y = toY(R.z, R.x); c.font = '700 italic 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.6)'; c.strokeText(R.name, x, y); c.fillStyle = '#f2eee4'; c.fillText(R.name, x, y); }
   if (false) for (const m of MOUNTAINS){ const x = toX(m.x, m.z), y = toY(m.z, m.x), s = m.r*(big ? 0.55 : 1)*Math.abs(toX(1)-toX(0)); if (s < 1) continue; c.beginPath(); c.moveTo(x-s, y+s*0.5); c.lineTo(x, y-s*0.7); c.lineTo(x+s, y+s*0.5); c.closePath(); c.fill(); c.stroke(); }
-  if (big && typeof OLDC !== 'undefined') for (const C of OLDC){ const x = toX(C.x, C.z), y = toY(C.z, C.x); c.font = '700 italic 15px Georgia, serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.7)'; const n = C.name; c.strokeText(n, x, y); c.fillStyle = '#c3b4dc'; c.fillText(n, x, y); }   // Ruinenstädte: Violett = Krankheit
+  if (big && typeof OLDC !== 'undefined') for (const C of OLDC){ const x = toX(C.x, C.z), y = toY(C.z, C.x); c.font = '700 italic 15px Georgia, serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.7)'; const n = C.name; c.strokeText(n, x, y); c.fillStyle = '#c3b4dc'; c.fillText(n, x, y); symMal(c, 'zone_infektion', x, y - 26, 26); }   // Ruinenstädte: Violett = Krankheit
   for (const t of TOWNS){
     const known = discovered.towns[t.id]; if (!known && !big) continue;
     const x = toX(t.x, t.z), y = toY(t.z, t.x);
@@ -186,23 +189,24 @@ function drawIcons(c, toX, toY, big){
     if (big){ c.font = `700 ${t.city ? 16 : 13}px Inter, sans-serif`; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; const n = known ? t.name : '?'; c.strokeText(n, x, y-13); c.fillStyle = '#ece4cd'; c.fillText(n, x, y-13); }
   }
   { const x = toX(HOME.x, HOME.z), y = toY(HOME.z, HOME.x), s = big ? 7 : 5;   // eigene Hütte
-    c.fillStyle = '#b08a5c'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - s, y + s*0.8); c.lineTo(x - s, y - s*0.1); c.lineTo(x, y - s); c.lineTo(x + s, y - s*0.1); c.lineTo(x + s, y + s*0.8); c.closePath(); c.fill(); c.stroke();
-    if (big){ c.font = '700 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; c.strokeText('Deine Hütte', x, y - 12); c.fillStyle = '#ffe0b0'; c.fillText('Deine Hütte', x, y - 12); } }
+    if (!symMal(c, 'zone_sicher', x, y, big ? 24 : 17)){ c.fillStyle = '#b08a5c'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - s, y + s*0.8); c.lineTo(x - s, y - s*0.1); c.lineTo(x, y - s); c.lineTo(x + s, y - s*0.1); c.lineTo(x + s, y + s*0.8); c.closePath(); c.fill(); c.stroke(); }
+    if (big){ c.font = '700 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; c.strokeText('Deine Hütte', x, y - 17); c.fillStyle = '#ffe0b0'; c.fillText('Deine Hütte', x, y - 17); } }
   for (const l of LAGER) if (lagerDa(l)){ const x = toX(l.x, l.z), y = toY(l.z, l.x), q = big ? 8 : 6; c.fillStyle = '#747a5e'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y - q); c.lineTo(x + q, y + q*0.8); c.lineTo(x - q, y + q*0.8); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#20282b'; c.beginPath(); c.moveTo(x, y - q*0.2); c.lineTo(x + q*0.35, y + q*0.8); c.lineTo(x - q*0.35, y + q*0.8); c.fill(); if (big){ c.font = '700 12px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; c.strokeText('Dein Lager', x, y + 22); c.fillStyle = '#e6dcc0'; c.fillText('Dein Lager', x, y + 22); } }
   for (const cv of TIEFEN){
     const known = discovered.caves[cv.id];
     if (!known && !big) continue;
     const x = toX(cv.x, cv.z), y = toY(cv.z, cv.x); if (!known && Object.values(G.quests).some(q => q.type === 'visit' && !q.reached && q.place === 'cave:' + cv.id)) continue;   // das Questziel hat seine eigene Marke mit Namen
     if (!known){ c.globalAlpha = 0.55; c.fillStyle = '#87977b'; c.beginPath(); c.moveTo(x, y-6); c.lineTo(x+6, y+5); c.lineTo(x-6, y+5); c.closePath(); c.fill(); c.font = '700 12px Inter, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#cdd4b8'; c.fillText('Eingang?', x, y-10); c.globalAlpha = 1; continue; }
-    c.fillStyle = '#87977b'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y-7); c.lineTo(x+7, y+6); c.lineTo(x-7, y+6); c.closePath(); c.fill(); c.stroke();
-    if (big){ c.font = '700 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; const n = `${cv.name} (Lv ${cv.lvl})`; c.strokeText(n, x, y-12); c.fillStyle = '#cdd4b8'; c.fillText(n, x, y-12); }
+    if (symOk){ const q = big ? 24 : 18; c.fillStyle = 'rgba(32,40,43,.88)'; c.strokeStyle = '#87977b'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, q*0.62, 0, Math.PI*2); c.fill(); c.stroke(); symMal(c, 'ort_hoehle', x, y, q); }
+    else { c.fillStyle = '#87977b'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y-7); c.lineTo(x+7, y+6); c.lineTo(x-7, y+6); c.closePath(); c.fill(); c.stroke(); }
+    if (big){ c.font = '700 13px Inter, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.8)'; const n = `${cv.name} (Lv ${cv.lvl})`; c.strokeText(n, x, y-18); c.fillStyle = '#cdd4b8'; c.fillText(n, x, y-18); }
   }
   // Besuchte Gebäude
   for (const b of Object.values(discovered.bld)){
     const x = toX(b.x, b.z), y = toY(b.z, b.x), sz = big ? 18 : 22, im = bldImg[b.k];
     if (x < -20 || y < -20 || x > c.canvas.width + 20 || y > c.canvas.height + 20) continue;
     c.fillStyle = 'rgba(32,40,43,.88)'; c.strokeStyle = '#b7b99a'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, sz*0.62, 0, Math.PI*2); c.fill(); c.stroke();
-    if (im.complete) c.drawImage(im, x - sz/2, y - sz/2, sz, sz);
+    if (!(BLD_SY[b.k] && symMal(c, BLD_SY[b.k], x, y, sz*1.02)) && im.complete) c.drawImage(im, x - sz/2, y - sz/2, sz, sz);
   }
   // Quest-Ziele
   const pulse = 0.5 + 0.5*Math.sin(performance.now()/260);

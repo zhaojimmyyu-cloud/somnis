@@ -116,7 +116,7 @@ function drawDunMap(c, W, local){
   const dot = (x,z,col,r) => { c.fillStyle = col; c.beginPath(); c.arc((x-ox)*k, (z-oz)*k, r, 0, Math.PI*2); c.fill(); };
   if (dun.seen[Math.floor(dun.stairs.z/CS+DW/2)*DW + Math.floor(dun.stairs.x/CS+DW/2)]) dot(dun.stairs.x, dun.stairs.z, '#d8b060', 6);
   if (dun.kabine) dot(dun.kabine.x, dun.kabine.z, '#ffd84a', 6); dot(dun.exit.x, dun.exit.z, '#cfe0da', 5);
-  for (const e of enemies) if (!e.dead && dun.seen[Math.floor(e.pos.z/CS+DW/2)*DW + Math.floor(e.pos.x/CS+DW/2)]) dot(e.pos.x, e.pos.z, '#ff4a3a', e.boss ? 8 : 4);
+  for (const e of enemies) if (!e.dead && dun.seen[Math.floor(e.pos.z/CS+DW/2)*DW + Math.floor(e.pos.x/CS+DW/2)]) { if (!(e.boss && symMal(c, 'ort_boss', (e.pos.x-ox)*k, (e.pos.z-oz)*k, local ? 20 : 26))) dot(e.pos.x, e.pos.z, '#ff4a3a', e.boss ? 8 : 4); }
   return [x => (x-ox)*k, z => (z-oz)*k];
 }
 

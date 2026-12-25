@@ -4,6 +4,13 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## v100: Waffentechnik, Ziellinie, neue Symbole, Testbots
+- Reichweite, Tempo und Klingenlänge je Waffe: `WT_LANG` und Feld `w` in `GEAR` (`data.js`), gelesen über `wtVon(T)`. Nie direkt `WT[...]` für die Hand nehmen.
+- Ziellinie des Bogens: `updateZiel()` in `game3.js`. Endet an Wand, erstem Gegner oder nach 22 m. Aus in Orten, beim Reiten, Schwimmen, im Film und ohne Pfeile.
+- Symbole: `symbole.js` + `icons/symbole.webp` (27 Stück, 8 je Reihe, 128 px). Reihenfolge = Liste `SYM`. Ohne Bild erscheint der alte Text (Klasse `symok` am `body`).
+- Filmarchiv ist wieder gesperrt: `ARCHIV_OFFEN = false` in `film.js`. Über „Entwickler“ sind alle Filme weiter da. Filme auf Wunsch so lassen.
+- Testbots in `bots/`: `kern.js` (schnelle Uhr), `spiel.js` (Wegsuche, Kampf, Fenster), `rolle_*.js` (Aufgaben), `bot.cjs` (Start). Funde stehen in `bots/FUNDE.md`. Dort erst nachsehen, was der Spieler zur Reparatur freigegeben hat.
+
 ## Neu in Version 99: Monster bewegen sich, Filmtiere mit Fell
 - Beine, Arme, Unterkiefer und Fell bewegt der Grafikchip (`MOBMODEL.T.bewegt` in mobdetail.js). Jeder Punkt trägt `bw` = [Art, Takt, Gewicht, Wehen], je Gegner gibt es nur einen Regler `this.bw` (Schrittphase, Schrittstärke, Angriff, Zeit), gesetzt in `Enemy.regen`. Kein zusätzlicher Zeichenaufruf.
 - `gelenke` erkennt Beine selbst (reichen zum Boden, sitzen neben der Mitte). Ausnahmen stehen in `OHNE`, Arme in `ARM`, Sonderfälle in `BEIN`. Die Schrittlänge `schritt` passt zum Tempo, damit die Füße nicht rutschen.

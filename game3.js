@@ -39,9 +39,9 @@ const holster = new THREE.Group(); body.add(holster);   // die Waffe, die gerade
 const headGear = new THREE.Group(), backGear = new THREE.Group(); body.add(headGear, backGear);
 function buildWeapon(){
   weapon.clear();
-  weaponL.clear(); const g = gearById(G.equip.weapon), t = g ? g.t : 'rost', m = weaponModel(t, g ? g.r : 0); weapon.add(m); if (t === 'dolche') weaponL.add(weaponModel(t, g.r));
+  weaponL.clear(); const g = gearById(G.equip.weapon), t = g ? g.t : 'rost', m = weaponModel(t, g ? g.r : 0); const kl = g ? wtVon(GEAR[t]).klinge : 1; m.scale.z = kl; weapon.add(m); if (t === 'dolche'){ const l = weaponModel(t, g.r); l.scale.z = kl; weaponL.add(l); }
   weapon.rotation.y = 0.6;
-  holster.clear(); { const a = G.gear && altWeapon(); if (a && !(G.hide || {}).weapon){ const T = GEAR[a.t], bow = !!WT[T.wt].ranged, bk = G.equip.back && !(G.hide || {}).back, m2 = weaponModel(a.t, a.r), t1 = new THREE.Group(); m2.rotation.x = bow ? 0 : -Math.PI/2; t1.add(m2); t1.rotation.z = bow ? 0.55 : -0.62; t1.position.set(bow ? 0 : 0.2, bow ? 1.24 : 1.42, bk ? 0.34 : 0.21); holster.add(t1); } }
+  holster.clear(); { const a = G.gear && altWeapon(); if (a && !(G.hide || {}).weapon){ const T = GEAR[a.t], bow = !!WT[T.wt].ranged, bk = G.equip.back && !(G.hide || {}).back, m2 = weaponModel(a.t, a.r), kl = m2.scale.z = wtVon(T).klinge, t1 = new THREE.Group(); m2.rotation.x = bow ? 0 : -Math.PI/2; t1.add(m2); t1.rotation.z = bow ? 0.55 : -0.62; t1.position.set(bow ? 0 : 0.2, bow ? 1.24 : 1.42, bk ? 0.34 : 0.21); holster.add(t1); } }
   refreshPreview();
   weapon.visible = weaponL.visible = !(G.hide || {}).weapon && !G.schrank;
 }
@@ -97,7 +97,7 @@ function updateShots(dt){
     let wallHit = Math.hypot(probe.x-nx, probe.z-nz) > 0.05;
     if (wallHit && s.bounce > 0){ // Abpraller: an der Wand spiegeln
       let n1 = probe.x - nx, n2 = probe.z - nz; const nl = Math.hypot(n1, n2) || 1; n1 /= nl; n2 /= nl; const dd = s.dx*n1 + s.dz*n2;
-      s.dx -= 2*dd*n1; s.dz -= 2*dd*n2; s.bounce--; s.life += s.base*0.1/s.spd; wallHit = false;   // jeder Abprall: +10 % Flugweite sfx('thud'); if (s.m.rotation && s.arrow) s.m.rotation.y = Math.atan2(-s.dx, -s.dz); s.hitSet.clear(); continue;
+      s.dx -= 2*dd*n1; s.dz -= 2*dd*n2; s.bounce--; s.life += s.base*0.1/s.spd; sfx('thud'); if (s.arrow) s.m.rotation.y = Math.atan2(-s.dx, -s.dz); s.hitSet.clear(); continue;   // jeder Abprall: +10 % Flugweite
     }
     if (s.home){ let best = null, bd = 5 + s.home*3; for (const e of enemies){ if (e.dead || e.neutralIdle || s.hitSet.has(e)) continue; const ex = e.pos.x - s.x, ez = e.pos.z - s.z, d = Math.hypot(ex, ez); if (d < bd && (ex*s.dx + ez*s.dz) > 0){ bd = d; best = [ex/d, ez/d]; } } if (best){ const k = Math.min(1, dt*(2 + s.home*2.5)); s.dx += (best[0] - s.dx)*k; s.dz += (best[1] - s.dz)*k; const l = Math.hypot(s.dx, s.dz) || 1; s.dx /= l; s.dz /= l; if (s.arrow) s.m.rotation.y = Math.atan2(-s.dx, -s.dz); } }
     s.x = nx; s.z = nz; s.m.position.x = nx; s.m.position.z = nz;
@@ -135,6 +135,22 @@ function rangedAttack(power, spread){
     sfx('magic');
   }
   return true;
+}
+// Ziellinie mit dem Bogen: zeigt am Boden, wohin der Pfeil fliegt. Sie endet an der Wand, am ersten Gegner (roter Ring) oder am Ende der Flugweite. Gleiche Prüfung wie updateShots
+const ZIEL_N = 44, ZIEL_S = 0.5, zielM = new THREE.MeshBasicMaterial({vertexColors:true, transparent:true, opacity:0.75, depthWrite:false, side:THREE.DoubleSide});
+const zielG = new THREE.BufferGeometry(); zielG.setAttribute('position', new THREE.BufferAttribute(new Float32Array(ZIEL_N*18), 3)); zielG.setAttribute('color', new THREE.BufferAttribute(new Float32Array(ZIEL_N*18), 3));
+const zielLinie = new THREE.Mesh(zielG, zielM), zielRing = new THREE.Mesh(new THREE.RingGeometry(0.82, 1, 28).rotateX(-Math.PI/2), new THREE.MeshBasicMaterial({color:0xff6a4a, transparent:true, opacity:0.9, depthWrite:false, side:THREE.DoubleSide}));
+for (const m of [zielLinie, zielRing]){ m.frustumCulled = false; m.renderOrder = 6; m.visible = false; scene.add(m); }
+function updateZiel(){
+  const p = player, an = weaponType().ranged === 'arrow' && G.items.pfeil && !p.dead && !p.safe && !p.mounted && !p.swim && !p.inCoach && !riding && !CUT.on && (mode === 'over' || mode === 'dun') && !(G.hide || {}).weapon;
+  zielLinie.visible = !!an; if (!an){ zielRing.visible = false; return; }
+  const d = aimDir(), P = zielG.attributes.position.array, C = zielG.attributes.color.array, y = (x, z) => (mode === 'over' ? terrH(x, z) : 0) + 0.14; let n = 0, ziel = null, wand = false, len = 0;
+  for (let i = 1; i <= ZIEL_N && !ziel && !wand; i++){ len = i*ZIEL_S; const x = p.pos.x + d.x*len, z = p.pos.z + d.z*len, q = {x, z}; resolve(q, 0.1, false); if (Math.hypot(q.x - x, q.z - z) > 0.05){ wand = true; break; } let bd = 1e9; for (const e of enemies){ if (e.dead) continue; const dl = Math.hypot(e.pos.x - x, e.pos.z - z); if (dl < e.r + 0.5 && dl < bd){ bd = dl; ziel = e; } } }
+  for (let k = 0; k*0.75 + 1 < len; k++){ const a = k*0.75 + 1, b = Math.min(len, a + 0.45), w = ziel ? 0.075 : 0.06, sx = -d.z*w, sz = d.x*w, x0 = p.pos.x + d.x*a, z0 = p.pos.z + d.z*a, x1 = p.pos.x + d.x*b, z1 = p.pos.z + d.z*b, y0 = y(x0, z0), y1 = y(x1, z1), j = n*18;
+    P.set([x0 - sx, y0, z0 - sz, x0 + sx, y0, z0 + sz, x1 + sx, y1, z1 + sz, x0 - sx, y0, z0 - sz, x1 + sx, y1, z1 + sz, x1 - sx, y1, z1 - sz], j); for (let v = 0; v < 6; v++) C.set(ziel ? [1, 0.45, 0.3] : [1, 0.92, 0.7], j + v*3); n++; }
+  zielG.setDrawRange(0, n*6); zielG.attributes.position.needsUpdate = zielG.attributes.color.needsUpdate = true; zielM.opacity = ziel ? 0.9 : 0.5;
+  zielRing.visible = !!ziel || wand; if (ziel){ zielRing.position.set(ziel.pos.x, y(ziel.pos.x, ziel.pos.z), ziel.pos.z); zielRing.scale.setScalar(ziel.r + 0.35); } else if (wand){ zielRing.position.set(p.pos.x + d.x*len, y(p.pos.x + d.x*len, p.pos.z + d.z*len), p.pos.z + d.z*len); zielRing.scale.setScalar(0.22); }
+  zielRing.material.color.setHex(ziel ? 0xff6a4a : 0xffe8b0);
 }
 const lunge = s => { player.lx = player.face.x*s; player.lz = player.face.z*s; };
 const act = {

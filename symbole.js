@@ -1,0 +1,6 @@
+// Einfarbige Symbole für Knöpfe, Karte und Labor: icons/symbole.webp, Kacheln 128 px, 8 je Reihe (ChatGPT-Bögen 24 bis 26). Fehlt die Datei, bleiben Text und alte Zeichen
+const SYM = 'ui_musik ui_effekte skill_schlag skill_schwer skill_wirbel skill_schild skill_rolle skill_heilung skill_wechsel zone_infektion zone_sicher ort_schmiede ort_schneiderei ort_bogenbauer ort_alchemist ort_haendler ort_kueche ort_gasthaus ort_gilde ort_rathaus ort_hoehle ort_boss ort_pferd wirk_wach wirk_klar wirk_stark wirk_schutz'.split(' ');
+const symPos = k => { const i = SYM.indexOf(k); return `background-position:${(i % 8)/7*100}% ${(i >> 3)/3*100}%`; }, sym = k => `<i class="sy" style="${symPos(k)}" aria-hidden="true"></i>`;
+const SYM_IM = new Image(); let symOk = false; SYM_IM.onload = () => { symOk = true; document.body.classList.add('symok'); }; SYM_IM.src = 'icons/symbole.webp';
+const symMal = (c, k, x, y, s) => { if (!symOk) return false; const i = SYM.indexOf(k); c.drawImage(SYM_IM, i % 8*128, (i >> 3)*128, 128, 128, x - s/2, y - s/2, s, s); return true; };
+for (const [id, k] of [['tA', 'skill_schlag'], ['tH', 'skill_schwer'], ['tQ', 'skill_wirbel'], ['tE', 'skill_schild'], ['tD', 'skill_rolle'], ['tP', 'skill_heilung'], ['tR', 'ort_pferd']]) document.getElementById(id).querySelector('span').insertAdjacentHTML('beforebegin', sym(k));

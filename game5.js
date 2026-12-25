@@ -65,8 +65,9 @@ function frame(now){
     updateRipples(dt);
     for (let i=enemies.length-1;i>=0;i--) enemies[i].update(dt);
     updateArcs(dt); updateHazards(dt);
-    updateShots(dt); updateFx(dt); updateCamps(dt); updateRuins(dt);
+    updateShots(dt); updateZiel(); updateFx(dt); updateCamps(dt); updateRuins(dt);
   }
+  if (isPaused() || riding || player.inCoach) zielLinie.visible = zielRing.visible = false;
   updateWorld(isPaused() ? 0 : dt);
   yaw.position.copy(player.pos);
   const k = camSnap ? 1 : Math.min(1, dt*6 || 0.1); camSnap = false;
