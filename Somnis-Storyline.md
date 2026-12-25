@@ -201,7 +201,7 @@ Im Film ist man unverwundbar, Gegner stehen still. Kein Film startet im Kampf (G
 7. **Version 87 (fertig):** Erzählstimme im Opening
 8. **Version 88 (fertig):** Entwickler-Optionen zum Testen
 9. **Version 89 (fertig):** Akt 3 mit Fernsehturm
-10. **Version 90:** Dörfer mit richtigem Ortsplan
+10. **Version 90 (fertig):** Dörfer mit richtigem Ortsplan
 11. **Version 91:** Akt 4, Finale und freies Spiel
 
 ### Version 81 ist fertig, wenn …

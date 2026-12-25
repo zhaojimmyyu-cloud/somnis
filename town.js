@@ -360,19 +360,14 @@ function cityWall(t){
   }
 }
 function villageWall(t){
-  const gap = 4.2/t.r, n = Math.floor(2*Math.PI*t.r/0.62);
-  for (let i=0;i<n;i++){
-    const a = i/n*Math.PI*2; if (t.gates.some(g => angDiff(a,g) < gap)) continue;
-    const x = t.x + Math.cos(a)*t.r, z = t.z + Math.sin(a)*t.r, h = 3.3 + (i%3)*0.25;
-    deco('log', x, h/2, z, 0.72, h, 0.72, 0x7a5030, i);
-    if (i % 2 === 0) addOb(x, z, 0.85);
-  }
-  // Querbalken innen
-  const m = Math.floor(2*Math.PI*t.r/3);
-  for (let i=0;i<m;i++){ const a = (i+0.5)/m*Math.PI*2; if (t.gates.some(g => angDiff(a,g) < gap*1.4)) continue; const x = t.x + Math.cos(a)*(t.r-0.45), z = t.z + Math.sin(a)*(t.r-0.45); deco('rail', x, 1.6, z, 3.1, 0.3, 0.22, 0x5a3a1e, -a + Math.PI/2); deco('rail', x, 2.6, z, 3.1, 0.3, 0.22, 0x5a3a1e, -a + Math.PI/2); }
+  const gap = 4.2/t.r, P = a => { const r = dorfRand(t, a); return [t.x + Math.cos(a)*r, t.z + Math.sin(a)*r]; }, tor = (a, f) => t.gates.some(g => angDiff(a, g) < gap*f);
+  let last = P(0), weg = 0, i = 0, wegQ = 0;   // gleichmäßige Abstände entlang der Linie, nicht nach Winkel
+  for (let k = 1; k <= 3600; k++){ const a = k/3600*Math.PI*2, p = P(a), l = Math.hypot(p[0]-last[0], p[1]-last[1]), rot = Math.atan2(-(p[1]-last[1]), p[0]-last[0]); weg += l; wegQ += l; last = p;
+    if (weg >= 0.62){ weg -= 0.62; i++; if (!tor(a, 1)){ const h = 3.3 + (i%3)*0.25; deco('log', p[0], h/2, p[1], 0.72, h, 0.72, 0x7a5030, i); if (i % 2 === 0) addOb(p[0], p[1], 0.85); } }
+    if (wegQ >= 3){ wegQ -= 3; if (!tor(a, 1.4)){ const x = p[0] - Math.cos(a)*0.45, z = p[1] - Math.sin(a)*0.45; for (const y of [1.6, 2.6]) deco('rail', x, y, z, 3.1, 0.3, 0.22, 0x5a3a1e, rot); } } }
   // Wachtürme am Tor
   for (const g of t.gates) for (const s of [-1,1]){
-    const a = g + s*gap*1.25, x = t.x + Math.cos(a)*(t.r-0.6), z = t.z + Math.sin(a)*(t.r-0.6), tg = new THREE.Group(); tg.position.set(x,0,z);
+    const a = g + s*gap*1.25, rw = dorfRand(t, a) - 0.6, x = t.x + Math.cos(a)*rw, z = t.z + Math.sin(a)*rw, tg = new THREE.Group(); tg.position.set(x,0,z);
     for (const [dx,dz] of [[-0.8,-0.8],[0.8,-0.8],[-0.8,0.8],[0.8,0.8]]){ const p = mesh(cyl(0.16,0.18,4.6,5),0x6a4426); p.position.set(dx,2.3,dz); tg.add(p); }
     const pl = mesh(box(2.2,0.25,2.2),0x7a5030); pl.position.y = 4.1; tg.add(pl); const rf = mesh(new THREE.ConeGeometry(1.8,1.4,4),0x8a3a2a); rf.position.y = 5.5; rf.rotation.y = Math.PI/4; tg.add(rf);
     world.add(tg); addOb(x, z, 1.2);
@@ -510,93 +505,66 @@ function schlafHalle(t, x, z, rot, w, d){
   B.frame(-3.0, 0, F + 0.55); B.box('holz', 0, 0.45, 0, 1.7, 0.08, 0.42, 0x7a5638); for (const s of [-1, 1]) B.box('holz', s*0.65, 0.22, 0, 0.1, 0.44, 0.36, wd); B.end(); B.fass(2.6, 0, F + 0.5); for (let i = 0; i < 5; i++) B.leaf(3.3 + (i % 3)*0.22, 0.12 + (i % 2)*0.12, F + 0.45, 0.2, [0x6b8a4a, 0xd8d0b9, 0x87977b][i % 3]);
   B.done(x, z, rot); bauOb(x, z, rot, -3.0, F + 0.55, 0.7); bauOb(x, z, rot, 2.6, F + 0.5, 0.4); label('Schlafhalle', '#d8d0b9', x, 9.6, z, 4);
 }
-// ---------- Dorf: geschwungene Hauptstraße mit Häusern zu beiden Seiten, Dorfplatz, Gärten
+// ---------- Dorf: gerade Hauptstraße von Tor zu Tor, rechteckiger Marktplatz, Querstraße, zwei Nebengassen. Häuser stehen in Reihen mit der Tür zum Weg
+// Ortsplan im gedrehten Raster: u läuft entlang der Hauptstraße, v quer dazu. Die Palisade ist ein Rechteck mit runden Ecken
+const DORF_A = 44, DORF_B = 38;
+function dorfRand(t, a){ const w = a - t.phi, k = Math.pow(Math.pow(Math.abs(Math.cos(w))/DORF_A, 7) + Math.pow(Math.abs(Math.sin(w))/DORF_B, 7), -1/7); return Math.min(t.r, k); }
+// Gleicher Zufall wie früher für alles, was nach einem Ort gebaut wird: sonst würden Ruinen und Wälder in alten Spielständen wandern
+const ORT_SEED = [192595382,1529076020,493416636,1970173201,148511010,1290560702,976208922,1246060405,1219276607,948534045,178735615,1060721872,774445128,1513781019,1788739836,476753370,537930395,77370816,1100275438,1814773895,2093076576,59890349];
 function villageLayout(t, ti){
-  opCircle(t.x, t.z, t.r - 1, '#8fae5c');
   const gp = g => [t.x + Math.cos(g)*(t.r + 1), t.z + Math.sin(g)*(t.r + 1)];
-  // Hauptachse: die zwei Tore, die am weitesten auseinander liegen
+  // Hauptstraße: die zwei Tore, die am weitesten auseinander liegen
   let gA = t.gates[0], gB = gA + Math.PI, best = -1;
   for (const a of t.gates) for (const b of t.gates) if (a !== b && angDiff(a,b) > best){ best = angDiff(a,b); gA = a; gB = b; }
-  const A = gp(gA), B = gp(gB), mx = (A[0] + B[0])/2, mz = (A[1] + B[1])/2, L = Math.hypot(B[0]-A[0], B[1]-A[1]);
-  const nX = -(B[1]-A[1])/L, nZ = (B[0]-A[0])/L, bend = (hash(ti*7, 3) - 0.5)*t.r*0.7;
-  const main = bez(A, [t.x + nX*bend, t.z + nZ*bend], B, 14);
-  const P0 = main[7];                                              // Dorfplatz in der Mitte der Straße
-  const streets = [{pts:main, w:5}];
-  for (const g of t.gates){ if (g === gA || g === gB) continue; const G = gp(g); streets.push({pts:bez(G, [(G[0] + P0[0])/2 + (hash(g*9,1)-0.5)*10, (G[1] + P0[1])/2 + (hash(g*9,2)-0.5)*10], P0, 6), w:4}); }
-  if (t.gates.length === 1) streets[0].pts = main.slice(0, 11);
-  // Seitengassen in die leeren Bereiche (wie Stichstraßen im Dorf)
-  { const dirs = () => streets.map(S => { const e = S.pts[0], f = S.pts[S.pts.length-1], far = Math.hypot(e[0]-P0[0], e[1]-P0[1]) > Math.hypot(f[0]-P0[0], f[1]-P0[1]) ? e : f; return Math.atan2(far[1]-P0[1], far[0]-P0[0]); }).concat(streets[0] ? [Math.atan2(streets[0].pts[0][1]-P0[1], streets[0].pts[0][0]-P0[0]), Math.atan2(streets[0].pts[14 % streets[0].pts.length][1]-P0[1], streets[0].pts[14 % streets[0].pts.length][0]-P0[0])] : []);
-    for (let k=0;k<3;k++){
-      const used = dirs(); let ba = 0, bg = 0; for (let a=0; a<Math.PI*2; a+=0.05){ const m = Math.min(...used.map(u => angDiff(a,u))); if (m > bg){ bg = m; ba = a; } }
-      if (bg < 0.7) break;
-      // Gasse führt bis zur Palisade – dort gibt es eine Pforte und einen Trampelpfad nach draußen
-      const ux = Math.cos(ba), uz = Math.sin(ba), fx = P0[0] - t.x, fz = P0[1] - t.z, bq = fx*ux + fz*uz, sq = bq*bq - (fx*fx + fz*fz - (t.r + 1)**2), sd = -bq + Math.sqrt(Math.max(0, sq));
-      const S0 = [P0[0] + ux*10, P0[1] + uz*10], E = [P0[0] + ux*sd, P0[1] + uz*sd], ga = Math.atan2(E[1] - t.z, E[0] - t.x);
-      if (!t.gates.some(g => angDiff(g, ga) < 0.35)){ t.gates.push(ga); const O = [t.x + Math.cos(ga)*(t.r + 13), t.z + Math.sin(ga)*(t.r + 13)]; opLine(E[0], E[1], O[0], O[1], 3, '#b89a68'); }
-      const C = [(S0[0] + E[0])/2 + Math.cos(ba + Math.PI/2)*6*(k%2 ? 1 : -1), (S0[1] + E[1])/2 + Math.sin(ba + Math.PI/2)*6*(k%2 ? 1 : -1)];
-      streets.push({pts:bez(S0, C, E, 6), w:3.5, lane:true});
-    } }
+  const A = gp(gA), B = gp(gB), L = Math.hypot(B[0]-A[0], B[1]-A[1]), du = [(B[0]-A[0])/L, (B[1]-A[1])/L]; let dv = [-du[1], du[0]]; if (dv[1] > 0) dv = [-dv[0], -dv[1]];   // +v zeigt nach Norden: Häuser dort blicken zur Kamera
+  t.phi = Math.atan2(du[1], du[0]);
+  const W = (u, v) => [t.x + du[0]*u + dv[0]*v, t.z + du[1]*u + dv[1]*v], U = p => [(p[0]-t.x)*du[0] + (p[1]-t.z)*du[1], (p[0]-t.x)*dv[0] + (p[1]-t.z)*dv[1]];
+  const v0 = Math.max(-5, Math.min(5, U(A)[1])), GA = 22, EU = 34.5, PU = 13, PV = 8.5, P0 = W(0, v0), lane = [v0 + GA, v0 - GA];
+  { const pts = []; for (let i = 0; i < 40; i++){ const a = i/40*Math.PI*2, r = dorfRand(t, a) - 0.6; pts.push([t.x + Math.cos(a)*r, t.z + Math.sin(a)*r]); } opPoly(pts, '#8fae5c'); }
+  const streets = [{pts:Math.abs(U(A)[1] - v0) < 1 ? [A, W(-EU, v0), W(EU, v0), B] : [A, W(-EU + 4, v0), W(EU - 4, v0), B], w:5}, {pts:[W(0, lane[1]), W(0, lane[0])], w:3.8}, ...lane.map(v => ({pts:[W(-EU, v), W(EU, v)], w:3.2, lane:true})), ...[-1, 1].map(s => ({pts:[W(s*EU, lane[1]), W(s*EU, lane[0])], w:2.8, lane:true}))];
+  // Alle weiteren Tore: gerades Stück bis zur nächsten Gasse
+  for (const g of t.gates){ if (g === gA || g === gB) continue; const G = gp(g), [u, v] = U(G), oben = Math.abs(v - v0) > GA + 2; streets.push({pts:[G, oben ? W(Math.max(-EU, Math.min(EU, u)), v > v0 ? lane[0] : lane[1]) : W(Math.sign(u)*EU, Math.max(lane[1], Math.min(lane[0], v)))], w:4}); }
   const marks = [], placed = [];
-  for (const S of streets){ paintPath(S.pts, S.w, '#b89a68'); markPath(marks, S.pts, S.w/2 + 0.5); }
-  opCircle(P0[0], P0[1], 12, '#c4b28a');
-  marks.push([P0[0], P0[1], 11.5]); t.marks = marks;
-  const blockedBy = (x, z, R) => marks.some(([a,b,c]) => Math.hypot(a-x, b-z) < c + R);
-  const freeH = (x, z, r) => placed.every(([a,b,c]) => Math.hypot(a-x, b-z) > c + r);
-  const inside = (x, z, r) => Math.hypot(x-t.x, z-t.z) < t.r - 3 - r;
-  const spot = (pref, dist, hw, hd) => { for (let k=0;k<64;k++){ const a = pref + (k%2 ? 1 : -1)*Math.ceil(k/2)*0.12; for (const dd of [dist, dist + 3, dist + 6]){ const x = P0[0] + Math.cos(a)*dd, z = P0[1] + Math.sin(a)*dd, rot = Math.atan2(P0[0]-x, P0[1]-z); if (inside(x, z, Math.max(hw, hd)) && rectClear(x, z, rot, hw, hd + 1.2, marks) && fpFree(t, x, z, rot, hw, hd, 0.8)) return [x, z, rot]; } } return null; };
-  // Brunnen auf dem Platz
+  for (const S of streets) paintPath(S.pts, S.w + 0.9, '#a3895a'); for (const S of streets){ paintPath(S.pts, S.w, '#b89a68'); markPath(marks, S.pts, S.w/2 + 0.3); marks.push([...S.pts[S.pts.length - 1], S.w/2 + 0.3]); }
+  { const R = (a, b) => [W(-a, v0 - b), W(a, v0 - b), W(a, v0 + b), W(-a, v0 + b)]; opPoly(R(PU + 0.5, PV + 0.5), '#a3895a'); opPoly(R(PU, PV), '#c4b28a'); }
+  for (let u = -PU + 2; u <= PU - 1.9; u += 2.25) for (let v = -PV + 2; v <= PV - 1.9; v += 2.25) marks.push([...W(u, v0 + v), 2]); t.marks = marks;
+  const inside = (x, z, r) => Math.hypot(x-t.x, z-t.z) < dorfRand(t, Math.atan2(z-t.z, x-t.x)) - 1.6 - r, eckenDrin = (x, z, rot, hw, hd) => fpCorners(x, z, rot, hw, hd).every(([a, b]) => inside(a, b, 0));
+  const blockedBy = (x, z, R) => marks.some(([a,b,c]) => Math.hypot(a-x, b-z) < c + R), freeH = (x, z, r) => placed.every(([a,b,c]) => Math.hypot(a-x, b-z) > c + r);
+  const passt = (x, z, rot, hw, hd, m = 0.8) => eckenDrin(x, z, rot, hw, hd) && rectClear(x, z, rot, hw + 0.2, hd + 0.2, marks) && fpFree(t, x, z, rot, hw, hd, m);
+  const dreh = s => Math.atan2(-dv[0]*s, -dv[1]*s);   // Tür zur Straße: s = Seite, auf der das Haus steht
   fountain(P0[0], P0[1], false);
-  // Rathaus und Gilde an den Seiten des Platzes
-  const tx = main[8][0] - main[6][0], tz = main[8][1] - main[6][1], tl = Math.hypot(tx, tz) || 1, px = -tz/tl, pz = tx/tl;
-  { const S = spot(Math.atan2(pz, px), 17.5, 6, 4.4); if (S){ townHall(t, S[0], S[1], S[2], false); placed.push([S[0], S[1], 7]); FOOTS.push([t, S[0], S[1], S[2], 5.5, 4, 'Rathaus']); } }
-  { const S = spot(Math.atan2(-pz, -px), 17, 5.5, 4.4); if (S){ guildHall(t, S[0], S[1], S[2], false); placed.push([S[0], S[1], 7]); FOOTS.push([t, S[0], S[1], S[2], 5, 4, 'Gilde']); } }
-  // Werkstätten in den ersten Grundstücken neben dem Platz
+  // ---------- Marktplatz: Rathaus, Gilde und in Morgenrot die Schlafhalle, alle mit der Tür zum Platz
+  const plaetze = [[1, 1], [-1, 1], [1, -1], [-1, -1]], platz = (hw, hd) => { for (let i = 0; i < plaetze.length; i++) for (const ab of [0, 1.2, 2.6]){ const [su, s] = plaetze[i], [x, z] = W(su*(2.6 + hw), v0 + s*(PV + 1.1 + hd + ab)), rot = dreh(s); if (passt(x, z, rot, hw, hd)){ plaetze.splice(i, 1); return [x, z, rot]; } } return null; };
+  const scheune = S => { const [x, z, rot] = S, halle = t.id === 'gruenau'; addHouse(x, z, rot, 9, 7, 4.5, 0x9a3a2a, 0x5a3a2a, {noEnter:true}); placed.push([x, z, 5.6]); FOOTS.push([t, x, z, rot, 4.5, 3.5, 'Scheune']);
+    if (halle) schlafHalle(t, x, z, rot, 9, 7); else for (let i=0;i<4;i++){ const [hx, hz] = rotP(x, z, rot, -3 + i*2, -4.6); if (rectClear(hx, hz, 0, 0.7, 0.7, marks) && inside(hx, hz, 0.8)) deco('hay', hx, 0.5, hz, 1.2, 1.0, 1.2, 0xd8b850, i); } };
+  { const S = platz(5.5, 4); if (S){ townHall(t, S[0], S[1], S[2], false); placed.push([S[0], S[1], 6]); FOOTS.push([t, S[0], S[1], S[2], 5.5, 4, 'Rathaus']); } }
+  if (t.id === 'gruenau'){ const S = platz(4.5, 3.5); if (S) scheune(S); }
+  { const S = platz(5, 4); if (S){ guildHall(t, S[0], S[1], S[2], false); placed.push([S[0], S[1], 6]); FOOTS.push([t, S[0], S[1], S[2], 5, 4, 'Gilde']); } }
+  // ---------- Werkstätten an der Hauptstraße, die nächsten zuerst
   const kinds = (VILLAGE_STATIONS[t.id] || ['shop']).slice();
-  // erst die Plätze direkt am Platz, dann weiter entlang der ganzen Hauptstraße – Werkstätten haben Vorrang vor Wohnhäusern
-  const wsSlots = [[9, 1],[9, -1],[5, 1],[5, -1],[10, 1],[4, -1],[10, -1],[4, 1],[11, 1],[11, -1],[3, 1],[3, -1],[12, 1],[12, -1],[2, 1],[2, -1]].flatMap(([mi, sd]) => [[mi, sd, 8], [mi, sd, 9.5]]);
-  for (const [mi, side, off] of wsSlots){
-    if (!kinds.length) break; if (mi >= main.length - 1) continue;
-    const [ax, az] = main[mi], [bx, bz] = main[mi + 1], l = Math.hypot(bx-ax, bz-az) || 1, ux = (bx-ax)/l, uz = (bz-az)/l, nx = -uz*side, nz = ux*side;
-    const x = ax + nx*off + ux*(off > 8 ? 2 : 0), z = az + nz*off + uz*(off > 8 ? 2 : 0), rot = Math.atan2(-nx, -nz), [fx, fz] = rotP(x, z, rot, 0, -0.75);
-    if (!inside(x, z, 5) || !fpFree(t, fx, fz, rot, 4.2, 5.0, 0.8) || !rectClear(fx, fz, rot, 4.6, 5.4, marks)) continue;
-    station(t, x, z, kinds.shift(), rot); placed.push([x, z, 6.5]); FOOTS.push([t, fx, fz, rot, 4.2, 5.0, 'Werkstatt']);
-  }
-  // Rest: freie Stelle rund um den Platz suchen
-  while (kinds.length){ const S = spot(srand(0, Math.PI*2), 19, 4.6, 5.6); if (!S) break; const [fx, fz] = rotP(S[0], S[1], S[2], 0, -0.75); if (!fpFree(t, fx, fz, S[2], 4.2, 5.0, 0.8)) break; station(t, S[0], S[1], kinds.shift(), S[2]); placed.push([S[0], S[1], 6.5]); FOOTS.push([t, fx, fz, S[2], 4.2, 5.0, 'Werkstatt']); }
+  const werk = (x, z, rot) => { const [fx, fz] = rotP(x, z, rot, 0, -0.75); if (!passt(fx, fz, rot, 4.2, 5)) return false; station(t, x, z, kinds.shift(), rot); placed.push([fx, fz, 5.6]); FOOTS.push([t, fx, fz, rot, 4.2, 5.0, 'Werkstatt']); return true; };
+  for (const u of [18.4, 27.6, 19.6, 28.4, 21, 24]) for (const s of [1, -1]) for (const su of [1, -1]){ if (!kinds.length) break; const [x, z] = W(su*u, v0 + s*7.6); werk(x, z, dreh(s)); }
+  for (const v of [0, 1]) for (let u = 4; u < 32 && kinds.length; u += 2) for (const su of [1, -1]) if (kinds.length){ const s = v ? -1 : 1, [x, z] = W(su*u, lane[v] + s*6.8); werk(x, z, dreh(s)); }
   if (kinds.length) (window.__stMiss = window.__stMiss || []).push(t.name + ':' + kinds.join(','));
-  // Wohnhäuser entlang der Straßen, eines davon ist das Gasthaus
-  const pal = [t.wall, 0xe8dcc4, 0xdcccac], rpal = [t.roof, t.roof, 0x6a4a3a];
-  let innDone = false;
-  const okH = (x, z, w, d, rot) => inside(x, z, Math.max(w,d)/2) && rectClear(x, z, rot, w/2 + 0.3, d/2 + 0.4, marks) && fpFree(t, x, z, rot, w/2, d/2, 0.8) && freeH(x, z, 1);
-  const placeH = (x, z, rot, w, d, h) => { FOOTS.push([t, x, z, rot, w/2, d/2, 'Haus']);
-    const isInn = !innDone && Math.hypot(x-P0[0], z-P0[1]) < 34; if (isInn){ innDone = true; w = Math.max(w, 7); h = 5.2; }
-    addHouse(x, z, rot, w, d, h, pal[placed.length % 3], rpal[placed.length % 3], {chim:srand(0,1) < 0.6, t, inn:isInn});
-    placed.push([x, z, Math.max(w, d)*0.5]);
-    if (isInn){ const [dx, dz] = rotP(x, z, rot, 0, d/2 + 1.3); bauSchmuck('inn', houses[houses.length - 1]); INNS.push({t, x:dx, z:dz}); label('Gasthaus »Zur Linde«', '#ffe0a0', x, 9, z, 4.5); const [bx2, bz2] = rotP(x, z, rot, w/2 - 0.4, d/2 + 0.6); const sgn = mesh(box(0.9,0.6,0.08), 0xe8b040); sgn.position.set(bx2, 2.6, bz2); sgn.rotation.y = rot; world.add(sgn); }
-    // Garten hinter dem Haus: Zaun und Baum
-    if (srand(0,1) < 0.55){ const [fx, fz] = rotP(x, z, rot, 0, -d/2 - 3); if (inside(fx, fz, 2) && !blockedBy(fx, fz, 2) && freeH(fx, fz, 2)){ deco('fence', fx, 0.45, fz, w + 1, 0.8, 0.12, 0x8a6a40, rot); const [tx2, tz2] = rotP(x, z, rot, srand(-w/3, w/3), -d/2 - 1.6); treeAt(tx2, tz2, srand(0.7,1)); placed.push([fx, fz, 2]); } }
-    return [x, z];
-  };
-  const opt = {off:4.4, w:[4.6,6.6], d:[4,5.6], h:[2.9,5.4], gap:[1.6,3.4], ok:okH, place:placeH, start:3};
-  for (const S of streets) for (const side of [-1,1]) rowAlong(t, S.pts, side, opt);
-  // zweite Reihe: kleine Höfe und Scheunen dahinter
-  for (let k=0;k<20;k++){ const a = srand(0, Math.PI*2), d = srand(10, t.r - 8), x = t.x + Math.cos(a)*d, z = t.z + Math.sin(a)*d; if (!inside(x, z, 4) || blockedBy(x, z, 5.5) || !freeH(x, z, 5)) continue; if (srand(0,1) < 0.5){ treeAt(x, z, srand(0.8,1.2)); placed.push([x, z, 2]); } else { const m = marks.reduce((b, q) => Math.hypot(q[0]-x, q[1]-z) < Math.hypot(b[0]-x, b[1]-z) ? q : b, marks[0]); const w = srand(4.5,6), d2 = srand(4,5); const r2 = Math.atan2(m[0]-x, m[1]-z); if (!rectClear(x, z, r2, w/2 + 0.4, d2/2 + 0.8, marks) || !fpFree(t, x, z, r2, w/2, d2/2, 0.8)) continue; addHouse(x, z, r2, w, d2, srand(2.8,4.2), pal[k%3], rpal[k%3], {chim:false, t}); FOOTS.push([t, x, z, r2, w/2, d2/2, 'Haus']); placed.push([x, z, Math.max(w, d2)*0.55]); } }
-  // Gemüsegärten und kleine Felder in den freien Flächen
-  for (let k=0;k<14;k++){ const a = srand(0, Math.PI*2), d = srand(14, t.r - 9), x = t.x + Math.cos(a)*d, z = t.z + Math.sin(a)*d; if (!inside(x, z, 6) || blockedBy(x, z, 6) || !freeH(x, z, 6)) continue;
-    const rot = srand(0, Math.PI), c = [0x6aa040, 0xd8c050, 0x8a6a3a][k % 3];
-    for (let r2=-2;r2<=2;r2++){ const [cx, cz] = rotP(x, z, rot, r2*1.4, 0); deco('crop', cx, 0.25, cz, 0.7, 0.4, 7, c, rot); }
-    for (const s2 of [-1,1]){ const [ex, ez] = rotP(x, z, rot, s2*3.8, 0); deco('fence', ex, 0.45, ez, 0.12, 0.8, 8, 0x8a6a40, rot); }
-    placed.push([x, z, 5.5]); }
-  const free = freeH;
-  // Scheune und Tiergehege: nur dort, wo wirklich Platz ist (sonst weglassen)
-  { const findSpot = (a0, hw, hd, R) => { for (let s=0; s<42; s++){ const a = a0 + s*0.15; for (const r of R){ const x = t.x + Math.cos(a)*r, z = t.z + Math.sin(a)*r, rot = -a + Math.PI/2; if (inside(x, z, Math.max(hw, hd)) && rectClear(x, z, rot, hw + 0.6, hd + 0.6, marks) && fpFree(t, x, z, rot, hw, hd, 1) && free(x, z, 1)) return [x, z, rot, a]; } } return null; };
-    const B = findSpot(ti*2.1 + 0.7, 4.5, 3.5, [26, 31, 21]);
-    if (B){ const x = B[0], z = B[1], halle = t.id === 'gruenau', rot = B[2] + (halle ? Math.PI : 0); addHouse(x, z, rot, 9, 7, 4.5, 0x9a3a2a, 0x5a3a2a, {noEnter:true}); placed.push([x, z, 6]);
-      FOOTS.push([t, x, z, rot, 4.5, 3.5, 'Scheune']);
-      if (halle) schlafHalle(t, x, z, rot, 9, 7);   // Morgenrot: Die Scheune ist heute die Schlafhalle, die Tür zeigt zum Dorfplatz
-      for (let i=0;i<4;i++){ const [hx, hz] = rotP(x, z, rot, -3 + i*2, -5.2); if (rectClear(hx, hz, 0, 0.7, 0.7, marks)) deco('hay', hx, 0.5, hz, 1.2, 1.0, 1.2, 0xd8b850, i); } }
-    const Pn = findSpot(ti*2.1 + 1.4, 4.5, 3.5, [24, 30, 19]);
-    if (Pn){ const [px, pz, prot] = Pn; pen(px, pz, prot, ['sonnensau','sonnensau','huhn','ziege','huhn']); placed.push([px, pz, 5.5]); FOOTS.push([t, px, pz, prot, 4.5, 3.5, 'Gehege']); } }
+  // ---------- Wohnhäuser: zuerst am Platz (das Gasthaus), dann in Reihen an Hauptstraße und Gassen
+  const pal = [t.wall, 0xe8dcc4, 0xdcccac], rpal = [t.roof, t.roof, 0x6a4a3a]; let innDone = false;
+  const haus = (x, z, rot, w, d, h, isInn) => { FOOTS.push([t, x, z, rot, w/2, d/2, 'Haus']); addHouse(x, z, rot, w, d, h, pal[placed.length % 3], rpal[placed.length % 3], {chim:srand(0,1) < 0.6, t, inn:isInn}); placed.push([x, z, Math.max(w, d)*0.5]);
+    if (isInn){ innDone = true; const [dx, dz] = rotP(x, z, rot, 0, d/2 + 1.3); bauSchmuck('inn', houses[houses.length - 1]); INNS.push({t, x:dx, z:dz}); label('Gasthaus »Zur Linde«', '#ffe0a0', x, 9, z, 4.5); const [bx2, bz2] = rotP(x, z, rot, w/2 - 0.4, d/2 + 0.6); const sgn = mesh(box(0.9,0.6,0.08), 0xe8b040); sgn.position.set(bx2, 2.6, bz2); sgn.rotation.y = rot; world.add(sgn); }
+    else if (srand(0,1) < 0.6){ const [fx, fz] = rotP(x, z, rot, 0, -d/2 - 1.9); if (inside(fx, fz, 1) && !blockedBy(fx, fz, 1.2) && freeH(fx, fz, 0.6)){ deco('fence', fx, 0.45, fz, w + 0.6, 0.8, 0.12, 0x8a6a40, rot); const [tx2, tz2] = rotP(x, z, rot, srand(-w/3, w/3), -d/2 - 1.2); if (srand(0,1) < 0.5) treeAt(tx2, tz2, srand(0.6,0.85)); placed.push([fx, fz, 1]); } }
+    return [x, z]; };
+  { const S = platz(3.9, 2.9); if (S) haus(S[0], S[1], S[2], 7.6, 5.6, 5.2, true); }
+  const gasse = streets.filter(S => S !== streets[1] && S !== streets[0]), reihe = (pts, side, off, start) => rowAlong(t, pts, side, {off, w:[4.8,6.4], d:[4.2,5.2], h:[2.9,5.2], gap:[2.6,4.6], start, ok:(x, z, w, d, rot) => passt(x, z, rot, w/2, d/2), place:(x, z, rot, w, d, h) => haus(x, z, rot, !innDone ? Math.max(w, 6.4) : w, d, innDone ? h : 5.2, !innDone)});
+  for (const side of [-1, 1]) reihe([W(-EU + 1.5, v0), W(EU - 1.5, v0)], side, 3.6, 0.5);
+  for (const v of lane) for (const side of [-1, 1]) reihe([W(-EU + 2, v), W(EU - 2, v)], side, 3, 0.5);
+  for (const S of gasse.slice(2)) for (const side of [-1, 1]) reihe(S.pts, side, 2.6, 2);
+  // ---------- Scheune und Gehege hinter der letzten Reihe oder am Ende einer Gasse
+  const rest = (hw, hd) => { for (const s of [-1, 1]) for (let u = 30; u >= 0; u -= 1.5) for (const su of [ti % 2 ? 1 : -1, ti % 2 ? -1 : 1]) for (const [v, q] of [[lane[s > 0 ? 0 : 1] + s*(2.6 + hd), s], [lane[s > 0 ? 0 : 1] - s*(2.6 + hd), -s], [v0 + s*(4 + hd), s]]){ const [x, z] = W(su*u, v), rot = dreh(q); if (passt(x, z, rot, hw, hd)) return [x, z, rot]; } return null; };
+  if (t.id !== 'gruenau'){ const S = rest(4.5, 3.5); if (S) scheune(S); }
+  { const S = rest(4.5, 3.5); if (S){ pen(S[0], S[1], S[2], ['sonnensau','sonnensau','huhn','ziege','huhn']); placed.push([S[0], S[1], 5]); FOOTS.push([t, S[0], S[1], S[2], 4.5, 3.5, 'Gehege']); } }
+  // ---------- Beete und Bäume in den Höfen, im selben Raster wie die Häuser
+  for (let u = -39; u <= 39; u += 3) for (let v = -34; v <= 34; v += 3){ const [x, z] = W(u, v), rot = dreh(1); if (!passt(x, z, rot, 2.6, 2.2, 0.5) || !freeH(x, z, 1.4)) continue; const q = srand(0, 1);
+    if (q < 0.34 && freeH(x, z, 2.6)){ const c = [0x6aa040, 0xd8c050, 0x8a6a3a][Math.floor(q*50) % 3]; for (let r2 = -1; r2 <= 1; r2++){ const [cx, cz] = rotP(x, z, rot, r2*1.3, 0); deco('crop', cx, 0.25, cz, 0.7, 0.4, 3.6, c, rot); } for (const s2 of [-1, 1]){ const [ex, ez] = rotP(x, z, rot, s2*2.3, 0); deco('fence', ex, 0.4, ez, 0.12, 0.7, 4.1, 0x8a6a40, rot); } placed.push([x, z, 2.4]); }
+    else if (q < 0.62){ treeAt(x, z, srand(0.75, 1.1)); placed.push([x, z, 2]); } }
   { let a = ti*2.1 + 2.6; for (let k=0; k<24 && t.gates.some(g => angDiff(a,g) < 0.6); k++) a += 0.3;   // begrenzt: bei vielen Toren nicht endlos suchen
     const x = t.x + Math.cos(a)*(t.r + 14), z = t.z + Math.sin(a)*(t.r + 14), g = new THREE.Group(); g.position.set(x,0,z);
     const tw = mesh(cyl(0.35,0.6,14,8),0xe8e8e4); tw.position.y = 7; g.add(tw); const nac = mesh(box(0.9,0.9,2.2),0xdcdcd8); nac.position.set(0,14.2,0.3); g.add(nac);
@@ -613,9 +581,10 @@ function villageLayout(t, ti){
       for (const s of [-1,1]){ const [ex, ez] = rotP(fx, fz, rot, s*7, 0); deco('fence', ex, 0.5, ez, 0.12, 0.9, 11, 0x7a5030, rot); }
     }
   }
-  t.npcSpots = Array.from({length:4}, (_,i) => [P0[0] + Math.cos(i*1.6 + 0.4)*7, P0[1] + Math.sin(i*1.6 + 0.4)*7]);
+  t.npcSpots = Array.from({length:4}, (_,i) => [P0[0] + Math.cos(i*1.6 + 0.4)*6.2, P0[1] + Math.sin(i*1.6 + 0.4)*6.2]);
   t.plaza = P0;
-  return streets.map(S => [S.pts[0][0], S.pts[0][1], S.pts[S.pts.length-1][0], S.pts[S.pts.length-1][1]]);
+  // Laufwege der Bewohner: Hauptstraße und Querstraße enden am Platz, damit niemand durch den Brunnen geht
+  return [[W(-EU, v0), W(-5, v0)], [W(5, v0), W(EU, v0)], [W(0, lane[0]), W(0, v0 + 5)], [W(0, v0 - 5), W(0, lane[1])], ...streets.slice(2).map(S => [S.pts[0], S.pts[S.pts.length-1]])].map(([a, b]) => [...a, ...b]);
 }
 // ---------- Quest-Geber, Bewohner
 const QUEST_NPCS = {
@@ -633,7 +602,7 @@ function questMark(x, z){
 }
 {
   TOWNS.forEach((t, ti) => {
-    const paths = t.city ? cityLayout(t, ti) : villageLayout(t, ti);
+    seed = ORT_SEED[ti*2]; const paths = t.city ? cityLayout(t, ti) : villageLayout(t, ti); seed = ORT_SEED[ti*2 + 1];
     t.city ? cityWall(t) : villageWall(t);   // Mauer erst nach dem Ortsplan: jede Gasse nach draußen bekommt ihre Pforte
     const qn = QUEST_NPCS[t.id] || [[VILLAGER_NAMES[ti % VILLAGER_NAMES.length], 0x6a5a3a]];
     qn.forEach(([name, c], i) => {
@@ -661,7 +630,7 @@ function questMark(x, z){
   const overl = [];
   for (let i=0;i<FOOTS.length;i++) for (let j=i+1;j<FOOTS.length;j++){ const a = FOOTS[i], b = FOOTS[j]; if (a[0] !== b[0] || Math.hypot(a[1]-b[1], a[2]-b[2]) > Math.hypot(a[4],a[5]) + Math.hypot(b[4],b[5])) continue; if (!sepAxis(corners(a), corners(b))) overl.push(a[0].name + ': ' + a[6] + '/' + b[6]); }
   window.__townOverlap = overl; if (overl.length) console.warn('Überlappende Gebäude:', overl);
-  window.__townCheck = FOOTS.filter(([t, x, z, rot, hw, hd]) => t.marks && !rectClear(x, z, rot, hw, hd, t.marks.filter(m => m[2] < 10))).map(f => f[0].name + ': ' + f[6]);
+  window.__townCheck = FOOTS.filter(([t, x, z, rot, hw, hd]) => t.marks && !rectClear(x, z, rot, hw, hd, t.marks.filter(m => m[2] < 10).map(m => [m[0], m[1], m[2] - 0.1]))).map(f => f[0].name + ': ' + f[6]);
   if (window.__townCheck.length) console.warn('Gebäude auf Wegen:', window.__townCheck);
 }
 for (const cv of CAVES) interact.push({type:'cave', cave:cv, x:cv.x, z:cv.z + 1.5});
