@@ -4,6 +4,11 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## Neu in Version 110
+- `say(obj, …)` macht nichts, wenn `obj` fehlt. Vorher blieb eine Sprechblase ohne Figur in `bubbles`, und `updateBubbles` warf ab da in jedem Bild einen Fehler. Auslöser: In der Gilde lief ein Witz, der Spieler nahm die Treppe nach oben (dort sitzen keine Gäste). `guildJokes` bricht jetzt ab, sobald die Etage gewechselt wird.
+- `updatePlayer` begrenzt das Leben immer auf `maxHp()`, auch draußen und in Höhlen (Waffenwechsel, Ende des Segens).
+- Prüfung: `bots/rolle_witz.js`.
+
 ## Neu in Version 109
 - **Dorfbrett in der Gilde** (`brett.js`, ersetzt `boardQuests`/`openBoard` aus `interior.js`): `brettZettel(t, P)` würfelt je Dorf und Zeitraum (zwei Tage) fest bis zu sechs Bitten, ohne `srand`/`br`. Texte in `BRETT_HOL`, `BRETT_JAGD`, `BRETT_GROSS`, `BRETT_WEG`: Titel, Bitte, Satz fürs Tagebuch, wer bittet. Gegenstände immer mit dem Namen im Spiel nennen (`hauer` heißt „Baumscheibe“).
 - Eine leichte Bitte je Aushang ist schon von jemandem aus dem Dorf übernommen (`q.von`), nie eine Jagd. Ab Rang D und B kommen schwerere Jagden dazu.

@@ -249,6 +249,7 @@ function updatePlayer(dt){
   p.atk = Math.max(0,p.atk-dt); p.aim = Math.max(0,p.aim-dt); p.inv = Math.max(0,p.inv-dt); p.comboWin = Math.max(0,p.comboWin-dt);
   p.lx = toward(p.lx,0,30*dt); p.lz = toward(p.lz,0,30*dt);
   p.stDelay = Math.max(0,p.stDelay-dt); if (p.stDelay <= 0) p.st = Math.min(maxSt(), p.st + (stamBoostT > 0 ? 60 : 30)*dt);
+  if (p.hp > maxHp()) p.hp = maxHp();   // Waffe mit Leben abgelegt oder Segen vorbei
   if (p.safe && !p.dead) p.hp = Math.min(maxHp(), p.hp + maxHp()*0.12*dt);
   if (p.flash > 0){ p.flash -= dt; torsoMat.color.setHex(p.flash > 0 ? 0xff4d4d : torsoColor); }
   if (p.dead){ body.rotation.z = Math.min(Math.PI/2, body.rotation.z + dt*4); return; }

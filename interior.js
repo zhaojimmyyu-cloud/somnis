@@ -370,6 +370,7 @@ function updateInterior(dt){
 // ---------- Sprechblasen (auch draußen nutzbar)
 const bubbles = [];
 function say(obj, text, dur=3.2, y=2.1){
+  if (!obj) return;   // niemand da, der sprechen könnte (z. B. im Obergeschoss ohne Gäste)
   const el = document.createElement('div'); el.className = 'bub'; el.textContent = text; hud.appendChild(el);
   bubbles.push({obj, el, t:dur, y});
 }
@@ -426,7 +427,8 @@ function guildJokes(dt){
   jokeT = 9 + Math.random()*7;
   const J = JOKES[Math.floor(Math.random()*JOKES.length)], a = inside.patrons[Math.floor(Math.random()*inside.patrons.length)];
   let b = a; for (let k=0;k<5 && b === a;k++) b = inside.patrons[Math.floor(Math.random()*inside.patrons.length)];
-  J.forEach((line, i) => setTimeout(() => { if (inside && inside.kind === 'guild'){ say(i % 2 ? b : a, line, 2.8); if (i === J.length - 1) setTimeout(() => { if (inside && inside.kind === 'guild' && Math.random() < 0.7) say(inside.patrons[Math.floor(Math.random()*inside.patrons.length)], ['Hahaha!','Der war gut!','*prust*','Buuh!','Hicks … hahaha'][Math.floor(Math.random()*5)], 2); }, 1600); } }, i*2300));
+  const runde = inside.patrons, da = () => inside && inside.patrons === runde;   // Treppe genommen oder Haus verlassen: der Witz endet
+  J.forEach((line, i) => setTimeout(() => { if (da()){ say(i % 2 ? b : a, line, 2.8); if (i === J.length - 1) setTimeout(() => { if (da() && Math.random() < 0.7) say(inside.patrons[Math.floor(Math.random()*inside.patrons.length)], ['Hahaha!','Der war gut!','*prust*','Buuh!','Hicks … hahaha'][Math.floor(Math.random()*5)], 2); }, 1600); } }, i*2300));
 }
 // ---------- Draußen: Abenteurer gehen in die Gilde hinein und kommen heraus
 function updateGuildVisitors(dt){
