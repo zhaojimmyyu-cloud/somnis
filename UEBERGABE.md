@@ -4,6 +4,11 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## Neu in Version 107
+- **Nele und du** (`nele.js`): sechs freiwillige Momente, höchstens einer am Tag, mit je zwei Antworten. Stand in `G.nele` (`h` warme Antworten, `s` gesehen, `zone` Sekunden in der Schlafzone, `paar`, `freund`). Der letzte Moment kommt nach dem Finale abends am Brunnen, ab drei warmen Antworten. Die Hauptgeschichte hängt nirgends davon ab. Nele ist 23, die Spielfigur ist kaum älter.
+- **Film „Als das Licht ausging“** (`ausfall.js`, id `ausfall`): läuft direkt nach dem Opening (`nachOpening`). Stadt, Fabrik, Satellit, Telefon, Funkrauschen. Bis zur Aufnahme nur Untertitel und Geräusche; danach Eintrag in `STIMME` (`film.js`) mit acht Teilen, einer je Zeile in `AUSFALL_TXT`.
+- Laufende Abenteuer sehen den Film nicht von selbst, er liegt im Filmarchiv.
+
 ## Neu in Version 106
 - **U-Bahnhöfe in den Städten** (`pfad.js` oben, `bahnhofHaus` in `unten.js`): Nach dem Erzeugen der Welt ziehen die vier Eingänge um: Waldrand nach Kronfall (Westrand), Depot der Linie 6 nach Lunavelle, Nebeltal nach Sankt Lethe, Sternplatz nach Astravia. Kennung, Stufe und Reihenfolge in `CAVES` bleiben, `c.stadt` nennt die Stadt. Frühere Plätze stehen in `BAHN_ALT` und bleiben frei. `caveOrt(c)` liefert „in den Ruinen von …“ oder „am Fuß der …“.
 - **Trampelpfad** sucht seinen Weg jetzt selbst (Raster von 14 m, meidet Wasser, Berge, Häuser, Dörfer, Autobahn).

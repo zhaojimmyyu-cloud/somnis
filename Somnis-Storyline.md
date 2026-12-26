@@ -47,7 +47,7 @@ Vor 80 Jahren ließ die Schlafkrankheit Somnis mehr als neun von zehn Menschen e
 - **Warum nicht sofort? [NEU]** Beim Ausbruch war der Staub so dicht, dass alle ohne das Gen in wenigen Wochen einschliefen. Heute ist er außerhalb der Schlafzonen dünn und sammelt sich über Jahre im Körper.
 - **Schlafzonen:** Rund um die alten Städte ist der Staub am dichtesten. Tiere und Pflanzen haben sich dort über 80 Jahre verändert, in ihrem Gewebe stecken Gegenstoffe.
 - **Farben:** Violett heißt Schlaf, warmes Rot heißt wach. Deshalb passt auch der Dorfname Morgenrot.
-- **Strom:** Gibt es nicht mehr, nur einzelne alte Solarplatten. Licht bleibt dezent.
+- **Strom:** Gibt es nicht mehr. In den Kraftwerken schliefen alle ein, danach fielen Netz, Telefone, Satellitensteuerung und KI aus (Film 11). Es bleiben nur einzelne alte Solarplatten. Licht bleibt dezent.
 - **Ton:** ruhig, geheimnisvoll, hoffnungsvoll. Tod wird nur angedeutet. In den Städten sieht man keine Leichen, sondern zurückgelassene Dinge, zwischen denen violette Blüten wachsen.
 
 **Worum es geht:** nicht darum, die alte Welt zurückzuholen, sondern die Menschheit vor dem Aussterben zu bewahren.
@@ -84,8 +84,8 @@ Woher Somnis kam, wird **nie** aufgelöst. Es gibt nur drei Andeutungen **[NEU]*
 | **Du** | Trägst das Gen und kannst nie für immer einschlafen. In dichten Schlafzonen wirst du trotzdem müde (siehe „Die Roten“). Die Herkunft aus dem Editor bleibt (Förster, Sanitäter, Schrauber, Bote) |
 | **Jona** | Deine jüngere Schwester, 19, ohne das Gen. Ihr wusstet beide, dass es passieren kann, nur nicht wann. Schläft seit drei Wochen in der Schlafhalle und wird schwächer |
 | **Dorfälteste Mira** | Leitet Morgenrot, die Schlafhalle und das Labor. Glaubt an das Heilmittel, als alle anderen aufgegeben haben |
-| **Nele [NEU]** | Junge Frau aus Windherz ohne das Gen. Schläft in Akt 2 ein und wird als Erste geweckt. Danach hilft sie im Labor |
-| **Der Funker** | Neles Urgroßvater, 97, ein Roter und der letzte Zeuge. Beim Ausbruch war er 17 und saß am Funkgerät |
+| **Nele [NEU]** | 23 Jahre alt, Bäckerin aus Windherz, ohne das Gen. Wer mag, kommt ihr in kleinen Momenten am Brunnen näher, nach Jonas Erwachen kann daraus eine Liebe werden. Schläft in Akt 2 ein und wird als Erste geweckt. Danach hilft sie im Labor |
+| **Der Funker** | Neles Urgroßvater, 89, ein Roter und der letzte Zeuge. Beim Ausbruch war er 9 und saß am Funkgerät |
 | **Dr. Ilka Brandt** | Ärztin, trug das Gen. Forschte allein weiter, als alle Kollegen schliefen, und starb vor vielen Jahren. Ihre Formel ist fast fertig |
 | **Försterin Ilka** | Lebt in Glimmermoor. Enkelin und Namensträgerin von Dr. Brandt, hütet deren Notizbuch, ohne es zu verstehen |
 
@@ -173,6 +173,7 @@ Startet nach der Charaktererstellung, danach geht es in der Hütte weiter.
 | 7 | Erinnerung des Funkers | Gespräch mit dem Funker | 20 s |
 | 8 | Der Funkspruch | Funkgerät auf dem Fernsehturm repariert | 15 s |
 | 9 | Der Morgen | Heilmittel in der Schlafhalle benutzt | 60 s |
+| 11 | Als das Licht ausging (läuft direkt nach Film 1): Kraftwerke ohne Personal, deshalb kein Strom, kein Netz, keine KI | nach dem Opening | 43 s |
 | 10 | Die Somniden (läuft zwischen Film 3 und 4) | Akt 1, Ende von Aufgabe 2: Mira hat von den Proben erzählt | 65 s |
 
 Im Film ist man unverwundbar, Gegner stehen still. Kein Film startet im Kampf (Gegner im Umkreis von 25 m) oder bei offenem Fenster.
