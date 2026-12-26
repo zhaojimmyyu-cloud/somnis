@@ -460,7 +460,7 @@ function updateCamps(dt){
     c.cool = Math.max(0, c.cool-dt);
     if (!c.spawned && c.cool <= 0 && d < 46 && d > 16){
       c.spawned = true;
-      const L = wildLvl(c); c.comp.forEach((k,i) => { const a = i*2.4; new Enemy(k, L, c.x+Math.cos(a)*2.5, c.z+Math.sin(a)*2.5, c); });
+      const L = wildLvl(c); [...c.comp, ...lagerSoll(c)].forEach((k,i) => { const a = i*2.4; const w = i < 6 ? 2.5 : 5; new Enemy(k, L, c.x+Math.cos(a)*w, c.z+Math.sin(a)*w, c); });
       c.list = enemies.filter(e => e.camp === c);
     }
     if (c.spawned){

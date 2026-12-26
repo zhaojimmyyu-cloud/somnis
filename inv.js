@@ -269,11 +269,11 @@ function questsFor(npc){
   const otherTown = TOWNS.filter(o => o !== t).sort((a,b) => Math.hypot(a.x-t.x,a.z-t.z) - Math.hypot(b.x-t.x,b.z-t.z))[0];
   const gold = l => 20 + l*12;
   const list = [
-    {type:'hunt', kind:k1, n:3 + (lvl > 3 ? 2 : 0), title:`Plage: ${MON[k1].n}`, intro:`Die ${MON[k1].n} rund um ${t.name} werden immer frecher. Kannst du welche erledigen?`, gold:gold(lvl), xp:30*lvl},
+    {type:'hunt', kind:k1, n:3, title:`Plage: ${MON[k1].n}`, intro:`Die ${MON[k1].n} rund um ${t.name} werden immer frecher. Kannst du welche erledigen?`, gold:gold(lvl), xp:30*lvl},
     {type:'fetch', item:MON[k2].drop, n:3, title:`Bitte um ${ITEMS[MON[k2].drop].n}`, intro:`Ich brauche ${ITEMS[MON[k2].drop].n} für meine Arbeit. Man bekommt es von ${MON[k2].n}.`, gold:gold(lvl)+15, xp:35*lvl, reward:'heiltrank'},
     {type:'craft', n:1, title:'Werde Handwerker', intro:'Ein Abenteurer ohne eigene Ausrüstung lebt nicht lange. Stell an einer Werkstatt irgendetwas her!', gold:30, xp:40*lvl},
     {type:'visit', place:'town:'+otherTown.id, title:`Botengang nach ${otherTown.name}`, intro:`Bring diese Nachricht nach ${otherTown.name}. Der Weg führt über die Straße.`, gold:gold(lvl), xp:40*lvl},
-    {type:'hunt', kind:k3, n:5, title:`Großjagd: ${MON[k3].n}`, intro:`Für die Gilde zählt jeder Erfolg. Besiege 5 ${MON[k3].n}.`, gold:gold(lvl)*2, xp:60*lvl},
+    {type:'hunt', kind:k3, n:3, title:`Großjagd: ${MON[k3].n}`, intro:`Für die Gilde zählt jeder Erfolg. Besiege 3 ${MON[k3].n}.`, gold:gold(lvl)*2, xp:60*lvl},
     {type:'visit', place:'cave:'+cave.id, title:`Gerücht: ${cave.name}`, intro:`Reisende erzählen von einer alten Anlage ${caveOrt(cave)}: „${cave.name}“. Finde den Eingang!`, gold:gold(cave.lvl)*2, xp:80*Math.max(lvl, cave.lvl), reward:'krafttrank'},
   ];
   if (t.id === 'gruenau') list.splice(0, 0, {type:'visit', place:'cave:'+CAVES[0].id, title:CAVES[0].name, intro:`Gut gemacht! Weit im ${dirWord(CAVES[0].x - t.x, CAVES[0].z - t.z)}, am Rand der Ruinenstadt ${CAVES[0].stadt.name}, führt in einem eingestürzten Haus eine Treppe hinunter zur alten U-Bahn: ${CAVES[0].name}. Abenteurer werden dort stark. Am Weg zu deiner Hütte zweigt gleich hinter dem Dorf ein Trampelpfad ab, der führt dorthin. Auf der Karte habe ich dir die Stelle markiert.`, gold:50, xp:80, reward:'heiltrank'});
@@ -281,6 +281,8 @@ function questsFor(npc){
   return list.map((q,i) => Object.assign(q, {id:`${npc.id}_${i}`, giver:npc.name, town:t.id}));
 }
 const questText = q => q.type === 'depth' ? `Erreiche Ebene ${q.floor} in ${CAVES.find(c => c.id === q.cave).name}.` : q.type === 'hunt' ? `Besiege ${q.n}× ${MON[q.kind].n}.` : q.type === 'fetch' ? `Bringe ${q.n}× ${ITEMS[q.item].n}.` : q.type === 'craft' ? 'Stelle an einer Werkstatt etwas her.' : q.place.startsWith('town') ? `Reise nach ${townById(q.place.slice(5)).name}.` : `Finde ${CAVES.find(c => c.id === q.place.slice(5)).name}.`;
+// Wie viele Tiere ein Lager für laufende Aufträge mindestens braucht: Ein Lager reicht, niemand muss weitersuchen
+function lagerSoll(c){ let k = null, n = 0; for (const q of Object.values(G.quests)){ if (q.type !== 'hunt' && q.type !== 'fetch' || questDone(q)) continue; const a = c.comp.find(k => q.type === 'hunt' ? k === q.kind : MON[k].drop === q.item); if (!a) continue; const f = Math.min(6, q.type === 'hunt' ? q.n - ((G.killsBy[q.kind]||0) - q.start) : q.n - have(q.item)) - c.comp.filter(k => k === a).length; if (f > n){ n = f; k = a; } } return n > 0 ? Array(n).fill(k) : []; }
 function questDone(q){
   if (q.type === 'hunt') return (G.killsBy[q.kind]||0) - q.start >= q.n;
   if (q.type === 'fetch') return have(q.item) >= q.n;

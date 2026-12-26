@@ -432,6 +432,7 @@ function loadGame(d){
   if (d.fog) for (let n=0;n<d.fog.length;n++){ let v = d.fog.charCodeAt(n)-48; for (let b=5;b>=0;b--){ const k = n*6+b; if (k < RV*RV) revealed[k] = v & 1; v >>= 1; } }
   if (!G.film){ G.film = {somnis:1, ausfall:1}; if (redZone(player.pos.x, player.pos.z) > 0.3) G.film.schlafzone = 1; setTimeout(() => sys('Neu: Das Opening liegt im Filmarchiv (Menü).'), 4200); }   // alte Spielstände: nicht von selbst abspielen
   else if (!G.film.ausfall && (G.hutWoke || G.level > 1 || G.xp)){ G.film.ausfall = 1; setTimeout(() => sys('Neu im Filmarchiv (Menü): „Als das Licht ausging“.'), 4200); }   // laufende Abenteuer: nur im Archiv
+  for (const q of Object.values(G.quests || {})) if (q.type === 'hunt' && q.n === 5 && q.giver !== 'Rezeption' && q.giver !== 'Kaserne'){ q.n = 3; if (q.intro) q.intro = q.intro.replace('Besiege 5', 'Besiege 3'); }   // Dorfjagden brauchen seit Version 108 nur noch 3 Tiere
   aktLaden(d.G.akt);
   redrawFog(); buildBody(); buildWeapon(); buildGearLook(); updateMarks(); player.safe = null; player.mounted = false; buildMount(); updateMountBtn();
 }
