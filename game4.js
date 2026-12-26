@@ -430,7 +430,8 @@ function loadGame(d){
   for (const t of TOWNS) if (discovered.towns[t.id]) markTownAll(t);
   revealed.fill(0);
   if (d.fog) for (let n=0;n<d.fog.length;n++){ let v = d.fog.charCodeAt(n)-48; for (let b=5;b>=0;b--){ const k = n*6+b; if (k < RV*RV) revealed[k] = v & 1; v >>= 1; } }
-  if (!G.film){ G.film = {somnis:1}; if (redZone(player.pos.x, player.pos.z) > 0.3) G.film.schlafzone = 1; setTimeout(() => sys('Neu: Das Opening liegt im Filmarchiv (Menü).'), 4200); }   // alte Spielstände: nicht von selbst abspielen
+  if (!G.film){ G.film = {somnis:1, ausfall:1}; if (redZone(player.pos.x, player.pos.z) > 0.3) G.film.schlafzone = 1; setTimeout(() => sys('Neu: Das Opening liegt im Filmarchiv (Menü).'), 4200); }   // alte Spielstände: nicht von selbst abspielen
+  else if (!G.film.ausfall && (G.hutWoke || G.level > 1 || G.xp)){ G.film.ausfall = 1; setTimeout(() => sys('Neu im Filmarchiv (Menü): „Als das Licht ausging“.'), 4200); }   // laufende Abenteuer: nur im Archiv
   aktLaden(d.G.akt);
   redrawFog(); buildBody(); buildWeapon(); buildGearLook(); updateMarks(); player.safe = null; player.mounted = false; buildMount(); updateMountBtn();
 }
@@ -547,7 +548,8 @@ function begin2(fresh){
   $('start').style.display = 'none'; $('confirm').style.display = 'none'; document.body.classList.remove('title'); overlay = null; started = true; camSnap = true; last = performance.now();
   musicMode = null; playMusic('over');
   if (fresh){ lookFirst = true; openOverlay('look'); }
-  else if (G.film && !G.film.somnis) playFilm('somnis', welcome);   // im Opening geschlossen: noch einmal von vorn
+  else if (G.film && !G.film.somnis) playFilm('somnis', nachOpening);   // im Opening geschlossen: noch einmal von vorn
+  else if (G.film && !G.film.ausfall && !G.hutWoke && G.level === 1 && !G.xp) playFilm('ausfall', welcome);
   else { sys(`Willkommen zurück${G.look.name ? ', ' + G.look.name : ''}.`); if (G._respec){ delete G._respec; setTimeout(() => sys(`Neu: Es gibt keine Klassen mehr. Alle Werte stehen bei 1, du hast ${G.pts} Punkte zum Verteilen (Status).`), 1200); } }
 }
 function welcome(){

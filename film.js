@@ -354,6 +354,7 @@ const FILME_AKT2 = [{id:'erwachen', n:'Das erste Erwachen', d:'Das Weckmittel', 
 // Alle Filme in der Reihenfolge der Geschichte. innen = eigene Bühne, läuft auch in Gebäuden. when = startet von selbst, sobald es zutrifft (einmal)
 const FILME = [
   {id:'somnis', n:'Somnis', d:'Wie die Welt einschlief', wann:'neues Spiel, direkt nach der Charaktererstellung', build:buildOpening},
+  {id:'ausfall', n:'Als das Licht ausging', d:'Kein Strom, kein Netz, keine KI', wann:'neues Spiel, direkt nach dem Opening', build:() => buildAusfall(), innen:1},
   ...FILME_AKT1,
   {id:'schlafzone', n:'Die Schlafzone', d:'Die erste alte Stadt', wann:'wenn du zum ersten Mal tief in eine alte Stadt gehst', build:buildSchlafzone, when:() => redZone(player.pos.x, player.pos.z) > 0.3},
   ...FILME_AKT2, ...FILME_AKT3, ...FILME_AKT4,
@@ -392,7 +393,7 @@ function filmTick(dt){ filmT -= dt; if (filmT > 0) return; filmT = 0.5; if (!sta
   const F = FILME.find(f => f.when && !filmSeen(f.id) && f.when()); if (!F || enemies.some(e => !e.dead && e.state !== 'idle' && e.state !== 'dying' && Math.hypot(e.pos.x - player.pos.x, e.pos.z - player.pos.z) < 25)){ filmRuhe = 0; return; }
   filmRuhe += 0.5; if (filmRuhe >= 1.5){ filmRuhe = 0; playFilm(F.id); } }
 // Vorübergehend zum Prüfen: true zeigt alle Filme in der Reihenfolge der Geschichte. Für das fertige Spiel auf false, dann stehen nur gesehene darin
-const ARCHIV_OFFEN = false, FILM_FOLGE = ['somnis', 'ankunft', 'schlafhalle', 'somniden', 'atemzug', 'schlafzone', 'erwachen', 'funker', 'funkspruch', 'morgen'];
+const ARCHIV_OFFEN = false, FILM_FOLGE = ['somnis', 'ausfall', 'ankunft', 'schlafhalle', 'somniden', 'atemzug', 'schlafzone', 'erwachen', 'funker', 'funkspruch', 'morgen'];
 function openFilmarchiv(){ openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc; const L = FILM_FOLGE.map(id => FILME.find(f => f.id === id)).filter(f => ARCHIV_OFFEN || filmSeen(f.id));
   talkEl.innerHTML = `<div class="who">🎬 Filmarchiv</div><p>${ARCHIV_OFFEN ? 'Zum Testen sind alle Filme offen. In der Geschichte kommen sie trotzdem noch an ihrer Stelle.' : (L.length ? 'Hier kannst du gesehene Szenen noch einmal ansehen.' : 'Noch keine Szenen gesehen.') + ' Weitere kommen mit der Geschichte dazu.'}</p><div class="menu" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">${L.map((f, i) => `<button class="btn" data-film="${f.id}">${ARCHIV_OFFEN ? i + 1 + '. ' : ''}${f.n}<br><small>${f.d}</small></button>`).join('')}<button class="btn ghost" data-bye>Schließen</button></div>`;
   talkEl.querySelectorAll('[data-film]').forEach(b => b.onclick = e => { e.stopPropagation(); const F = FILME.find(f => f.id === b.dataset.film); if (!(mode === 'over' || F.innen) || riding || player.inCoach) return message('Diesen Film kannst du nur draußen und zu Fuß ansehen.', '#ffd84d'); const alt = filmSeen(F.id); playFilm(F.id, () => { if (!alt && G.film) delete G.film[F.id]; openFilmarchiv(); }); }); }

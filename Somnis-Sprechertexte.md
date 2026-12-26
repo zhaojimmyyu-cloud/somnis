@@ -157,3 +157,31 @@ Seit Version 95 gekürzt. Die Sätze stammen aus der vorhandenen Aufnahme.
 
 [pause] [hopeful] Vielleicht lernen wir es von ihnen.
 ```
+
+## Film 11: Als das Licht ausging
+
+Läuft direkt nach dem Opening (seit Version 107, bis zur Aufnahme nur mit Untertiteln und Geräuschen). Zwei Aufnahmen: der Erzähler (Robert Ranger) und eine Kinderstimme. Das ist Emil, der spätere Funker, damals neun Jahre alt.
+
+**Datei 1, Erzähler:**
+
+```text
+[quietly] [serious] Mit jedem Tag waren weniger Menschen wach.
+
+[long pause] [tense] In den Kraftwerken blieben die Plätze leer. [pause] Stadt für Stadt... ging das Licht aus.
+
+[long pause] [serious] Dann standen die Fabriken still.
+
+[long pause] [mysterious] Satelliten kreisten weiter. [pause] Doch niemand lenkte sie mehr.
+
+[long pause] [sad] Kein Netz. [pause] Kein Anruf.
+
+[long pause] [calm] Auch die künstliche Intelligenz verstummte. [pause] Sie brauchte Strom, wie alles andere.
+
+[long pause] [whispers] Niemand antwortete.
+```
+
+**Datei 2, Kinderstimme (Junge, etwa neun Jahre):**
+
+```text
+[nervous] [quietly] Hallo? [long pause] [scared] Hört mich noch jemand?
+```
