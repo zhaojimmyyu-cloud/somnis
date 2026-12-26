@@ -4,6 +4,9 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## Neu in Version 112
+- Emil im Film „Als das Licht ausging“ klingt heller: knapp drei Halbtöne höher (rund 250 statt 216 Hz), gleiches Tempo, `STIMME.ausfall` unverändert.
+
 ## Neu in Version 111
 - Film „Als das Licht ausging“ ist vertont: `music/31-erzaehler-ausfall.mp3` (Erzähler Robert Ranger, Emil als Kind mit der Stimme „Basti Boom“, beide ElevenLabs v4 vom Nutzer), acht Teile in `STIMME.ausfall`. Damit sind alle Filme vertont.
 
