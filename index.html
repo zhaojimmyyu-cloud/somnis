@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Somnis Prototyp v109</title>
+<title>Somnis Prototyp v110</title>
 <meta name="claude:search" content="Somnis ist ein deutsches Low-Poly-Abenteuer-RPG im Browser. Man erkundet eine offene 3D-Welt mit Dörfern, verlassenen Städten, Autobahnen und Höhlen, kämpft, sammelt, stellt Ausrüstung her und forscht im Labor. Action-Rollenspiel, Open World, 3D-Spiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -375,7 +375,7 @@ svg{display:block;width:100%;height:100%}
 </div></div>
 <div class="ov" id="menu"><div class="card" style="text-align:center">
   <h2>Menü</h2>
-  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">109</b></div>
+  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">110</b></div>
   <div class="menu">
     <button class="btn" id="mResume">Weiterspielen</button>
     <button class="btn" id="mSave">Spiel speichern</button>
@@ -722,7 +722,7 @@ body.title #ctl,body.cutting #ctl{display:none!important}
   <div class="menu" id="startMenu"></div>
   <div class="sopt" id="startOpt" style="display:none"></div>
   <div class="foot" id="loading">Lade 3D-Engine …</div>
-  <div class="ver">Prototyp · Version <b class="vnum">109</b></div>
+  <div class="ver">Prototyp · Version <b class="vnum">110</b></div>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
@@ -5420,6 +5420,7 @@ function updatePlayer(dt){
   p.atk = Math.max(0,p.atk-dt); p.aim = Math.max(0,p.aim-dt); p.inv = Math.max(0,p.inv-dt); p.comboWin = Math.max(0,p.comboWin-dt);
   p.lx = toward(p.lx,0,30*dt); p.lz = toward(p.lz,0,30*dt);
   p.stDelay = Math.max(0,p.stDelay-dt); if (p.stDelay <= 0) p.st = Math.min(maxSt(), p.st + (stamBoostT > 0 ? 60 : 30)*dt);
+  if (p.hp > maxHp()) p.hp = maxHp();   // Waffe mit Leben abgelegt oder Segen vorbei
   if (p.safe && !p.dead) p.hp = Math.min(maxHp(), p.hp + maxHp()*0.12*dt);
   if (p.flash > 0){ p.flash -= dt; torsoMat.color.setHex(p.flash > 0 ? 0xff4d4d : torsoColor); }
   if (p.dead){ body.rotation.z = Math.min(Math.PI/2, body.rotation.z + dt*4); return; }
@@ -8416,6 +8417,7 @@ function updateInterior(dt){
 // ---------- Sprechblasen (auch draußen nutzbar)
 const bubbles = [];
 function say(obj, text, dur=3.2, y=2.1){
+  if (!obj) return;   // niemand da, der sprechen könnte (z. B. im Obergeschoss ohne Gäste)
   const el = document.createElement('div'); el.className = 'bub'; el.textContent = text; hud.appendChild(el);
   bubbles.push({obj, el, t:dur, y});
 }
@@ -8472,7 +8474,8 @@ function guildJokes(dt){
   jokeT = 9 + Math.random()*7;
   const J = JOKES[Math.floor(Math.random()*JOKES.length)], a = inside.patrons[Math.floor(Math.random()*inside.patrons.length)];
   let b = a; for (let k=0;k<5 && b === a;k++) b = inside.patrons[Math.floor(Math.random()*inside.patrons.length)];
-  J.forEach((line, i) => setTimeout(() => { if (inside && inside.kind === 'guild'){ say(i % 2 ? b : a, line, 2.8); if (i === J.length - 1) setTimeout(() => { if (inside && inside.kind === 'guild' && Math.random() < 0.7) say(inside.patrons[Math.floor(Math.random()*inside.patrons.length)], ['Hahaha!','Der war gut!','*prust*','Buuh!','Hicks … hahaha'][Math.floor(Math.random()*5)], 2); }, 1600); } }, i*2300));
+  const runde = inside.patrons, da = () => inside && inside.patrons === runde;   // Treppe genommen oder Haus verlassen: der Witz endet
+  J.forEach((line, i) => setTimeout(() => { if (da()){ say(i % 2 ? b : a, line, 2.8); if (i === J.length - 1) setTimeout(() => { if (da() && Math.random() < 0.7) say(inside.patrons[Math.floor(Math.random()*inside.patrons.length)], ['Hahaha!','Der war gut!','*prust*','Buuh!','Hicks … hahaha'][Math.floor(Math.random()*5)], 2); }, 1600); } }, i*2300));
 }
 // ---------- Draußen: Abenteurer gehen in die Gilde hinein und kommen heraus
 function updateGuildVisitors(dt){

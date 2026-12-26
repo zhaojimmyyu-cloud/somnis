@@ -1,3 +1,12 @@
+# Nachtschicht auf Version 109
+
+248 Durchläufe, 79 Stunden Spielzeit, 13 Rollen. Behoben in Version 110:
+
+- **Absturz in der Gilde:** Witz am Tisch, Spieler geht nach oben, danach reagierte die Anzeige nicht mehr. Nachgestellt mit `rolle_witz.js`: vorher 1.495 Fehler in Folge, jetzt keiner.
+- **Mehr Leben als erlaubt:** draußen und in Höhlen nach dem Wechsel von einer Waffe mit Lebensbonus.
+
+Kein Fehler: „Eingeschlossen“ bei Fuchsfeuer (14, -1760) ist eine enge Nische zwischen Häusern, man kommt heraus. Im Bunker von Kronfall starb der Bot in 1 von 4 Durchläufen ab „Neues Spiel“ fünfmal am Wächter, in den anderen drei kam er weiter. `G.ep: undefined → 20` beim Laden ist gewollt (alter Spielstand bekommt das neue Feld).
+
 # Funde der Testbots (Version 100)
 
 Die Bots haben das Spiel mit einer beschleunigten Uhr gespielt, zusammen mehrere Stunden Spielzeit. **Stand Version 102:** Alles behoben außer 7. Der Moostitan bleibt absichtlich stark.
