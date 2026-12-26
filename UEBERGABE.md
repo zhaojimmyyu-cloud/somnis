@@ -4,6 +4,11 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## Neu in Version 108
+- **Auf- und Abfahrten** (`ausfahrt.js`, steht in `build.sh` bewusst nach `ruins.js`, damit sich beim Würfeln der Welt nichts verschiebt): An den vier Kreuzungen von Landstraße und Autobahn biegt der Weg auf Rampen ab. `AUSF` = Kreuzungen mit abfahrbaren Strecken, `AB_LUECKE` = Stellen ohne Leitplanke. Prüfung: `bots/rolle_ausfahrt.js`.
+- **Dorfjagden** brauchen 3 statt 5 Tiere. `lagerSoll(c)` füllt ein Lager auf, bis es für den laufenden Auftrag reicht. Laufende Aufträge werden beim Laden angepasst.
+- Nele: gleich für Spieler und Spielerin. Eine zweite Figur ist nur eine Idee für später.
+
 ## Neu in Version 107
 - **Nele und du** (`nele.js`): sechs freiwillige Momente, höchstens einer am Tag, mit je zwei Antworten. Stand in `G.nele` (`h` warme Antworten, `s` gesehen, `zone` Sekunden in der Schlafzone, `paar`, `freund`). Der letzte Moment kommt nach dem Finale abends am Brunnen, ab drei warmen Antworten. Die Hauptgeschichte hängt nirgends davon ab. Nele ist 23, die Spielfigur ist kaum älter.
 - **Film „Als das Licht ausging“** (`ausfall.js`, id `ausfall`): läuft direkt nach dem Opening (`nachOpening`). Stadt, Fabrik, Satellit, Telefon, Funkrauschen. Bis zur Aufnahme nur Untertitel und Geräusche; danach Eintrag in `STIMME` (`film.js`) mit acht Teilen, einer je Zeile in `AUSFALL_TXT`.
