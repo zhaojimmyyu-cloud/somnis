@@ -68,7 +68,12 @@ function aimDir(){
   return d;
 }
 function swing(reach, deg, reverse){ slash.geometry.dispose(); slash.geometry = fanGeo(reach, Math.min(deg,359)); slashMat.opacity = 0.45; player.swing = 0.32; player.swingFrom = reverse ? -1.3 : 1.3; sfx('swing'); }
-function hitEnemies(reach, deg, mult, knock, stun){
+// Der Schlag zählt, wenn die Klinge vorne ist (wuchtPlan). danach(Treffer) läuft im selben Augenblick
+function hitEnemies(reach, deg, mult, knock, stun, danach){
+  const art = waffenArt(weaponType()); if (player.mounted) setMounted(false);
+  wuchtPlan(() => { const n = schlagTrifft(reach, deg, mult, knock, stun, art); if (danach) danach(n); });
+}
+function schlagTrifft(reach, deg, mult, knock, stun, art){
   let hits = 0;
   for (const e of enemies){
     if (e.dead) continue;
@@ -76,10 +81,8 @@ function hitEnemies(reach, deg, mult, knock, stun){
     if (dist > reach + e.r) continue;
     const dir = dist > 0.01 ? new THREE.Vector3(dx/dist,0,dz/dist) : player.face.clone();
     if (deg < 360 && player.face.angleTo(dir)*180/Math.PI > deg/2 + 10) continue;
-    const E = wEnch(), r = rollDamage(mult); e.hit(r.amount, r.crit, dir.multiplyScalar(knock*(1 + 0.8*(E.rueckstoss || 0))), stun); enchHit(e, r.amount); hits++;
+    const E = wEnch(), r = rollDamage(mult); e.hit(r.amount, r.crit, dir.multiplyScalar(knock*(1 + 0.8*(E.rueckstoss || 0))), stun, art); enchHit(e, r.amount); hits++;
   }
-  if (hits) sfx('hit');
-  if (player.mounted) setMounted(false);
   if (!hits && !enemies.some(e => !e.dead && !e.neutralIdle && Math.hypot(e.pos.x-player.pos.x, e.pos.z-player.pos.z) < 5)) harvestHit(reach, deg);   // im Kampf trifft der Schlag Monster, keine Bäume
   return hits;
 }
@@ -114,7 +117,7 @@ function updateShots(dt){
       for (const e of enemies){
         if (e.dead || s.hitSet.has(e)) continue;
         if (Math.hypot(e.pos.x-s.x, e.pos.z-s.z) < e.r + s.rad){
-          s.hitSet.add(e); const r = rollDamage(s.dmg); e.hit(r.amount, r.crit, new THREE.Vector3(s.dx*s.knock,0,s.dz*s.knock), 0); if (s.player) enchHit(e, r.amount); sfx('hit');
+          s.hitSet.add(e); const r = rollDamage(s.dmg); e.hit(r.amount, r.crit, new THREE.Vector3(s.dx*s.knock,0,s.dz*s.knock), 0, s.arrow ? 'pfeil' : 'magie'); if (s.player) enchHit(e, r.amount);
           if (s.pierce-- <= 0){ done = true; break; }
         }
       }
@@ -190,7 +193,7 @@ const act = {
   e(){
     if (player.cd.e > 0 || player.dodge > 0 || player.dead || !useSt(COST.e)) return;
     player.cd.e = CD.e; player.aim = 0.4; player.face.copy(aimDir()); player.atk = 0.4; lunge(10); swing(2.4,90,false);
-    if (hitEnemies(2.4,90,0.6,12,1.6) > 0) popup(player.pos, 2.4, 'Betäubt!', '#ffe64d', 18);
+    hitEnemies(2.4,90,0.6,12,1.6, n => { if (n) popup(player.pos, 2.4, 'Betäubt!', '#ffe64d', 18); });
   },
   dodge(){
     if (player.cd.dodge > 0 || player.dodge > 0 || player.dead) return;

@@ -494,6 +494,7 @@ function buildOptions(){
     <label>Touch-Steuerung <button class="btn small" id="oTouch">${settings.touch ? 'an' : 'aus'}</button></label>
     <label>Grafik <button class="btn small" id="oGfx">${({niedrig:'Niedrig', mittel:'Mittel', hoch:'Hoch'})[settings.gfx] || 'Automatisch'}</button></label>
     <label>Bewegungsunschärfe zu Pferd <button class="btn small" id="oBlur">${settings.mblur === false ? 'aus' : 'an'}</button></label>
+    <label>Wackeln bei Treffern <button class="btn small" id="oWack">${settings.wackeln === false ? 'aus' : 'an'}</button></label>
     <label>Bildrate anzeigen <button class="btn small" id="oFps">${settings.fps ? 'an' : 'aus'}</button></label>
     <label>Entwickler-Optionen <button class="btn small" id="oDev">${settings.dev ? 'an' : 'aus'}</button></label>${settings.dev ? '<div style="font-size:14px;text-align:left;opacity:.85;margin:-2px 0 6px">Im Spiel: Zahnrad → Menü → Entwickler. Auf der Karte tippen, um zu springen.</div>' : ''}
     <label>Schatten <button class="btn small" id="oShadow">${settings.noShadow ? 'aus' : 'an'}</button></label>
@@ -506,6 +507,7 @@ function buildOptions(){
   if ($('oErz')) $('oErz').oninput = e => { settings.ev = e.target.value/100; saveSettings(); };
   $('oTouch').onclick = () => { settings.touch = !settings.touch; saveSettings(); applyTouch(); buildOptions(); };
   $('oGfx').onclick = () => { const l = ['', 'niedrig', 'mittel', 'hoch']; settings.gfx = l[(l.indexOf(settings.gfx || '') + 1) % 4]; saveSettings(); buildOptions(); message('Die neue Grafikstufe gilt ab dem nächsten Laden des Spiels.', '#d8d0b9'); };
+  $('oWack').onclick = () => { settings.wackeln = settings.wackeln === false; saveSettings(); buildOptions(); };
   $('oFps').onclick = () => { settings.fps = !settings.fps; saveSettings(); buildOptions(); };
   $('oDev').onclick = () => { settings.dev = !settings.dev; if (!settings.dev) DEV.gott = false; saveSettings(); buildOptions(); };
   $('oBlur').onclick = () => { settings.mblur = settings.mblur === false; saveSettings(); buildOptions(); };
