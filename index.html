@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Somnis Prototyp v112</title>
+<title>Somnis Prototyp v113</title>
 <meta name="claude:search" content="Somnis ist ein deutsches Low-Poly-Abenteuer-RPG im Browser. Man erkundet eine offene 3D-Welt mit Dörfern, verlassenen Städten, Autobahnen und Höhlen, kämpft, sammelt, stellt Ausrüstung her und forscht im Labor. Action-Rollenspiel, Open World, 3D-Spiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -375,7 +375,7 @@ svg{display:block;width:100%;height:100%}
 </div></div>
 <div class="ov" id="menu"><div class="card" style="text-align:center">
   <h2>Menü</h2>
-  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">112</b></div>
+  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">113</b></div>
   <div class="menu">
     <button class="btn" id="mResume">Weiterspielen</button>
     <button class="btn" id="mSave">Spiel speichern</button>
@@ -722,7 +722,7 @@ body.title #ctl,body.cutting #ctl{display:none!important}
   <div class="menu" id="startMenu"></div>
   <div class="sopt" id="startOpt" style="display:none"></div>
   <div class="foot" id="loading">Lade 3D-Engine …</div>
-  <div class="ver">Prototyp · Version <b class="vnum">112</b></div>
+  <div class="ver">Prototyp · Version <b class="vnum">113</b></div>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
@@ -9578,11 +9578,13 @@ let filmT = 0, filmRuhe = 0;
 function filmTick(dt){ filmT -= dt; if (filmT > 0) return; filmT = 0.5; if (!started || CUT.on || overlay || mode !== 'over' || player.dead || riding || player.inCoach || !G.film){ filmRuhe = 0; return; }
   const F = FILME.find(f => f.when && !filmSeen(f.id) && f.when()); if (!F || enemies.some(e => !e.dead && e.state !== 'idle' && e.state !== 'dying' && Math.hypot(e.pos.x - player.pos.x, e.pos.z - player.pos.z) < 25)){ filmRuhe = 0; return; }
   filmRuhe += 0.5; if (filmRuhe >= 1.5){ filmRuhe = 0; playFilm(F.id); } }
-// Vorübergehend zum Prüfen: true zeigt alle Filme in der Reihenfolge der Geschichte. Für das fertige Spiel auf false, dann stehen nur gesehene darin
-const ARCHIV_OFFEN = false, FILM_FOLGE = ['somnis', 'ausfall', 'ankunft', 'schlafhalle', 'somniden', 'atemzug', 'schlafzone', 'erwachen', 'funker', 'funkspruch', 'morgen'];
-function openFilmarchiv(){ openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc; const L = FILM_FOLGE.map(id => FILME.find(f => f.id === id)).filter(f => ARCHIV_OFFEN || filmSeen(f.id));
-  talkEl.innerHTML = `<div class="who">🎬 Filmarchiv</div><p>${ARCHIV_OFFEN ? 'Zum Testen sind alle Filme offen. In der Geschichte kommen sie trotzdem noch an ihrer Stelle.' : (L.length ? 'Hier kannst du gesehene Szenen noch einmal ansehen.' : 'Noch keine Szenen gesehen.') + ' Weitere kommen mit der Geschichte dazu.'}</p><div class="menu" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">${L.map((f, i) => `<button class="btn" data-film="${f.id}">${ARCHIV_OFFEN ? i + 1 + '. ' : ''}${f.n}<br><small>${f.d}</small></button>`).join('')}<button class="btn ghost" data-bye>Schließen</button></div>`;
-  talkEl.querySelectorAll('[data-film]').forEach(b => b.onclick = e => { e.stopPropagation(); const F = FILME.find(f => f.id === b.dataset.film); if (!(mode === 'over' || F.innen) || riding || player.inCoach) return message('Diesen Film kannst du nur draußen und zu Fuß ansehen.', '#ffd84d'); const alt = filmSeen(F.id); playFilm(F.id, () => { if (!alt && G.film) delete G.film[F.id]; openFilmarchiv(); }); }); }
+// Vorübergehend, solange das Spiel entsteht: Pfeil zu Seite 2 mit allen Filmen. Für das fertige Spiel auf false, dann bleibt nur Seite 1 (gesehene Filme, der Rest gesperrt)
+const ARCHIV_ALLE = true, FILM_FOLGE = ['somnis', 'ausfall', 'ankunft', 'schlafhalle', 'somniden', 'atemzug', 'schlafzone', 'erwachen', 'funker', 'funkspruch', 'morgen'];
+function openFilmarchiv(alle = false){ alle = alle === true && ARCHIV_ALLE; openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc; const L = FILM_FOLGE.map(id => FILME.find(f => f.id === id)), n = L.filter(f => filmSeen(f.id)).length;
+  const knopf = (f, i) => alle || filmSeen(f.id) ? `<button class="btn" data-film="${f.id}">${i + 1}. ${f.n}<br><small>${f.d}</small></button>` : `<button class="btn ghost" disabled style="opacity:.5">🔒 Film ${i + 1}<br><small>noch nicht erlebt</small></button>`;
+  talkEl.innerHTML = `<div class="who">🎬 Filmarchiv${alle ? ' · alle Filme' : ''}</div><div class="still" style="margin:8px 0 12px">${alle ? 'Nur während der Entwicklung: Hier sind alle Filme offen. An deinem Fortschritt ändert das nichts.' : `<b>${n} von ${L.length}</b> gesehen. ${n < L.length ? 'Die übrigen kommen mit der Geschichte dazu.' : 'Du hast alle Szenen erlebt.'}`}</div><div class="menu" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">${L.map(knopf).join('')}${ARCHIV_ALLE ? `<button class="btn" data-seite>${alle ? '← Zurück zum Album' : 'Alle Filme →'}<br><small>Seite ${alle ? 2 : 1} von 2</small></button>` : ''}<button class="btn ghost" data-bye>Schließen</button></div>`;
+  const s = talkEl.querySelector('[data-seite]'); if (s) s.onclick = e => { e.stopPropagation(); openFilmarchiv(!alle); };
+  talkEl.querySelectorAll('[data-film]').forEach(b => b.onclick = e => { e.stopPropagation(); const F = FILME.find(f => f.id === b.dataset.film); if (!(mode === 'over' || F.innen) || riding || player.inCoach) return message('Diesen Film kannst du nur draußen und zu Fuß ansehen.', '#ffd84d'); const alt = filmSeen(F.id); playFilm(F.id, () => { if (!alt && G.film) delete G.film[F.id]; openFilmarchiv(alle); }); }); }
 // ============================================================ Akt 3: Fernsehturm von Astravia (TURM steht in kronfall.js), Fundorte für das Funkgerät, Film 7 und 8
 // hoch: Die Ebenen heißen Stockwerke und führen nach oben. Auf dem letzten steht der Sender
 const ebText = (cave, f) => cave.schiff ? `Deck ${f}` : cave.hoch ? `${f}. Stock` : `Ebene ${f}`;
