@@ -6542,7 +6542,8 @@ const AUSF = [], AB_LUECKE = [];   // AB_LUECKE: [x, z, Radius], dort fehlen die
   { const N = roadPath.filter(s => { const L = Math.hypot(s[2] - s[0], s[3] - s[1]) + 2; return AUSF.some(j => j.art !== 'gerade' && segDist(j.x, j.z, s) < 130) && !inTown((s[0] + s[2])/2, (s[1] + s[3])/2, 4) && !oldCityAt((s[0] + s[2])/2, (s[1] + s[3])/2, -15) && L > 2.5; }); for (const s of N) opLine(...s, 7, '#8a877e'); for (const s of N) opLine(...s, 5, '#66656a'); }
   roadPath.push(...neu); for (const [a, b, w, ab] of op) if (!w && !ab) opLine(a[0], a[1], b[0], b[1], 7, '#8a877e'); for (const [a, b, w, ab] of op) opLine(a[0], a[1], b[0], b[1], w || (ab ? 6.4 : 5.2), w || ab ? '#55565a' : '#66656a', w ? 'butt' : undefined);
   // Autos, die genau im Weg stehen, werden zur Seite geräumt
-  const alle = AUSF.flatMap(J => J.wege || []); for (const l of OLDB.values()) if (l.car.length) l.car = l.car.filter(c => !alle.some(L => L.some((a, i) => i + 1 < L.length && segDist(c.x, c.z, [...a, ...L[i + 1]]) < 6)));
+  const alle = AUSF.flatMap(J => J.wege || []); for (const l of OLDB.values()) if (l.car.length) { const im = c => alle.some(L => L.some((a, i) => i + 1 < L.length && segDist(c.x, c.z, [...a, ...L[i + 1]]) < 6)), raus = l.car.filter(im); if (!raus.length) continue; l.car = l.car.filter(c => !raus.includes(c));
+    for (const c of raus) for (const L of grid.values()) for (let i = L.length - 1; i >= 0; i--) if (L[i].box && Math.abs(L[i].x - c.x) < 0.01 && Math.abs(L[i].z - c.z) < 0.01) L.splice(i, 1); }   // auch den festen Kasten des Autos, sonst stößt man gegen Luft
 }
 // ============================================================ Inventar, Handwerk, Quests
 // Reihenfolge des Erhaltens: Ausrüstung hat ihre laufende Nummer (uid), Gegenstände merken sich in G.itemT, zwischen welchen Nummern sie zuletzt dazukamen
