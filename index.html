@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Somnis Prototyp v108</title>
+<title>Somnis Prototyp v109</title>
 <meta name="claude:search" content="Somnis ist ein deutsches Low-Poly-Abenteuer-RPG im Browser. Man erkundet eine offene 3D-Welt mit Dörfern, verlassenen Städten, Autobahnen und Höhlen, kämpft, sammelt, stellt Ausrüstung her und forscht im Labor. Action-Rollenspiel, Open World, 3D-Spiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -375,7 +375,7 @@ svg{display:block;width:100%;height:100%}
 </div></div>
 <div class="ov" id="menu"><div class="card" style="text-align:center">
   <h2>Menü</h2>
-  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">108</b></div>
+  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">109</b></div>
   <div class="menu">
     <button class="btn" id="mResume">Weiterspielen</button>
     <button class="btn" id="mSave">Spiel speichern</button>
@@ -722,7 +722,7 @@ body.title #ctl,body.cutting #ctl{display:none!important}
   <div class="menu" id="startMenu"></div>
   <div class="sopt" id="startOpt" style="display:none"></div>
   <div class="foot" id="loading">Lade 3D-Engine …</div>
-  <div class="ver">Prototyp · Version <b class="vnum">108</b></div>
+  <div class="ver">Prototyp · Version <b class="vnum">109</b></div>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
@@ -8102,7 +8102,7 @@ function buildGuild(floor){
     // Trophäenwand: für jeden besiegten Wächter eine Plakette
     { const tro = guildTrophies(); for (let k=0;k<Math.min(8, tro.length);k++){ const pl = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.1, 0.12), new THREE.MeshLambertMaterial({color:0x6a4426})); pl.position.set(-1.8 + (k % 4)*1.2, 2.6 - Math.floor(k/4)*1.4, -7.9); intGroup.add(pl); const hd = new THREE.Mesh(new THREE.DodecahedronGeometry(0.3, 0), new THREE.MeshLambertMaterial({color:[0x8a8a90,0x7a4a2a,0x5a6a4a,0x4a3a6a][k % 4], flatShading:true})); hd.position.set(pl.position.x, pl.position.y + 0.05, -7.75); intGroup.add(hd); }
       inside.spots.push({x:0, z:-6.8, label:'Trophäenwand & Bestenliste', fn:() => openTrophies(t)}); }
-    inside.spots.push({x:-6, z:-7.4, label:'Aushängebrett: Gildenaufträge', fn:() => openBoard(t)});
+    inside.spots.push({x:-6, z:-7.4, label:'Aushängebrett: Bitten aus dem Dorf', fn:() => openBoard(t)});
     // Rezeption
     ib(new THREE.BoxGeometry(3.6, 1.1, 1.0), 0x5a3a22, 8, 0.55, 4.5); ib(new THREE.BoxGeometry(3.8, 0.1, 1.2), 0x8a5a33, 8, 1.12, 4.5);
     inside.obs.push({x:8, z:4.5, r:0, box:true, hw:1.9, hd:0.6, c:1, s:0});
@@ -8329,7 +8329,7 @@ function homeTalk(seed){
     cave ? `Kennst du „${cave.name}“? Der Eingang soll im ${dirTo(cave.x-t.x, cave.z-t.z)} liegen, ${caveOrt(cave)}.` : 'Du hast alle alten Anlagen gefunden? Respekt!',
     `Nach ${town.name} geht es Richtung ${dirTo(town.x-t.x, town.z-t.z)}. Folg einfach der Straße.`,
     'Draußen auf den Wiesen grasen Orgelrücken. Lass sie in Ruhe, dann lassen sie dich in Ruhe.',
-    'In der Gilde gibt es Aufträge am Aushängebrett. Melde dich vorher an der Rezeption an!',
+    'In der Gilde hängen Bitten am Brett. Melde dich vorher an der Rezeption an!',
     'Vor ein paar Tagen hat ein Glimmsack unseren Garten umgegraben … der ganze Kohl ist hin.',
     'Der Schmied sagt, mit Glück wird ein Schwert sogar episch. Ich glaube, das ist Aberglaube.',
   ];
@@ -8385,7 +8385,7 @@ function enterBuilding(n){
   scene.background.setHex(0x1a120c); scene.fog.color.setHex(0x1a120c); scene.fog.near = 60; scene.fog.far = 140;
   hemi.intensity = 0.5; sun.intensity = 0.35;
   buildInteriorFloor(1); player.safe = n.t;
-  if (n.kind === 'guild'){ sys(`Abenteurergilde von ${n.t.name}`); if (G.rank === undefined) message('Tipp: Melde dich an der Rezeption an, um Gildenaufträge anzunehmen.', '#ffe0a0'); playMusic('tavern'); }
+  if (n.kind === 'guild'){ sys(`Abenteurergilde von ${n.t.name}`); if (G.rank === undefined) message('Tipp: Melde dich an der Rezeption an, um am Brett Bitten anzunehmen.', '#ffe0a0'); playMusic('tavern'); }
   else if (n.kind === 'schlaf'){ sys(`Schlafhalle von ${n.t.name}`); playMusic('town'); }
   else if (n.kind === 'hall'){ sys(`Rathaus von ${n.t.name}`); playMusic('town'); }
   else if (n.kind === 'smithy'){ sys(`Schmiede von ${n.t.name}`); playMusic('town'); }
@@ -8496,12 +8496,12 @@ function rankName(){ return G.rank === undefined ? 'nicht registriert' : `Rang $
 function addRankPts(n){
   if (G.rank === undefined) return;
   G.rankPts = (G.rankPts||0) + n;
-  while (G.rank < RANKS.length-1 && G.rankPts >= RANK_PTS[G.rank+1]){ G.rank++; sys(`Gildenrang aufgestiegen: Rang ${RANKS[G.rank]}!`); sfx('level'); }
+  while (G.rank < RANKS.length-1 && G.rankPts >= RANK_PTS[G.rank+1]){ G.rank++; sys(`Gildenrang aufgestiegen: Rang ${RANKS[G.rank]}!`); sfx('level'); brettRang(); }
 }
 function reception(t){
   openOverlay('talk'); sfx('talk');
   let text, btns = `<button class="btn" data-bye>Danke</button>`;
-  if (G.rank === undefined){ text = `Willkommen in der Abenteurergilde von ${esc(t.name)}! Möchtest du dich als Abenteurer registrieren? Du beginnst mit Rang F. Erledigte Aufträge vom Aushängebrett bringen dich bis Rang S.`; btns = `<button class="btn" data-reg>Registrieren</button><button class="btn" data-bye>Später</button>`; }
+  if (G.rank === undefined){ text = `Willkommen in der Abenteurergilde von ${esc(t.name)}! Möchtest du dich als Abenteurer registrieren? Du beginnst mit Rang F. Am Aushängebrett hängen Bitten der Leute von hier. Wer hilft, steigt bis Rang S.`; btns = `<button class="btn" data-reg>Registrieren</button><button class="btn" data-bye>Später</button>`; }
   else {
     const done = Object.values(G.quests).filter(q => q.giver === 'Rezeption' && questDone(q));
     text = `Schön dich zu sehen! Dein Gildenrang: <b>${RANKS[G.rank]}</b> (${G.rankPts||0} Punkte${G.rank < RANKS.length-1 ? `, nächster Rang bei ${RANK_PTS[G.rank+1]}` : ''}).`;
@@ -8510,39 +8510,12 @@ function reception(t){
   talkEl.innerHTML = `<div class="who">Rezeptionistin Elin <span class="dim">· Gilde von ${esc(t.name)}</span></div><p>${text}</p><div class="menu row">${btns}</div>`;
   talkEl.dataset.npc = '';
   const q = s => talkEl.querySelector(s);
-  if (q('[data-reg]')) q('[data-reg]').onclick = () => { G.rank = 0; G.rankPts = 0; sys('Du bist jetzt registrierter Abenteurer: Rang F!'); sfx('quest'); unlockTitle('Abenteurer der Gilde', 'Zugang zu Gildenaufträgen'); closeOverlay(); };
+  if (q('[data-reg]')) q('[data-reg]').onclick = () => { G.rank = 0; G.rankPts = 0; sys('Du bist jetzt registrierter Abenteurer: Rang F!'); sfx('quest'); unlockTitle('Abenteurer der Gilde', 'Darf Bitten vom Dorfbrett annehmen'); closeOverlay(); };
   if (q('[data-turnall]')) q('[data-turnall]').onclick = () => {
-    for (const qq of Object.values(G.quests).filter(q => q.giver === 'Rezeption' && questDone(q))){ if (qq.type === 'fetch') takeItems({[qq.item]:qq.n}); G.gold += qq.gold; addXp(qq.xp); delete G.quests[qq.id]; G.done[qq.id] = true; addRankPts(qq.rp || 1); sys(`Auftrag abgeschlossen: ${qq.title} (+${qq.gold} Gold)`); }
+    for (const qq of Object.values(G.quests).filter(q => q.giver === 'Rezeption' && questDone(q))){ if (qq.type === 'fetch') takeItems({[qq.item]:qq.n}); G.gold += qq.gold; addXp(qq.xp); delete G.quests[qq.id]; G.done[qq.id] = true; addRankPts(qq.rp || 1); brettDank(qq); sys(`Auftrag abgeschlossen: ${qq.title} (+${qq.gold} Gold)`); }
     sfx('quest'); closeOverlay(); saveGame(false);
   };
 }
-function boardQuests(t){
-  const sorted = CAVES.slice().sort((a,b) => Math.hypot(a.x-t.x,a.z-t.z) - Math.hypot(b.x-t.x,b.z-t.z));
-  const c1 = sorted[0], c2 = CAVES[0];
-  const near = camps.filter(c => Math.hypot(c.x-t.x, c.z-t.z) < 800), lvl = near.length ? Math.min(...near.map(c => c.lvl)) : 1;
-  const kinds = [...new Set(near.flatMap(c => c.comp))];
-  const k1 = kinds[2] || kinds[0] || 'wolf', k2 = kinds[3] || kinds[1] || 'slime';
-  const list = [
-    {type:'visit', place:'cave:'+c2.id, title:`Erkundung: ${c2.name}`, intro:'', gold:60, xp:120, rp:1},
-    {type:'depth', cave:c2.id, floor:3, title:`Vorstoß: ${c2.name} Ebene 3`, intro:'', gold:150, xp:300, rp:2},
-    {type:'hunt', kind:k1, n:6, title:`Gildenjagd: ${MON[k1].n}`, intro:'', gold:40 + lvl*15, xp:60*lvl, rp:1},
-    {type:'fetch', item:MON[k2].drop, n:5, title:`Lieferung: ${ITEMS[MON[k2].drop].n}`, intro:'', gold:50 + lvl*12, xp:50*lvl, rp:1},
-    {type:'depth', cave:c2.id, floor:5, title:`Wächter der Tiefe besiegen`, intro:'', gold:400, xp:800, rp:3},
-    {type:'visit', place:'cave:'+c1.id, title:`Erkundung: ${c1.name}`, intro:'', gold:80, xp:150, rp:1},
-    {type:'depth', cave:c1.id, floor:2, title:`Vorstoß: ${c1.name} Ebene 2`, intro:'', gold:200, xp:400, rp:2},
-  ];
-  return list.map((q,i) => Object.assign(q, {id:`${t.id}_board_${i}`, giver:'Rezeption', town:t.id}));
-}
-function openBoard(t){
-  if (G.rank !== undefined) G.tutBoard = true;
-  openOverlay('talk'); sfx('talk');
-  const list = boardQuests(t).filter(q => !G.done[q.id]).slice(0, 5);
-  const rows = list.map(q => { const act = G.quests[q.id]; return `<div class="qbox"><b>${esc(q.title)}</b> <span class="dim">· +${q.gold} Gold · ${q.rp} Rangpunkt${q.rp > 1 ? 'e' : ''}</span><br>${questText(q)}<br>${act ? `<span class="${questDone(act) ? 'ok' : 'dim'}">${questDone(act) ? 'Erledigt – an der Rezeption abgeben' : 'Angenommen · ' + questProgText(act)}</span>` : G.rank === undefined ? '<span class="dim">Erst an der Rezeption registrieren</span>' : `<button class="btn" data-take="${q.id}">Annehmen</button>`}</div>`; }).join('');
-  talkEl.innerHTML = `<div class="who">Aushängebrett <span class="dim">· Gilde von ${esc(t.name)} · ${rankName()}</span></div>${rows || '<p>Alle Aufträge sind erledigt. Großartig!</p>'}<div class="menu row"><button class="btn" data-bye>Schließen</button></div>`;
-  talkEl.dataset.npc = '';
-  for (const b of talkEl.querySelectorAll('[data-take]')) b.onclick = () => { const q = boardQuests(t).find(q => q.id === b.dataset.take); q.start = q.type === 'hunt' ? (G.killsBy[q.kind]||0) : 0; G.quests[q.id] = q; sys(`Gildenauftrag angenommen: ${q.title}`); questProgress(); openBoard(t); };
-}
-
 // ---------- Gilde: Trophäen (besiegte Wächter) und Bestenliste der Abenteurer
 function guildTrophies(){
   const out = [];
@@ -8961,7 +8934,7 @@ function twFinish(){
 const TW_STEP = 24;   // ms pro Buchstabe
 function twAnimate(){
   const who = talkEl.querySelector('.who'), whoTxt = who ? who.textContent : '';
-  const targets = [...talkEl.querySelectorAll(':scope > p, :scope > div:not(.who):not(.btns):not(.menu)')].filter(el => !el.querySelector('button, input, select, canvas'));
+  const targets = [...talkEl.querySelectorAll(':scope > p, :scope > div:not(.still):not(.who):not(.btns):not(.menu)')].filter(el => !el.querySelector('button, input, select, canvas'));
   const txt = targets.map(t => t.textContent).join('|');
   if (!txt.trim() || txt === TW.last){ TW.last = txt; twFinish(); return; }
   TW.t0 = performance.now(); TW.last = txt; TW.base = 260 + (twHash(whoTxt.split('·')[0]) % 360);
@@ -9109,7 +9082,7 @@ function tutStep(){
   }
   if (!G.tutBoard){
     if (!inGuild) return {x:door.x, z:door.z, text:`Geh zurück in die <b>Gilde</b> und schau dir das Aushängebrett an.`};
-    const b = spot('Aushängebrett') || spot('Treppe nach unten'); if (b) return {x:b.x, z:b.z, text:`Am <b>Aushängebrett</b> findest du Gildenaufträge. Nimm einen an!`};
+    const b = spot('Aushängebrett') || spot('Treppe nach unten'); if (b) return {x:b.x, z:b.z, text:`Am <b>Aushängebrett</b> hängen Bitten aus dem Dorf. Übernimm eine!`};
     return null;
   }
   G.tut = 99; tutEndPending = true; sfx('level'); saveGame(false);
@@ -9120,7 +9093,7 @@ function gildeZiel(){
   if (mode !== 'int' || !inside || inside.kind !== 'guild' || inside.ruhe) return null; const spot = l => inside.spots.find(s => s.label.indexOf(l) === 0), zu = (l, text) => { const s = spot(l) || spot('Treppe nach unten'); return s ? {x:s.x, z:s.z, text} : null; };
   if (G.rank === undefined) return zu('Rezeption', 'Sprich mit der <b>Rezeption</b> und lass dich als Abenteurer registrieren.');
   if (Object.values(G.quests).some(q => q.giver === 'Rezeption' && questDone(q))) return zu('Rezeption', 'Auftrag erledigt! Hol dir an der <b>Rezeption</b> deine Belohnung.');
-  return G.tutBoard ? null : zu('Aushängebrett', 'Am <b>Aushängebrett</b> findest du Gildenaufträge. Nimm einen an!');
+  return G.tutBoard ? null : zu('Aushängebrett', 'Am <b>Aushängebrett</b> hängen Bitten aus dem Dorf. Übernimm eine!');
 }
 function updateTutorial(dt){
   tutT -= dt; tutPhase += dt;
@@ -11168,13 +11141,99 @@ function openBuch(tab){
   if (buchTab === 'som') body = `<div class="dim">${art.filter(buchSah).length} von ${art.length} Arten gesehen, ${art.filter(k => buchBesiegt(k) && buchUntersucht(k)).length} Seiten voll. Eine Seite ist voll, wenn du die Art besiegt und eine Probe von ihr im Labor untersucht hast.</div>` + Object.entries(SOM_GRP).map(([g, [gn, , gc]]) => `<h3 style="color:${gc}">${gn}</h3><div class="bgrid">${art.filter(k => SOM_ART[k][0] === g).map(k => { const m = MON[k], tag = B.som[k] ? `<div class="btag">Tag ${B.som[k]}</div>` : ''; if (!buchSah(k)) return `<div class="bs leer"><div class="bq">?</div><div class="bn">Noch nie gesehen</div><div class="dim">Vielleicht: ${somOrt(k)}</div></div>`; if (!buchOffen(k)) return `<div class="bs">${mobImg('~' + k)}<div class="bn">Unbekannt</div>${tag}<p>${BUCH_SOM[k][0]}</p></div>`;
       const pr = buchProbe(k), bs = buchBesiegt(k), un = buchUntersucht(k); return `<div class="bs${bs && un ? ' voll' : ''}">${mobImg(k)}<div class="bn">${esc(m.n)}</div>${bs && un ? voll : ''}${tag}<p>${BUCH_SOM[k][0]}</p><p><b>Herkunft</b> ${SOM_ART[k][1]}</p><p><b>Lebensraum</b> ${somOrt(k)}</p><p><b>Verhalten</b> ${BUCH_SOM[k][1]}</p>${bs && un ? '' : `<div class="bf">Fehlt noch: ${bs ? `eine Probe untersuchen (${pr.map(d => esc(ITEMS[d].n)).join(' oder ')})` : 'eines besiegen'}</div>`}</div>`; }).join('')}</div>`).join('');
   else if (buchTab === 'leute') body = `<div class="dim">Damit ich niemanden vergesse. Eine Seite ist voll, wenn der Mensch wieder wach ist.</div><div class="bgrid zwei">${S.map(s => `<div class="bs${s.wach ? ' voll' : ''}"><div class="bn">${esc(s.n)}</div>${s.wach ? voll : ''}<div class="btag">${s.wach ? 'ist wach' : 'schläft'} · ${s.seit}</div><p>${s.t}</p></div>`).join('') || '<div class="bs leer"><p>Hier steht noch niemand.</p></div>'}</div>`;
+  else if (buchTab === 'bitte') body = `<div class="dim">Wem ich geholfen habe. Die Bitten hängen am Brett in der Gilde.</div><div class="bgrid eins">${(B.bitten || []).slice().reverse().map(b => `<div class="bs voll"><div class="bn">${esc(b.t)}</div><div class="btag">${esc(b.w)}${b.o ? ', ' + esc(b.o) : ''} · Tag ${b.d}</div><p>${esc(b.s)}</p></div>`).join('') || '<div class="bs leer"><p>Noch leer. In der Gilde hängen bestimmt Zettel.</p></div>'}</div>`;
   else body = `<div class="dim">Was andere hinterlassen haben. Eine Seite ist voll, wenn alles darauf gefunden ist.</div><div class="bgrid eins">${F.map(f => `<div class="bs${f.voll ? ' voll' : f.teile.length ? '' : ' leer'}"><div class="bn">${f.voll || f.teile.length ? esc(f.n) : '? ? ?'}</div>${f.voll ? voll : ''}${f.stand ? `<div class="btag">${f.stand}</div>` : ''}${f.teile.length ? f.teile.map(([d, t]) => `<p><b>${d}</b> ${t}</p>`).join('') : `<p>${f.wo}</p>`}</div>`).join('')}</div>`;
   if (overlay !== 'craft') openOverlay('craft'); craftEl.dataset.mode = 'buch';
-  craftEl.innerHTML = `<button class="btn x" data-close aria-label="Schließen">✕</button><h2>Tagebuch</h2><div class="dim">${Object.keys(B.voll || {}).length} volle Seiten · Labor ${proz} % schneller${proz >= 25 ? ' (mehr geht nicht)' : ''}</div><div class="tabs">${[['som', 'Somniden'], ['leute', 'Schläfer'], ['fund', 'Fundstücke']].map(([k, n]) => `<button class="tab${k === buchTab ? ' on' : ''}" data-bt="${k}">${n}</button>`).join('')}</div><div class="buch">${body}</div>`;
+  craftEl.innerHTML = `<button class="btn x" data-close aria-label="Schließen">✕</button><h2>Tagebuch</h2><div class="dim">${Object.keys(B.voll || {}).length} volle Seiten · Labor ${proz} % schneller${proz >= 25 ? ' (mehr geht nicht)' : ''}</div><div class="tabs">${[['som', 'Somniden'], ['leute', 'Schläfer'], ['fund', 'Fundstücke'], ['bitte', 'Bitten']].map(([k, n]) => `<button class="tab${k === buchTab ? ' on' : ''}" data-bt="${k}">${n}</button>`).join('')}</div><div class="buch">${body}</div>`;
   craftEl.querySelector('[data-close]').onclick = () => closeOverlay(); for (const b of craftEl.querySelectorAll('[data-bt]')) b.onclick = () => { sfx('click'); openBuch(b.dataset.bt); craftEl.scrollTop = 0; }; mobStart();
 }
 { const um = () => { if (overlay === 'craft' && craftEl.dataset.mode === 'buch') closeOverlay(); else if (!CUT.on && G && started && mode !== 'start') openBuch(); };
   $('bBuch').onclick = um; addEventListener('keydown', e => { if (e.code !== 'KeyB' || e.repeat || CUT.on || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return; if (!overlay || overlay === 'craft' && craftEl.dataset.mode === 'buch') um(); }); }
+// ============================================================ Das Dorfbrett in der Gilde: Bitten der Leute statt namenloser Aufträge
+// Alle zwei Tage hängen neue Zettel. Einen Teil übernehmen andere Dorfbewohner. Lohn: etwas Gold, Material fürs Labor, ein Satz im Tagebuch, Rangpunkte
+// Zettel: q.v = Vorlage, q.wer = wer bittet, q.lohn = {Gegenstand:Anzahl}. giver bleibt 'Rezeption', damit Pfeile und alte Aufträge weiter gelten
+// Jedes Dorf hat eigene Leute: Beruf aus der Vorlage, Name aus Dorf und Beruf
+const BRETT_W = ['Weberin', 'Imkerin', 'Hebamme', 'Müllerin', 'Witwe'], BRETT_M = ['Fischer', 'Schreiner', 'Töpfer', 'Hirte', 'Fuhrmann', 'Köhler', 'Lehrer'];
+const BRETT_NW = ['Alma', 'Juna', 'Rike', 'Tilda', 'Marga', 'Grete', 'Lotte', 'Wilma', 'Edda', 'Frieda', 'Irma', 'Käthe', 'Selma'], BRETT_NM = ['Henk', 'Ole', 'Karl', 'Bero', 'Jost', 'Veit', 'Anselm', 'Kuno', 'Till', 'Lorenz', 'Matthis', 'Ruben', 'Hannes', 'Piet', 'Alwin', 'Falk', 'Gregor'];
+const brettName = (t, b) => { const i = BRETT_W.indexOf(b), T = TOWNS.indexOf(t); return `${b} ${i >= 0 ? BRETT_NW[(T*5 + i) % BRETT_NW.length] : BRETT_NM[(T*7 + BRETT_M.indexOf(b)) % BRETT_NM.length]}`; };
+const BRETT_HOL = {   // Gegenstand: [Titel, Bitte, Satz fürs Tagebuch]
+  wolle:['Eine Decke mehr', 'In der Schlafhalle ist es nachts kalt. Frieren können sie, nur sagen können sie es nicht. Mit Wolkenflaum füttere ich ihnen eine Decke.', 'Aus dem Flaum ist eine Decke geworden. Sie liegt jetzt auf dem Bett am Fenster.', ['Weberin']],
+  feder:['Splitter für den Funker', 'Emil in Stillwasser kratzt die Kontakte an seinem Funkgerät mit Flügelsplittern sauber. Er würde nie jemanden darum bitten. Ich schon.', 'Emils Funkgerät rauscht wieder leiser. Er behauptet, das habe er allein geschafft.', null],
+  kuhleder:['Eine Unterlage für meinen Vater', 'Mein Vater schläft in der Kammer nach Norden. Der Boden ist eiskalt. Plattenleder unter die Matratze, mehr will ich gar nicht.', 'Das Leder liegt unter der Matratze. Seine Hände sind jetzt warm, sagt sie.', BRETT_W],
+  wolfsfell:['Ein Seil für den Brunnen', 'Das Brunnenseil ist gerissen. Seit drei Tagen gehen wir für jeden Eimer bis zum Bach. Rankenfaser hält ewig.', 'Der Brunnen läuft wieder. Die Kinder streiten sich, wer kurbeln darf.', null],
+  stachel:['Nadeln aus Stacheln', 'Mir ist die letzte gute Nadel abgebrochen. Radstacheln gehen auch, man muss sie nur anbohren.', 'Mit einem Radstachel hat sie elf Säcke genäht. Der zwölfte ist ein Kissen geworden.', ['Müllerin']],
+  sporen:['Licht am Bett', 'Meine Tochter schläft seit dem Herbst. Kerzen darf ich nachts nicht brennen lassen. Leuchtsporen in einem Glas wären schön.', 'Neben dem Bett seiner Tochter steht jetzt ein Glas, das leuchtet. Er hat mich nicht angesehen, als er sich bedankt hat.', BRETT_M],
+  schleimgel:['Salbe für die Schläfer', 'Vom langen Liegen werden die Schläfer wund. Schleimgel kühlt. Es riecht furchtbar, aber es hilft.', 'Aus dem Gel wurde Salbe. Ich habe beim Rühren geholfen und rieche noch danach.', ['Hebamme']],
+  kroetenhaut:['Trinken im Schlaf', 'Die Schläfer trinken nur in winzigen Schlucken. Mit einem Blubbsack geht es tropfenweise, dann verschluckt sich keiner.', 'Der Wasserbeutel tropft genau richtig. Sie hat eine Stunde danebengesessen und mitgezählt.', ['Hebamme']],
+  wurzel:['Ein Zaun, der hält', 'Lebendwurzeln wachsen in der Erde weiter. Ich will damit den Zaun am Hühnerstall flicken.', 'Der Zaun am Hühnerstall treibt schon Blätter.', null],
+  sonnenkern:['Laternen für den Weg', 'Der Weg zur Schlafhalle ist nachts stockdunkel. Mit Glimmkernen im Glas findet man hin, ohne Öl zu verbrennen.', 'Am Weg zur Schlafhalle leuchten jetzt drei Gläser. Man sieht sie von Weitem.', null],
+  hauer:['Ein Tisch für alle', 'Unser Tisch ist zu klein geworden, seit die Nachbarn mitessen. Baumscheiben geben eine gute Platte.', 'Am neuen Tisch sitzen jetzt elf Leute. Zwei Plätze lassen sie frei, für die, die noch schlafen.', ['Schreiner']],
+  fischschuppe:['Ein Fenster aus Haut', 'Fensterglas gibt es keins mehr. Segelhaut lässt Licht durch, wenn man sie straff spannt.', 'Durch das kleine Fenster fällt jetzt Licht. Das ganze Dorf war schauen.', null],
+  pilzgeweih:['Das Dach vom Hühnerstall', 'Es regnet in den Hühnerstall. Ein Sporenschirm obendrauf, und die Damen legen wieder.', 'Auf dem Hühnerstall sitzt jetzt ein Hut. Die Hühner legen wieder.', ['Witwe']],
+  steinschale:['Der Mahlstein', 'Mein Mahlstein ist gesprungen. Turmstein ist härter als alles, was hier im Bach liegt.', 'Das Mehl ist wieder fein. Zum Dank gab es Brot ohne Sand darin.', ['Müllerin']],
+  augenlinse:['Eine Lesehilfe', 'Meine Augen werden schlechter, und das Schulbuch wird nicht größer. Durch so eine Blütenlinse könnte es gehen.', 'Er hat das ganze Schulbuch noch einmal gelesen. Laut. Allen.', ['Lehrer']],
+  brecherhorn:['Pfosten für das Tor', 'Das Dorftor hängt schief, und die Pfosten sind morsch. Brecherknochen fault nicht.', 'Das Tor schließt wieder. Die Kinder behaupten, die Pfosten knurren nachts.', null],
+  '*':['Dringend gesucht', 'Ich brauche {n}× {was}. Fragt nicht wofür, es wird eine Überraschung.', 'Die Überraschung war ein Windspiel am Dorftor. Es klappert die ganze Nacht.', null],
+};
+const BRETT_JAGD = [   // [Titel, Bitte, Satz fürs Tagebuch]
+  ['Schritte in der Nacht', 'Nachts schleicht etwas um die Schlafhalle. Es kratzt an der Wand, genau dort, wo mein Junge liegt. Den Spuren nach: {was}.', 'Es kratzt nicht mehr an der Wand. Sie hat zum ersten Mal durchgeschlafen, neben ihrem Jungen auf dem Stuhl.', BRETT_W],
+  ['Der Zaun, zum dritten Mal', 'Dreimal habe ich den Zaun geflickt, dreimal lag er am Morgen wieder da. Ich habe die Spuren gesehen: {was}.', 'Der Zaun steht. Er hat ihn trotzdem noch einmal nachgemessen.', ['Hirte', 'Schreiner']],
+  ['Der Weg zum Wasser', 'Meine Tochter holt morgens Wasser. Seit einer Woche steht etwas am Weg und geht nicht weg. {was}, sagt sie.', 'Das Mädchen holt wieder Wasser. Sie pfeift dabei, damit alle es hören.', null],
+  ['Die Karre steht still', 'Mit der Ladung traue ich mich nicht mehr durch. Zweimal ist mir das Pferd durchgegangen. Der Grund steht am Weg: {was}.', 'Die Karre ist angekommen. Auf dem Bock saß er mit geradem Rücken wie ein König.', ['Fuhrmann']],
+];
+const BRETT_GROSS = [
+  ['Etwas Großes', 'Wir haben es nur einmal gesehen, und seitdem geht keiner mehr hinaus. {was}, da sind sich alle einig. Bitte geht nicht unvorbereitet.', 'Es war noch größer, als sie gesagt haben. Danach haben wir lange auf der Mauer gesessen und nichts geredet.'],
+  ['Was vor uns niemand geschafft hat', 'Zwei sind losgezogen und humpelnd zurückgekommen. {was}, mehr haben sie nicht erzählt. Wer es schafft, bekommt mehr als nur Dank.', 'Die zwei, die vor mir dort waren, haben mir die Hand gegeben. Einer hat gelacht, einer nicht.'],
+];
+const BRETT_WEG = [['Ein Brief', 'Meine Schwester wohnt in {was}. Ich schreibe ihr jeden Monat, aber der Bote kommt nicht mehr. Nimmst du den Brief mit?', 'Der Brief ist angekommen. Sie hat ihn gleich an der Tür gelesen, zweimal.'], ['Saatgut für die Nachbarn', 'In {was} ist die halbe Ernte erfroren. Wir haben noch einen Beutel Saatgut. Bring ihn hin, sie sollen nicht erst fragen müssen.', 'Aus unserem Saatgut wächst jetzt auch dort etwas. Im Herbst wollen sie einen Beutel zurückschicken.']];
+const brettZeit = () => Math.floor((G.day || 1)/2);
+const brettRng = s => { let a = 2166136261; for (const c of s) a = Math.imul(a ^ c.charCodeAt(0), 16777619); return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0)/4294967296; }; };
+const BRETT_LABOR = ['wolle', 'sonnenkern', 'fleisch'];   // klar, wach, stark: daraus entstehen die Mittel
+function brettZettel(t, P = brettZeit()){
+  const r = brettRng(t.id + P), w = L => L[Math.floor(r()*L.length)], nah = camps.filter(c => !c.tut && Math.hypot(c.x - t.x, c.z - t.z) < 700).sort((a, b) => Math.hypot(a.x - t.x, a.z - t.z) - Math.hypot(b.x - t.x, b.z - t.z)), weit = camps.filter(c => Math.hypot(c.x - t.x, c.z - t.z) < 1100), lvl = nah.length ? nah[0].lvl : 1;
+  const arten = [...new Set(nah.flatMap(c => c.comp))].filter(k => MON[k]), wild = arten.filter(k => !MON[k].neutral && MON[k].hp < 160), gross = [...new Set(weit.flatMap(c => c.comp))].filter(k => MON[k] && !MON[k].neutral).sort((a, b) => MON[b].hp - MON[a].hp), leute = [...BRETT_W, ...BRETT_M], out = [];
+  const wer = L => { const F = leute.filter(b => (L || leute).includes(b)), b = F.length ? w(F) : w(leute); leute.splice(leute.indexOf(b), 1); return brettName(t, b); };
+  const lohn = n => ({[w(BRETT_LABOR)]:n}), neu = (v, V, o) => out.push(Object.assign({v, wer:wer(V[3]), rang:0, rp:1}, o)), fuell = (s, was, n) => s.replace(/\{was\}/g, was).replace(/\{n\}/g, n);
+  const dinge = [...new Set(arten.map(k => MON[k].drop).filter(d => d && ITEMS[d]))]; for (let i = 0; i < 2; i++){ const D = dinge.filter(d => { const L = (BRETT_HOL[d] || [])[3]; return !L || L.some(b => leute.includes(b)); }); if (!D.length) break; const item = w(D.slice(0, 4)); dinge.splice(dinge.indexOf(item), 1); const k = BRETT_HOL[item] ? item : '*', V = BRETT_HOL[k], n = 2 + i; neu('h_' + item, V, {type:'fetch', item, n, title:V[0], intro:fuell(V[1], ITEMS[item].n, n), gold:25 + lvl*8, xp:35*lvl + 20, lohn:lohn(2)}); }
+  { const nb = TOWNS.filter(o => o !== t).sort((a, b) => Math.hypot(a.x - t.x, a.z - t.z) - Math.hypot(b.x - t.x, b.z - t.z)).slice(0, 2), o = w(nb), i = Math.floor(r()*BRETT_WEG.length), V = BRETT_WEG[i]; neu('w_' + i, V, {type:'visit', place:'town:' + o.id, title:V[0], intro:fuell(V[1], o.name), gold:30 + lvl*8, xp:40*lvl + 20, lohn:lohn(2)}); }
+  for (const [rang, rp] of [[0, 1], [2, 2]]) if (wild.length){ const kind = wild.splice(rang ? wild.reduce((m, k, i) => MON[k].hp > MON[wild[m]].hp ? i : m, 0) : Math.floor(r()*Math.min(4, wild.length)), 1)[0], i = (Math.floor(r()*2)*2 + (rang ? 1 : 0)), V = BRETT_JAGD[i]; neu('j_' + i, V, {type:'hunt', kind, n:3, title:V[0], intro:fuell(V[1], MON[kind].n), gold:40 + lvl*12 + rang*20, xp:55*lvl + 20, rang, rp, lohn:lohn(2 + rang/2)}); }
+  for (const q of out) if (q.kind && gross.includes(q.kind)) gross.splice(gross.indexOf(q.kind), 1);
+  if (gross.length){ const kind = gross[Math.floor(r()*Math.min(2, gross.length))], i = Math.floor(r()*BRETT_GROSS.length), V = BRETT_GROSS[i]; neu('g_' + i, V, {type:'hunt', kind, n:1, title:V[0], intro:fuell(V[1], MON[kind].n), gold:150 + lvl*20, xp:110*lvl, rang:4, rp:3, lohn:lohn(5)}); }
+  out.forEach((q, i) => Object.assign(q, {id:`${t.id}_bitte_${P}_${i}`, giver:'Rezeption', town:t.id}));
+  // Ein Zettel ist schon vergeben: Andere im Dorf packen auch mit an. Nie die Jagd für Anfänger, damit immer etwas zu tun bleibt
+  const frei = out.filter(q => q.rang === 0 && q.type !== 'hunt'); if (frei.length > 1) w(frei).von = leute.length && r() < 0.8 ? brettName(t, w(leute)) : 'Enno vom Mühlhof';
+  return out;
+}
+// Erkundungen und Wächter bleiben als feste Aufträge des Gildenmeisters, mit ihren alten Kennungen
+function brettFest(t){
+  const c1 = CAVES.slice().sort((a, b) => Math.hypot(a.x - t.x, a.z - t.z) - Math.hypot(b.x - t.x, b.z - t.z))[0], c2 = CAVES[0];
+  return [[0, {type:'visit', place:'cave:' + c2.id, title:`Erkundung: ${c2.name}`, gold:60, xp:120, rp:1}], [1, {type:'depth', cave:c2.id, floor:3, title:`Vorstoß: ${c2.name} Ebene 3`, gold:150, xp:300, rp:2}], [4, {type:'depth', cave:c2.id, floor:5, title:'Wächter der Tiefe besiegen', gold:400, xp:800, rp:3}], [5, {type:'visit', place:'cave:' + c1.id, title:`Erkundung: ${c1.name}`, gold:80, xp:150, rp:1}], [6, {type:'depth', cave:c1.id, floor:2, title:`Vorstoß: ${c1.name} Ebene 2`, gold:200, xp:400, rp:2}]]
+    .map(([i, q]) => Object.assign(q, {intro:'', id:`${t.id}_board_${i}`, giver:'Rezeption', town:t.id}));
+}
+const brettLohn = q => [`${q.gold} Gold`, ...Object.entries(q.lohn || {}).map(([k, n]) => `${n}× ${esc(ITEMS[k].n)}`), `${q.rp || 1} Rangpunkt${(q.rp || 1) > 1 ? 'e' : ''}`].join(' · ');
+function openBoard(t){
+  if (G.rank !== undefined) G.tutBoard = true;
+  openOverlay('talk'); sfx('talk'); const P = brettZeit(), rang = G.rank ?? -1; for (const k in G.done){ const m = k.match(/_bitte_(\d+)_/); if (m && +m[1] < P - 2) delete G.done[k]; }
+  const Z = brettZettel(t), alt = Object.values(G.quests).filter(q => q.town === t.id && q.giver === 'Rezeption' && /_bitte_|_board_[23]$/.test(q.id) && !Z.some(z => z.id === q.id)), fest = brettFest(t).filter(q => !G.done[q.id]).slice(0, 2);
+  const karte = q => { const act = G.quests[q.id], fertig = G.done[q.id], zu = (q.rang || 0) > rang && !act, ok = act && questDone(act);
+    const unten = fertig ? '<span class="ok">Erledigt. Danke!</span>' : q.von && !act ? `<span class="dim">Übernommen von ${esc(q.von)}</span>` : act ? `<span class="${ok ? 'ok' : 'dim'}">${ok ? 'Erledigt. Hol dir den Dank an der Rezeption ab.' : 'Angenommen · ' + questProgText(act)}</span>` : rang < 0 ? '<span class="dim">Erst an der Rezeption anmelden</span>' : zu ? `<span class="dim">Ab Rang ${RANKS[q.rang]}</span>` : `<button class="btn" data-take="${q.id}">Ich helfe</button>`;
+    return `<div class="qbox still" style="display:block${fertig || q.von && !act || zu ? ';opacity:.62' : ''}"><b>${esc(q.title)}</b>${q.wer ? ` <span class="dim">· ${esc(q.wer)}</span>` : ''}${q.intro ? `<div style="margin:4px 0">„${esc(q.intro)}“</div>` : '<br>'}${questText(q)}<div class="dim">${brettLohn(q)}</div>${unten}</div>`; };
+  const frueher = brettZettel(t, P - 1).filter(q => q.von).map(q => `${esc(q.von)} hat ${esc(q.wer)} geholfen („${esc(q.title)}“).`);
+  talkEl.innerHTML = `<div class="who">Aushängebrett <span class="dim">· ${esc(t.name)} · ${rankName()}</span></div>${frueher.length ? `<div class="dim still" style="margin:6px 0">${frueher.join(' ')}</div>` : ''}${[...alt, ...Z].map(karte).join('')}${fest.length ? `<div class="dim still" style="margin-top:12px">Vom Gildenmeister</div>${fest.map(karte).join('')}` : ''}<div class="menu row"><button class="btn" data-bye>Schließen</button></div>`;
+  talkEl.dataset.npc = '';
+  for (const b of talkEl.querySelectorAll('[data-take]')) b.onclick = () => { const q = [...Z, ...fest].find(q => q.id === b.dataset.take); if (!q || G.quests[q.id]) return; q.start = q.type === 'hunt' ? (G.killsBy[q.kind] || 0) : 0; G.quests[q.id] = q; sys(q.wer ? `${q.wer} zählt auf dich: ${q.title}` : `Auftrag angenommen: ${q.title}`); questProgress(); openBoard(t); };
+}
+// Abgeben an der Rezeption: Lohn, Dank und ein Satz im Tagebuch
+const brettSatz = q => { const [a, i] = [q.v[0], q.v.slice(2)], V = a === 'h' ? BRETT_HOL[i] || BRETT_HOL['*'] : a === 'j' ? BRETT_JAGD[i] : a === 'g' ? BRETT_GROSS[i] : BRETT_WEG[i]; return V[2].replace(/\{was\}/g, a === 'h' ? ITEMS[i].n : ''); };
+function brettDank(q){
+  if (q.lohn) for (const k in q.lohn) addItem(k, q.lohn[k]);
+  if (!q.v) return; const B = buch(); (B.bitten = B.bitten || []).push({t:q.title, w:q.wer, o:(townById(q.town) || {}).name || '', d:G.day || 1, s:brettSatz(q)}); if (B.bitten.length > 60) B.bitten.shift(); B.neu++;
+}
+// Neuer Rang: Geschenk der Gilde
+function brettRang(){
+  const r = G.rank; if (r < 2) return; const lv = G.level, L = Object.entries(GEAR).filter(([, g]) => (g.lvl || 1) <= lv + 2 && (g.lvl || 1) >= lv - 8 && g.slot !== 'weapon'), W = L.length ? L : Object.entries(GEAR).filter(([, g]) => (g.lvl || 1) <= lv); if (!W.length) return;
+  const [k, g] = W[Math.floor(Math.random()*W.length)]; makeGear(k, Math.min(4, r - 1)); sys(`Die Gilde schenkt dir zum neuen Rang: ${g.n}. Am Brett hängen jetzt auch schwerere Bitten.`);
+}
 
 // ============================================================ Entwickler-Optionen (Startbildschirm → Optionen, dann im Spielmenü)
 // Zum Testen: Level ändern, auf der Karte springen, Filme und Aufgaben der Geschichte auslösen.
@@ -11466,7 +11525,7 @@ function frame(now){
   mmT -= dt; if (mmT <= 0 || mmYaw !== camView.yaw && mmT < 0.066){ mmT = 0.1; mmYaw = camView.yaw; drawMinimap(); }   // beim Drehen der Kamera öfter
 }
 requestAnimationFrame(frame);
-window.__fb = {hourOf, saveData, loadGame, camps, questsFor, questPoint, lagerSoll, frT:(x, z) => inLake(x, z, 6) ? "s" : inRiver(x, z, 6) ? "f" : inTown(x, z, 8) ? "D" : terrH(x, z) > 0.35 ? "b" : oldCityAt(x, z, 4) ? "S" : covered(x, z) ? "c" : RUINS.some(q => Math.hypot(q.x - x, q.z - z) < 15*q.size + 5) ? "R" : nearAB(x, z, 12) ? "A" : roadPath.some(s => segDist(x, z, s) < 3) ? "w" : ".", AUSF, AB_LUECKE, nele:{neleMoment, neleSt, NELE_MOMENTE},gebiete:() => aktGebiete(), PFAD, amPfad, gildeZiel, autoZiel, baumGemeint, ortTafeln, buch:{openBuch, buchTick, buchVoll, buchBonus, buchSchlaefer, buchFunde, HALTE, BUCH_SOM}, klima:{OLDC, LAGER, halle:() => enterBuilding(HALLE), muedeTick, muedeWert, muedeKraft, muedeTempo, umgOrt, UMG_ORT, get UMG(){ return UMG; }, get AC(){ return AC; }, get bus(){ return sfxBus; }}, drin:() => inside, som:{mobBild, SOM_ART, SOM_GRP, somOrt, somQuelle, labFuell, haltLesen, schrankNehmen, folgeZiel, questPoint, devFlug, labInfo:v => { labInfo = v; openLab(); }, WIRK, LAB_UP, sampleProps, needName, openLibrary}, a4:{SCHIFF, SIEDLER, JONA_NPC, heilFuer, aktKabine, aktBluete}, a3:{FUNDE, TURM, fundNehmen, aktSender, aktMarke, schutzFuer, aktNpc, dun:() => dun}, dev:{DEV, openDev, devHin, devLevel, devAkt, devFrei, devAlt, devZurueck, DEV_FILM}, camView, drawMinimap, weaponModel, limbs, body, dump:() => ({ITEMS, GEAR, WT, MEDS, POTION_RECIPES, STATIONS, ENCH, GRP, IC:Object.keys(IC), WT_ICON, SLOTS_EQ, INV_CATS}), LO:LOOK_OPTS, POST, RU, drawFrame, mus:() => ({cur:curTrack, vol:curNode && +curNode.g.gain.value.toFixed(2), mode:musicMode, h:+hourOf(G.clock).toFixed(1), ac:AC && AC.state}), chunks, folk:{FOLK, FOLK_T, AIR, FISCH, DUST}, makeHorse, houses, get cullN(){ return cullN; }, get rushV(){ return rushV; }, set rushV(v){ rushV = v; }, get mountMesh(){ return mountMesh; }, buildBody, buildWeapon, paintOps, hazards, castPattern, PATTERNS, get G(){ return G; }, setMounted: typeof setMounted === 'function' ? setMounted : null, grid, tgrid, bigObs, GRID, scene, renderer, ITEMS, POTION_RECIPES, STATIONS, roadPath, inLake, segDist, resolve, film:{FILME, playFilm, openFilmarchiv, csEnd}, kron:{KRON, LAGER, TIEFEN, openLager, lagerDa, lagerBau, altPlatz, redZone}, aktx:{AKT2, aktArchiv, NELE_NPC, halleNeu, aktLaden, aktSchritt, aktZiel, aktTick, aktRedet, aktJona, HALLE, AKT1, aktNpc}, get inside(){ return inside; }, labx:{lab, openLab, labTick, sampleProps, MEDS}, oldw:{oldGrid:() => OLD_GRID, OLDC, OLDB, DECKS, oldBlockAt, ABSEG, RIVERS, inWater, LAKES, inRiver, oldDeckAt}, RUINS, mapCanvas, HOME, HALF, TOWNS, LAKES, openRuinChest, camps, get musicHold(){ return musicHold; }, get musicMode(){ return musicMode; }, openClerk, openTrophies, openLibrary, rollDamage, xpNext, maxHp, get camera(){ return camera; }, CUT, caveGate, buildBody, openEnchant, shots, rangedAttack, GOPS, FENCE_OBS, get TUT_CAMP(){ return TUT_CAMP; }, tutStep, questsFor, setMounted, buildMount, Enemy, applyStart, playMusic, audioInit, get AC(){ return AC; }, get theme(){ return theme; }, get master(){ return master; }, player, enemies, camps, act, damagePlayer, openOverlay, closeOverlay, saveGame, readSave, TOWNS, CAVES, MOUNTAINS, discovered, interact, enterDungeon, leaveDungeon, get dun(){ return dun; }, addItem, openStation, talkTo, doInteract, get overlay(){ return overlay; }, get mode(){ return mode; }, MON, Enemy, COACH, openCoach, startRide, get riding(){ return riding; }, get bat(){ return bat; }, harvestHit, tgrid, terrH, groundH, chunks, gkey, GRID, camera, RANGES, LAKES, TITAN, HOCH, rentRoom, newDay, applySky, enterBuilding, leaveBuilding, openCivic, setMounted, get DOCKS(){ return DOCKS; }, buildInteriorFloor, doInteract, coachmanTalk, get dunChests(){ return dunChests; }, openChest, nightSpawns, isNight, get overlay(){ return overlay; }, inTown, inLake, buildBody, setPv:(r,z)=>{ pvRot=r; pvZoom=z; pvIdle=-999; }, econ:{have, canPay, takeItems, ITEMS, GEAR, MON, POTION_RECIPES}};
+window.__fb = {brettZettel, brettFest, openBoard, reception, brettDank, addRankPts, openBuch, hourOf, saveData, loadGame, camps, questsFor, questPoint, lagerSoll, frT:(x, z) => inLake(x, z, 6) ? "s" : inRiver(x, z, 6) ? "f" : inTown(x, z, 8) ? "D" : terrH(x, z) > 0.35 ? "b" : oldCityAt(x, z, 4) ? "S" : covered(x, z) ? "c" : RUINS.some(q => Math.hypot(q.x - x, q.z - z) < 15*q.size + 5) ? "R" : nearAB(x, z, 12) ? "A" : roadPath.some(s => segDist(x, z, s) < 3) ? "w" : ".", AUSF, AB_LUECKE, nele:{neleMoment, neleSt, NELE_MOMENTE},gebiete:() => aktGebiete(), PFAD, amPfad, gildeZiel, autoZiel, baumGemeint, ortTafeln, buch:{openBuch, buchTick, buchVoll, buchBonus, buchSchlaefer, buchFunde, HALTE, BUCH_SOM}, klima:{OLDC, LAGER, halle:() => enterBuilding(HALLE), muedeTick, muedeWert, muedeKraft, muedeTempo, umgOrt, UMG_ORT, get UMG(){ return UMG; }, get AC(){ return AC; }, get bus(){ return sfxBus; }}, drin:() => inside, som:{mobBild, SOM_ART, SOM_GRP, somOrt, somQuelle, labFuell, haltLesen, schrankNehmen, folgeZiel, questPoint, devFlug, labInfo:v => { labInfo = v; openLab(); }, WIRK, LAB_UP, sampleProps, needName, openLibrary}, a4:{SCHIFF, SIEDLER, JONA_NPC, heilFuer, aktKabine, aktBluete}, a3:{FUNDE, TURM, fundNehmen, aktSender, aktMarke, schutzFuer, aktNpc, dun:() => dun}, dev:{DEV, openDev, devHin, devLevel, devAkt, devFrei, devAlt, devZurueck, DEV_FILM}, camView, drawMinimap, weaponModel, limbs, body, dump:() => ({ITEMS, GEAR, WT, MEDS, POTION_RECIPES, STATIONS, ENCH, GRP, IC:Object.keys(IC), WT_ICON, SLOTS_EQ, INV_CATS}), LO:LOOK_OPTS, POST, RU, drawFrame, mus:() => ({cur:curTrack, vol:curNode && +curNode.g.gain.value.toFixed(2), mode:musicMode, h:+hourOf(G.clock).toFixed(1), ac:AC && AC.state}), chunks, folk:{FOLK, FOLK_T, AIR, FISCH, DUST}, makeHorse, houses, get cullN(){ return cullN; }, get rushV(){ return rushV; }, set rushV(v){ rushV = v; }, get mountMesh(){ return mountMesh; }, buildBody, buildWeapon, paintOps, hazards, castPattern, PATTERNS, get G(){ return G; }, setMounted: typeof setMounted === 'function' ? setMounted : null, grid, tgrid, bigObs, GRID, scene, renderer, ITEMS, POTION_RECIPES, STATIONS, roadPath, inLake, segDist, resolve, film:{FILME, playFilm, openFilmarchiv, csEnd}, kron:{KRON, LAGER, TIEFEN, openLager, lagerDa, lagerBau, altPlatz, redZone}, aktx:{AKT2, aktArchiv, NELE_NPC, halleNeu, aktLaden, aktSchritt, aktZiel, aktTick, aktRedet, aktJona, HALLE, AKT1, aktNpc}, get inside(){ return inside; }, labx:{lab, openLab, labTick, sampleProps, MEDS}, oldw:{oldGrid:() => OLD_GRID, OLDC, OLDB, DECKS, oldBlockAt, ABSEG, RIVERS, inWater, LAKES, inRiver, oldDeckAt}, RUINS, mapCanvas, HOME, HALF, TOWNS, LAKES, openRuinChest, camps, get musicHold(){ return musicHold; }, get musicMode(){ return musicMode; }, openClerk, openTrophies, openLibrary, rollDamage, xpNext, maxHp, get camera(){ return camera; }, CUT, caveGate, buildBody, openEnchant, shots, rangedAttack, GOPS, FENCE_OBS, get TUT_CAMP(){ return TUT_CAMP; }, tutStep, questsFor, setMounted, buildMount, Enemy, applyStart, playMusic, audioInit, get AC(){ return AC; }, get theme(){ return theme; }, get master(){ return master; }, player, enemies, camps, act, damagePlayer, openOverlay, closeOverlay, saveGame, readSave, TOWNS, CAVES, MOUNTAINS, discovered, interact, enterDungeon, leaveDungeon, get dun(){ return dun; }, addItem, openStation, talkTo, doInteract, get overlay(){ return overlay; }, get mode(){ return mode; }, MON, Enemy, COACH, openCoach, startRide, get riding(){ return riding; }, get bat(){ return bat; }, harvestHit, tgrid, terrH, groundH, chunks, gkey, GRID, camera, RANGES, LAKES, TITAN, HOCH, rentRoom, newDay, applySky, enterBuilding, leaveBuilding, openCivic, setMounted, get DOCKS(){ return DOCKS; }, buildInteriorFloor, doInteract, coachmanTalk, get dunChests(){ return dunChests; }, openChest, nightSpawns, isNight, get overlay(){ return overlay; }, inTown, inLake, buildBody, setPv:(r,z)=>{ pvRot=r; pvZoom=z; pvIdle=-999; }, econ:{have, canPay, takeItems, ITEMS, GEAR, MON, POTION_RECIPES}};
 // Prüfbogen: viele Figuren auf einmal (nur für Tests)
 window.__fb.sheet = (list, W = 1500, H = 1500, cols = 5) => { ensurePreview(); const sc = new THREE.Scene(); sc.background = new THREE.Color(0x6f8f78); sc.add(new THREE.HemisphereLight(0xcfe3ff, 0x4a5a3a, 0.58)); const d = new THREE.DirectionalLight(0xfff3df, 0.78); d.position.set(-2, 3, 3); sc.add(d); const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'), s = Math.floor(W/cols), cam = new THREE.PerspectiveCamera(24, 1, 0.1, 20); list = list || Array.from({length:cols*cols}, (_, i) => ({})); pvR.setPixelRatio(1); pvR.setSize(s, s, false); pvR._w = -1; list.forEach((o, i) => { const p = makeCharacter(Object.assign({}, LOOK_DEFAULT, o), o.eq || {}); p.root.rotation.y = Math.PI + (o.ry ?? 0.35); if (o.pose) o.pose(p); sc.add(p.root); const z = o.z || 0; cam.position.set(0, (o.cy ?? (z ? 1.75 : 0.98)) + 0.08, z || 5.2); cam.lookAt(0, o.cy ?? (z ? 1.75 : 0.98), 0); pvR.render(sc, cam); c.drawImage(pvR.domElement, (i % cols)*s, Math.floor(i/cols)*s); sc.remove(p.root); freeFig(p.root); }); pvR.setPixelRatio(Math.min(2, devicePixelRatio)); return cv.toDataURL(); };
 }
