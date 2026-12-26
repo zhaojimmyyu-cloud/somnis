@@ -366,7 +366,7 @@ class Enemy {
     if (this.kind === 'wolf' && !this.fled && !this.boss && this.hp - amount < this.maxHp*0.25 && this.hp - amount > 0){ this.fled = true; this.clearTel(); this.state = 'flee'; this.scared = 2.2; this.zig = 0; }
     if (this.dead) return;
     amount *= 1 - this.armorPct; if (this.boss && G.title === 'Wächterbrecher') amount *= 1.05;
-    const kraft = kv.length(), stark = !!art && (crit || kraft >= 7), fest = this.state === 'windup' || this.state === 'cast' ? 0.4 : 1;
+    const kraft = Math.hypot(kv.x, kv.z), stark = !!art && (crit || kraft >= 7), fest = this.state === 'windup' || this.state === 'cast' ? 0.4 : 1;
     this.hp -= amount; this.flash = stark ? 0.13 : 0.09; this.grell = stark; this.ui.style.display = ''; this.setBar();
     if (this.state !== 'dash' && kraft > 0.01){ const v = stossTempo(kraft)/kraft/this.mass*(this.hp <= 0 ? 1.15 : fest); this.kx = kv.x*v; this.kz = kv.z*v; if (art && !this.boss && this.mass <= 2.5 && fest === 1) this.wank = stark ? 0.26 : 0.12; }
     if (art) wuchtTreffer(this, art, kv, stark, this.hp <= 0);
@@ -375,7 +375,7 @@ class Enemy {
     popup(this.pos, this.h+0.2, Math.round(amount)+(crit?'!':''), crit ? '#ffcc33' : '#ffffff', crit ? 30 : 22);
     if (this.hp <= 0) return this.die();
     if (stun > 0 && !this.boss){ this.clearTel(); this.state = 'stunned'; this.t = stun; }
-    else if (!this.boss && this.mass <= 1.2 && this.state === 'windup' && kv.length() > 6){ this.clearTel(); this.state = 'recover'; this.t = 0.4; }
+    else if (!this.boss && this.mass <= 1.2 && this.state === 'windup' && kraft > 6){ this.clearTel(); this.state = 'recover'; this.t = 0.4; }
     else if (this.state === 'idle' || this.state === 'return') this.state = 'chase';
   }
   die(){
