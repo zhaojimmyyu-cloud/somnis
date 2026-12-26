@@ -307,3 +307,12 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 - **Bahnhöfe (`pfad.js`):** stehen jetzt in der Häuserreihe, zur Straße gedreht. `cave.rot` = Drehung, `cave.tiefe` = Abstand der Straße, `vorCave(c, d)` = Punkt d Meter vor der Treppe (immer benutzen statt `cave.z + d`). `raeumen` nimmt dafür einzelne Ruinen weg, `platz` stellt Möbel auf. Alle Kennungen und die übrige Welt bleiben gleich.
 - **Boden am Bergfuß (`game2.js`):** ebene Teile bekommen dort jetzt dieselben scharfen Beläge wie überall (`chunkFlach`).
 - Neue Bots: `tunnel` (Teil 0 bis 6), `bahnhof` (Teil 0 bis 4).
+
+## Version 115: Kampfgefühl
+- **`wucht.js` (neu, vor `enemy.js`):** alles, was im Augenblick des Treffers passiert. Der Schlag zählt jetzt erst nach `TREFF_T` (0,06 s), wenn die Klinge vorne ist (`wuchtPlan`). `hitEnemies` liefert deshalb nichts mehr zurück, sondern ruft `danach(Anzahl)` auf.
+- `Enemy.hit(menge, krit, richtung, betäubt, art)`: `art` (klinge, stich, axt, pfeil, magie) nur bei echten Treffern angeben. Ohne `art` (Feuer, Kettenblitz) gibt es nur das Aufblitzen.
+- Stärke 0 normal, 1 wuchtig (kritisch oder Schlagkraft ab 7), 2 tödlich, 3 Endgegner. Tabellen: `FROST` (Stillstand in Sekunden), `RUCK` (Wackeln), `stossTempo` (Rückstoß), `STOFF` (Material je Gegnerart). Neue Gegnerart: in `STOFF` eintragen, sonst gilt Fell.
+- Stillstand läuft über `wuchtZeit` in der Hauptschleife, höchstens einer je Schlag, Pfeile fast ohne. In Filmen und Menüs aus.
+- Option „Wackeln bei Treffern“ (`settings.wackeln`).
+- Teilchen: fester Vorrat, zwei Zeichenaufrufe, Shader werden im Titelbild vorgewärmt.
+- Neue Bots: `wucht` (Rückstoß und Stillstand messen), `klang` (Lautstärke der Treffer berechnen).

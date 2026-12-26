@@ -65,12 +65,11 @@ function updateArcs(dt){
     if (k >= 1){
       scene.remove(A.m); arcs.splice(i, 1);
       if (!player.dead && Math.hypot(player.pos.x - A.tx, player.pos.z - A.tz) <= A.rad + 0.25) damagePlayer(A.dmg, {x:A.tx, z:A.tz});
-      puff(A.tx, A.tz, A.rad); sfx('slam'); shakeCam && shakeCam(0.25);
+      puff(A.tx, A.tz, A.rad); sfx('slam'); bodenRuck(A.tx, A.tz, 0.008);
       if (A.part) setTimeout(() => { A.part.visible = true; }, 900);
     }
   }
 }
-const shakeCam = () => {};
 // Rankenhetzer rufen ihr Rudel
 function packCall(en){ let n = 0; for (const o of enemies) if (o !== en && !o.dead && o.kind === 'wolf' && o.state === 'idle' && Math.hypot(o.pos.x - en.pos.x, o.pos.z - en.pos.z) < 20){ o.state = 'chase'; n++; } if (n && Math.hypot(player.pos.x - en.pos.x, player.pos.z - en.pos.z) < 16) message(`${en.name} ruft das Rudel!`, '#ffb08a'); }
 // Wurzel- und Felsstacheln, die aus dem Boden brechen
@@ -145,8 +144,8 @@ class Enemy {
     if (this.burn || this.slow > 0) enemyStatus(this, dt);
     if (this.dead && this.state !== 'dying') return;
     if (this.aura){ this.aura.material.opacity = 0.3 + Math.sin(performance.now()*0.004)*0.15; this.aura.rotation.z += dt; }
-    if (this.flash > 0){ this.flash -= dt; if (this.cust) this.mat.emissive.setHex(this.flash > 0 ? 0x999999 : 0); else this.mat.color.setHex(this.flash > 0 ? 0xffffff : this.color); }
-    this.kx = toward(this.kx,0,35*dt); this.kz = toward(this.kz,0,35*dt); this.t -= dt;
+    if (this.flash > 0){ this.flash -= dt; if (this.cust) { if (this.flash > 0) this.mat.emissive.setHex(this.h > 2.8 ? 0x3a3730 : this.grell ? 0x6a665a : 0x4a4740).multiplyScalar(blitzLicht()); else this.mat.emissive.setHex(0); } else this.mat.color.setHex(this.flash > 0 ? 0xffffff : this.color); }
+    const kl = Math.hypot(this.kx, this.kz), kn = Math.max(0, kl - 35*dt), kt = kl > 35*dt ? dt : kl/35, km = kl ? (kl + kn)/2*kt/kl : 0, wegX = this.kx*km, wegZ = this.kz*km; if (kl){ this.kx *= kn/kl; this.kz *= kn/kl; } this.t -= dt;   // Rückstoß bremst geradlinig ab, bei jeder Bildrate gleich weit
     let mx = 0, mz = 0;
     const dx = player.pos.x-this.pos.x, dz = player.pos.z-this.pos.z, dist = Math.hypot(dx,dz) || 0.01;
     const homeD = Math.hypot(this.pos.x-this.camp.x, this.pos.z-this.camp.z);
@@ -209,7 +208,7 @@ class Enemy {
         const L = this.leap; L.t += dt; const k = Math.min(1, L.t/L.dur);
         this.pos.x = L.fx + (L.tx - L.fx)*k; this.pos.z = L.fz + (L.tz - L.fz)*k; this.v.position.y = Math.sin(Math.PI*k)*3;
         this.face(L.tx - L.fx, L.tz - L.fz);
-        if (k >= 1){ this.v.position.y = 0; puff(L.tx, L.tz, L.rad); sfx('slam'); if (!player.dead && Math.hypot(player.pos.x-L.tx, player.pos.z-L.tz) <= L.rad + 0.25) damagePlayer(this.dmg*1.15, {x:L.tx, z:L.tz}); this.state = 'recover'; this.t = this.cur.rec; }
+        if (k >= 1){ this.v.position.y = 0; puff(L.tx, L.tz, L.rad); sfx('slam'); bodenRuck(L.tx, L.tz, this.boss ? 0.012 : 0.007); if (!player.dead && Math.hypot(player.pos.x-L.tx, player.pos.z-L.tz) <= L.rad + 0.25) damagePlayer(this.dmg*1.15, {x:L.tx, z:L.tz}); this.state = 'recover'; this.t = this.cur.rec; }
         break; }
       case 'spin': {
         this.spinT -= dt; this.v.rotation.y += dt*16; mx = dx/dist*this.speed*1.4; mz = dz/dist*this.speed*1.4;
@@ -226,12 +225,15 @@ class Enemy {
         if (this.t <= 0){ this.v.rotation.z = 0; this.state = 'chase'; }
         break;
       case 'dying':
+        if (wegX || wegZ){ this.pos.x += wegX; this.pos.z += wegZ; resolve(this.pos, this.r, true); const y = mode === 'over' ? terrH(this.pos.x, this.pos.z) : 0; this.g.position.set(this.pos.x, this.g.position.y + y - this.pos.y, this.pos.z); this.pos.y = y; } wuchtKoerper(this, dt);   // der letzte Schlag schleudert ihn weg
         this.v.scale.set(this.v.scale.x+dt*1.2, Math.max(0.05,this.v.scale.y-dt*2.7), this.v.scale.z+dt*1.2);
         if (this.t <= 0) this.remove();
         return;
     }
     if (this.slow > 0){ mx *= 0.45; mz *= 0.45; }
-    this.pos.x += (mx+this.kx)*dt; this.pos.z += (mz+this.kz)*dt;
+    if (this.wank > 0){ this.wank -= dt; mx *= 0.15; mz *= 0.15; }   // taumelt nach dem Treffer kurz
+    wuchtKoerper(this, dt);
+    this.pos.x += mx*dt + wegX; this.pos.z += mz*dt + wegZ;
     const bx = this.pos.x, bz = this.pos.z;
     resolve(this.pos, this.r, true);
     // Sicherheitsnetz: steckt der Gegner in einer Wand fest, zurück zur letzten freien Stelle
@@ -360,12 +362,14 @@ class Enemy {
     for (let k=1;k<=24;k++){ const f = k/24, q = {x:this.pos.x + (this.tx - this.pos.x)*f, z:this.pos.z + (this.tz - this.pos.z)*f}, q0 = {x:q.x, z:q.z}; resolve(q, this.r, true); if (Math.hypot(q.x-q0.x, q.z-q0.z) > 0.08) break; fx = q0.x; fz = q0.z; }
     this.tx = fx; this.tz = fz;
   }
-  hit(amount, crit, kv, stun){
+  hit(amount, crit, kv, stun, art){   // art: womit getroffen wurde (nur bei echten Schlägen und Schüssen, nicht bei Feuerschaden)
     if (this.kind === 'wolf' && !this.fled && !this.boss && this.hp - amount < this.maxHp*0.25 && this.hp - amount > 0){ this.fled = true; this.clearTel(); this.state = 'flee'; this.scared = 2.2; this.zig = 0; }
     if (this.dead) return;
     amount *= 1 - this.armorPct; if (this.boss && G.title === 'Wächterbrecher') amount *= 1.05;
-    this.hp -= amount; this.flash = 0.1; this.ui.style.display = ''; this.setBar();
-    if (this.state !== 'dash'){ this.kx = kv.x/this.mass; this.kz = kv.z/this.mass; }
+    const kraft = kv.length(), stark = !!art && (crit || kraft >= 7), fest = this.state === 'windup' || this.state === 'cast' ? 0.4 : 1;
+    this.hp -= amount; this.flash = stark ? 0.13 : 0.09; this.grell = stark; this.ui.style.display = ''; this.setBar();
+    if (this.state !== 'dash' && kraft > 0.01){ const v = stossTempo(kraft)/kraft/this.mass*(this.hp <= 0 ? 1.15 : fest); this.kx = kv.x*v; this.kz = kv.z*v; if (art && !this.boss && this.mass <= 2.5 && fest === 1) this.wank = stark ? 0.26 : 0.12; }
+    if (art) wuchtTreffer(this, art, kv, stark, this.hp <= 0);
     if (MON[this.kind].flee){ this.state = 'flee'; this.scared = 4; this.zig = this.zig || 0; }
     else if (this.neutralIdle){ this.neutralIdle = false; this.state = 'chase'; message(`${this.name} ist wütend geworden!`, '#ffb08a'); }
     popup(this.pos, this.h+0.2, Math.round(amount)+(crit?'!':''), crit ? '#ffcc33' : '#ffffff', crit ? 30 : 22);

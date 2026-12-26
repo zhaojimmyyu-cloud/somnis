@@ -44,6 +44,20 @@ function sfx(name){
     case 'horse': for (const w of [0, 0.12, 0.3, 0.42]) noise(0.05, 0.12, 'lowpass', 700, 300, w); break;
     case 'swing': noise(0.16, 0.35, 'bandpass', 2400, 700, 0, 1.2); break;
     case 'hit': tone('triangle', 180, 60, 0.12, 0.5); noise(0.07, 0.4, 'highpass', 3000, 0, 0); break;
+    // Treffer: Waffe (tr_), Stoff des Gegners (st_), Wucht. Leicht wechselnde Tonhöhe, damit es nicht wie ein Automat klingt
+    case 'tr_klinge': { const f = 0.9 + Math.random()*0.2; noise(0.07, 0.42, 'bandpass', 4200*f, 1500, 0, 1.1); tone('triangle', 210*f, 70, 0.1, 0.4); break; }
+    case 'tr_stich': { const f = 0.9 + Math.random()*0.2; noise(0.045, 0.4, 'highpass', 3600*f, 0); tone('triangle', 290*f, 110, 0.07, 0.36); break; }
+    case 'tr_axt': { const f = 0.9 + Math.random()*0.2; tone('sine', 150*f, 48, 0.17, 0.6); noise(0.09, 0.45, 'bandpass', 1500*f, 500, 0, 1.3); break; }
+    case 'tr_pfeil': { const f = 0.9 + Math.random()*0.2; tone('triangle', 420*f, 150, 0.05, 0.4); noise(0.035, 0.4, 'bandpass', 2300*f, 900, 0, 1.6); tone('sine', 95*f, 78, 0.12, 0.16, 0.02); break; }
+    case 'tr_magie': { const f = 0.9 + Math.random()*0.2; tone('sine', 880*f, 260, 0.16, 0.2); noise(0.12, 0.24, 'bandpass', 2600*f, 600, 0, 2); break; }
+    case 'tr_wucht': tone('sine', 105, 34, 0.24, 0.75); noise(0.1, 0.3, 'lowpass', 700, 140); break;
+    case 'st_fell': noise(0.09, 0.7, 'lowpass', 850, 240, 0.005); break;
+    case 'st_blatt': noise(0.05, 0.5, 'bandpass', 1700, 900, 0.004, 1.6); noise(0.12, 0.12, 'highpass', 4200, 0, 0.03); break;
+    case 'st_stein': tone('square', 330, 210, 0.035, 0.09); noise(0.09, 0.85, 'bandpass', 2900, 1100, 0, 2.2); noise(0.14, 0.12, 'lowpass', 1700, 400, 0.06); break;
+    case 'st_panzer': bell(1750 + Math.random()*350, 0, 0.09, 0.22); noise(0.04, 0.3, 'highpass', 4600, 0); break;
+    case 'st_knochen': noise(0.03, 0.95, 'bandpass', 1900, 1300, 0, 3); noise(0.03, 0.6, 'bandpass', 1400, 900, 0.045, 3); break;
+    case 'st_schleim': tone('sine', 340, 120, 0.11, 0.26, 0.005); noise(0.09, 0.22, 'lowpass', 1300, 260, 0.01, 1.5); break;
+    case 'st_licht': bell(1900 + Math.random()*500, 0, 0.05, 0.4); break;
     case 'ehit': noise(0.12, 0.3, 'lowpass', 900, 200); break;
     case 'hurt': tone('sawtooth', 220, 90, 0.22, 0.25); noise(0.15, 0.3, 'lowpass', 1200, 300); break;
     case 'kill': tone('square', 520, 120, 0.25, 0.12); noise(0.25, 0.2, 'bandpass', 800, 200, 0.02, 2); break;
