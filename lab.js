@@ -14,7 +14,7 @@ function sampleProps(k){   // Wirkstoffe einer Probe (oder null, wenn keine Prob
 const MEDS = [   // Weg zum Heilmittel
   {id:'linderung', n:'Linderung', d:'Beruhigt Schläfer – verkauft sich gut in jedem Dorf.', need:{wach:3, klar:2, stark:2}, gold:80, lvl:1, dur:600, p:60},
   {id:'weckmittel', n:'Weckmittel', d:'Weckt einen Schläfer. Er wird zu deinem Forscher.', need:{wach:8, klar:5, stark:4}, gold:250, lvl:2, dur:3600, p:400},
-  {id:'schutzmittel', n:'Schutzmittel', d:'Schützt ein Dorf vor der Krankheit – dort werden wieder Kinder geboren.', need:{schutz:10, klar:6, wach:5}, gold:800, lvl:3, dur:2*3600, p:1500},
+  {id:'schutzmittel', n:'Schutzmittel', d:'Schützt ein Dorf vor der Krankheit – dort werden wieder Kinder geboren. Du selbst wirst in den alten Städten nur noch halb so schnell müde.', need:{schutz:10, klar:6, wach:5}, gold:800, lvl:3, dur:2*3600, p:1500},
   {id:'heilmittel', n:'Heilmittel', d:'Heilt die Schlafkrankheit.', need:{wach:14, klar:12, stark:10, schutz:12}, gold:3000, lvl:5, dur:2*3600, p:5000},
 ];
 for (const m of MEDS) ITEMS[m.id] = {n:m.n, d:m.d, c:['#b8d8a8', '#e8c56e', '#8ac07a', '#f4e08a'][MEDS.indexOf(m)], p:m.p, grp:'ausr', med:true};
@@ -36,8 +36,8 @@ const labSlots = () => { const l = lab().lvl; return 1 + (l >= 2) + (l >= 3) + (
 const labCap = () => lab().lvl*2;
 const staffAt = job => lab().staff.filter(s => s.job === job);
 const starsOf = (job, skill) => staffAt(job).filter(s => s.skill === skill).reduce((a, s) => a + s.st, 0);
-function expTimeFactor(){ return Math.max(0.4, 1 - 0.15*staffAt('labor').length); }
-function scanTime(k){ return Math.round(60*((ITEMS[k] && ITEMS[k].t) || 1)*Math.max(0.3, 1 - 0.15*starsOf('labor', 'analyse'))); }
+function expTimeFactor(){ return Math.max(0.4, 1 - 0.15*staffAt('labor').length)*(1 - buchBonus()); }
+function scanTime(k){ return Math.round(60*((ITEMS[k] && ITEMS[k].t) || 1)*Math.max(0.3, 1 - 0.15*starsOf('labor', 'analyse'))*(1 - buchBonus())); }
 // Der erste Versuch je Mittel gelingt immer und dauert höchstens 5, 15, 30 oder 60 Minuten, damit die Geschichte weitergeht. Danach gelten die normalen Regeln
 const MED_ERST = {linderung:300, weckmittel:900, schutzmittel:1800, heilmittel:1800};
 function medChance(m){ return lab().done[m.id] ? Math.min(99, 95 + starsOf('labor', 'brauen')) : 100; }

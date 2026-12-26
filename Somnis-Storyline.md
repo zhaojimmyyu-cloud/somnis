@@ -42,6 +42,7 @@ Vor 80 Jahren ließ die Schlafkrankheit Somnis mehr als neun von zehn Menschen e
 - **Niemand konnte warnen:** Wer etwas bemerkte, schlief ein, bevor er es weitersagen konnte. Sogar die Nachrichten brachen mitten im Satz ab.
 - **Die Ärzte und Forscher** schliefen mit ein. Ihr Wissen liegt noch in den Bunkern, Laboren und Krankenhäusern. In den Dörfern gibt es nur Hausmittel und Kräuter.
 - **Die Roten:** Sie tragen ein Gen, das ein Leben lang immun macht. Erkennungszeichen ist ein feiner roter Schimmer am Rand der Iris, unabhängig von der gewählten Augenfarbe.
+- **Müdigkeit trotz Gen [NEU, Version 104]:** Das Gen ist wie ein Damm. Normalen Staub hält es ab. In den Schlafzonen liegt der Staub so dicht, dass etwas darüber schwappt: Die Roten werden schwer und müde, schlafen aber nie für immer ein. Draußen, unter der Erde oder am Lager vergeht es in Minuten. Dr. Brandts Schutzmittel macht den Damm höher.
 - **Nicht jeder erbt das Gen.** Auch zwei Rote können ein Kind ohne Schutz bekommen. Dieses Kind hat keinen roten Schimmer und schläft irgendwann ein. Niemand weiß, wann. Viele Familien trauen sich deshalb keine Kinder mehr zu.
 - **Warum nicht sofort? [NEU]** Beim Ausbruch war der Staub so dicht, dass alle ohne das Gen in wenigen Wochen einschliefen. Heute ist er außerhalb der Schlafzonen dünn und sammelt sich über Jahre im Körper.
 - **Schlafzonen:** Rund um die alten Städte ist der Staub am dichtesten. Tiere und Pflanzen haben sich dort über 80 Jahre verändert, in ihrem Gewebe stecken Gegenstoffe.
@@ -80,7 +81,7 @@ Woher Somnis kam, wird **nie** aufgelöst. Es gibt nur drei Andeutungen **[NEU]*
 
 | Figur | Rolle |
 |---|---|
-| **Du** | Trägst das Gen und kannst nie einschlafen. Die Herkunft aus dem Editor bleibt (Förster, Sanitäter, Schrauber, Bote) |
+| **Du** | Trägst das Gen und kannst nie für immer einschlafen. In dichten Schlafzonen wirst du trotzdem müde (siehe „Die Roten“). Die Herkunft aus dem Editor bleibt (Förster, Sanitäter, Schrauber, Bote) |
 | **Jona** | Deine jüngere Schwester, 19, ohne das Gen. Ihr wusstet beide, dass es passieren kann, nur nicht wann. Schläft seit drei Wochen in der Schlafhalle und wird schwächer |
 | **Dorfälteste Mira** | Leitet Morgenrot, die Schlafhalle und das Labor. Glaubt an das Heilmittel, als alle anderen aufgegeben haben |
 | **Nele [NEU]** | Junge Frau aus Windherz ohne das Gen. Schläft in Akt 2 ein und wird als Erste geweckt. Danach hilft sie im Labor |
