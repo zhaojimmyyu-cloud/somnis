@@ -22,7 +22,7 @@ const akt1 = s => G.akt && G.akt.n === 1 && G.akt.schritt === s;
 const LIND = MEDS.find(m => m.id === 'linderung');
 const QUELLE = {wach:['sonnensau', 'Glimmkerne von <b>Glimmsäcken</b>'], klar:['schaf', 'Wolkenflaum von <b>Wolkenstelzern</b>'], stark:['kuh', 'rohes Fleisch von <b>Orgelrücken</b>']};
 // Was für die Linderung im Rucksack noch fehlt
-function aktFehlt(){ const o = {}; for (const [k, n] of Object.entries(G.items)){ const p = n > 0 && sampleProps(k); if (p) for (const w in p) o[w] = (o[w] || 0) + p[w]*n; } return Object.keys(LIND.need).filter(w => (o[w] || 0) < LIND.need[w]); }
+function aktFehlt(med = LIND){ const o = {}; for (const [k, n] of Object.entries(G.items)){ const p = n > 0 && sampleProps(k); if (p) for (const w in p) o[w] = (o[w] || 0) + p[w]*n; } return Object.keys(med.need).filter(w => QUELLE[w] && (o[w] || 0) < med.need[w]); }
 const aktProben = () => Math.min(3, Object.keys(lab().known).length);
 
 // ---------- Nele steht in Windherz am Dorfplatz, nicht weit von Müller Gerd
@@ -148,7 +148,18 @@ function aktSchritt2(s, N, npc){
     return {n:N, text:`Untersuche Proben und stelle im <b>Labor</b> das Weckmittel her: Wach ${MED2.need.wach}, Klar ${MED2.need.klar}, Stark ${MED2.need.stark} und ${MED2.gold} Gold.`}; }
   return have('weckmittel') ? {n:N, text:'Bring das <b>Weckmittel</b> zu Jona in die Schlafhalle von Morgenrot.', ziel:HALLE, bett:true} : {n:N, text:'Du hast kein Weckmittel mehr. Stelle im <b>Labor</b> noch eine Dosis her.'};
 }
-function aktPunkt(){ const s = aktSchritt(); return s && s.ziel && (G.akt.n > 1 || G.akt.schritt > 0) ? {x:s.ziel.x, z:s.ziel.z, q:{title:s.n}} : null; }
+function aktPunkt(){ const s = aktSchritt(); return s && s.ziel && (G.akt.n > 1 || G.akt.schritt > 0) ? {x:s.ziel.x, z:s.ziel.z, heil:true, q:{title:s.n}} : null; }
+// Orange Gebiete auf der Karte: je fehlender Wirkung das nächste Revier der Tiere, die das Material fallen lassen, mit allen Somniden, die dort leben
+let gebT = 0, gebL = [];
+function aktGebiete(){
+  const jetzt = performance.now(); if (jetzt < gebT) return gebL; gebT = jetzt + 1000; gebL = []; const A = G.akt; if (!A) return gebL;
+  const med = A.n === 1 && (A.schritt === 2 || A.schritt === 3) && have('linderung') < 1 ? LIND : A.n === 2 && A.schritt === 3 && A.m2 && !have('weckmittel') ? MED2 : null; if (!med || lab().slots.some(q => q.kind === 'exp' && q.med === med.id)) return gebL;
+  const P = mode === 'int' ? inside.door : player.pos;
+  for (const w of aktFehlt(med)){ const k = QUELLE[w][0], titel = w === 'stark' ? 'Rohes Fleisch' : ITEMS[MON[k].drop].n, mit = gebL.find(g => g.arten.includes(k)); if (mit){ mit.q.title += ' + ' + titel; continue; } let b = null, bd = 1e9; for (const c of camps) if (c.comp.includes(k)){ const d = Math.hypot(c.x - P.x, c.z - P.z); if (d < bd){ bd = d; b = c; } } if (!b) continue;
+    const R = 78, tiere = [k]; for (const c of camps) if (Math.hypot(c.x - b.x, c.z - b.z) < R) for (const m of c.comp) if (!tiere.includes(m)) tiere.push(m);
+    gebL.push({x:b.x, z:b.z, r:R, heil:true, w, arten:tiere, tiere:tiere.map(m => MON[m].n), q:{title:titel}}); }
+  return gebL;
+}
 // nurDanach: erst nach dem Tutorial zeigen. Pfeile am Boden nur in der Nähe des Ziels, sonst zeigt die kleine Karte die Richtung
 function aktZiel(nurDanach){
   const A = G.akt; if (!A || !AKT_N[A.n] || A.n === 1 && A.schritt === 0 || mode === 'dun' && aktRaus !== dun.cave || nurDanach && (G.tut < 99 || A.zu === A.schritt || tutEndPending || riding)) return null;
@@ -175,7 +186,7 @@ function aktTick(dt){
   { const w = neleWeg() || neleWacht(); if (!!NELE_NPC.off !== w){ NELE_NPC.off = w; NELE_NPC.g.visible = !w; updateMarks(); } } for (const f of FUNDE) f.int.off = !fundOffen(f); if (!AKT_N[G.akt.n]) return;
   if (akt1(0) && G.done.gruenau_0_0) aktWeiter();
   else if (G.akt.n === 2) aktTick2(); else if (G.akt.n === 3) aktTick3(); else if (G.akt.n === 4) aktTick4();
-  else if (akt1(2) && aktProben() >= 3){ aktWeiter(); if (!filmSeen('somniden')) playFilm('somniden'); setTimeout(() => sys('Mira gibt dir 80 Gold aus der Dorfkasse. Stelle damit im Labor die Linderung her.'), 900); }
+  else if (akt1(2) && aktProben() >= 3){ aktWeiter(); setTimeout(() => sys('Mira gibt dir 80 Gold aus der Dorfkasse. Stelle damit im Labor die Linderung her.'), 900); }
 }
 function aktTick2(){
   const A = G.akt, P = player.pos;
@@ -330,7 +341,7 @@ function aktJona(){
   const A = G.akt;
   if (A.n > 4) return aktRede('Jonas Bett', 'Schlafhalle', ['Die Decke ist zurückgeschlagen, das Kissen noch eingedrückt. Den roten Schal hat Jona mitgenommen.'], null, 'Aufstehen');
   if (akt4(4) && have('heilmittel')) return playFilm('morgen', () => { if (!akt4(4)) return; takeItems({heilmittel:1}); aktWeiter(); halleNeu(); aktRede('Jona', 'Schlafhalle', ['Du siehst schrecklich aus. Wie lange hast du nicht geschlafen?', ['Nele', 'Das fragst ausgerechnet du? … Hallo. Ich bin Nele. Ich habe dir tagelang von Brot erzählt.'], 'Dann kenne ich dich schon. Du hast eine Brezel verbrannt.', ['Dorfälteste Mira', 'Draußen stehen alle vor der Tür. Siebzehn Kinder und das halbe Dorf. Lass sie noch einen Moment warten.'], ['Dorfälteste Mira', 'In den Dörfern schlafen noch viele. Du kannst jetzt mehr davon herstellen. Aber heute … heute geh nach Hause und schlaf dich aus.']], () => sys('Du hast die Geschichte von Somnis geschafft. Das Spiel geht frei weiter: Bring das Heilmittel in alle Dörfer und Städte.'), 'Guten Morgen, Jona'); });
-  if (akt1(1)){ A.mira = 1; return playFilm('schlafhalle', () => aktRede('Dorfälteste Mira', 'Schlafhalle', ['Früher dachten wir, man müsste nur warten. Heute weiß ich: Die Brühe reicht nicht für immer. Aber wir sind nicht hilflos.', 'In den Tieren und Pflanzen da draußen steckt etwas, das der Krankheit widersteht. Sammle Proben und untersuche sie im <b>Labor</b>.', 'Drei verschiedene genügen für den Anfang. Nimm vor allem, was wach, klar und stark macht: <b>Glimmsäcke</b>, <b>Wolkenstelzer</b> und <b>Orgelrücken</b>.'], () => { aktWeiter(); halleNeu(); }, 'Ich fange an')); }
+  if (akt1(1)){ A.mira = 1; return playFilm('schlafhalle', () => aktRede('Dorfälteste Mira', 'Schlafhalle', ['Früher dachten wir, man müsste nur warten. Heute weiß ich: Die Brühe reicht nicht für immer. Aber wir sind nicht hilflos.', 'In den Tieren und Pflanzen da draußen steckt etwas, das der Krankheit widersteht. Sammle Proben und untersuche sie im <b>Labor</b>.', 'Drei verschiedene genügen für den Anfang. Nimm vor allem, was wach, klar und stark macht: <b>Glimmsäcke</b>, <b>Wolkenstelzer</b> und <b>Orgelrücken</b>.'], () => { aktWeiter(); halleNeu(); if (!filmSeen('somniden')) playFilm('somniden'); }, 'Ich fange an')); }
   if (akt1(3) && have('linderung')) return playFilm('atemzug', () => { takeItems({linderung:1}); aktWeiter(); halleNeu(); aktRede('Dorfälteste Mira', 'Schlafhalle', ['Hörst du das? Nein? Genau. So ruhig war es hier noch nie.', 'Eine Dosis ist noch übrig. In <b>Windherz</b> schläft die Frau von Müller Gerd. Bringst du sie ihm?'], null, 'Ich mache mich auf den Weg'); });
   if (!filmSeen('schlafhalle')) return playFilm('schlafhalle', () => { if (akt2(4) && have('weckmittel')) aktJona(); });
   if (akt2(4) && have('weckmittel')) return playFilm('erwachen', () => { takeItems({weckmittel:1}); A.wach = 1; halleNeu(); aktRede('Nele', 'Schlafhalle', ['Eine ganze Nacht und einen Tag? Dann ist das Brot im Ofen wohl hin.', 'Es war nicht dunkel. Da war ein Feld, so weit man sehen kann, voller violetter Blüten. Ich wollte gar nicht weg.', ['Dorfälteste Mira', 'Du hast jemanden zurückgeholt. Das hat seit achtzig Jahren niemand geschafft.'], ['Dorfälteste Mira', 'Aber Jona schläft schon zu lange, dafür reicht das Mittel nicht. Es muss ein stärkeres geben.'], 'Mein Urgroßvater in Stillwasser hat früher von einer Ärztin im Radio erzählt. Ich dachte immer, das wäre ein Märchen.'], () => { if (akt2(4)) aktWeiter(); }, 'Ich gebe nicht auf'); });

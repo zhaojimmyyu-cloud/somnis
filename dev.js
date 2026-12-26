@@ -70,7 +70,7 @@ Object.assign(DEV_FILM, {
   funker:() => { devAkt(3, 0); const e = aktNpc('seewinkel', 'emil'); devHin(e.x, e.z + 2, 'Funker Emil'); },
   funkspruch:() => { devAkt(3, 3); if (!devHin(TURM.x, TURM.z + 5)) return; enterDungeon(TURM, TURM.tief); for (const e of [...enemies]) e.remove(); dun.bossDead = true; player.pos.set(dun.stairs.x, 0, dun.stairs.z + 1.6); message('Schließe das Antennenkabel an, dann startet der Film.', '#cfe8ff'); },
 });
-DEV_FILM.somniden = () => { devAkt(1, 2); const K = lab().known; for (const k of ['schleimgel', 'wurzel', 'kraut']) K[k] = 1; };   // drei Proben sind untersucht, der Film startet nach dem Schließen
+DEV_FILM.somniden = () => { devAkt(1, 2); devHin(HALLE.x, HALLE.z + 2, 'Morgenrot'); };   // läuft in Morgenrot nach, wenn man ihn nach dem Gespräch mit Mira verpasst hat
 Object.assign(DEV_FILM, {morgen:() => { devAkt(4, 4); G.film.schlafhalle = 1; devHalle(); }});
 function devHalle(){ if (!devHin(HALLE.x, HALLE.z + 2)) return; enterBuilding(HALLE); player.pos.set(0, 0, -1.4); player.face.set(0, 0, -1); message('Setz dich zu Jona, dann startet der Film.', '#cfe8ff'); }
 

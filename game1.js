@@ -351,11 +351,11 @@ function pushOut(p, o, r){
   const dx = p.x-o.x, dz = p.z-o.z, d = Math.hypot(dx,dz), m = r+o.r;
   if (d < m && d > 1e-4){ p.x = o.x + dx/d*m; p.z = o.z + dz/d*m; }
 }
-function resolve(p, r, avoidTowns){
+function resolve(p, r, avoidTowns, ohneBaum){   // ohneBaum: Pfeile fliegen an Baumstämmen vorbei
   if (mode === 'dun') return dunResolve(p, r);
   if (mode === 'int') return intResolve(p, r);
   const ci = Math.floor(p.x/GRID), cj = Math.floor(p.z/GRID);
-  for (let i=ci-1;i<=ci+1;i++) for (let j=cj-1;j<=cj+1;j++){ const k = gkey(i,j), l = grid.get(k); if (l) for (const o of l) pushOut(p,o,r); const l2 = tgrid.get(k); if (l2) for (const o of l2) pushOut(p,o,r); }
+  for (let i=ci-1;i<=ci+1;i++) for (let j=cj-1;j<=cj+1;j++){ const k = gkey(i,j), l = grid.get(k); if (l) for (const o of l) pushOut(p,o,r); const l2 = tgrid.get(k); if (l2) for (const o of l2) if (!ohneBaum || o.t !== 'tree' && o.t) pushOut(p,o,r); }
   for (const o of bigObs) if (Math.abs(p.x-o.x) < o.r+r && Math.abs(p.z-o.z) < o.r+r) pushOut(p,o,r);
   if (avoidTowns) for (const t of TOWNS) pushOut(p, {x:t.x, z:t.z, r:t.r+1.5}, r);
   p.x = Math.max(-EDGE, Math.min(EDGE, p.x)); p.z = Math.max(-EDGE, Math.min(EDGE, p.z));

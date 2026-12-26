@@ -2,13 +2,20 @@
 // Feuerschein am Boden. Ein echtes Punktlicht würde in JEDEM Bildpunkt der ganzen Welt mitgerechnet, auch weit weg
 const fireGlow = (() => { let tex; return (x, z, col, r) => { if (!tex){ const c = document.createElement('canvas'); c.width = c.height = 64; const k = c.getContext('2d'), gr = k.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.4, 'rgba(255,255,255,.42)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); k.fillStyle = gr; k.fillRect(0, 0, 64, 64); tex = new THREE.CanvasTexture(c); }
   const m = new THREE.Mesh(new THREE.PlaneGeometry(r*2, r*2), new THREE.MeshBasicMaterial({map:tex, color:col, transparent:true, opacity:0.34, blending:THREE.AdditiveBlending, depthWrite:false})); m.rotation.x = -Math.PI/2; m.position.set(x, 0.09, z); m.renderOrder = 2; return m; }; })();
-const npcs = [], townLabels = [], houses = [], interact = [], windmills = [], critters = [];
-function label(text, color, x, y, z, w=4){
-  const c = document.createElement('canvas'), ctx = c.getContext('2d'); c.width = 512; c.height = 128;
-  ctx.font = '700 44px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 10; ctx.strokeStyle = 'rgba(0,0,0,.85)';
-  text.split('\n').forEach((l,i,a) => { const yy = 64 + (i-(a.length-1)/2)*48; ctx.strokeText(l,256,yy); ctx.fillStyle = color; ctx.fillText(l,256,yy); });
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), depthTest:false}));
-  s.scale.set(w, w/4, 1); s.position.set(x,y,z); s.renderOrder = 5; s.layers.set(SCHILD); world.add(s); return s;
+const npcs = [], houses = [], interact = [], windmills = [], critters = [];
+// Tafeln an den Gebäuden: dunkles Grün mit feinem Rand und Zeichen, in den Farben der Oberfläche. Sie hängen über der Tür (siehe tafelnSetzen in game4.js) und blenden mit der Entfernung aus
+const ortTafeln = [], TAFEL_ZEICHEN = [['Rathaus', 'hall'], ['Gilde', 'guild'], ['Gasthaus', 'mug'], ['Schlafhalle', 'bed'], ['Labor', 'potion'], ['Alchemie', 'potion'], ['Schmiede', 'hammer'], ['Schneiderei', 'spool'], ['Bogner', 'bow'], ['Händler', 'coin'], ['küche', 'steak'], ['Tempel', 'sun'], ['Bibliothek', 'book'], ['Juwelier', 'gem'], ['Lagerhaus', 'chest'], ['Stall', 'horseshoe'], ['Kaserne', 'swords'], ['Arena', 'swords'], ['Raben', 'mask'], ['verkaufen', 'key'], ['Pferdewagen', 'coach']];
+function label(text, color, x, y, z){
+  const c = document.createElement('canvas'), ctx = c.getContext('2d'), Z = text.split('\n'), F = i => `${i ? '600 25px' : '700 34px'} Inter, sans-serif`, zk = Z.length < 2 && TAFEL_ZEICHEN.find(q => Z[0].includes(q[0])), im = zk && IC[zk[1]] ? new Image() : null;
+  const bw = Math.max(...Z.map((l, i) => { ctx.font = F(i); return ctx.measureText(l).width; })), W = Math.ceil(bw + 44 + (im ? 46 : 0)), Hh = Z.length > 1 ? 92 : 64; c.width = W; c.height = Hh;
+  const tex = new THREE.CanvasTexture(c); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+  const mal = () => { ctx.clearRect(0, 0, W, Hh); const eck = (a, r) => { ctx.beginPath(); ctx.moveTo(a + r, a); ctx.arcTo(W - a, a, W - a, Hh - a, r); ctx.arcTo(W - a, Hh - a, a, Hh - a, r); ctx.arcTo(a, Hh - a, a, a, r); ctx.arcTo(a, a, W - a, a, r); ctx.closePath(); };
+    eck(2, 15); ctx.fillStyle = 'rgba(28,42,38,.9)'; ctx.fill(); ctx.strokeStyle = '#8f9f82'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const mx = W/2 + (im ? 22 : 0); Z.forEach((l, i) => { ctx.font = F(i); ctx.fillStyle = i ? '#b9c0a6' : '#f0e8d2'; ctx.fillText(l, mx, Z.length > 1 ? 30 + i*34 : Hh/2 + 2); });
+    if (im && im.complete && im.naturalWidth) ctx.drawImage(im, 15, Hh/2 - 20, 40, 40); tex.needsUpdate = true; };
+  if (im){ im.onload = mal; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64">${IC[zk[1]](color)}</svg>`); } mal();
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, transparent:true, depthTest:false, depthWrite:false}));
+  s.scale.set(W/96, Hh/96, 1); s.position.set(x, y, z); s.renderOrder = 5; s.layers.set(SCHILD); world.add(s); if (Z.length < 2) ortTafeln.push(s); return s;
 }
 let personN = 0; const FOLK = [];
 function person(x, z, bodyC, headC, spec){ const g = new THREE.Group(); g.userData.folk = {k:personN++, c:bodyC, spec:typeof spec === 'string' ? spec : null, ph:Math.random()*6}; g.position.set(x, 0, z); world.add(g); FOLK.push(g); return g; }   // Die Figur dazu entsteht in leben.js, sobald man in der Nähe ist
@@ -97,16 +104,7 @@ function pen(cx, cz, rot, kinds){
   kinds.forEach((k, i) => { const def = k === 'huhn' ? HUHN : MON[k], sc = (k === 'huhn' ? 1 : k === 'sonnensau' ? 0.75 : 0.8) * (0.8 + Math.random()*0.4); const [x, z] = rotP(cx, cz, rot, -3 + i*1.6, (i%2 ? 1.2 : -1.2)); critters.push({g:creature(def, x, z, sc), cx, cz, rot, hw:W/2-1, hd:D/2-1, tx:x, tz:z, w:rand(0,3), sp:k === 'huhn' ? 1.6 : 0.8}); });
 }
 // ---------- Gut sichtbare Eingänge
-const doorIcons = [];
-function doorIcon(x, y, z, text){
-  const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d');
-  g.fillStyle = 'rgba(20,14,8,.82)'; g.strokeStyle = '#ffd84a'; g.lineWidth = 6; g.beginPath(); g.roundRect ? g.roundRect(6,6,244,116,20) : g.rect(6,6,244,116); g.fill(); g.stroke();
-  g.fillStyle = '#ffd84a'; g.fillRect(28, 30, 40, 68); g.fillStyle = '#6a4426'; g.fillRect(34, 36, 28, 62); g.fillStyle = '#ffd84a'; g.beginPath(); g.arc(56, 70, 3.5, 0, 7); g.fill();
-  g.font = '800 34px Inter, sans-serif'; g.fillStyle = '#fff3d6'; g.textBaseline = 'middle'; g.fillText(text, 84, 66);
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), depthTest:false})); s.scale.set(3.2, 1.6, 1); s.position.set(x, y, z); s.renderOrder = 6; s.layers.set(SCHILD); world.add(s);
-  doorIcons.push({s, y}); return s;
-}
-function entrance(x, z, rot, faceD, wallH, text){
+function entrance(x, z, rot, faceD){
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rot;
   const fr = mesh(box(3.4, 3.6, 0.5), 0x8a847a); fr.position.set(0, 1.8, faceD + 0.1); g.add(fr);
   const arch = mesh(cyl(1.7, 1.7, 0.5, 12, 1), 0x8a847a); arch.rotation.x = Math.PI/2; arch.position.set(0, 3.5, faceD + 0.1); g.add(arch);
@@ -115,24 +113,23 @@ function entrance(x, z, rot, faceD, wallH, text){
   const st = mesh(box(4.2, 0.25, 1.6), 0x9a948a); st.position.set(0, 0.12, faceD + 1.1); g.add(st);
   const mat2 = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.4), new THREE.MeshBasicMaterial({color:0xffd84a, transparent:true, opacity:0.35})); mat2.rotation.x = -Math.PI/2; mat2.position.set(0, 0.26, faceD + 1.2); g.add(mat2);
   world.add(g);
-  const [ix, iz] = rotP(x, z, rot, 0, faceD + 1.4); doorIcon(ix, wallH + 1.6, iz, text);
 }
 // ---------- Rathaus und Gilde (begehbar)
 function townHall(t, x, z, rot, big){
   const W = big ? 16 : 11, D = big ? 11 : 8, Hh = big ? 7.5 : 5.5; bauRathaus(x, z, rot, W, D, Hh, Math.round(x + z*3));
   addBox(x, z, W/2, D/2 + 0.2, rot);
-  entrance(x, z, rot, D/2, Math.min(Hh, 4.5), 'Rathaus');
+  entrance(x, z, rot, D/2);
   const [ex, ez] = rotP(x, z, rot, 0, D/2 + 2.0);
-  label('Rathaus', '#f0e8d0', x, Hh + 16, z, 3.8);
+  label('Rathaus', '#7fa0d0', x, Hh + 16, z, 3.8);
   interact.push({type:'enter', kind:'hall', t, x:ex, z:ez, rot});
 }
 function guildHall(t, x, z, rot, big){
   const W = big ? 15 : 10, D = big ? 11 : 8, Hh = big ? 7 : 5.2;
   addHouse(x, z, rot, W, D, Hh, 0xffffff, 0x8c2f2f, {facade:1, roofV:1, chim:true, noEnter:true});
-  entrance(x, z, rot, D/2, Math.min(Hh, 4.5), 'Gilde');
+  entrance(x, z, rot, D/2);
   bauGilde(x, z, rot, W, D, Hh, Math.round(x*2 + z));
   const [ex, ez] = rotP(x, z, rot, 0, D/2 + 2.0);
-  label('Abenteurergilde', '#ffd0c0', x, Hh + W*0.72 + 2, z, 5);
+  label('Gilde', '#c0392b', x, Hh + W*0.72 + 2, z, 5);
   interact.push({type:'enter', kind:'guild', t, x:ex, z:ez, rot});
   GUILD_DOORS.push({x:ex, z:ez, rot, t, v:[]});
 }
@@ -291,7 +288,7 @@ function labHouse(t, x, z, rot, P){
   const cau = A(cyl(0.5,0.38,0.6,10), 0x2a2a2a, 3.4, 0.3, 3.2); const brew = A(cyl(0.46,0.46,0.05,10), glowM(0x6aff4a, 1.0), 3.4, 0.62, 3.2); brew.userData.bubble = true; addOb(...P(3.4, 3.2), 0.6);
   wsSmoke.push({x:P(1.9,-3.9)[0], z:P(1.9,-3.9)[1], y:6.8, c:0x7affa0, t:0});
   { const [lx, lz] = P(-2.6, 1.6); interact.push({type:'labor', t, x:lx, z:lz, rot}); }
-  label('Labor & ' + STATIONS.alch.n, STATIONS.alch.c, ...[P(0, -2.6)[0]], 9.5, P(0, -2.6)[1], 3.4);
+  label('Labor', STATIONS.alch.c, ...[P(0, -2.6)[0]], 9.5, P(0, -2.6)[1], 3.4);
 }
 // Schneiderei als Marktstand
 function tailorStall(t, x, z, rot, P){
@@ -611,7 +608,6 @@ function questMark(x, z){
       g.rotation.y = Math.atan2(t.x-x, t.z-z) + Math.PI;
       interact.push({type:'npc', id:`${t.id}_${i}`, name, x, z, t, mark:questMark(x, z)});
     });
-    townLabels.push({t, s:label(t.name, t.city ? '#ffe3a3' : '#fff0c8', t.x, t.city ? 9 : 6, t.z, t.city ? 7 : 5)});
     const cols = [0x8c3a3a,0x3a6a8c,0x6a8c3a,0x8c6a3a,0x6a3a8c,0xb08a3a];
     for (let k=0;k<(t.city ? 36 : 7);k++){
       const seg = paths[k % paths.length], f = srand(0,1), g = person(seg[0] + (seg[2]-seg[0])*f + srand(-1.5,1.5), seg[1] + (seg[3]-seg[1])*f + srand(-1.5,1.5), cols[k%6]);

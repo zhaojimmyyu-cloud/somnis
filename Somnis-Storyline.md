@@ -109,7 +109,7 @@ Du erwachst in deiner Hütte. Das zweite Bett ist leer, darauf liegt Jonas Schal
 ### Akt 1: Morgenrot
 1. **Erste Schritte** (gibt es schon): 3 Schleimlinge besiegen.
 2. **Die Schlafhalle:** Mira führt dich zu Jona. Die Pfleger geben den Schläfern löffelweise Brühe, doch das reicht nicht für immer. *Film 3*
-3. **Was in ihnen steckt:** Proben von Tieren und Pflanzen sammeln und im Labor untersuchen. Danach erklärt ein Film, was Somniden sind. *Film 10*
+3. **Was in ihnen steckt:** Noch in der Schlafhalle erzählt Mira von den Proben, dann erklärt ein Film, was Somniden sind. Danach Proben von Tieren und Pflanzen sammeln und im Labor untersuchen. *Film 10*
 4. **Der erste Atemzug:** Linderung herstellen. Du gibst sie Jona am Bett. Pflegerin Adda untersucht Jona. Der Atem wird ruhiger, das bringt Zeit. *Film 4*
 5. **Windherz:** Linderung zu Müller Gerd bringen. Dort lernst du Nele kennen, die keinen roten Schimmer hat und trotzdem lacht.
 6. **Das Notizbuch:** Försterin Ilka in Glimmermoor gibt dir das Buch ihrer Großmutter. Die letzte Seite nennt einen Bunker in Kronfall.
@@ -173,7 +173,7 @@ Startet nach der Charaktererstellung, danach geht es in der Hütte weiter.
 | 7 | Erinnerung des Funkers | Gespräch mit dem Funker | 20 s |
 | 8 | Der Funkspruch | Funkgerät auf dem Fernsehturm repariert | 15 s |
 | 9 | Der Morgen | Heilmittel in der Schlafhalle benutzt | 60 s |
-| 10 | Die Somniden (läuft zwischen Film 3 und 4) | Akt 1, Aufgabe 3: drei Proben untersucht | 65 s |
+| 10 | Die Somniden (läuft zwischen Film 3 und 4) | Akt 1, Ende von Aufgabe 2: Mira hat von den Proben erzählt | 65 s |
 
 Im Film ist man unverwundbar, Gegner stehen still. Kein Film startet im Kampf (Gegner im Umkreis von 25 m) oder bei offenem Fenster.
 

@@ -25,9 +25,11 @@
     add(T1, s0[2], s0[3], Math.atan2(s1[3]-s1[1], s1[2]-s1[0]), `${T2.name}  ${ruf(L)} Ruf`, 0);
     add(T2, s2[0], s2[1], Math.atan2(s1[1]-s1[3], s1[0]-s1[2]), `${T1.name}  ${ruf(L)} Ruf`, 0);
   }
+  { const [x, z] = PFAD.haupt[1], b = PFAD.haupt[5]; posts.set('pfad', {T:TOWNS[0], gx:x, gz:z, out:Math.atan2(b[1] - z, b[0] - x), fest:true, boards:[{dir:Math.atan2(b[1] - z, b[0] - x), text:`${CAVES[0].name}  ${ruf(PFAD.len)} Ruf`, prio:0}]}); }
   // Sehenswertes in der Nähe: Höhlen, Hochwälder, Titanenwälder, Seen
   const pois = [...CAVES.map(c => ({x:c.x, z:c.z, n:c.name})), ...HOCH.map(h => ({x:h.x, z:h.z, n:h.name})), ...TITAN.map(h => ({x:h.x, z:h.z, n:h.name})), ...LAKES.filter(l => l.r > 25).map(l => ({x:l.x, z:l.z, n:'Zum See'}))];
   for (const P of posts.values()){
+    if (P.fest) continue;
     const near = pois.map(o => ({o, d:Math.hypot(o.x - P.gx, o.z - P.gz), a:Math.atan2(o.z - P.gz, o.x - P.gx)})).filter(q => q.d < 1400 && angDiff(q.a, P.out) < 0.9).sort((a,b) => a.d - b.d);
     for (const q of near.slice(0, 2)) P.boards.push({dir:q.a, text:`${q.o.n}  ${ruf(q.d)} Ruf`, prio:1});
   }

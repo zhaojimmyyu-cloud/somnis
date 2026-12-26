@@ -269,7 +269,7 @@ function questsFor(npc){
     {type:'hunt', kind:k3, n:5, title:`Großjagd: ${MON[k3].n}`, intro:`Für die Gilde zählt jeder Erfolg. Besiege 5 ${MON[k3].n}.`, gold:gold(lvl)*2, xp:60*lvl},
     {type:'visit', place:'cave:'+cave.id, title:`Gerücht: ${cave.name}`, intro:`Reisende erzählen von einer alten Anlage am Fuß der ${cave.R.name}: „${cave.name}“. Finde den Eingang!`, gold:gold(cave.lvl)*2, xp:80*Math.max(lvl, cave.lvl), reward:'krafttrank'},
   ];
-  if (t.id === 'gruenau') list.splice(0, 0, {type:'visit', place:'cave:'+CAVES[0].id, title:CAVES[0].name, intro:`Gut gemacht! Weit im ${dirWord(CAVES[0].x - t.x, CAVES[0].z - t.z)}, am Fuß des ${CAVES[0].R.name}, liegt ein Eingang der alten U-Bahn: ${CAVES[0].name}. Abenteurer werden dort stark. Ich habe sie dir auf der Karte markiert – geh sie dir ansehen!`, gold:50, xp:80, reward:'heiltrank'});
+  if (t.id === 'gruenau') list.splice(0, 0, {type:'visit', place:'cave:'+CAVES[0].id, title:CAVES[0].name, intro:`Gut gemacht! Weit im ${dirWord(CAVES[0].x - t.x, CAVES[0].z - t.z)}, am Fuß des ${CAVES[0].R.name}, liegt ein Eingang der alten U-Bahn: ${CAVES[0].name}. Abenteurer werden dort stark. Am Weg zu deiner Hütte zweigt gleich hinter dem Dorf ein Trampelpfad ab, der führt dorthin. Auf der Karte habe ich dir die Stelle markiert.`, gold:50, xp:80, reward:'heiltrank'});
   if (t.id === 'gruenau') list.unshift({type:'hunt', kind:'slime', n:3, title:'Erste Schritte', intro:'Willkommen in Morgenrot! Schleimlinge fressen unsere Felder kahl. Zeig mir, was du kannst: Besiege 3 Schleimlinge.', gold:30, xp:40, reward:'heiltrank'});
   return list.map((q,i) => Object.assign(q, {id:`${npc.id}_${i}`, giver:npc.name, town:t.id}));
 }

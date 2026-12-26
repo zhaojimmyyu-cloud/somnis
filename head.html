@@ -171,6 +171,7 @@ body.cutting #hud,body.cutting #side,body.cutting #touch,body.cutting #clock,bod
 #tP b{position:absolute;right:6px;bottom:4px;font-size:11px;color:#ffd0d6}
 #tI{width:auto;min-width:110px;height:46px;border-radius:12px;padding:0 14px;left:50%;transform:translateX(-50%);bottom:250px;border-color:#ffd84a;background:rgba(60,40,10,.8);display:none}
 </style>
+<div id="ortName"></div>
 <div id="tut"><span class="ar">➜</span><span id="tutT"></span><button id="tutX" title="Tutorial ausblenden">✕</button></div>
 <div id="ctl"><div class="ck" data-c="move"><kbd class="t">Links ziehen</kbd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Laufen</span></div><div class="ck" data-c="act"><kbd class="t">Aktion</kbd><kbd>F</kbd><span>Aktion</span></div><div class="ck" data-c="roll"><kbd class="t">Rolle</kbd><kbd>Leertaste</kbd><span>Rollen</span></div><div class="ck" data-c="swap"><kbd class="t">⇄</kbd><kbd>X</kbd><span>Waffe wechseln</span></div><button id="ctlX" title="Hinweise ausblenden" aria-label="Hinweise ausblenden">✕</button></div>
 <div id="touch">
@@ -710,6 +711,9 @@ body.title #ctl,body.cutting #ctl{display:none!important}
 .sy{display:none;background:url(icons/symbole.webp) 0 0/800% 400% no-repeat;pointer-events:none}.symok .sy{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.28em}
 .symok .tb .sy{position:absolute;left:50%;top:44%;width:58%;height:58%;transform:translate(-50%,-50%);display:block}.symok .tb .sy + span{position:absolute;left:0;right:0;bottom:7%;text-align:center;font-size:10px;line-height:1;text-shadow:0 1px 3px #000,0 0 3px #000}.symok #tA .sy + span{font-size:12px;bottom:9%}.symok #tP b{right:5px;bottom:auto;top:5px}
 .symok .slot .sy{position:absolute;left:50%;top:43%;width:32px;height:32px;transform:translate(-50%,-50%);display:block}.symok .slot .lb{position:absolute;left:1px;right:1px;bottom:3px;text-align:center;font-size:9.5px;letter-spacing:-.4px;line-height:1;white-space:nowrap;overflow:hidden}.symok .slot .n{bottom:auto;top:3px}
+#ortName{position:absolute;left:50%;top:27%;transform:translateX(-50%);text-align:center;pointer-events:none;opacity:0;white-space:nowrap;color:#f6efdc;text-shadow:0 2px 14px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.6)}
+#ortName b{display:block;font:600 clamp(34px,6.2vw,64px)/1.1 Cinzel,serif;letter-spacing:.09em;padding:0 .4em .16em;border-bottom:1px solid rgba(246,239,220,.55)}#ortName i{display:block;margin-top:9px;font:600 clamp(13px,1.6vw,17px) Inter,sans-serif;letter-spacing:.16em;color:#dcd8bd}
+#ortName.an{animation:ortName 4.6s ease both}@keyframes ortName{0%{opacity:0;letter-spacing:.06em}18%,68%{opacity:1}100%{opacity:0}}.cutting #ortName{display:none}
 </style>
 <div id="start"><div class="sframe">
   <div class="slogo"><svg viewBox="0 0 64 64" class="crest"><circle cx="32" cy="32" r="29" fill="#2a1a0e" stroke="#d8b048" stroke-width="3"/><path d="M20 46L42 16l4 3-22 30z" fill="#dfe4ea" stroke="#2a1a0e" stroke-width="1.5"/><path d="M17 43l6 6M15 49l4-4" stroke="#d8b048" stroke-width="3"/><path d="M40 44l-9-9 4-4 9 9zM28 32l-6-6 8-8 6 6z" fill="#8a5a33" stroke="#2a1a0e" stroke-width="1.5"/><circle cx="32" cy="32" r="29" fill="none" stroke="#ff9a4d" stroke-opacity=".35" stroke-width="7"/></svg>

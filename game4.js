@@ -177,7 +177,7 @@ function redrawFog(){ fogCtx.clearRect(0,0,RV,RV); fogCtx.fillStyle = FOG; fogCt
 const kartenRose = (w, h) => [['N', w/2, 20], ['O', w - 20, h/2], ['S', w/2, h - 20], ['W', 20, h/2]];
 function drawIcons(c, toX, toY, big){
   // Namen erst sammeln, dann nach Wichtigkeit setzen: überlappt einer, rückt er nach oben oder unten
-  const dp = big ? Math.min(2, devicePixelRatio || 1) : 1, belegt = big ? [...questTargets().map(p => [toX(p.x, p.z), toY(p.z, p.x), 16, 12]), ...kartenRose(c.canvas.width/dp, c.canvas.height/dp).map(q => [q[1], q[2], 13, 13])] : [], texte = [], schrift = (t, x, y, font, farbe, rand, rang) => texte.push({t, x, y, font, farbe, rand, rang});
+  const dp = big ? Math.min(2, devicePixelRatio || 1) : 1, belegt = big ? [...questTargets().filter(p => !p.r).map(p => [toX(p.x, p.z), toY(p.z, p.x), 16, 12]), ...kartenRose(c.canvas.width/dp, c.canvas.height/dp).map(q => [q[1], q[2], 13, 13])] : [], texte = [], schrift = (t, x, y, font, farbe, rand, rang) => texte.push({t, x, y, font, farbe, rand, rang});
   if (G.ruinMark != null && RUINS[G.ruinMark]){ const R = RUINS[G.ruinMark]; if (!ruinChestReady(R)) G.ruinMark = null; else { const x = toX(R.x, R.z), y = toY(R.z, R.x), s = big ? 9 : 6; c.lineWidth = 3; c.strokeStyle = '#e8c56e'; c.beginPath(); c.moveTo(x - s, y - s); c.lineTo(x + s, y + s); c.moveTo(x + s, y - s); c.lineTo(x - s, y + s); c.stroke(); } }
   // Gebirge immer als Umriss
   c.strokeStyle = 'rgba(220,215,200,.55)'; c.fillStyle = 'rgba(160,150,130,.28)'; c.lineWidth = 1.5;
@@ -214,11 +214,17 @@ function drawIcons(c, toX, toY, big){
   }
   // Quest-Ziele
   const pulse = 0.5 + 0.5*Math.sin(performance.now()/260);
-  for (const p of questTargets()){
-    const x = toX(p.x, p.z), y = toY(p.z, p.x), r = big ? 8 : 6;
-    c.strokeStyle = 'rgba(255,216,74,' + (0.35 + pulse*0.5) + ')'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r + 5 + pulse*4, 0, Math.PI*2); c.stroke();
-    c.fillStyle = '#ffd84a'; c.strokeStyle = '#3a2a08'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); c.fill(); c.stroke();
-    if (big){ schrift(p.q.title, x, y - r - 12, '700 13px Inter', '#ffe9a8', 'rgba(20,12,4,.85)', 0); }
+  const ZL = questTargets();
+  if (ZL.some(p => p.x === CAVES[0].x && p.z === CAVES[0].z)){ c.save(); c.lineJoin = c.lineCap = 'round'; c.strokeStyle = '#d9bd86'; c.globalAlpha = 0.85; for (const L of [PFAD.haupt, ...PFAD.neben]){ c.lineWidth = L === PFAD.haupt ? (big ? 2.4 : 4) : (big ? 1.2 : 2); c.beginPath(); L.forEach(([wx, wz], i) => c[i ? 'lineTo' : 'moveTo'](toX(wx, wz), toY(wz, wx))); c.stroke(); } c.restore(); }   // der Trampelpfad ist auch im Unerforschten zu sehen
+  for (const p of ZL) if (p.r){   // Revier: unregelmäßiger Umriss, gestrichelt, leicht gefüllt
+    c.beginPath(); for (let i = 0; i <= 40; i++){ const a = i/40*Math.PI*2, r = p.r*(1 + 0.13*Math.sin(a*2 + p.x) + 0.08*Math.sin(a*3 + p.z)), wx = p.x + Math.cos(a)*r, wz = p.z + Math.sin(a)*r; c[i ? 'lineTo' : 'moveTo'](toX(wx, wz), toY(wz, wx)); } c.closePath();
+    c.fillStyle = 'rgba(255,138,60,.2)'; c.fill(); c.save(); c.setLineDash(big ? [9, 6] : [7, 5]); c.strokeStyle = '#ff8a3c'; c.lineWidth = big ? 2.5 : 3; c.stroke(); c.restore();
+    if (big){ const x = toX(p.x, p.z), y = toY(p.z, p.x); schrift(p.q.title, x, y - 3, '800 14px Inter, sans-serif', '#ffc79a', 'rgba(30,12,2,.9)', 0); if (Math.abs(toX(p.x + p.r, p.z) - x) > 26) schrift(p.tiere.slice(0, 3).join(' · '), x, y + 14, '600 11px Inter, sans-serif', '#f4e2cf', 'rgba(30,12,2,.85)', 1); } }
+  for (const p of ZL){ if (p.r) continue;
+    const x = toX(p.x, p.z), y = toY(p.z, p.x), r = big ? 8 : 6, F = zielFarbe(p);
+    c.strokeStyle = 'rgba(' + F.rgb + ',' + (0.35 + pulse*0.5) + ')'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r + 5 + pulse*4, 0, Math.PI*2); c.stroke();
+    c.fillStyle = F.f; c.strokeStyle = F.d; c.lineWidth = 2; c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); c.fill(); c.stroke();
+    if (big){ schrift(p.q.title, x, y - r - 12, '700 13px Inter', F.t, 'rgba(20,12,4,.85)', 0); }
   }
   c.save(); c.lineJoin = 'round'; c.textAlign = 'center'; c.lineWidth = 4;
   for (const q of texte.sort((a, b) => a.rang - b.rang)){
@@ -255,7 +261,7 @@ function drawMinimap(){
   drawArrow(mm, W/2, W/2, 13, D);
   // Pfeil am Rand zum nächsten Questziel
   const tg = questTarget();
-  if (tg){ const dx = tg.x-px, dz = tg.z-pz, d = Math.hypot(dx,dz); if (d > view/2){ const a = Math.atan2(dz, dx) + D, r = W/2 - 16; mm.save(); mm.translate(W/2 + Math.cos(a)*r, W/2 + Math.sin(a)*r); mm.rotate(a); mm.fillStyle = '#ffd84a'; mm.strokeStyle = '#3a2a00'; mm.lineWidth = 2; mm.beginPath(); mm.moveTo(12,0); mm.lineTo(-8,-9); mm.lineTo(-8,9); mm.closePath(); mm.fill(); mm.stroke(); mm.restore(); } }
+  if (tg){ const dx = tg.x-px, dz = tg.z-pz, d = Math.hypot(dx,dz); if (d > view/2){ const a = Math.atan2(dz, dx) + D, r = W/2 - 16; mm.save(); mm.translate(W/2 + Math.cos(a)*r, W/2 + Math.sin(a)*r); mm.rotate(a); mm.fillStyle = zielFarbe(tg).f; mm.strokeStyle = zielFarbe(tg).d; mm.lineWidth = 2; mm.beginPath(); mm.moveTo(12,0); mm.lineTo(-8,-9); mm.lineTo(-8,9); mm.closePath(); mm.fill(); mm.stroke(); mm.restore(); } }
   mm.restore(); compass();
 }
 // Ziel eines Auftrags in der Welt (Jagd/Sammeln: nächstes passendes Monsterlager)
@@ -263,14 +269,16 @@ function questPoint(q, from){
   let p = null;
   if (q.type === 'visit' && !q.reached){ const [kind, id] = q.place.split(':'); p = kind === 'town' ? townById(id) : CAVES.find(c => c.id === id); }
   else if (q.type === 'depth' && !questDone(q)) p = CAVES.find(c => c.id === q.cave);
-  else if (questDone(q)) p = q.giver === 'Rezeption' ? townById(q.town) || null : townById(q.town);
+  else if (questDone(q)) p = q.giver === 'Rezeption' && interact.find(n => n.type === 'enter' && n.kind === 'guild' && n.t && n.t.id === q.town) || townById(q.town) || null;
   else if (q.type === 'hunt' || q.type === 'fetch'){
     const kinds = q.type === 'hunt' ? [q.kind] : Object.keys(MON).filter(k => MON[k].drop === q.item);
     let bd = 1e9; for (const c of camps){ if (!c.comp.some(k => kinds.includes(k))) continue; const d = Math.hypot(c.x-from.x, c.z-from.z) + (c.tut ? -30 : 0); if (d < bd){ bd = d; p = c; } }
   }
   return p;
 }
-function questTargets(){ const from = mode === 'int' ? {x:inside.door.x, z:inside.door.z} : player.pos, out = []; for (const q of Object.values(G.quests)){ const p = questPoint(q, from); if (p) out.push({x:p.x, z:p.z, q}); } { const a = aktPunkt(); if (a) out.push(a); } return out; }
+function questTargets(){ const from = mode === 'int' ? {x:inside.door.x, z:inside.door.z} : player.pos, out = []; for (const q of Object.values(G.quests)){ const p = questPoint(q, from); if (p) out.push({x:p.x, z:p.z, q}); } { const L = aktGebiete(), a = !L.length && aktPunkt(); if (a) out.push(a); out.push(...L); } return out; }
+// Farben der Ziele: Orange = Geschichte und Material für das Heilmittel, Gelb = Aufträge aus Gilde und Dörfern
+const zielFarbe = p => p.heil ? {f:'#ff8a3c', rgb:'255,138,60', t:'#ffc79a', d:'#3a1604'} : {f:'#ffd84a', rgb:'255,216,74', t:'#ffe9a8', d:'#3a2a08'};
 function questTarget(){
   { const p = folgePunkt(); if (p) return p; }   // der verfolgten Quest zeigt der Pfeil immer nach
   let best = null, bd = 1e9;
@@ -309,8 +317,9 @@ function drawBigMap(){
   drawIcons(bc, toXd, toYd, true); { const pp = mode === 'int' ? inside.door : player.pos; drawArrow(bc, toXd(pp.x), toYd(pp.z), 12); }
   // Ziele außerhalb des Ausschnitts: Pfeil am Rand mit Namen und Entfernung
   { const w = W/dpr, h = H/dpr, pp = mode === 'int' ? inside.door : player.pos, da = [[w - 40, 120, 90], ...kartenRose(w, h).map(q => [q[1], q[2], 90])]; for (const p of questTargets()){ const x = toXd(p.x), y = toYd(p.z); if (x > 14 && x < w - 14 && y > 26 && y < h - 14) continue; const a = Math.atan2(y - h/2, x - w/2), m = Math.min((w/2 - 26)/Math.max(1e-6, Math.abs(Math.cos(a))), (h/2 - 30)/Math.max(1e-6, Math.abs(Math.sin(a)))), X = w/2 + Math.cos(a)*m; let Y = h/2 + Math.sin(a)*m; for (let i = 0; i < 6 && da.some(q => Math.abs(q[0] - X) < q[2] && Math.abs(q[1] - Y) < 26); i++) Y += Y < h/2 ? 28 : -28; da.push([X, Y, 150]);
-    bc.save(); bc.translate(X, Y); bc.rotate(a); bc.fillStyle = '#ffd84a'; bc.strokeStyle = '#3a2a00'; bc.lineWidth = 2; bc.beginPath(); bc.moveTo(14, 0); bc.lineTo(-8, -10); bc.lineTo(-8, 10); bc.closePath(); bc.fill(); bc.stroke(); bc.restore();
-    const t = `${p.q.title} · ${ruf(Math.hypot(p.x - pp.x, p.z - pp.z))} Ruf`, li = X > w/2; bc.font = '700 13px Inter, sans-serif'; bc.textAlign = Math.abs(X - w/2) < w*0.3 ? 'center' : li ? 'right' : 'left'; const tx = bc.textAlign === 'center' ? X : li ? X - 18 : X + 18, ty = bc.textAlign === 'center' ? Y + (Y < h/2 ? 28 : -18) : Y + 5; bc.lineWidth = 4; bc.strokeStyle = 'rgba(20,12,4,.9)'; bc.strokeText(t, tx, ty); bc.fillStyle = '#ffe9a8'; bc.fillText(t, tx, ty); } }
+    bc.save(); bc.translate(X, Y); bc.rotate(a); bc.fillStyle = zielFarbe(p).f; bc.strokeStyle = zielFarbe(p).d; bc.lineWidth = 2; bc.beginPath(); bc.moveTo(14, 0); bc.lineTo(-8, -10); bc.lineTo(-8, 10); bc.closePath(); bc.fill(); bc.stroke(); bc.restore();
+    const t = `${p.q.title} · ${ruf(Math.hypot(p.x - pp.x, p.z - pp.z))} Ruf`, li = X > w/2; bc.font = '700 13px Inter, sans-serif'; bc.textAlign = Math.abs(X - w/2) < w*0.3 ? 'center' : li ? 'right' : 'left'; const tx = bc.textAlign === 'center' ? X : li ? X - 18 : X + 18, ty = bc.textAlign === 'center' ? Y + (Y < h/2 ? 28 : -18) : Y + 5; bc.lineWidth = 4; bc.strokeStyle = 'rgba(20,12,4,.9)'; bc.strokeText(t, tx, ty); bc.fillStyle = zielFarbe(p).t; bc.fillText(t, tx, ty); } }
+  { const LG = [['#ff8a3c', 'Geschichte und Heilmittel'], ['#ffd84a', 'Aufträge']]; let x = 16; const y = 16; bc.font = '600 12px Inter, sans-serif'; bc.textAlign = 'left'; bc.textBaseline = 'middle'; const br = LG.reduce((s, l) => s + bc.measureText(l[1]).width + 36, 0); bc.fillStyle = 'rgba(32,40,43,.82)'; bc.fillRect(8, 5, br + 2, 23); for (const [f, t] of LG){ bc.fillStyle = f; bc.beginPath(); bc.arc(x + 4, y, 5, 0, 7); bc.fill(); bc.fillStyle = '#ece4cd'; bc.fillText(t, x + 14, y + 0.5); x += bc.measureText(t).width + 36; } bc.textBaseline = 'alphabetic'; }
   // Maßstab
   const Wd = W/dpr, Hd = H/dpr, kd = k/dpr, opts = [5,10,25,50,100,200], want = 120/kd/RUF, n = opts.find(o => o >= want) || 200, px = n*RUF*kd;
   bc.fillStyle = 'rgba(38,61,53,.88)'; bc.fillRect(10, Hd - 34, px + 20, 26); bc.strokeStyle = '#d8d0b9'; bc.lineWidth = 3; bc.beginPath(); bc.moveTo(20, Hd - 16); bc.lineTo(20 + px, Hd - 16); bc.moveTo(20, Hd - 22); bc.lineTo(20, Hd - 12); bc.moveTo(20 + px, Hd - 22); bc.lineTo(20 + px, Hd - 12); bc.stroke();
@@ -551,3 +560,10 @@ buildBody(); buildWeapon(); buildGearLook(); updateMarks(); buildStart();
 // Welt schon im Hintergrund vorladen, während der Startbildschirm offen ist
 { const s0 = readSave(); if (s0 && s0.pos && !s0.dun && (s0.wv || 1) >= WORLD_V) player.pos.set(s0.pos[0], 0, s0.pos[1]); else player.pos.set(START.x, 0, START.z);
   const pre = setInterval(() => { if (started){ clearInterval(pre); return; } streamChunks(1); if (chunks.size >= 25 && warmUp(12)) clearInterval(pre); }, 60); }
+
+// ---------- Tafeln über die Türen hängen (statt hoch über den Dächern)
+for (const s of ortTafeln){ let b = null, bd = 10; for (const n of interact){ if (n.type !== 'enter' || n.kind === 'home' && !n.inn && !n.st || n.tafel) continue; const d = Math.hypot(n.x - s.position.x, n.z - s.position.z); if (d < bd){ bd = d; b = n; } } if (b){ b.tafel = s; s.position.set(b.x, 4.2, b.z); } else s.position.y = Math.min(s.position.y, 5); }
+// ---------- Ortsname beim Betreten: erscheint groß im Bild und blendet wieder aus
+let ortZuletzt = '', ortWann = 0;
+function ortZeigen(t){ const el = $('ortName'), jetzt = performance.now(); if (ortZuletzt === t.id && jetzt - ortWann < 25000) return; ortZuletzt = t.id; ortWann = jetzt;
+  el.innerHTML = `<b>${esc(t.name)}</b><i>${t.city ? 'Stadt' : 'Dorf'} · sicherer Ort</i>`; el.classList.remove('an'); void el.offsetWidth; el.classList.add('an'); }
