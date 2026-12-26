@@ -11,6 +11,7 @@ function altPlatz(C, R, f, schon = [], nah = 40, max = 0.86, weit = 1.3){
 }
 const campWeg = (x, z, R) => { for (let i = camps.length - 1; i >= 0; i--) if (!camps[i].tut && camps[i].ruin === undefined && Math.hypot(camps[i].x - x, camps[i].z - z) < R) camps.splice(i, 1); };
 
+for (const c of CAVES) if (c.stadt) campWeg(c.x, c.z, 26);   // erst nach dem Verteilen, damit alle anderen Lager bleiben, wo sie sind
 // ---------- Der Bunker: steht nicht in CAVES, damit Dorfaufträge und alte Spielstände gleich bleiben. tief = letzte Ebene, dort liegt das Archiv
 const KRON = (() => { const C = OLDC.find(c => c.name === 'Kronfall'), p = C && altPlatz(C, 9, 0.62); return p && {x:p.x, z:p.z - 3, name:'Bunker unter Kronfall', lvl:9, id:'kronfall', art:'bunker', tief:3, stadt:C, boss:{k:'minotaurus', n:'Der Nachtwächter von Kronfall'}}; })();
 // Der Fernsehturm in der Mitte von Astravia: gleiche Mechanik, nur nach oben. Aussehen in turm.js

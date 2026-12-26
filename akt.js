@@ -164,6 +164,7 @@ function aktGebiete(){
 }
 // nurDanach: erst nach dem Tutorial zeigen. Pfeile am Boden nur in der Nähe des Ziels, sonst zeigt die kleine Karte die Richtung
 function aktZiel(nurDanach){
+  if (mode === 'dun' && dun.cave.tunnel) return nurDanach && G.tut < 99 ? null : tunnelZiel();
   const A = G.akt; if (!A || !AKT_N[A.n] || A.n === 1 && A.schritt === 0 || mode === 'dun' && aktRaus !== dun.cave || nurDanach && (G.tut < 99 || A.zu === A.schritt || tutEndPending || riding)) return null;
   const s = aktSchritt(), z = s.ziel, text = (nurDanach ? `<b>${s.n}:</b> ` : '') + s.text;
   if (mode === 'dun'){ const c = dun.cave, hier = z && Math.hypot(z.x - c.x, z.z - c.z) < 8; if (hier && dun.boss && !dun.bossDead) return {text}; const q = hier ? dun.stairs : dun.exit; return {x:q.x, z:q.z, text:hier ? text : `Hier ist alles erledigt. Geh zurück zum <b>Ausgang</b>${c.hoch ? ' und hinunter' : ' und nach oben'}.`}; }

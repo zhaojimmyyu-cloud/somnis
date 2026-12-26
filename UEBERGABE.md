@@ -300,3 +300,10 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 - Übergang Autobahn/Einfallstraße (`trans` in `oldworld.js`) wird schichtweise mit den anderen Straßen gemalt, nicht mehr zuletzt. Knoten zuerst, gerade Stücke danach.
 - Belag kleiner Straßen gilt je Viertel (190-m-Raster), nicht je Straßenstück. Flecken, die quer über eine Einmündung ragen, werden verworfen.
 - Automatik in `render.js`: erst Spiegelung, dann AO und Nebel, zuletzt Auflösung (nie unter 80 %). Kantenglättung `smo` im letzten Schritt.
+
+## Version 114: U-Bahn-Netz und neue Plätze der Bahnhöfe
+- **`tunnel.js` (neu):** drei Linien (`LINIEN`): 1 Kronfall–Lunavelle, 3 Kronfall–Sankt Lethe, 6 Lunavelle–Astravia. Ein Tunnel ist eine Höhle mit `cave.tunnel`, steht aber nicht in `CAVES`/`TIEFEN` und schreibt nichts in `G.depth`. Stand: `G.tunnel[id] = {da, auf, brief}`; fehlt das Feld, ist nichts entdeckt. Speichern oder Sterben im Tunnel führt zum Bahnhof, an dem man eingestiegen ist.
+- Beim ersten Mal versperrt ein Stahltor den Weg. Auf jeder Seite gibt es eine Kurbel, danach bleibt das Tor offen. Grundriss fest (`genTunnel`), Linie 3 gespiegelt.
+- **Bahnhöfe (`pfad.js`):** stehen jetzt in der Häuserreihe, zur Straße gedreht. `cave.rot` = Drehung, `cave.tiefe` = Abstand der Straße, `vorCave(c, d)` = Punkt d Meter vor der Treppe (immer benutzen statt `cave.z + d`). `raeumen` nimmt dafür einzelne Ruinen weg, `platz` stellt Möbel auf. Alle Kennungen und die übrige Welt bleiben gleich.
+- **Boden am Bergfuß (`game2.js`):** ebene Teile bekommen dort jetzt dieselben scharfen Beläge wie überall (`chunkFlach`).
+- Neue Bots: `tunnel` (Teil 0 bis 6), `bahnhof` (Teil 0 bis 4).
