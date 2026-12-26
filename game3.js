@@ -196,7 +196,7 @@ const act = {
     if (player.cd.dodge > 0 || player.dodge > 0 || player.dead) return;
     if (player.mounted){ // Auf dem Pferd: Sporen geben statt Rolle – das Pferd bäumt sich kurz auf und galoppiert los
       if ((player.spur || 0) > 0.6 || !useSt(18)) return;
-      player.spur = 1.6; player.cd.dodge = 1.1; if (mountMesh) mountMesh.rear = 0.45; sfx('horse'); setTimeout(() => sfx('horse'), 140); return;
+      player.spur = 1.6; player.cd.dodge = 1.1; if (mountMesh){ mountMesh.rear = 0.45; mountMesh.ruck = 0.56; } sfx('horse'); setTimeout(() => sfx('horse'), 140); return;
     }
     if (!useSt(G.title === 'Schattentänzer' ? 15 : 25)) return;
     const m = moveVec(); if (m.lengthSq() > 0.01) player.face.copy(m.normalize());
@@ -282,8 +282,8 @@ function updatePlayer(dt){
   if (p.mounted && limbs.legs.length){
     // Reitpose: Beine gespreizt und angewinkelt im Sattel, Hände an den Zügeln, leichtes Wippen im Galopp
     const gal = mountMesh ? mountMesh.ph || 0 : 0;
-    const kick = p.spur > 1.2 ? Math.abs(Math.sin((1.6 - p.spur)*28)) : 0;   // Fersen in die Flanken
-    limbs.legs.forEach((l, i) => { l.rotation.set(1.0 - kick*0.3, 0, (i ? 1 : -1)*(0.42 + kick*0.3)); limbs.knees[i].rotation.x = -1.15 - kick*0.4; }); limbs.elbows.forEach(e => e.rotation.x = 0.7);
+    const T = mountMesh ? mountMesh.ruck || 0 : 0, kick = T > 0 ? Math.abs(Math.sin(T/0.28*Math.PI)) : 0, am = mountMesh ? mountMesh.am || 0 : 0, wi = Math.sin(gal + 0.6)*am, wk = Math.sin(gal + 1.9)*am;   // Fersen in die Flanken; sonst federn Knie und Füße im Takt des Pferds mit
+    limbs.legs.forEach((l, i) => { l.rotation.set(1.0 + wi*0.13 - kick*0.22, 0, (i ? 1 : -1)*(0.42 + wi*0.05 + kick*0.2)); limbs.knees[i].rotation.x = -1.15 - wk*0.26 - kick*0.75; }); limbs.elbows.forEach(e => e.rotation.x = 0.7);
     limbs.arms[0].rotation.set(0.45, 0, 0.12); if (p.swing <= 0) limbs.arms[1].rotation.set(0.45, 0, -0.12); else limbs.arms[1].rotation.set(1.0, 0, 0);
     body.position.y = 1.43 - limbs.hipY*bodyParts.scale.y + (mountMesh ? mountMesh.trunk.position.y : 0); body.position.z = 0.06;
     if (mountMesh){ body.rotation.x = mountMesh.g.rotation.x; body.position.y += mountMesh.g.position.y; }

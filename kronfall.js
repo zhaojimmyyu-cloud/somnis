@@ -1,12 +1,12 @@
 // ============================================================ Akt 2: Lagerplätze in den alten Städten und der Bunker unter Kronfall
 // Freier Platz mit Radius R in einer alten Stadt, möglichst nah am Punkt auf dem Weg nach Morgenrot (f = Anteil des Stadtradius)
-function altPlatz(C, R, f, schon = []){
+function altPlatz(C, R, f, schon = [], nah = 40, max = 0.86, weit = 1.3){
   const g0 = TOWNS[0], a = Math.atan2(g0.z - C.z, g0.x - C.x), px = C.x + Math.cos(a)*C.r*f, pz = C.z + Math.sin(a)*C.r*f, N = [];
   for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) if (i*i + j*j <= 5) N.push([i*R/2, j*R/2]);
-  const frei = (x, z) => { for (const q of schon) if (Math.hypot(q.x - x, q.z - z) < 40) return false; if (inTown(x, z, 40)) return false;
+  const frei = (x, z) => { for (const q of schon) if (Math.hypot(q.x - x, q.z - z) < nah) return false; if (inTown(x, z, 40)) return false;
     for (const [i, j] of N){ const u = x + i, v = z + j; if (covered(u, v) || oldSolidAt(u, v) || inRiver(u, v, 5) || inLake(u, v, 5) || nearAB(u, v, 16) || C.roadD && C.roadD(u, v, -1) < 1.5 || Math.abs(terrH(u, v)) > 0.3) return false; }
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++){ const l = OLDB.get(oldKey(x + i*CH*0.7, z + j*CH*0.7)); if (l) for (const k in l) if (k !== 'b' && k !== 'beam' && k !== 'deck') for (const o of l[k]) if (Math.hypot(o.x - x, o.z - z) < R + 1.2) return false; } return true; };
-  for (let d = 0; d < C.r*1.3; d += 5) for (let k = 0, n = Math.max(1, Math.round(d*1.2)); k < n; k++){ const w = k/n*6.283, x = px + Math.cos(w)*d, z = pz + Math.sin(w)*d; if (Math.hypot(x - C.x, z - C.z) < C.r*0.86 && frei(x, z)) return {x, z}; }
+  for (let d = 0; d < C.r*weit; d += 5) for (let k = 0, n = Math.max(1, Math.round(d*1.2)); k < n; k++){ const w = k/n*6.283, x = px + Math.cos(w)*d, z = pz + Math.sin(w)*d; if (Math.hypot(x - C.x, z - C.z) < C.r*max && frei(x, z)) return {x, z}; }
   return null;
 }
 const campWeg = (x, z, R) => { for (let i = camps.length - 1; i >= 0; i--) if (!camps[i].tut && camps[i].ruin === undefined && Math.hypot(camps[i].x - x, camps[i].z - z) < R) camps.splice(i, 1); };

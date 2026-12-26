@@ -190,7 +190,7 @@ function drawIcons(c, toX, toY, big){
     const x = toX(t.x, t.z), y = toY(t.z, t.x);
     c.fillStyle = known ? (t.city ? '#d8d0b9' : '#b7b99a') : 'rgba(183,185,154,.45)'; c.strokeStyle = '#20282b'; c.lineWidth = 2;
     c.beginPath(); c.arc(x, y, (t.city ? 7 : 5)*(big ? 1.3 : 1), 0, Math.PI*2); c.fill(); c.stroke();
-    if (big){ const n = known ? t.name : '?'; schrift(n, x, y-13, `700 ${t.city ? 16 : 13}px Inter, sans-serif`, '#ece4cd', 'rgba(0,0,0,.8)', 2); }
+    if (big){ schrift(t.name, x, y-13, `700 ${t.city ? 16 : 13}px Inter, sans-serif`, known ? '#ece4cd' : 'rgba(236,228,205,.72)', 'rgba(0,0,0,.8)', 2); }
   }
   { const x = toX(HOME.x, HOME.z), y = toY(HOME.z, HOME.x), s = big ? 7 : 5;   // eigene Hütte
     if (!symMal(c, 'zone_sicher', x, y, big ? 24 : 17)){ c.fillStyle = '#b08a5c'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - s, y + s*0.8); c.lineTo(x - s, y - s*0.1); c.lineTo(x, y - s); c.lineTo(x + s, y - s*0.1); c.lineTo(x + s, y + s*0.8); c.closePath(); c.fill(); c.stroke(); }

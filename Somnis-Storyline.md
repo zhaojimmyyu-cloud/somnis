@@ -104,7 +104,7 @@ Die Welt bleibt offen. Man darf überall früher hin, nur die Geschichte geht de
 **Keine echte Uhr:** Jona wird in den Szenen sichtbar schwächer, stirbt aber nie, weil man sich Zeit lässt. Der Druck kommt aus der Geschichte, nicht aus einem Zähler.
 
 ### Prolog
-Du erwachst in deiner Hütte. Das zweite Bett ist leer, darauf liegt Jonas Schal. Der Waldweg führt nach Morgenrot, wo Mira am Brunnen wartet.
+Du erwachst in deiner Hütte. Das zweite Bett ist leer, Jona liegt seit drei Wochen in der Schlafhalle. Ihr roter Schal ist dort bei ihr. Der Waldweg führt nach Morgenrot, wo Mira am Brunnen wartet.
 
 ### Akt 1: Morgenrot
 1. **Erste Schritte** (gibt es schon): 3 Schleimlinge besiegen.

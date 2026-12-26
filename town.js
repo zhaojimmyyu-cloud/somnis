@@ -629,5 +629,5 @@ function questMark(x, z){
   window.__townCheck = FOOTS.filter(([t, x, z, rot, hw, hd]) => t.marks && !rectClear(x, z, rot, hw, hd, t.marks.filter(m => m[2] < 10).map(m => [m[0], m[1], m[2] - 0.1]))).map(f => f[0].name + ': ' + f[6]);
   if (window.__townCheck.length) console.warn('Gebäude auf Wegen:', window.__townCheck);
 }
-for (const cv of CAVES) interact.push({type:'cave', cave:cv, x:cv.x, z:cv.z + 1.5});
+for (const cv of CAVES) interact.push({type:'cave', cave:cv, x:cv.x, z:cv.z + (cv.art === 'ubahn' ? 3.6 : 1.5)});
 paintOverview();

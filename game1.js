@@ -321,7 +321,8 @@ function forest(x,z){
   if (n > 0.53 && vnoise(x-9, z+4, 22) > 0.74) return [1, 0.08];   // kleine Haine und Baumgruppen
   return [0, 0.03];
 }
-const nearCave = (x,z,d) => CAVES.some(c => Math.hypot(x-c.x, z-c.z) < d);
+const BAHN_ALT = [];   // frühere Plätze der U-Bahnhöfe: bleiben frei, damit die Natur ringsum gleich bleibt
+const nearCave = (x,z,d) => CAVES.some(c => Math.hypot(x-c.x, z-c.z) < d) || BAHN_ALT.some(c => Math.hypot(x-c.x, z-c.z) < d);
 const blocked = (x,z) => inTown(x,z,12) || inLake(x,z,4) || nearRoad(x,z,5) || nearCave(x,z,16);
 
 // ============================================================ Kollision

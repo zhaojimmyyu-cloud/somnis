@@ -280,7 +280,7 @@ function homeTalk(seed){
   const cave = CAVES.filter(c => !discovered.caves[c.id]).sort((a,b) => Math.hypot(a.x-t.x,a.z-t.z) - Math.hypot(b.x-t.x,b.z-t.z))[0];
   const town = TOWNS.filter(o => o !== t).sort((a,b) => Math.hypot(a.x-t.x,a.z-t.z) - Math.hypot(b.x-t.x,b.z-t.z))[0];
   const lines = [
-    cave ? `Kennst du „${cave.name}“? Der Eingang soll im ${dirTo(cave.x-t.x, cave.z-t.z)} liegen, am Fuß der ${cave.R.name}.` : 'Du hast alle alten Anlagen gefunden? Respekt!',
+    cave ? `Kennst du „${cave.name}“? Der Eingang soll im ${dirTo(cave.x-t.x, cave.z-t.z)} liegen, ${caveOrt(cave)}.` : 'Du hast alle alten Anlagen gefunden? Respekt!',
     `Nach ${town.name} geht es Richtung ${dirTo(town.x-t.x, town.z-t.z)}. Folg einfach der Straße.`,
     'Draußen auf den Wiesen grasen Orgelrücken. Lass sie in Ruhe, dann lassen sie dich in Ruhe.',
     'In der Gilde gibt es Aufträge am Aushängebrett. Melde dich vorher an der Rezeption an!',

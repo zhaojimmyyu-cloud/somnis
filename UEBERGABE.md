@@ -4,6 +4,15 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## Neu in Version 106
+- **U-Bahnhöfe in den Städten** (`pfad.js` oben, `bahnhofHaus` in `unten.js`): Nach dem Erzeugen der Welt ziehen die vier Eingänge um: Waldrand nach Kronfall (Westrand), Depot der Linie 6 nach Lunavelle, Nebeltal nach Sankt Lethe, Sternplatz nach Astravia. Kennung, Stufe und Reihenfolge in `CAVES` bleiben, `c.stadt` nennt die Stadt. Frühere Plätze stehen in `BAHN_ALT` und bleiben frei. `caveOrt(c)` liefert „in den Ruinen von …“ oder „am Fuß der …“.
+- **Trampelpfad** sucht seinen Weg jetzt selbst (Raster von 14 m, meidet Wasser, Berge, Häuser, Dörfer, Autobahn).
+- **Sortieren** im Inventar: `G.invSort`, `G.itemT` (wann ein Gegenstand zuletzt dazukam). Ohne diese Felder gilt die Reihenfolge im Beutel.
+- **Reiten**: Beine des Reiters federn mit dem Pferd, Fersenstoß über `mountMesh.ruck` (beim Losreiten einmal, beim Anspornen zweimal).
+- **Autobahn**: keine Blendschutzgitter mehr, dafür Schilder `kind:'exit'` vor jeder Stadt.
+- **Wildschwein**: scharrt sichtbar (`scharrt` in `enemy.js`), bevor es rammt. Zeiten in `attacks.js` (`w1`, `w2`, `spd`).
+- **Karte**: Ortsnamen stehen immer da, unbekannte Orte blasser. **Jonas Schal** liegt nur noch bei ihr in der Schlafhalle.
+
 ## v105: Wege, Karte, Schilder, Zielen
 - **Trampelpfad** (`pfad.js`, `PFAD`, `amPfad`): zweigt am Waldweg hinter Morgenrot ab, führt südlich um den Sonnengrat zum U-Bahnhof Waldrand (`CAVES[0]`), mit drei kleinen Lichtungen und einer Schleife. Bäume halten 2,5 m Abstand. Bei diesem Auftrag gibt es Pfeile nur bis zum Anfang des Pfads, danach Pfad und Punkt auf der Karte. So gewünscht.
 - **Karte**: Orange = Geschichte und Material, Gelb = Aufträge (`zielFarbe`). `aktGebiete()` (`akt.js`) liefert je fehlendem Material ein Revier mit den Tieren dort. Teilen sich zwei Materialien ein Revier, stehen beide Namen darin.
