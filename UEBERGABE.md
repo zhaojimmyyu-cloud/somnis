@@ -4,6 +4,9 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## Neu in Version 111
+- Film „Als das Licht ausging“ ist vertont: `music/31-erzaehler-ausfall.mp3` (Erzähler Robert Ranger, Emil als Kind mit der Stimme „Basti Boom“, beide ElevenLabs v4 vom Nutzer), acht Teile in `STIMME.ausfall`. Damit sind alle Filme vertont.
+
 ## Neu in Version 110
 - `say(obj, …)` macht nichts, wenn `obj` fehlt. Vorher blieb eine Sprechblase ohne Figur in `bubbles`, und `updateBubbles` warf ab da in jedem Bild einen Fehler. Auslöser: In der Gilde lief ein Witz, der Spieler nahm die Treppe nach oben (dort sitzen keine Gäste). `guildJokes` bricht jetzt ab, sobald die Etage gewechselt wird.
 - `updatePlayer` begrenzt das Leben immer auf `maxHp()`, auch draußen und in Höhlen (Waffenwechsel, Ende des Segens).
@@ -22,7 +25,7 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 ## Neu in Version 107
 - **Nele und du** (`nele.js`): sechs freiwillige Momente, höchstens einer am Tag, mit je zwei Antworten. Stand in `G.nele` (`h` warme Antworten, `s` gesehen, `zone` Sekunden in der Schlafzone, `paar`, `freund`). Der letzte Moment kommt nach dem Finale abends am Brunnen, ab drei warmen Antworten. Die Hauptgeschichte hängt nirgends davon ab. Nele ist 23, die Spielfigur ist kaum älter.
-- **Film „Als das Licht ausging“** (`ausfall.js`, id `ausfall`): läuft direkt nach dem Opening (`nachOpening`). Stadt, Fabrik, Satellit, Telefon, Funkrauschen. Bis zur Aufnahme nur Untertitel und Geräusche; danach Eintrag in `STIMME` (`film.js`) mit acht Teilen, einer je Zeile in `AUSFALL_TXT`.
+- **Film „Als das Licht ausging“** (`ausfall.js`, id `ausfall`): läuft direkt nach dem Opening (`nachOpening`). Stadt, Fabrik, Satellit, Telefon, Funkrauschen. Stimmen in `STIMME.ausfall` (`film.js`), acht Teile, einer je Zeile in `AUSFALL_TXT`.
 - Laufende Abenteuer sehen den Film nicht von selbst, er liegt im Filmarchiv.
 
 ## Neu in Version 106

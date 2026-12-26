@@ -1,6 +1,6 @@
 // ============================================================ Film „Als das Licht ausging“: warum es keinen Strom, keine Telefone und keine KI mehr gibt
 // Läuft direkt nach dem Opening. Fünf kurze Bilder: Stadt bei Nacht, Fabrik, Satellit, Telefon, Funkrauschen
-const AUSFALL_TXT = [[1.2, 4.2, 'Mit jedem Tag waren weniger Menschen wach.'], [5, 9.3, 'In den Kraftwerken blieben die Plätze leer. Stadt für Stadt ging das Licht aus.'], [10.9, 14.6, 'Dann standen die Fabriken still.'], [18, 23.4, 'Satelliten kreisten weiter. Doch niemand lenkte sie mehr.'], [25.6, 28, 'Kein Netz. Kein Anruf.'], [28.6, 33.2, 'Auch die künstliche Intelligenz verstummte. Sie brauchte Strom, wie alles andere.'], [35, 38.6, 'Kinderstimme: „Hallo? … Hört mich noch jemand?“'], [39.6, 42, 'Niemand antwortete.']];
+const AUSFALL_TXT = [[1.2, 4.1, 'Mit jedem Tag waren weniger Menschen wach.'], [4.3, 9.6, 'In den Kraftwerken blieben die Plätze leer. Stadt für Stadt ging das Licht aus.'], [10.9, 14.6, 'Dann standen die Fabriken still.'], [18, 23.4, 'Satelliten kreisten weiter. Doch niemand lenkte sie mehr.'], [25.6, 28, 'Kein Netz. Kein Anruf.'], [28.3, 33.4, 'Auch die künstliche Intelligenz verstummte. Sie brauchte Strom, wie alles andere.'], [35, 38.6, 'Kinderstimme: „Hallo? … Hört mich noch jemand?“'], [39.6, 42, 'Niemand antwortete.']];
 const AUSFALL_CUT = [10, 17.3, 24.6, 33.8], AUSFALL_LEN = 43;
 // Stadt bei Nacht: ein einziges Netz, die Fenster malt der Shader. Jedes Viertel hat seine eigene Zeit, zu der es dunkel wird
 function buildNachtstadt(){

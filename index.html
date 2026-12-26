@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Somnis Prototyp v110</title>
+<title>Somnis Prototyp v111</title>
 <meta name="claude:search" content="Somnis ist ein deutsches Low-Poly-Abenteuer-RPG im Browser. Man erkundet eine offene 3D-Welt mit Dörfern, verlassenen Städten, Autobahnen und Höhlen, kämpft, sammelt, stellt Ausrüstung her und forscht im Labor. Action-Rollenspiel, Open World, 3D-Spiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -375,7 +375,7 @@ svg{display:block;width:100%;height:100%}
 </div></div>
 <div class="ov" id="menu"><div class="card" style="text-align:center">
   <h2>Menü</h2>
-  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">110</b></div>
+  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">111</b></div>
   <div class="menu">
     <button class="btn" id="mResume">Weiterspielen</button>
     <button class="btn" id="mSave">Spiel speichern</button>
@@ -722,7 +722,7 @@ body.title #ctl,body.cutting #ctl{display:none!important}
   <div class="menu" id="startMenu"></div>
   <div class="sopt" id="startOpt" style="display:none"></div>
   <div class="foot" id="loading">Lade 3D-Engine …</div>
-  <div class="ver">Prototyp · Version <b class="vnum">110</b></div>
+  <div class="ver">Prototyp · Version <b class="vnum">111</b></div>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
@@ -9414,8 +9414,9 @@ function buildAuge(){
 const FILM_START = [2050, 2, 14], FILM_TAGE = 77, FILM_MENSCH = 9660e6, FILM_TOT = 0.91, FILM_MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 const OPEN_TXT = [[0.9, 6, 'März 2050. Ein ganz normaler Abend.'], [6.4, 10.3, 'Zuerst dachten alle, sie seien nur müde.'], [12, 14.3, 'Es begann in Soltara.'], [14.9, 20.8, 'Sie nannten es Somnis. Wer einschlief, wachte nicht mehr auf.'], [23.1, 27, 'Wer es bemerkte, schlief ein, bevor er andere warnen konnte.'], [27.9, 31.2, 'Dann schwiegen auch die Nachrichten.'], [31.8, 36.4, 'Und die Ärzte. Niemand blieb, um zu helfen.'], [40.4, 45.9, 'Wer schlief, konnte nicht essen und nicht trinken. Milliarden starben.'], [46.4, 49.2, 'Nur jeder Elfte überlebte.'], [50.2, 54.8, 'Die Überlebenden trugen ein seltenes Gen. Es hielt sie wach.'], [55.4, 60, 'Man erkennt sie am roten Schimmer in den Augen.'], [61.2, 63.6, '80 Jahre später.'], [64.2, 68, 'Ihre Nachkommen nennt man die Roten.'], [69, 75, 'In kleinen Dörfern fangen sie neu an.'], [76.8, 81, 'Doch nicht jedes ihrer Kinder erbt das Gen.']];
 const FILM_D0 = 11.8, FILM_D1 = 37, FILM_AUGE = 49.4, FILM_AUGL = 11;   // so lange läuft das Datum
-// ---------- Erzähler (Robert Ranger, ElevenLabs v4): eine Aufnahme, je Film eine Datei, je Untertitel ein Ausschnitt [Anfang, Länge] in Sekunden. Nele, Dr. Brandt und Jona haben eigene Stimmen, sie stehen in derselben Datei. Startet mit dem Untertitel, bleibt also auch bei Rucklern am Bild
+// ---------- Erzähler (Robert Ranger, ElevenLabs v4): eine Aufnahme, je Film eine Datei, je Untertitel ein Ausschnitt [Anfang, Länge] in Sekunden. Nele, Dr. Brandt, Jona und Emil haben eigene Stimmen, sie stehen in derselben Datei. Startet mit dem Untertitel, bleibt also auch bei Rucklern am Bild
 const STIMME = {somnis:{f:'15-erzaehler-opening', teile:[[0.25, 4.11], [4.76, 3.0], [8.16, 1.94], [10.5, 5.75], [16.65, 3.97], [21.02, 2.17], [23.59, 4.37], [28.36, 5.38], [34.14, 2.18], [36.72, 3.97], [41.09, 2.71], [44.2, 1.62], [46.22, 2.58], [49.2, 2.38], [51.98, 2.83]]},
+  ausfall:{f:'31-erzaehler-ausfall', teile:[[0.25, 2.64], [3.29, 5.11], [8.8, 2.01], [11.21, 3.85], [15.46, 2.18], [18.04, 5.02], [23.46, 2.91], [26.77, 1.48]]},
   ankunft:{f:'26-erzaehler-ankunft', teile:[[0.25, 4.88], [5.53, 2.42]]},
   schlafhalle:{f:'27-erzaehler-schlafhalle', teile:[[0.25, 4.83], [5.48, 2.89], [8.77, 2.18], [11.35, 3.59]]},
   somniden:{f:'25-erzaehler-somniden', teile:[[0.25, 2.15], [2.8, 1.76], [4.96, 3.52], [8.88, 1.28], [10.56, 2.75], [13.71, 3.99], [18.1, 2.14], [20.64, 2.4], [23.44, 2.1]]},
@@ -10322,7 +10323,7 @@ function zelleSehen(q, id){
 }
 // ============================================================ Film „Als das Licht ausging“: warum es keinen Strom, keine Telefone und keine KI mehr gibt
 // Läuft direkt nach dem Opening. Fünf kurze Bilder: Stadt bei Nacht, Fabrik, Satellit, Telefon, Funkrauschen
-const AUSFALL_TXT = [[1.2, 4.2, 'Mit jedem Tag waren weniger Menschen wach.'], [5, 9.3, 'In den Kraftwerken blieben die Plätze leer. Stadt für Stadt ging das Licht aus.'], [10.9, 14.6, 'Dann standen die Fabriken still.'], [18, 23.4, 'Satelliten kreisten weiter. Doch niemand lenkte sie mehr.'], [25.6, 28, 'Kein Netz. Kein Anruf.'], [28.6, 33.2, 'Auch die künstliche Intelligenz verstummte. Sie brauchte Strom, wie alles andere.'], [35, 38.6, 'Kinderstimme: „Hallo? … Hört mich noch jemand?“'], [39.6, 42, 'Niemand antwortete.']];
+const AUSFALL_TXT = [[1.2, 4.1, 'Mit jedem Tag waren weniger Menschen wach.'], [4.3, 9.6, 'In den Kraftwerken blieben die Plätze leer. Stadt für Stadt ging das Licht aus.'], [10.9, 14.6, 'Dann standen die Fabriken still.'], [18, 23.4, 'Satelliten kreisten weiter. Doch niemand lenkte sie mehr.'], [25.6, 28, 'Kein Netz. Kein Anruf.'], [28.3, 33.4, 'Auch die künstliche Intelligenz verstummte. Sie brauchte Strom, wie alles andere.'], [35, 38.6, 'Kinderstimme: „Hallo? … Hört mich noch jemand?“'], [39.6, 42, 'Niemand antwortete.']];
 const AUSFALL_CUT = [10, 17.3, 24.6, 33.8], AUSFALL_LEN = 43;
 // Stadt bei Nacht: ein einziges Netz, die Fenster malt der Shader. Jedes Viertel hat seine eigene Zeit, zu der es dunkel wird
 function buildNachtstadt(){
