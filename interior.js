@@ -56,7 +56,7 @@ function buildGuild(floor){
     // Trophäenwand: für jeden besiegten Wächter eine Plakette
     { const tro = guildTrophies(); for (let k=0;k<Math.min(8, tro.length);k++){ const pl = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.1, 0.12), new THREE.MeshLambertMaterial({color:0x6a4426})); pl.position.set(-1.8 + (k % 4)*1.2, 2.6 - Math.floor(k/4)*1.4, -7.9); intGroup.add(pl); const hd = new THREE.Mesh(new THREE.DodecahedronGeometry(0.3, 0), new THREE.MeshLambertMaterial({color:[0x8a8a90,0x7a4a2a,0x5a6a4a,0x4a3a6a][k % 4], flatShading:true})); hd.position.set(pl.position.x, pl.position.y + 0.05, -7.75); intGroup.add(hd); }
       inside.spots.push({x:0, z:-6.8, label:'Trophäenwand & Bestenliste', fn:() => openTrophies(t)}); }
-    inside.spots.push({x:-6, z:-7.4, label:'Aushängebrett: Gildenaufträge', fn:() => openBoard(t)});
+    inside.spots.push({x:-6, z:-7.4, label:'Aushängebrett: Bitten aus dem Dorf', fn:() => openBoard(t)});
     // Rezeption
     ib(new THREE.BoxGeometry(3.6, 1.1, 1.0), 0x5a3a22, 8, 0.55, 4.5); ib(new THREE.BoxGeometry(3.8, 0.1, 1.2), 0x8a5a33, 8, 1.12, 4.5);
     inside.obs.push({x:8, z:4.5, r:0, box:true, hw:1.9, hd:0.6, c:1, s:0});
@@ -283,7 +283,7 @@ function homeTalk(seed){
     cave ? `Kennst du „${cave.name}“? Der Eingang soll im ${dirTo(cave.x-t.x, cave.z-t.z)} liegen, ${caveOrt(cave)}.` : 'Du hast alle alten Anlagen gefunden? Respekt!',
     `Nach ${town.name} geht es Richtung ${dirTo(town.x-t.x, town.z-t.z)}. Folg einfach der Straße.`,
     'Draußen auf den Wiesen grasen Orgelrücken. Lass sie in Ruhe, dann lassen sie dich in Ruhe.',
-    'In der Gilde gibt es Aufträge am Aushängebrett. Melde dich vorher an der Rezeption an!',
+    'In der Gilde hängen Bitten am Brett. Melde dich vorher an der Rezeption an!',
     'Vor ein paar Tagen hat ein Glimmsack unseren Garten umgegraben … der ganze Kohl ist hin.',
     'Der Schmied sagt, mit Glück wird ein Schwert sogar episch. Ich glaube, das ist Aberglaube.',
   ];
@@ -339,7 +339,7 @@ function enterBuilding(n){
   scene.background.setHex(0x1a120c); scene.fog.color.setHex(0x1a120c); scene.fog.near = 60; scene.fog.far = 140;
   hemi.intensity = 0.5; sun.intensity = 0.35;
   buildInteriorFloor(1); player.safe = n.t;
-  if (n.kind === 'guild'){ sys(`Abenteurergilde von ${n.t.name}`); if (G.rank === undefined) message('Tipp: Melde dich an der Rezeption an, um Gildenaufträge anzunehmen.', '#ffe0a0'); playMusic('tavern'); }
+  if (n.kind === 'guild'){ sys(`Abenteurergilde von ${n.t.name}`); if (G.rank === undefined) message('Tipp: Melde dich an der Rezeption an, um am Brett Bitten anzunehmen.', '#ffe0a0'); playMusic('tavern'); }
   else if (n.kind === 'schlaf'){ sys(`Schlafhalle von ${n.t.name}`); playMusic('town'); }
   else if (n.kind === 'hall'){ sys(`Rathaus von ${n.t.name}`); playMusic('town'); }
   else if (n.kind === 'smithy'){ sys(`Schmiede von ${n.t.name}`); playMusic('town'); }
@@ -450,12 +450,12 @@ function rankName(){ return G.rank === undefined ? 'nicht registriert' : `Rang $
 function addRankPts(n){
   if (G.rank === undefined) return;
   G.rankPts = (G.rankPts||0) + n;
-  while (G.rank < RANKS.length-1 && G.rankPts >= RANK_PTS[G.rank+1]){ G.rank++; sys(`Gildenrang aufgestiegen: Rang ${RANKS[G.rank]}!`); sfx('level'); }
+  while (G.rank < RANKS.length-1 && G.rankPts >= RANK_PTS[G.rank+1]){ G.rank++; sys(`Gildenrang aufgestiegen: Rang ${RANKS[G.rank]}!`); sfx('level'); brettRang(); }
 }
 function reception(t){
   openOverlay('talk'); sfx('talk');
   let text, btns = `<button class="btn" data-bye>Danke</button>`;
-  if (G.rank === undefined){ text = `Willkommen in der Abenteurergilde von ${esc(t.name)}! Möchtest du dich als Abenteurer registrieren? Du beginnst mit Rang F. Erledigte Aufträge vom Aushängebrett bringen dich bis Rang S.`; btns = `<button class="btn" data-reg>Registrieren</button><button class="btn" data-bye>Später</button>`; }
+  if (G.rank === undefined){ text = `Willkommen in der Abenteurergilde von ${esc(t.name)}! Möchtest du dich als Abenteurer registrieren? Du beginnst mit Rang F. Am Aushängebrett hängen Bitten der Leute von hier. Wer hilft, steigt bis Rang S.`; btns = `<button class="btn" data-reg>Registrieren</button><button class="btn" data-bye>Später</button>`; }
   else {
     const done = Object.values(G.quests).filter(q => q.giver === 'Rezeption' && questDone(q));
     text = `Schön dich zu sehen! Dein Gildenrang: <b>${RANKS[G.rank]}</b> (${G.rankPts||0} Punkte${G.rank < RANKS.length-1 ? `, nächster Rang bei ${RANK_PTS[G.rank+1]}` : ''}).`;
@@ -464,39 +464,12 @@ function reception(t){
   talkEl.innerHTML = `<div class="who">Rezeptionistin Elin <span class="dim">· Gilde von ${esc(t.name)}</span></div><p>${text}</p><div class="menu row">${btns}</div>`;
   talkEl.dataset.npc = '';
   const q = s => talkEl.querySelector(s);
-  if (q('[data-reg]')) q('[data-reg]').onclick = () => { G.rank = 0; G.rankPts = 0; sys('Du bist jetzt registrierter Abenteurer: Rang F!'); sfx('quest'); unlockTitle('Abenteurer der Gilde', 'Zugang zu Gildenaufträgen'); closeOverlay(); };
+  if (q('[data-reg]')) q('[data-reg]').onclick = () => { G.rank = 0; G.rankPts = 0; sys('Du bist jetzt registrierter Abenteurer: Rang F!'); sfx('quest'); unlockTitle('Abenteurer der Gilde', 'Darf Bitten vom Dorfbrett annehmen'); closeOverlay(); };
   if (q('[data-turnall]')) q('[data-turnall]').onclick = () => {
-    for (const qq of Object.values(G.quests).filter(q => q.giver === 'Rezeption' && questDone(q))){ if (qq.type === 'fetch') takeItems({[qq.item]:qq.n}); G.gold += qq.gold; addXp(qq.xp); delete G.quests[qq.id]; G.done[qq.id] = true; addRankPts(qq.rp || 1); sys(`Auftrag abgeschlossen: ${qq.title} (+${qq.gold} Gold)`); }
+    for (const qq of Object.values(G.quests).filter(q => q.giver === 'Rezeption' && questDone(q))){ if (qq.type === 'fetch') takeItems({[qq.item]:qq.n}); G.gold += qq.gold; addXp(qq.xp); delete G.quests[qq.id]; G.done[qq.id] = true; addRankPts(qq.rp || 1); brettDank(qq); sys(`Auftrag abgeschlossen: ${qq.title} (+${qq.gold} Gold)`); }
     sfx('quest'); closeOverlay(); saveGame(false);
   };
 }
-function boardQuests(t){
-  const sorted = CAVES.slice().sort((a,b) => Math.hypot(a.x-t.x,a.z-t.z) - Math.hypot(b.x-t.x,b.z-t.z));
-  const c1 = sorted[0], c2 = CAVES[0];
-  const near = camps.filter(c => Math.hypot(c.x-t.x, c.z-t.z) < 800), lvl = near.length ? Math.min(...near.map(c => c.lvl)) : 1;
-  const kinds = [...new Set(near.flatMap(c => c.comp))];
-  const k1 = kinds[2] || kinds[0] || 'wolf', k2 = kinds[3] || kinds[1] || 'slime';
-  const list = [
-    {type:'visit', place:'cave:'+c2.id, title:`Erkundung: ${c2.name}`, intro:'', gold:60, xp:120, rp:1},
-    {type:'depth', cave:c2.id, floor:3, title:`Vorstoß: ${c2.name} Ebene 3`, intro:'', gold:150, xp:300, rp:2},
-    {type:'hunt', kind:k1, n:6, title:`Gildenjagd: ${MON[k1].n}`, intro:'', gold:40 + lvl*15, xp:60*lvl, rp:1},
-    {type:'fetch', item:MON[k2].drop, n:5, title:`Lieferung: ${ITEMS[MON[k2].drop].n}`, intro:'', gold:50 + lvl*12, xp:50*lvl, rp:1},
-    {type:'depth', cave:c2.id, floor:5, title:`Wächter der Tiefe besiegen`, intro:'', gold:400, xp:800, rp:3},
-    {type:'visit', place:'cave:'+c1.id, title:`Erkundung: ${c1.name}`, intro:'', gold:80, xp:150, rp:1},
-    {type:'depth', cave:c1.id, floor:2, title:`Vorstoß: ${c1.name} Ebene 2`, intro:'', gold:200, xp:400, rp:2},
-  ];
-  return list.map((q,i) => Object.assign(q, {id:`${t.id}_board_${i}`, giver:'Rezeption', town:t.id}));
-}
-function openBoard(t){
-  if (G.rank !== undefined) G.tutBoard = true;
-  openOverlay('talk'); sfx('talk');
-  const list = boardQuests(t).filter(q => !G.done[q.id]).slice(0, 5);
-  const rows = list.map(q => { const act = G.quests[q.id]; return `<div class="qbox"><b>${esc(q.title)}</b> <span class="dim">· +${q.gold} Gold · ${q.rp} Rangpunkt${q.rp > 1 ? 'e' : ''}</span><br>${questText(q)}<br>${act ? `<span class="${questDone(act) ? 'ok' : 'dim'}">${questDone(act) ? 'Erledigt – an der Rezeption abgeben' : 'Angenommen · ' + questProgText(act)}</span>` : G.rank === undefined ? '<span class="dim">Erst an der Rezeption registrieren</span>' : `<button class="btn" data-take="${q.id}">Annehmen</button>`}</div>`; }).join('');
-  talkEl.innerHTML = `<div class="who">Aushängebrett <span class="dim">· Gilde von ${esc(t.name)} · ${rankName()}</span></div>${rows || '<p>Alle Aufträge sind erledigt. Großartig!</p>'}<div class="menu row"><button class="btn" data-bye>Schließen</button></div>`;
-  talkEl.dataset.npc = '';
-  for (const b of talkEl.querySelectorAll('[data-take]')) b.onclick = () => { const q = boardQuests(t).find(q => q.id === b.dataset.take); q.start = q.type === 'hunt' ? (G.killsBy[q.kind]||0) : 0; G.quests[q.id] = q; sys(`Gildenauftrag angenommen: ${q.title}`); questProgress(); openBoard(t); };
-}
-
 // ---------- Gilde: Trophäen (besiegte Wächter) und Bestenliste der Abenteurer
 function guildTrophies(){
   const out = [];

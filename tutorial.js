@@ -107,7 +107,7 @@ function tutStep(){
   }
   if (!G.tutBoard){
     if (!inGuild) return {x:door.x, z:door.z, text:`Geh zurück in die <b>Gilde</b> und schau dir das Aushängebrett an.`};
-    const b = spot('Aushängebrett') || spot('Treppe nach unten'); if (b) return {x:b.x, z:b.z, text:`Am <b>Aushängebrett</b> findest du Gildenaufträge. Nimm einen an!`};
+    const b = spot('Aushängebrett') || spot('Treppe nach unten'); if (b) return {x:b.x, z:b.z, text:`Am <b>Aushängebrett</b> hängen Bitten aus dem Dorf. Übernimm eine!`};
     return null;
   }
   G.tut = 99; tutEndPending = true; sfx('level'); saveGame(false);
@@ -118,7 +118,7 @@ function gildeZiel(){
   if (mode !== 'int' || !inside || inside.kind !== 'guild' || inside.ruhe) return null; const spot = l => inside.spots.find(s => s.label.indexOf(l) === 0), zu = (l, text) => { const s = spot(l) || spot('Treppe nach unten'); return s ? {x:s.x, z:s.z, text} : null; };
   if (G.rank === undefined) return zu('Rezeption', 'Sprich mit der <b>Rezeption</b> und lass dich als Abenteurer registrieren.');
   if (Object.values(G.quests).some(q => q.giver === 'Rezeption' && questDone(q))) return zu('Rezeption', 'Auftrag erledigt! Hol dir an der <b>Rezeption</b> deine Belohnung.');
-  return G.tutBoard ? null : zu('Aushängebrett', 'Am <b>Aushängebrett</b> findest du Gildenaufträge. Nimm einen an!');
+  return G.tutBoard ? null : zu('Aushängebrett', 'Am <b>Aushängebrett</b> hängen Bitten aus dem Dorf. Übernimm eine!');
 }
 function updateTutorial(dt){
   tutT -= dt; tutPhase += dt;

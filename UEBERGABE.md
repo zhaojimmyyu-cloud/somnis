@@ -4,6 +4,12 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## Neu in Version 109
+- **Dorfbrett in der Gilde** (`brett.js`, ersetzt `boardQuests`/`openBoard` aus `interior.js`): `brettZettel(t, P)` würfelt je Dorf und Zeitraum (zwei Tage) fest bis zu sechs Bitten, ohne `srand`/`br`. Texte in `BRETT_HOL`, `BRETT_JAGD`, `BRETT_GROSS`, `BRETT_WEG`: Titel, Bitte, Satz fürs Tagebuch, wer bittet. Gegenstände immer mit dem Namen im Spiel nennen (`hauer` heißt „Baumscheibe“).
+- Eine leichte Bitte je Aushang ist schon von jemandem aus dem Dorf übernommen (`q.von`), nie eine Jagd. Ab Rang D und B kommen schwerere Jagden dazu.
+- Lohn: etwas Gold, Material fürs Labor (`q.lohn`), Rangpunkte, ein Satz im Tagebuch (`G.buch.bitten`, Reiter „Bitten“, höchstens 60). Ab Rang D schenkt die Gilde bei jedem Aufstieg ein Ausrüstungsstück.
+- Aufträge bleiben `giver:'Rezeption'`. Erkundungen und Wächter behalten ihre alten Kennungen `_board_0/1/4/5/6`; laufende alte Jagden (`_board_2/3`) werden weiter angezeigt. Prüfung: `bots/rolle_brett.js`.
+
 ## Neu in Version 108
 - **Auf- und Abfahrten** (`ausfahrt.js`, steht in `build.sh` bewusst nach `ruins.js`, damit sich beim Würfeln der Welt nichts verschiebt): An den vier Kreuzungen von Landstraße und Autobahn biegt der Weg auf Rampen ab. `AUSF` = Kreuzungen mit abfahrbaren Strecken, `AB_LUECKE` = Stellen ohne Leitplanke. Prüfung: `bots/rolle_ausfahrt.js`.
 - **Dorfjagden** brauchen 3 statt 5 Tiere. `lagerSoll(c)` füllt ein Lager auf, bis es für den laufenden Auftrag reicht. Laufende Aufträge werden beim Laden angepasst.

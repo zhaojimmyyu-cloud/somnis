@@ -19,7 +19,7 @@ function twFinish(){
 const TW_STEP = 24;   // ms pro Buchstabe
 function twAnimate(){
   const who = talkEl.querySelector('.who'), whoTxt = who ? who.textContent : '';
-  const targets = [...talkEl.querySelectorAll(':scope > p, :scope > div:not(.who):not(.btns):not(.menu)')].filter(el => !el.querySelector('button, input, select, canvas'));
+  const targets = [...talkEl.querySelectorAll(':scope > p, :scope > div:not(.still):not(.who):not(.btns):not(.menu)')].filter(el => !el.querySelector('button, input, select, canvas'));
   const txt = targets.map(t => t.textContent).join('|');
   if (!txt.trim() || txt === TW.last){ TW.last = txt; twFinish(); return; }
   TW.t0 = performance.now(); TW.last = txt; TW.base = 260 + (twHash(whoTxt.split('·')[0]) % 360);
