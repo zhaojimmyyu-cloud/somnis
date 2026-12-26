@@ -160,7 +160,7 @@ Seit Version 95 gekürzt. Die Sätze stammen aus der vorhandenen Aufnahme.
 
 ## Film 11: Als das Licht ausging
 
-Läuft direkt nach dem Opening (seit Version 107, bis zur Aufnahme nur mit Untertiteln und Geräuschen). Zwei Aufnahmen: der Erzähler (Robert Ranger) und eine Kinderstimme. Das ist Emil, der spätere Funker, damals neun Jahre alt.
+Läuft direkt nach dem Opening. **Vertont seit Version 111.** Zwei Aufnahmen: der Erzähler (Robert Ranger) und eine Kinderstimme. Das ist Emil, der spätere Funker, damals neun Jahre alt.
 
 **Datei 1, Erzähler:**
 
