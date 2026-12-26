@@ -362,7 +362,7 @@ const FILME = [
 ];
 const filmSeen = id => !!(G.film && G.film[id]);
 function playFilm(id, after){
-  const F = FILME.find(f => f.id === id); if (!F || CUT.on || !(mode === 'over' || F.innen)){ if (after) after(); return; }
+  const F = typeof id === 'object' ? id : FILME.find(f => f.id === id); id = F && F.id; if (!F || CUT.on || !(mode === 'over' || F.innen)){ if (after) after(); return; }
   closeOverlay(); audioInit(); csEl(); CUT.saved = {music:musicMode, pos:camera.position.clone()};
   let S; try { S = F.build(); } catch (e){ console.error(e); if (after) after(); return; }   // lieber ohne Film weiterspielen als hängen bleiben
   S.id = id; S.stimme = STIMME[id] ? ladeStimme(id) : null; S.after = after; CUT.scene = S; CUT.t = 0; CUT.last = performance.now(); CUT.at = S.at || null; CUT.clock = S.clock; CUT.on = true; overlay = 'cut'; attackHeld = false;
@@ -384,6 +384,7 @@ function csEnd(){
   if (CUT.score){ const sc = CUT.score; CUT.score = null; sc.bus.gain.cancelScheduledValues(AC.currentTime); sc.bus.gain.setTargetAtTime(0.0001, AC.currentTime, 0.25); setTimeout(() => { for (const n of sc.nodes) try { n.stop(); } catch (e){} sc.bus.disconnect(); }, 1500); }
   if (musBus && AC){ const back = musicHoldMode || CUT.saved.music || 'over'; musicHold = false; theme = null; musicMode = null; setVolumes(); setTimeout(() => { if (!CUT.on) playMusic(mode === 'over' || mode === 'int' ? back : mode === 'dun' ? 'dun' : musicMode || 'over'); }, 900); }
   $('cut').style.display = 'none'; document.body.classList.remove('cutting'); overlay = null; camSnap = true; if (S.at) streamChunks(99);
+  if (S.still) return;   // nur ein Blick durchs Fernrohr, kein Film fürs Archiv
   const neu = !filmSeen(S.id); G.film = G.film || {}; G.film[S.id] = 1; if (S.after) S.after(); else if (neu) message('Neu im Filmarchiv (Menü)', '#d8d0b9'); saveGame(false);
 }
 document.addEventListener('keydown', e => { if (CUT.on && (e.code === 'Space' || e.code === 'Escape' || e.code === 'Enter')){ e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) csSkip(); } }, true);

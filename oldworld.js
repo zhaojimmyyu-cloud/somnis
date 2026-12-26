@@ -282,6 +282,7 @@ for (let i = GOPS.length - 1; i >= 0; i--){ const o = GOPS[i]; if (o.k === 'l' &
 }
 // Ein Punkt: 2 = dort steht etwas (nichts wächst), 1 = Straße/Platz/Autobahn (nichts wächst), 0 = Natur
 function oldBlockAt(x, z){
+  for (const C of OLDC) if (C.rohr && Math.hypot(x - C.rohr.x, z - C.rohr.z - 3) < 10) return 1;   // freie Sicht aufs Fernrohr (stadtbau.js)
   if (covered(x, z)) return 1; for (const C of OLDC) if (C.roadD && Math.hypot(x - C.x, z - C.z) < C.r*1.5 && C.roadD(x, z, -1) < 7) return 1;   // echte Stadtfläche statt Kreis: kein Wald in Häusern und Autos
   if (nearAB(x, z, 17) || inRiver(x, z, 3)) return 1;
   if (!oldCityAt(x, z, 10)) return 0;
@@ -331,16 +332,20 @@ const brickTex = mkTex(g => { g.fillStyle = '#a8584a'; g.fillRect(0, 0, 128, 128
   g.fillStyle = '#2a2420'; for (const x of [20, 84]){ g.beginPath(); g.moveTo(x, 110); g.lineTo(x, 50); g.arc(x + 12, 50, 12, Math.PI, 0); g.lineTo(x + 24, 110); g.fill(); } });
 const houseTex = mkTex(g => { g.fillStyle = '#f0ece4'; g.fillRect(0, 0, 128, 128); for (const x of [16, 78]){ g.fillStyle = '#3c4652'; g.fillRect(x, 30, 34, 40); g.fillStyle = '#f0ece4'; g.fillRect(x + 15, 30, 4, 40); g.fillStyle = '#7a8088'; g.fillRect(x - 4, 26, 6, 48); g.fillRect(x + 32, 26, 6, 48); } });
 const winTex = altTex;   // für ältere Teile (Hauptquartier in den Siedlungen)
+const decoTex = mkTex(g => { let s = 31; const r = () => (s = s*16807 % 2147483647)/2147483647;   // Kalkstein: schmale Fensterbahnen zwischen Pfeilern, Brüstungen mit Rautenrelief
+  g.fillStyle = '#efe6d0'; g.fillRect(0, 0, 128, 128); g.strokeStyle = 'rgba(120,104,76,0.35)'; for (let y = 0; y <= 128; y += 16){ g.beginPath(); g.moveTo(0, y + 0.5); g.lineTo(128, y + 0.5); g.stroke(); }
+  for (const x of [12, 52, 92]){ g.fillStyle = '#d2c6a8'; g.fillRect(x - 3, 0, 30, 128); for (const y of [6, 70]){ g.fillStyle = r() < 0.3 ? '#14181a' : '#3a4a4e'; g.fillRect(x, y, 24, 42); g.fillStyle = '#b9a878'; g.fillRect(x + 11, y, 2, 42); g.fillStyle = '#b59a5c'; g.beginPath(); g.moveTo(x + 12, y + 44); g.lineTo(x + 22, y + 53); g.lineTo(x + 12, y + 62); g.lineTo(x + 2, y + 53); g.fill(); } }
+  moss(g, r, 14); });
 const OLDM = {};
-for (const [k, t] of [['alt', altTex], ['platte', platteTex], ['glass', glassTex], ['brick', brickTex], ['haus', houseTex]]) OLDM[k] = new THREE.MeshLambertMaterial({map:t, vertexColors:true, side:THREE.DoubleSide});
+for (const [k, t] of [['alt', altTex], ['platte', platteTex], ['glass', glassTex], ['brick', brickTex], ['haus', houseTex], ['deco', decoTex]]) OLDM[k] = new THREE.MeshLambertMaterial({map:t, vertexColors:true, side:THREE.DoubleSide});
 OLDM.flat = new THREE.MeshLambertMaterial({vertexColors:true, flatShading:true, side:THREE.DoubleSide});
 const oldWallM = OLDM.alt, oldGlassM = OLDM.glass, oldFlatM = OLDM.flat;
 // Durchsicht: Was zwischen Kamera und Figur liegt, wird ausgespart, damit man sich in den Straßen nie verliert
-const OLD_U = {uP:{value:new THREE.Vector3()}, uC:{value:new THREE.Vector3()}};
+const OLD_U = {uP:{value:new THREE.Vector3()}, uC:{value:new THREE.Vector3()}, uAb:{value:0}};   // uAb = Abend- und Morgenlicht auf den oberen Stockwerken
 for (const m of Object.values(OLDM)) m.onBeforeCompile = sh => {
-  sh.uniforms.uP = OLD_U.uP; sh.uniforms.uC = OLD_U.uC;
+  sh.uniforms.uP = OLD_U.uP; sh.uniforms.uC = OLD_U.uC; sh.uniforms.uAb = OLD_U.uAb;
   sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <project_vertex>', '#include <project_vertex>\nvW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform vec3 uP; uniform vec3 uC;').replace('void main() {', `void main() {
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform vec3 uP; uniform vec3 uC; uniform float uAb;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= mix(vec3(1.0), mix(vec3(0.95, 0.88, 1.04), vec3(1.6, 1.12, 0.66), smoothstep(1.0, 9.0, vW.y)), uAb);').replace('void main() {', `void main() {
     { vec3 d = uP - uC; float t = clamp(dot(vW - uC, d)/dot(d, d), 0.0, 1.0); float dist = length(vW - (uC + d*t));
       float r = 4.5 + 2.0*t; if (t < 0.97 && vW.y > uP.y + 0.9){ if (dist < r - 1.2) discard; if (dist < r && mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 2.0) < 1.0) discard; } }`);
 };
@@ -350,7 +355,7 @@ const RDUST = (() => { const n = 500, p = new Float32Array(n*3); for (let i=0;i<
   const tx = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 32; const c = cv.getContext('2d'), gr = c.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(cv); })();
   const m = new THREE.Points(g, new THREE.PointsMaterial({color:0xb7a4dc, size:0.24, transparent:true, opacity:0, depthWrite:false, map:tx})); m.frustumCulled = false; m.visible = false; scene.add(m); return m; })();
 let rdustT = 0;
-function oldTick(){ bakeLightM.color.setHex(Math.sin(performance.now()*0.008) > 0 ? 0xffb020 : 0x5a3a10); OLD_U.uP.value.set(player.pos.x, player.pos.y || 0, player.pos.z); OLD_U.uC.value.copy(camera.position);
+function oldTick(){ { const h = hourOf(CUT.clock ?? G.clock); OLD_U.uAb.value = Math.max(csm(cseg(h, 16.6, 18.4))*(1 - csm(cseg(h, 19.4, 20.4))), csm(cseg(h, 5.6, 6.4))*(1 - csm(cseg(h, 7.4, 9)))); } OLD_U.uP.value.set(player.pos.x, player.pos.y || 0, player.pos.z); OLD_U.uC.value.copy(camera.position);
   const rz = mode === 'over' && !CUT.on ? redZone(player.pos.x, player.pos.z) : 0; const was = RDUST.visible; RDUST.visible = rz > 0.02; if (!RDUST.visible) return;
   if (!was){ const a = RDUST.geometry.attributes.position.array; for (let i=0;i<a.length;i+=3){ a[i] = player.pos.x + (Math.random() - 0.5)*70; a[i+2] = player.pos.z + (Math.random() - 0.5)*70; } }
   RDUST.material.opacity = Math.min(0.9, rz*1.4); rdustT += 0.016;
@@ -405,17 +410,15 @@ const OLDV = {pole:new THREE.CylinderGeometry(0.08, 0.12, 6, 6), bar:new THREE.B
   cube:new THREE.BoxGeometry(1, 1, 1), leaf:new THREE.IcosahedronGeometry(1, 0),
   pyl:new THREE.BoxGeometry(1.6, 10, 1.6), beam:new THREE.BoxGeometry(26, 1.2, 3.6), rail:new THREE.BoxGeometry(26, 0.3, 0.5), sign:new THREE.BoxGeometry(7, 4, 0.3), screen:new THREE.BoxGeometry(6.4, 3.4, 0.34),
   board:new THREE.PlaneGeometry(6, 3), sphere:new THREE.SphereGeometry(1, 16, 12), fence:new THREE.PlaneGeometry(1, 1.3)};
-const veinM = new THREE.MeshBasicMaterial({color:0xa98fd8}), lightM = new THREE.MeshLambertMaterial({color:0xd8dcd4, emissive:0x2a2a20});   // kein Strom: Leuchte nur leicht hell
+const veinM = new THREE.MeshBasicMaterial({color:0xa98fd8}), lightM = new THREE.MeshLambertMaterial({color:0x878c85});   // kein Strom: stumpfe, verstaubte Leuchte
 const AW_HALF = 12;
 const bakePostM = new THREE.MeshLambertMaterial({color:0x2e3034});
-const bakeLightM = new THREE.MeshBasicMaterial({color:0xffb020});   // blinkt in oldTick
+const bakeLightM = new THREE.MeshLambertMaterial({color:0x8a6420});   // Baulampen: seit 80 Jahren ohne Strom
 const deadEndM = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d');   // Sackgasse (blau, weißes T mit rotem Balken)
   g.fillStyle = '#f4f4f0'; g.fillRect(0, 0, 64, 64); g.fillStyle = '#1f5aa8'; g.fillRect(3, 3, 58, 58); g.fillStyle = '#fff'; g.fillRect(27, 20, 10, 36); g.fillStyle = '#d0302a'; g.fillRect(14, 10, 36, 10);
   const t = new THREE.CanvasTexture(cv); return new THREE.MeshLambertMaterial({map:t}); })();
 const bakeM = (() => { const cv = document.createElement('canvas'); cv.width = 64; cv.height = 16; const g = cv.getContext('2d'); g.fillStyle = '#f4f2ee'; g.fillRect(0, 0, 64, 16); g.fillStyle = '#d0302a'; for (let x = -16; x < 64; x += 16){ g.beginPath(); g.moveTo(x, 16); g.lineTo(x + 8, 0); g.lineTo(x + 16, 0); g.lineTo(x + 8, 16); g.fill(); }
   const t = new THREE.CanvasTexture(cv); t.wrapS = THREE.RepeatWrapping; t.repeat.set(4, 1); return new THREE.MeshLambertMaterial({map:t}); })();
-const OLD_FLICK = [];
-setInterval(() => { for (const m of OLD_FLICK) m.color.setScalar(Math.random() < 0.15 ? 0.25 : 1); }, 180);
 function oldChunk(c, x0, z0){
   const l = OLDB.get(Math.floor((x0 + 1 + HALF)/CH)*1000 + Math.floor((z0 + 1 + HALF)/CH)); if (!l) return;
   const A = {}, set = k => A[k] = A[k] || [[], [], [], []], col = new THREE.Color(), mossC = new THREE.Color(0x4f7a3a);
@@ -444,7 +447,7 @@ function oldChunk(c, x0, z0){
     const bx = (u, y, v, sx, sy, sz, h) => { const cl = hx(h), a = u - sx/2, e = u + sx/2, l0 = y - sy/2, l1 = y + sy/2, f = v - sz/2, g = v + sz/2;
       face([[a, g, l0], [e, g, l0], [e, g, l1], [a, g, l1]], [0, 0, 1], cl); face([[e, f, l0], [a, f, l0], [a, f, l1], [e, f, l1]], [0, 0, -1], cl); face([[e, g, l0], [e, f, l0], [e, f, l1], [e, g, l1]], [1, 0, 0], cl); face([[a, f, l0], [a, g, l0], [a, g, l1], [a, f, l1]], [-1, 0, 0], cl); face([[a, g, l1], [e, g, l1], [e, f, l1], [a, f, l1]], [0, 1, 0], cl); };
     // Vorderseite: F(entlang, Abstand vor der Wand) → Hauskoordinaten
-    const fr = b.fr || [0, 1], vert = fr[0] === 0, len = vert ? b.w : b.d, F = (t, o) => vert ? [t, fr[1]*(b.d/2 + o)] : [fr[0]*(b.w/2 + o), t], fb = (t, y, o, st, sy, so, h) => { const [u, v] = F(t, o); vert ? bx(u, y, v, st, sy, so, h) : bx(u, y, v, so, sy, st, h); };
+    const fr = b.fr || [0, 1], vert = fr[0] === 0, len = vert ? b.w : b.d, F = (t, o) => vert ? [t, fr[1]*(b.d/2 + o)] : [fr[0]*(b.w/2 + o), t], fb = (t, y, o, st, sy, so, h) => { if (b.tor && y - sy/2 < b.tor.h - 0.05 && Math.abs(t - b.tor.t) < (st + b.tor.b)/2) return; const [u, v] = F(t, o); vert ? bx(u, y, v, st, sy, so, h) : bx(u, y, v, so, sy, st, h); };
     const roofTop = (n, y) => { for (let k = 0; k < n; k++){ const v = r(), u = r(-0.36, 0.36)*tw, w2 = r(-0.36, 0.36)*td; if (v < 0.4){ bx(u, y + 0.5, w2, 1.6, 1, 1.2, 0x9aa0a4); bx(u, y + 1.03, w2, 1.1, 0.08, 0.8, 0x3a3e42); } else if (v < 0.7) bx(u, y + 0.45, w2, 0.35, 0.9, 0.35, 0xb0b4b6); else { bx(u, y + 1.2, w2, 0.08, 2.4, 0.08, 0x7a7e84); for (const q2 of [1.5, 1.9, 2.3]) bx(u, y + q2, w2, 0.9 - (q2 - 1.5)*0.5, 0.05, 0.05, 0x7a7e84); } } };
     if (b.kind === 'haus'){ const dt = r(-0.2, 0.2)*len; fb(dt, 1.05, 0.04, 1.0, 2.1, 0.1, rnd([0x6a3a2a, 0x3a5a4a, 0x2f4a6a, 0x8a8478])); fb(dt, 0.1, 0.6, 1.6, 0.2, 1.2, 0xa8a49a); fb(dt, 2.45, 0.55, 1.9, 0.1, 1.1, b.roof); for (const q2 of [-0.85, 0.85]) fb(dt + q2, 1.25, 1.0, 0.09, 2.4, 0.09, 0xd8d4c8);
       const cu = r(-0.3, 0.3)*b.w; bx(cu, top + 1.9, b.d*0.16, 0.6, 1.9, 0.6, 0x8a4a3a); bx(cu, top + 2.9, b.d*0.16, 0.75, 0.12, 0.75, 0x5a5a58);
@@ -456,9 +459,10 @@ function oldChunk(c, x0, z0){
       const n = Math.max(1, Math.floor(len/6.5)), dr0 = Math.floor(r(0, n));
       for (let k = 0; k < n; k++){ const t = (k + 0.5)/n*len - len/2; if (k === dr0){ fb(t, 1.35, 0.06, 1.7, 2.7, 0.14, rnd([0x5a3a26, 0x2f4438, 0x40302a])); fb(t, 2.95, 0.12, 2.3, 0.35, 0.3, dc); fb(t, 0.1, 0.4, 2.1, 0.2, 0.8, 0x9a968c); continue; }
         if (r() < 0.62){ const c2 = rnd([0x8a3a32, 0x2f5a4c, 0x34567a, 0xb0823a, 0x5a4a6a]); fb(t, 1.35, 0.05, 4.4, 2.1, 0.12, r() < 0.4 ? 0x15181b : 0x4c626c); fb(t, 0.2, 0.08, 4.6, 0.4, 0.18, 0x5a4a3c); fb(t, 2.75, 0.12, 4.7, 0.5, 0.22, c2);   // Laden mit Schaufenster und Schild
-          if (r() < 0.6){ const [a1, a2] = [t - 2.2, t + 2.2], cl = hx(c2).lerp(hx(0xd8d0bc), 0.3), wht = hx(0xd8d2c2), m = 6; for (let q2 = 0; q2 < m; q2++){ if (r() < 0.12) continue; const x1 = a1 + (a2 - a1)*q2/m, x2 = a1 + (a2 - a1)*(q2 + 1)/m, [p1, p2, p3, p4] = [F(x1, 0.1), F(x2, 0.1), F(x2, 1.35), F(x1, 1.35)]; face([[p1[0], p1[1], 2.55], [p2[0], p2[1], 2.55], [p3[0], p3[1], 2.05], [p4[0], p4[1], 2.05]], [fr[0]*0.3, 0.95, fr[1]*0.3], q2 % 2 ? cl : wht); } } } }   // zerrissene Markise
+          if (r() < 0.6 && !(b.tor && Math.abs(t - b.tor.t) < 4)){ const [a1, a2] = [t - 2.2, t + 2.2], cl = hx(c2).lerp(hx(0xd8d0bc), 0.3), wht = hx(0xd8d2c2), m = 6; for (let q2 = 0; q2 < m; q2++){ if (r() < 0.12) continue; const x1 = a1 + (a2 - a1)*q2/m, x2 = a1 + (a2 - a1)*(q2 + 1)/m, [p1, p2, p3, p4] = [F(x1, 0.1), F(x2, 0.1), F(x2, 1.35), F(x1, 1.35)]; face([[p1[0], p1[1], 2.55], [p2[0], p2[1], 2.55], [p3[0], p3[1], 2.05], [p4[0], p4[1], 2.05]], [fr[0]*0.3, 0.95, fr[1]*0.3], q2 % 2 ? cl : wht); } } } }   // zerrissene Markise
       for (let k = 0; k < n; k++) if (r() < 0.4){ const t = (k + 0.5)/n*len - len/2; for (let f = 1; f < nF; f++){ if (r() < 0.25) continue; const y = f*fl + 0.35; fb(t, y, 0.6, 2.8, 0.18, 1.2, 0xb8b0a0); fb(t, y + 0.95, 1.15, 2.8, 0.07, 0.07, 0x34383c); for (let q2 = -3; q2 <= 3; q2++) fb(t + q2*0.45, y + 0.5, 1.15, 0.05, 0.9, 0.05, 0x34383c); if (r() < 0.4) fb(t, y + 0.3, 1.32, 2.2, 0.35, 0.28, 0x4f7a3a); } }
-      if (!b.broken){ const rc = hx(rnd([0x8a4a3a, 0x7a4234, 0x5a5e66, 0x6a4a3a])).lerp(mossC, r(0.05, 0.3)), e = 0.5, hh = 3.2, i2 = 2.6, a = b.w/2 + e, g = b.d/2 + e, a2 = b.w/2 - i2, g2 = b.d/2 - i2, y1 = top, y2 = top + hh;   // schräges Dach statt flacher Kiste
+      if (b.flach){ for (const q2 of [-1, 1]){ bx(0, top + 0.35, q2*(td/2 - 0.12), tw, 0.7, 0.24, dc); bx(q2*(tw/2 - 0.12), top + 0.35, 0, 0.24, 0.7, td, dc); } bx(tw*0.32, top + 1.1, -td*0.18, 2.2, 2.2, 2.0, 0xa89c88); roofTop(3, top); }
+      else if (!b.broken){ const rc = hx(rnd([0x8a4a3a, 0x7a4234, 0x5a5e66, 0x6a4a3a])).lerp(mossC, r(0.05, 0.3)), e = 0.5, hh = 3.2, i2 = 2.6, a = b.w/2 + e, g = b.d/2 + e, a2 = b.w/2 - i2, g2 = b.d/2 - i2, y1 = top, y2 = top + hh;   // schräges Dach statt flacher Kiste
         face([[-a, g, y1], [a, g, y1], [a2, g2, y2], [-a2, g2, y2]], [0, 0.7, 0.7], rc); face([[a, -g, y1], [-a, -g, y1], [-a2, -g2, y2], [a2, -g2, y2]], [0, 0.7, -0.7], rc); face([[a, g, y1], [a, -g, y1], [a2, -g2, y2], [a2, g2, y2]], [0.7, 0.7, 0], rc); face([[-a, -g, y1], [-a, g, y1], [-a2, g2, y2], [-a2, -g2, y2]], [-0.7, 0.7, 0], rc); face([[-a2, g2, y2], [a2, g2, y2], [a2, -g2, y2], [-a2, -g2, y2]], [0, 1, 0], rc.clone().multiplyScalar(0.8));
         for (let k = 0; k < n; k++){ const t = (k + 0.5)/n*len - len/2; if (Math.abs(t) > len/2 - 3) continue; fb(t, top + 1.4, -1.0, 1.7, 1.7, 1.6, dc); fb(t, top + 1.4, -0.17, 1.1, 1.1, 0.08, 0x36424c); fb(t, top + 2.32, -0.95, 2.0, 0.16, 1.9, 0x4a4a4e); }   // Gauben
         for (let k = 0; k < 2; k++){ const u = r(-0.35, 0.35)*b.w, v = r(-0.2, 0.2)*b.d; bx(u, top + hh + 0.5, v, 1.4, 1.6, 0.6, 0x8a5040); bx(u, top + hh + 1.35, v, 1.55, 0.12, 0.75, 0x55524e); } }
@@ -482,10 +486,15 @@ function oldChunk(c, x0, z0){
       prism('platte', b.x, b.z, 7, 7, 0, 58, 0, new THREE.Color(0xe0e0dc), 16, 4, 6, 8); boxes.push([b.x, 61, b.z, 6.5, 6.5, 6.5, 0, 0x8a9aa8, true]); prism('platte', b.x, b.z, 2.4, 2.4, 61, 80, 0, new THREE.Color(0xe8e8e8), 8, 0, 4, 8);
       for (let k = 0; k < 4; k++) boxes.push([b.x, 68 + k*3, b.z, 0.6, 3, 0.6, 0, k % 2 ? 0xffffff : 0xd04a3a]); continue; }
     const mat = b.kind === 'future' ? 'glass' : b.kind === 'platte' ? 'platte' : 'alt', tile = b.kind === 'alt' ? 5 : 4, vt = b.kind === 'alt' ? 3.6 : 3.2;
+    const HH = {box:(u, y, v, w, h, d, f) => { const cl = new THREE.Color(f), P = (a, e, g) => [b.x + (u + a*w/2)*c0 + (v + g*d/2)*s0, y + e*h/2, b.z - (u + a*w/2)*s0 + (v + g*d/2)*c0], N = (a, g) => [a*c0 + g*s0, 0, -a*s0 + g*c0];   // aus dem Material der Wände, damit auch das vor der Figur durchsichtig wird
+        quad('flat', P(-1, -1, 1), P(1, -1, 1), P(1, 1, 1), P(-1, 1, 1), N(0, 1), null, cl, cl); quad('flat', P(1, -1, -1), P(-1, -1, -1), P(-1, 1, -1), P(1, 1, -1), N(0, -1), null, cl, cl); quad('flat', P(1, -1, 1), P(1, -1, -1), P(1, 1, -1), P(1, 1, 1), N(1, 0), null, cl, cl); quad('flat', P(-1, -1, -1), P(-1, -1, 1), P(-1, 1, 1), P(-1, 1, -1), N(-1, 0), null, cl, cl); quad('flat', P(-1, 1, 1), P(1, 1, 1), P(1, 1, -1), P(-1, 1, -1), [0, 1, 0], null, cl, cl); }, rund:(u, v, r, y0, y1, f) => prism('flat', b.x + u*c0 + v*s0, b.z - u*s0 + v*c0, r*2, r*2, y0, y1, b.rot, new THREE.Color(f), 12, 0), blatt:(u, y, v, s) => leaves.push([b.x + u*c0 + v*s0, y, b.z - u*s0 + v*c0, s])};
+    if (b.plan){ for (const p of b.plan) prism(b.deco ? 'deco' : mat, b.x + p.u*c0 + p.v*s0, b.z - p.u*s0 + p.v*c0, p.w, p.d, p.y0, p.y1, b.rot, tint, 4, p.y0 ? 0 : Math.min(p.y1, 1.5 + b.vine*4), 4, b.deco ? 4 : 3.2); bauDeko(b, HH, carRng(b.x + 5, b.z + 9)); continue; }
     let y = 0, w = b.w, d = b.d, tw = w, td = d; const top = b.broken ? b.h*rr(0.6, 0.88) : b.h, n = b.steps;
-    for (let s = 0; s < n; s++){ const y1 = s === n - 1 ? top : y + (top - y)*rr(0.35, 0.6); prism(mat, b.x, b.z, w, d, y, y1, b.rot, tint, sides, s === 0 ? Math.min(y1, 1.5 + b.vine*6) : 0, b.round ? 5 : tile, vt);
+    if (b.tor){ y = b.tor.h; for (const p of b.torTeile) prism(mat, b.x + p.u*c0 + p.v*s0, b.z - p.u*s0 + p.v*c0, p.w, p.d, 0, y, b.rot, tint, 4, Math.min(y, 1.5 + b.vine*6), tile, vt);   // Durchfahrt: Decke und Torbogen
+      const A = bauAchse(b), q = bauTeil(b, b.tor.t - b.tor.b/2, b.tor.t + b.tor.b/2, -A.tief/2, A.tief/2, 0, 0); HH.box(q.u, y - 0.06, q.v, q.w, 0.12, q.d, 0x6a6458); for (const sq of [-1, 1]){ const [t0, D] = [b.tor.t, sq*(A.tief/2 + 0.08)], bo = (t, y2, st, sy) => { const [u, v] = A.vert ? [t, D] : [D, t]; HH.box(u, y2, v, A.vert ? st : 0.3, sy, A.vert ? 0.3 : st, 0xb4a88e); }; for (const s2 of [-1, 1]){ bo(t0 + s2*(b.tor.b/2 + 0.14), y/2, 0.4, y); bo(t0 + s2*(b.tor.b/2 - 0.3), y - 0.3, 0.7, 0.4); } bo(t0, y + 0.12, b.tor.b + 0.9, 0.36); } }
+    for (let s = 0; s < n; s++){ const y1 = s === n - 1 ? top : y + (top - y)*rr(0.35, 0.6); prism(mat, b.x, b.z, w, d, y, y1, b.rot, tint, sides, s === 0 && !b.tor ? Math.min(y1, 1.5 + b.vine*6) : 0, b.round ? 5 : tile, vt);
       if (s < n - 1) boxes.push([b.x, y1 + 0.2, b.z, w + 0.6, 0.4, d + 0.6, b.rot, 0x8a9098]); y = y1; tw = w; td = d; w *= rr(0.7, 0.85); d *= rr(0.7, 0.85); }
-    houseDeco(b, top, tw, td);
+    houseDeco(b, top, tw, td); if (b.wt) bauWassertank(b, top, HH);
     if (b.broken){ for (let k = 0; k < 3; k++){ const fw = w*rr(0.3, 0.6), fd = d*rr(0.3, 0.6), u = rr(-1, 1)*(w - fw)/2, v = rr(-1, 1)*(d - fd)/2, t2 = top + (b.h - top)*rr(0.2, 0.9); prism(mat, b.x + u*c0 + v*s0, b.z - u*s0 + v*c0, fw, fd, top, t2, b.rot, tint, b.round ? 6 : 4, 0); }
       for (let k = 0; k < 5; k++) leaves.push([b.x + rr(-1, 1)*w*0.3, top + 0.4, b.z + rr(-1, 1)*d*0.3, rr(0.8, 1.8)]); }
     else if (b.kind === 'future') boxes.push([b.x, top + 1.2, b.z, 0.25, 2.4, 0.25, b.rot, 0x8a9098]);
@@ -493,6 +502,7 @@ function oldChunk(c, x0, z0){
     for (let k = 0; k < nv; k++){ const side = Math.floor(rr(0, 4)), along = rr(-0.45, 0.45), hh = rr(3, Math.min(top, 18)); let u, v;
       if (side === 0){ u = along*b.w; v = -b.d/2 - 0.15; } else if (side === 1){ u = along*b.w; v = b.d/2 + 0.15; } else if (side === 2){ u = -b.w/2 - 0.15; v = along*b.d; } else { u = b.w/2 + 0.15; v = along*b.d; }
       if (b.round){ const a = rr(0, 6.28); u = Math.cos(a)*b.w/2; v = Math.sin(a)*b.d/2; }
+      if (b.tor){ const A = bauAchse(b), t = A.vert ? u : v; if (Math.abs(t - b.tor.t) < 3.4) continue; }
       vines.push([b.x + u*c0 + v*s0, hh/2, b.z - u*s0 + v*c0, side < 2 ? rr(0.8, 2.4) : 0.3, hh, side < 2 ? 0.3 : rr(0.8, 2.4), b.rot]); }
   }
   const group = c.group;
@@ -552,9 +562,8 @@ function oldChunk(c, x0, z0){
   // Magnetbahn
   inst(OLDV.pyl, VEG.white, l.pyl, (im, a, i) => { mx.makeTranslation(a.x, 5, a.z); im.setMatrixAt(i, mx); im.setColorAt(i, cc.setHex(0xb8bcc0)); }, true);
   inst(OLDV.beam, VEG.white, l.beam, (im, a, i) => { q.setFromEuler(new THREE.Euler(a.fallen ? 0.12*a.side : 0, a.rot, a.fallen ? 0.36*a.side : 0, 'YXZ')); mx.compose(V3(a.x, a.fallen ? 4.2 : 10.6, a.z), q, V3(1, 1, 1)); im.setMatrixAt(i, mx); im.setColorAt(i, cc.setHex(0xd8dce0)); }, true);
-  // tote Werbeschirme (manche flackern noch)
+  // tote Werbeschirme (ohne Strom alle dunkel)
   inst(OLDV.sign, VEG.white, l.sign, (im, a, i) => { q.setFromAxisAngle(up, a.rot); mx.compose(V3(a.x, a.y, a.z), q, V3(1, 1, 1)); im.setMatrixAt(i, mx); im.setColorAt(i, cc.setHex(0x2a2e34)); });
-  const on = l.sign.filter(s => s.on); if (on.length){ const sm = new THREE.MeshBasicMaterial({color:0xffffff}); inst(OLDV.screen, sm, on, (im, a, i) => { q.setFromAxisAngle(up, a.rot); mx.compose(V3(a.x, a.y, a.z), q, V3(1, 1, 1)); im.setMatrixAt(i, mx); im.setColorAt(i, cc.setHex(a.col).multiplyScalar(0.8)); }); OLD_FLICK.push(sm); }
   // Schilder an der Autobahn
   for (const b of l.board){ const g = new THREE.Group(); g.position.set(b.x, 0, b.z); g.rotation.y = b.rot;
     if (b.gantry){ const pm = new THREE.MeshLambertMaterial({color:0x9aa0a8}), span = AW_HALF + 2;   // Schilderbrücke über die Fahrbahn

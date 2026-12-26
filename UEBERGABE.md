@@ -316,3 +316,11 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 - Option „Wackeln bei Treffern“ (`settings.wackeln`).
 - Teilchen: fester Vorrat, zwei Zeichenaufrufe, Shader werden im Titelbild vorgewärmt.
 - Neue Bots: `wucht` (Rückstoß und Stillstand messen), `klang` (Lautstärke der Treffer berechnen).
+
+## Version 116: Stadtumbau
+- **`stadtbau.js` (neu, nach `tunnel.js`):** ändert die Häuser erst, wenn die ganze Welt steht, und nur mit eigenem Zufall (`carRng`). Straßen, Lager, Eingänge und Aktionspunkte bleiben dadurch genau gleich. Neue Umbauten immer hier anhängen, nie in der Erzeugung in `oldworld.js`.
+- Felder am Haus: `b.plan` (Baukörper statt Kiste), `b.tor` (Durchfahrt), `b.flach`, `b.wt` (Wasserturm), `b.deco` (Kronenturm in Kronfall). `oldChunk` und `buildAusblick` lesen dieselben Felder.
+- Die Spielkamera sieht nur bis etwa 13 m Höhe. Was höher liegt, zeigt nur das **Fernrohr** (eins je Stadt, am gelben Schild): `ausblick(q)` läuft über `CUT` mit `still:true` und kommt nicht ins Filmarchiv. Licht je Uhrzeit: `AUSLICHT`.
+- Zierteile an Häusern über `HH.box` zeichnen (Material der Wände), sonst verdecken sie die Figur.
+- Abend- und Morgenlicht: `OLD_U.uAb`, gesetzt in `oldTick`. Baulampen, Werbeschirme und Laternen leuchten nicht mehr.
+- Neuer Bot: `stadt` (Teil 0 Durchfahrten, 1 Höfe und Turm, 2 Fernrohre).
