@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Somnis Prototyp v104</title>
+<title>Somnis Prototyp v105</title>
 <meta name="claude:search" content="Somnis ist ein deutsches Low-Poly-Abenteuer-RPG im Browser. Man erkundet eine offene 3D-Welt mit Dörfern, verlassenen Städten, Autobahnen und Höhlen, kämpft, sammelt, stellt Ausrüstung her und forscht im Labor. Action-Rollenspiel, Open World, 3D-Spiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -171,6 +171,7 @@ body.cutting #hud,body.cutting #side,body.cutting #touch,body.cutting #clock,bod
 #tP b{position:absolute;right:6px;bottom:4px;font-size:11px;color:#ffd0d6}
 #tI{width:auto;min-width:110px;height:46px;border-radius:12px;padding:0 14px;left:50%;transform:translateX(-50%);bottom:250px;border-color:#ffd84a;background:rgba(60,40,10,.8);display:none}
 </style>
+<div id="ortName"></div>
 <div id="tut"><span class="ar">➜</span><span id="tutT"></span><button id="tutX" title="Tutorial ausblenden">✕</button></div>
 <div id="ctl"><div class="ck" data-c="move"><kbd class="t">Links ziehen</kbd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Laufen</span></div><div class="ck" data-c="act"><kbd class="t">Aktion</kbd><kbd>F</kbd><span>Aktion</span></div><div class="ck" data-c="roll"><kbd class="t">Rolle</kbd><kbd>Leertaste</kbd><span>Rollen</span></div><div class="ck" data-c="swap"><kbd class="t">⇄</kbd><kbd>X</kbd><span>Waffe wechseln</span></div><button id="ctlX" title="Hinweise ausblenden" aria-label="Hinweise ausblenden">✕</button></div>
 <div id="touch">
@@ -374,7 +375,7 @@ svg{display:block;width:100%;height:100%}
 </div></div>
 <div class="ov" id="menu"><div class="card" style="text-align:center">
   <h2>Menü</h2>
-  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">104</b></div>
+  <div class="dim" style="margin:-6px 0 10px">Somnis · Prototyp · Version <b class="vnum">105</b></div>
   <div class="menu">
     <button class="btn" id="mResume">Weiterspielen</button>
     <button class="btn" id="mSave">Spiel speichern</button>
@@ -710,6 +711,9 @@ body.title #ctl,body.cutting #ctl{display:none!important}
 .sy{display:none;background:url(icons/symbole.webp) 0 0/800% 400% no-repeat;pointer-events:none}.symok .sy{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.28em}
 .symok .tb .sy{position:absolute;left:50%;top:44%;width:58%;height:58%;transform:translate(-50%,-50%);display:block}.symok .tb .sy + span{position:absolute;left:0;right:0;bottom:7%;text-align:center;font-size:10px;line-height:1;text-shadow:0 1px 3px #000,0 0 3px #000}.symok #tA .sy + span{font-size:12px;bottom:9%}.symok #tP b{right:5px;bottom:auto;top:5px}
 .symok .slot .sy{position:absolute;left:50%;top:43%;width:32px;height:32px;transform:translate(-50%,-50%);display:block}.symok .slot .lb{position:absolute;left:1px;right:1px;bottom:3px;text-align:center;font-size:9.5px;letter-spacing:-.4px;line-height:1;white-space:nowrap;overflow:hidden}.symok .slot .n{bottom:auto;top:3px}
+#ortName{position:absolute;left:50%;top:27%;transform:translateX(-50%);text-align:center;pointer-events:none;opacity:0;white-space:nowrap;color:#f6efdc;text-shadow:0 2px 14px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.6)}
+#ortName b{display:block;font:600 clamp(34px,6.2vw,64px)/1.1 Cinzel,serif;letter-spacing:.09em;padding:0 .4em .16em;border-bottom:1px solid rgba(246,239,220,.55)}#ortName i{display:block;margin-top:9px;font:600 clamp(13px,1.6vw,17px) Inter,sans-serif;letter-spacing:.16em;color:#dcd8bd}
+#ortName.an{animation:ortName 4.6s ease both}@keyframes ortName{0%{opacity:0;letter-spacing:.06em}18%,68%{opacity:1}100%{opacity:0}}.cutting #ortName{display:none}
 </style>
 <div id="start"><div class="sframe">
   <div class="slogo"><svg viewBox="0 0 64 64" class="crest"><circle cx="32" cy="32" r="29" fill="#2a1a0e" stroke="#d8b048" stroke-width="3"/><path d="M20 46L42 16l4 3-22 30z" fill="#dfe4ea" stroke="#2a1a0e" stroke-width="1.5"/><path d="M17 43l6 6M15 49l4-4" stroke="#d8b048" stroke-width="3"/><path d="M40 44l-9-9 4-4 9 9zM28 32l-6-6 8-8 6 6z" fill="#8a5a33" stroke="#2a1a0e" stroke-width="1.5"/><circle cx="32" cy="32" r="29" fill="none" stroke="#ff9a4d" stroke-opacity=".35" stroke-width="7"/></svg>
@@ -717,7 +721,7 @@ body.title #ctl,body.cutting #ctl{display:none!important}
   <div class="menu" id="startMenu"></div>
   <div class="sopt" id="startOpt" style="display:none"></div>
   <div class="foot" id="loading">Lade 3D-Engine …</div>
-  <div class="ver">Prototyp · Version <b class="vnum">104</b></div>
+  <div class="ver">Prototyp · Version <b class="vnum">105</b></div>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
@@ -2646,11 +2650,11 @@ function pushOut(p, o, r){
   const dx = p.x-o.x, dz = p.z-o.z, d = Math.hypot(dx,dz), m = r+o.r;
   if (d < m && d > 1e-4){ p.x = o.x + dx/d*m; p.z = o.z + dz/d*m; }
 }
-function resolve(p, r, avoidTowns){
+function resolve(p, r, avoidTowns, ohneBaum){   // ohneBaum: Pfeile fliegen an Baumstämmen vorbei
   if (mode === 'dun') return dunResolve(p, r);
   if (mode === 'int') return intResolve(p, r);
   const ci = Math.floor(p.x/GRID), cj = Math.floor(p.z/GRID);
-  for (let i=ci-1;i<=ci+1;i++) for (let j=cj-1;j<=cj+1;j++){ const k = gkey(i,j), l = grid.get(k); if (l) for (const o of l) pushOut(p,o,r); const l2 = tgrid.get(k); if (l2) for (const o of l2) pushOut(p,o,r); }
+  for (let i=ci-1;i<=ci+1;i++) for (let j=cj-1;j<=cj+1;j++){ const k = gkey(i,j), l = grid.get(k); if (l) for (const o of l) pushOut(p,o,r); const l2 = tgrid.get(k); if (l2) for (const o of l2) if (!ohneBaum || o.t !== 'tree' && o.t) pushOut(p,o,r); }
   for (const o of bigObs) if (Math.abs(p.x-o.x) < o.r+r && Math.abs(p.z-o.z) < o.r+r) pushOut(p,o,r);
   if (avoidTowns) for (const t of TOWNS) pushOut(p, {x:t.x, z:t.z, r:t.r+1.5}, r);
   p.x = Math.max(-EDGE, Math.min(EDGE, p.x)); p.z = Math.max(-EDGE, Math.min(EDGE, p.z));
@@ -2875,8 +2879,8 @@ function buildChunk(ci, cj){
   gm.position.set(cx, 0, cz); if (!hilly) gm.layers.set(1); gm.receiveShadow = true; gm.renderOrder = 1; c.group.add(gm);   // Boden zuletzt: was unter Bäumen und Häusern liegt, wird gar nicht erst berechnet
   // Lokale Listen für schnelle Prüfungen
   const near = (o, r) => Math.abs(o.x-cx) < CH/2 + r && Math.abs(o.z-cz) < CH/2 + r;
-  const lt = TOWNS.filter(t => near(t, t.r + 14)), ll = LAKES.filter(l => near(l, l.r*1.4 + 6)), lm = [], lr = roadPath.filter(s => Math.min(s[0],s[2]) < x0+CH+6 && Math.max(s[0],s[2]) > x0-6 && Math.min(s[1],s[3]) < z0+CH+6 && Math.max(s[1],s[3]) > z0-6), lc = CAVES.filter(cv2 => near(cv2, 20));
-  const blk = (x,z) => lt.some(t => Math.hypot(x-t.x,z-t.z) < t.r+12) || ll.some(l => lakeNear(l, x, z, 4)) || lm.some(m => Math.hypot(x-m.x,z-m.z) < m.r+3) || lr.some(s => segDist(x,z,s) < 5) || lc.some(v => Math.hypot(x-v.x,z-v.z) < 16);
+  const lt = TOWNS.filter(t => near(t, t.r + 14)), ll = LAKES.filter(l => near(l, l.r*1.4 + 6)), lm = [], lr = roadPath.filter(s => Math.min(s[0],s[2]) < x0+CH+6 && Math.max(s[0],s[2]) > x0-6 && Math.min(s[1],s[3]) < z0+CH+6 && Math.max(s[1],s[3]) > z0-6), lc = CAVES.filter(cv2 => near(cv2, 20)), lp = PFAD.seg.filter(s => Math.abs(s[0]-cx) < CH/2 + 14 && Math.abs(s[1]-cz) < CH/2 + 14);
+  const blk = (x,z) => lt.some(t => Math.hypot(x-t.x,z-t.z) < t.r+12) || ll.some(l => lakeNear(l, x, z, 4)) || lm.some(m => Math.hypot(x-m.x,z-m.z) < m.r+3) || lr.some(s => segDist(x,z,s) < 5) || lp.some(s => segDist(x,z,s) < 2.5) || lc.some(v => Math.hypot(x-v.x,z-v.z) < 16);
   const inMt = (x,z,p) => lm.some(m => Math.hypot(x-m.x,z-m.z) < m.r+p), inTw = (x,z,p) => lt.some(t => Math.hypot(x-t.x,z-t.z) < t.r+p);
   const trees = [], rocks = [], flowers = [], bushes = [], tufts = [], mush = [], ferns = [], pebbles = [], tall = [], logs = [], stumps = [], berries = [], birches = [];
   const addT = (x, z, r, t, i, y, extra) => { const k = gkey(Math.floor(x/GRID), Math.floor(z/GRID)); let l = tgrid.get(k); if (!l){ tgrid.set(k, l = []); c.keys.push(k); } l.push({x,z,r,t,i,c,y,...extra}); };
@@ -3820,6 +3824,24 @@ function groundClutter(c, x0, z0){ const dens = isTouch ? 0.55 : 1, r = gndRng(x
 for (const l of OLDB.values()){ for (const a of l.car) addBox(a.x, a.z, a.hl + 0.05, a.tip ? 0.9 : a.hw + 0.05, a.rot); for (const a of l.lamp) addOb(a.x, a.z, 0.3); for (const a of l.tree) addOb(a.x, a.z, 0.5*a.s); for (const a of l.beam) if (a.fallen) addBox(a.x, a.z, 12, 1.8, a.rot);
   for (const a of l.pp){ const o = PROP_OB[a.k]; if (Array.isArray(o)) addBox(a.x, a.z, o[0], o[1], a.rot); else if (o) addOb(a.x, a.z, o); }
   for (const a of l.board) addOb(a.x, a.z, 0.6); for (const a of l.hedge) addBox(a.x, a.z, a.w/2, 0.4, a.rot); }
+// ============================================================ Trampelpfad von Morgenrot zum U-Bahnhof Waldrand (CAVES[0]). Er zweigt vom Waldweg zur Hütte ab, umgeht den Sonnengrat im Süden und hat ein paar Abzweigungen
+const PFAD = {haupt:[], neben:[], seg:[], len:0};
+{
+  const C = CAVES[0], S = HOME.path[0], a0 = Math.atan2(C.z - S[1], C.x - S[0]);
+  // Stützpunkte: Anteil der Strecke, seitlicher Versatz. Weiche Kurve hindurch, dazu kleine Schlenker wie bei einem Weg, den niemand geplant hat
+  const kurve = (P, unruhe, saat) => { const out = []; for (let i = 0; i < P.length - 1; i++){ const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)], n = Math.max(2, Math.round(Math.hypot(p2[0] - p1[0], p2[1] - p1[1])/3.5));
+      for (let k = 0; k < n; k++){ const t = k/n, q = d => 0.5*(2*p1[d] + (p2[d] - p0[d])*t + (2*p0[d] - 5*p1[d] + 4*p2[d] - p3[d])*t*t + (3*p1[d] - p0[d] - 3*p2[d] + p3[d])*t*t*t); out.push([q(0), q(1)]); } } out.push(P[P.length - 1].slice());
+    const N = out.length - 1; return out.map(([x, z], i) => { const a = out[Math.max(0, i - 1)], b = out[Math.min(N, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, rand = Math.min(1, i/7, (N - i)/7), o = (vnoise(i*3.5 + saat*91, saat*37, 46) - 0.5)*2*unruhe*rand + (vnoise(i*3.5 + saat*17, saat*53, 15) - 0.5)*2*unruhe*0.22*rand; return [x - (b[1] - a[1])/l*o, z + (b[0] - a[0])/l*o]; }); };
+  const H = [[S[0] - 5, S[1] + 6], [S[0] + 52, S[1] + 62], [S[0] + 178, S[1] + 104], [S[0] + 262, S[1] + 214], [S[0] + 388, S[1] + 262], [S[0] + 452, S[1] + 396], [S[0] + 556, S[1] + 506], [S[0] + 640, S[1] + 584], [C.x - 6, C.z + 24], [C.x, C.z + 5]];
+  PFAD.haupt = kurve(H, 13, 3); const an = f => PFAD.haupt[Math.round(f*(PFAD.haupt.length - 1))];
+  const ab = (f, dx, dz, saat, ziel) => { const s = an(f), e = ziel || [s[0] + dx, s[1] + dz]; PFAD.neben.push(kurve([s, [s[0] + (e[0] - s[0])*0.45 + (e[1] - s[1])*0.16, s[1] + (e[1] - s[1])*0.45 - (e[0] - s[0])*0.16], e], 6, saat)); };
+  ab(0.17, -34, 58, 5); ab(0.36, 74, -46, 6); ab(0.66, -66, 40, 7); { const s = an(0.47), e = an(0.58); PFAD.neben.push(kurve([s, [(s[0] + e[0])/2 + 34, (s[1] + e[1])/2 - 26], e], 5, 8)); }   // kleine Lichtungen, dazu eine Schleife, die wieder auf den Weg führt
+  const male = (L, w, saat) => { for (let i = 0; i < L.length - 1; i++){ const b = w*(0.82 + 0.4*vnoise(i*5 + saat*70, saat*11, 19)); opLine(...L[i], ...L[i + 1], b, '#b89a68'); PFAD.seg.push([...L[i], ...L[i + 1]]);
+    for (const s of [-1, 1]){ const h = vnoise(i*31 + saat, s*57, 1), q = vnoise(i*13 + saat, s*29, 1), l = Math.hypot(L[i + 1][0] - L[i][0], L[i + 1][1] - L[i][1]) || 1, o = s*b*(0.36 + 0.2*q); opCircle(L[i][0] + (L[i + 1][0] - L[i][0])*h - (L[i + 1][1] - L[i][1])/l*o, L[i][1] + (L[i + 1][1] - L[i][1])*h + (L[i + 1][0] - L[i][0])/l*o, 0.22 + 0.4*h, '#b89a68'); } } };   // ausgetretene Ränder
+  PFAD.neben.forEach((L, i) => { male(L, 1.25, 20 + i); if (i < 3) opCircle(...L[L.length - 1], 3.4, '#a8c070'); }); male(PFAD.haupt, 2.1, 1);
+  for (let i = 0; i < PFAD.haupt.length - 1; i++) PFAD.len += Math.hypot(PFAD.haupt[i + 1][0] - PFAD.haupt[i][0], PFAD.haupt[i + 1][1] - PFAD.haupt[i][1]);
+}
+const amPfad = (x, z, d) => PFAD.seg.some(s => Math.abs(s[0] - x) < 12 && Math.abs(s[1] - z) < 12 && segDist(x, z, s) < d);
 // ============================================================ Texturen (Fachwerk, Ziegel, Holzboden)
 function canvasTex(w, h, draw, rep){
   const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); draw(x, w, h);
@@ -4022,13 +4044,20 @@ function bauWrack(B, x, y, z, ry, c = 0x7a5a4a, rz = 0){ B.frame(x, y, z, ry, rz
 // Feuerschein am Boden. Ein echtes Punktlicht würde in JEDEM Bildpunkt der ganzen Welt mitgerechnet, auch weit weg
 const fireGlow = (() => { let tex; return (x, z, col, r) => { if (!tex){ const c = document.createElement('canvas'); c.width = c.height = 64; const k = c.getContext('2d'), gr = k.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.4, 'rgba(255,255,255,.42)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); k.fillStyle = gr; k.fillRect(0, 0, 64, 64); tex = new THREE.CanvasTexture(c); }
   const m = new THREE.Mesh(new THREE.PlaneGeometry(r*2, r*2), new THREE.MeshBasicMaterial({map:tex, color:col, transparent:true, opacity:0.34, blending:THREE.AdditiveBlending, depthWrite:false})); m.rotation.x = -Math.PI/2; m.position.set(x, 0.09, z); m.renderOrder = 2; return m; }; })();
-const npcs = [], townLabels = [], houses = [], interact = [], windmills = [], critters = [];
-function label(text, color, x, y, z, w=4){
-  const c = document.createElement('canvas'), ctx = c.getContext('2d'); c.width = 512; c.height = 128;
-  ctx.font = '700 44px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 10; ctx.strokeStyle = 'rgba(0,0,0,.85)';
-  text.split('\n').forEach((l,i,a) => { const yy = 64 + (i-(a.length-1)/2)*48; ctx.strokeText(l,256,yy); ctx.fillStyle = color; ctx.fillText(l,256,yy); });
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), depthTest:false}));
-  s.scale.set(w, w/4, 1); s.position.set(x,y,z); s.renderOrder = 5; s.layers.set(SCHILD); world.add(s); return s;
+const npcs = [], houses = [], interact = [], windmills = [], critters = [];
+// Tafeln an den Gebäuden: dunkles Grün mit feinem Rand und Zeichen, in den Farben der Oberfläche. Sie hängen über der Tür (siehe tafelnSetzen in game4.js) und blenden mit der Entfernung aus
+const ortTafeln = [], TAFEL_ZEICHEN = [['Rathaus', 'hall'], ['Gilde', 'guild'], ['Gasthaus', 'mug'], ['Schlafhalle', 'bed'], ['Labor', 'potion'], ['Alchemie', 'potion'], ['Schmiede', 'hammer'], ['Schneiderei', 'spool'], ['Bogner', 'bow'], ['Händler', 'coin'], ['küche', 'steak'], ['Tempel', 'sun'], ['Bibliothek', 'book'], ['Juwelier', 'gem'], ['Lagerhaus', 'chest'], ['Stall', 'horseshoe'], ['Kaserne', 'swords'], ['Arena', 'swords'], ['Raben', 'mask'], ['verkaufen', 'key'], ['Pferdewagen', 'coach']];
+function label(text, color, x, y, z){
+  const c = document.createElement('canvas'), ctx = c.getContext('2d'), Z = text.split('\n'), F = i => `${i ? '600 25px' : '700 34px'} Inter, sans-serif`, zk = Z.length < 2 && TAFEL_ZEICHEN.find(q => Z[0].includes(q[0])), im = zk && IC[zk[1]] ? new Image() : null;
+  const bw = Math.max(...Z.map((l, i) => { ctx.font = F(i); return ctx.measureText(l).width; })), W = Math.ceil(bw + 44 + (im ? 46 : 0)), Hh = Z.length > 1 ? 92 : 64; c.width = W; c.height = Hh;
+  const tex = new THREE.CanvasTexture(c); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+  const mal = () => { ctx.clearRect(0, 0, W, Hh); const eck = (a, r) => { ctx.beginPath(); ctx.moveTo(a + r, a); ctx.arcTo(W - a, a, W - a, Hh - a, r); ctx.arcTo(W - a, Hh - a, a, Hh - a, r); ctx.arcTo(a, Hh - a, a, a, r); ctx.arcTo(a, a, W - a, a, r); ctx.closePath(); };
+    eck(2, 15); ctx.fillStyle = 'rgba(28,42,38,.9)'; ctx.fill(); ctx.strokeStyle = '#8f9f82'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const mx = W/2 + (im ? 22 : 0); Z.forEach((l, i) => { ctx.font = F(i); ctx.fillStyle = i ? '#b9c0a6' : '#f0e8d2'; ctx.fillText(l, mx, Z.length > 1 ? 30 + i*34 : Hh/2 + 2); });
+    if (im && im.complete && im.naturalWidth) ctx.drawImage(im, 15, Hh/2 - 20, 40, 40); tex.needsUpdate = true; };
+  if (im){ im.onload = mal; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64">${IC[zk[1]](color)}</svg>`); } mal();
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, transparent:true, depthTest:false, depthWrite:false}));
+  s.scale.set(W/96, Hh/96, 1); s.position.set(x, y, z); s.renderOrder = 5; s.layers.set(SCHILD); world.add(s); if (Z.length < 2) ortTafeln.push(s); return s;
 }
 let personN = 0; const FOLK = [];
 function person(x, z, bodyC, headC, spec){ const g = new THREE.Group(); g.userData.folk = {k:personN++, c:bodyC, spec:typeof spec === 'string' ? spec : null, ph:Math.random()*6}; g.position.set(x, 0, z); world.add(g); FOLK.push(g); return g; }   // Die Figur dazu entsteht in leben.js, sobald man in der Nähe ist
@@ -4117,16 +4146,7 @@ function pen(cx, cz, rot, kinds){
   kinds.forEach((k, i) => { const def = k === 'huhn' ? HUHN : MON[k], sc = (k === 'huhn' ? 1 : k === 'sonnensau' ? 0.75 : 0.8) * (0.8 + Math.random()*0.4); const [x, z] = rotP(cx, cz, rot, -3 + i*1.6, (i%2 ? 1.2 : -1.2)); critters.push({g:creature(def, x, z, sc), cx, cz, rot, hw:W/2-1, hd:D/2-1, tx:x, tz:z, w:rand(0,3), sp:k === 'huhn' ? 1.6 : 0.8}); });
 }
 // ---------- Gut sichtbare Eingänge
-const doorIcons = [];
-function doorIcon(x, y, z, text){
-  const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d');
-  g.fillStyle = 'rgba(20,14,8,.82)'; g.strokeStyle = '#ffd84a'; g.lineWidth = 6; g.beginPath(); g.roundRect ? g.roundRect(6,6,244,116,20) : g.rect(6,6,244,116); g.fill(); g.stroke();
-  g.fillStyle = '#ffd84a'; g.fillRect(28, 30, 40, 68); g.fillStyle = '#6a4426'; g.fillRect(34, 36, 28, 62); g.fillStyle = '#ffd84a'; g.beginPath(); g.arc(56, 70, 3.5, 0, 7); g.fill();
-  g.font = '800 34px Inter, sans-serif'; g.fillStyle = '#fff3d6'; g.textBaseline = 'middle'; g.fillText(text, 84, 66);
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), depthTest:false})); s.scale.set(3.2, 1.6, 1); s.position.set(x, y, z); s.renderOrder = 6; s.layers.set(SCHILD); world.add(s);
-  doorIcons.push({s, y}); return s;
-}
-function entrance(x, z, rot, faceD, wallH, text){
+function entrance(x, z, rot, faceD){
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rot;
   const fr = mesh(box(3.4, 3.6, 0.5), 0x8a847a); fr.position.set(0, 1.8, faceD + 0.1); g.add(fr);
   const arch = mesh(cyl(1.7, 1.7, 0.5, 12, 1), 0x8a847a); arch.rotation.x = Math.PI/2; arch.position.set(0, 3.5, faceD + 0.1); g.add(arch);
@@ -4135,24 +4155,23 @@ function entrance(x, z, rot, faceD, wallH, text){
   const st = mesh(box(4.2, 0.25, 1.6), 0x9a948a); st.position.set(0, 0.12, faceD + 1.1); g.add(st);
   const mat2 = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.4), new THREE.MeshBasicMaterial({color:0xffd84a, transparent:true, opacity:0.35})); mat2.rotation.x = -Math.PI/2; mat2.position.set(0, 0.26, faceD + 1.2); g.add(mat2);
   world.add(g);
-  const [ix, iz] = rotP(x, z, rot, 0, faceD + 1.4); doorIcon(ix, wallH + 1.6, iz, text);
 }
 // ---------- Rathaus und Gilde (begehbar)
 function townHall(t, x, z, rot, big){
   const W = big ? 16 : 11, D = big ? 11 : 8, Hh = big ? 7.5 : 5.5; bauRathaus(x, z, rot, W, D, Hh, Math.round(x + z*3));
   addBox(x, z, W/2, D/2 + 0.2, rot);
-  entrance(x, z, rot, D/2, Math.min(Hh, 4.5), 'Rathaus');
+  entrance(x, z, rot, D/2);
   const [ex, ez] = rotP(x, z, rot, 0, D/2 + 2.0);
-  label('Rathaus', '#f0e8d0', x, Hh + 16, z, 3.8);
+  label('Rathaus', '#7fa0d0', x, Hh + 16, z, 3.8);
   interact.push({type:'enter', kind:'hall', t, x:ex, z:ez, rot});
 }
 function guildHall(t, x, z, rot, big){
   const W = big ? 15 : 10, D = big ? 11 : 8, Hh = big ? 7 : 5.2;
   addHouse(x, z, rot, W, D, Hh, 0xffffff, 0x8c2f2f, {facade:1, roofV:1, chim:true, noEnter:true});
-  entrance(x, z, rot, D/2, Math.min(Hh, 4.5), 'Gilde');
+  entrance(x, z, rot, D/2);
   bauGilde(x, z, rot, W, D, Hh, Math.round(x*2 + z));
   const [ex, ez] = rotP(x, z, rot, 0, D/2 + 2.0);
-  label('Abenteurergilde', '#ffd0c0', x, Hh + W*0.72 + 2, z, 5);
+  label('Gilde', '#c0392b', x, Hh + W*0.72 + 2, z, 5);
   interact.push({type:'enter', kind:'guild', t, x:ex, z:ez, rot});
   GUILD_DOORS.push({x:ex, z:ez, rot, t, v:[]});
 }
@@ -4311,7 +4330,7 @@ function labHouse(t, x, z, rot, P){
   const cau = A(cyl(0.5,0.38,0.6,10), 0x2a2a2a, 3.4, 0.3, 3.2); const brew = A(cyl(0.46,0.46,0.05,10), glowM(0x6aff4a, 1.0), 3.4, 0.62, 3.2); brew.userData.bubble = true; addOb(...P(3.4, 3.2), 0.6);
   wsSmoke.push({x:P(1.9,-3.9)[0], z:P(1.9,-3.9)[1], y:6.8, c:0x7affa0, t:0});
   { const [lx, lz] = P(-2.6, 1.6); interact.push({type:'labor', t, x:lx, z:lz, rot}); }
-  label('Labor & ' + STATIONS.alch.n, STATIONS.alch.c, ...[P(0, -2.6)[0]], 9.5, P(0, -2.6)[1], 3.4);
+  label('Labor', STATIONS.alch.c, ...[P(0, -2.6)[0]], 9.5, P(0, -2.6)[1], 3.4);
 }
 // Schneiderei als Marktstand
 function tailorStall(t, x, z, rot, P){
@@ -4631,7 +4650,6 @@ function questMark(x, z){
       g.rotation.y = Math.atan2(t.x-x, t.z-z) + Math.PI;
       interact.push({type:'npc', id:`${t.id}_${i}`, name, x, z, t, mark:questMark(x, z)});
     });
-    townLabels.push({t, s:label(t.name, t.city ? '#ffe3a3' : '#fff0c8', t.x, t.city ? 9 : 6, t.z, t.city ? 7 : 5)});
     const cols = [0x8c3a3a,0x3a6a8c,0x6a8c3a,0x8c6a3a,0x6a3a8c,0xb08a3a];
     for (let k=0;k<(t.city ? 36 : 7);k++){
       const seg = paths[k % paths.length], f = srand(0,1), g = person(seg[0] + (seg[2]-seg[0])*f + srand(-1.5,1.5), seg[1] + (seg[3]-seg[1])*f + srand(-1.5,1.5), cols[k%6]);
@@ -5184,11 +5202,14 @@ const slashMat = new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, 
 const slash = new THREE.Mesh(fanGeo(2,90), slashMat); slash.position.y = 0.15; yaw.add(slash);
 
 function useSt(n){ if (player.st < n){ message('Nicht genug Ausdauer!', '#ffd84d'); return false; } player.st -= n; player.stDelay = 0.6; return true; }
+// Automatisches Ziel (Touch): immer ein Monster, nie ein Baum. Friedliche Tiere nur, wenn man zu ihnen schaut und kein angriffslustiges Monster in Reichweite ist
+const blickWinkel = o => { const dx = o.x - player.pos.x, dz = o.z - player.pos.z, d = Math.hypot(dx, dz) || 1; return Math.acos(Math.max(-1, Math.min(1, (dx*player.face.x + dz*player.face.z)/d))); };
+function autoZiel(){ const R = weaponType().ranged ? 20 : 5; let best = null, bd = 1e9; for (const e of enemies){ if (e.dead) continue; const d = Math.hypot(e.pos.x - player.pos.x, e.pos.z - player.pos.z); if (d > R || e.neutralIdle && (e.wild || d > R*0.7 || blickWinkel(e.pos) > 0.9)) continue; const s = d + (e.neutralIdle ? 100 : 0); if (s < bd){ bd = s; best = e; } } return best; }
+// Baum oder Fels direkt vor der Figur gemeint? Nicht, solange ein Monster angreift, nahe ist oder genauer in Blickrichtung steht
+function baumGemeint(n){ if (enemies.some(e => { if (e.dead || e.neutralIdle) return false; const d = Math.hypot(e.pos.x - player.pos.x, e.pos.z - player.pos.z); return d < 7 || d < 18 && e.state !== 'idle' && e.state !== 'return'; })) return false; const z = autoZiel(); return !z || blickWinkel(n) < Math.min(1.2, blickWinkel(z.pos)); }
 function aimDir(){
   if (settings.touch || !mouseSeen){
-    let best = null, bd = weaponType().ranged ? 20 : 5;
-    for (const e of enemies){ if (e.dead || e.neutralIdle) continue; const d = Math.hypot(e.pos.x-player.pos.x, e.pos.z-player.pos.z); if (d < bd){ bd = d; best = e; } }
-    if (best) return new THREE.Vector3(best.pos.x-player.pos.x, 0, best.pos.z-player.pos.z).normalize();
+    const best = autoZiel(); if (best) return new THREE.Vector3(best.pos.x-player.pos.x, 0, best.pos.z-player.pos.z).normalize();
     return player.face.clone();
   }
   const d = new THREE.Vector3(mouseGround.x-player.pos.x, 0, mouseGround.z-player.pos.z);
@@ -5211,7 +5232,7 @@ function hitEnemies(reach, deg, mult, knock, stun){
   }
   if (hits) sfx('hit');
   if (player.mounted) setMounted(false);
-  harvestHit(reach, deg);
+  if (!hits && !enemies.some(e => !e.dead && !e.neutralIdle && Math.hypot(e.pos.x-player.pos.x, e.pos.z-player.pos.z) < 5)) harvestHit(reach, deg);   // im Kampf trifft der Schlag Monster, keine Bäume
   return hits;
 }
 // Geschosse (Spieler und Gegner)
@@ -5227,7 +5248,7 @@ function updateShots(dt){
   for (let i=shots.length-1;i>=0;i--){
     const s = shots[i]; s.life -= dt;
     const nx = s.x + s.dx*s.spd*dt, nz = s.z + s.dz*s.spd*dt;
-    const probe = {x:nx, z:nz}; resolve(probe, 0.1, false);
+    const probe = {x:nx, z:nz}; resolve(probe, 0.1, false, s.player);
     let wallHit = Math.hypot(probe.x-nx, probe.z-nz) > 0.05;
     if (wallHit && s.bounce > 0){ // Abpraller: an der Wand spiegeln
       let n1 = probe.x - nx, n2 = probe.z - nz; const nl = Math.hypot(n1, n2) || 1; n1 /= nl; n2 /= nl; const dd = s.dx*n1 + s.dz*n2;
@@ -5279,7 +5300,7 @@ function updateZiel(){
   const p = player, an = weaponType().ranged === 'arrow' && G.items.pfeil && !p.dead && !p.safe && !p.mounted && !p.swim && !p.inCoach && !riding && !CUT.on && (mode === 'over' || mode === 'dun') && !(G.hide || {}).weapon;
   zielLinie.visible = !!an; if (!an){ zielRing.visible = false; return; }
   const d = aimDir(), P = zielG.attributes.position.array, C = zielG.attributes.color.array, y = (x, z) => (mode === 'over' ? terrH(x, z) : 0) + 0.14; let n = 0, ziel = null, wand = false, len = 0;
-  for (let i = 1; i <= ZIEL_N && !ziel && !wand; i++){ len = i*ZIEL_S; const x = p.pos.x + d.x*len, z = p.pos.z + d.z*len, q = {x, z}; resolve(q, 0.1, false); if (Math.hypot(q.x - x, q.z - z) > 0.05){ wand = true; break; } let bd = 1e9; for (const e of enemies){ if (e.dead) continue; const dl = Math.hypot(e.pos.x - x, e.pos.z - z); if (dl < e.r + 0.5 && dl < bd){ bd = dl; ziel = e; } } }
+  for (let i = 1; i <= ZIEL_N && !ziel && !wand; i++){ len = i*ZIEL_S; const x = p.pos.x + d.x*len, z = p.pos.z + d.z*len, q = {x, z}; resolve(q, 0.1, false, true); if (Math.hypot(q.x - x, q.z - z) > 0.05){ wand = true; break; } let bd = 1e9; for (const e of enemies){ if (e.dead) continue; const dl = Math.hypot(e.pos.x - x, e.pos.z - z); if (dl < e.r + 0.5 && dl < bd){ bd = dl; ziel = e; } } }
   for (let k = 0; k*0.75 + 1 < len; k++){ const a = k*0.75 + 1, b = Math.min(len, a + 0.45), w = ziel ? 0.075 : 0.06, sx = -d.z*w, sz = d.x*w, x0 = p.pos.x + d.x*a, z0 = p.pos.z + d.z*a, x1 = p.pos.x + d.x*b, z1 = p.pos.z + d.z*b, y0 = y(x0, z0), y1 = y(x1, z1), j = n*18;
     P.set([x0 - sx, y0, z0 - sz, x0 + sx, y0, z0 + sz, x1 + sx, y1, z1 + sz, x0 - sx, y0, z0 - sz, x1 + sx, y1, z1 + sz, x1 - sx, y1, z1 - sz], j); for (let v = 0; v < 6; v++) C.set(ziel ? [1, 0.45, 0.3] : [1, 0.92, 0.7], j + v*3); n++; }
   zielG.setDrawRange(0, n*6); zielG.attributes.position.needsUpdate = zielG.attributes.color.needsUpdate = true; zielM.opacity = ziel ? 0.9 : 0.5;
@@ -5294,10 +5315,10 @@ const act = {
     if (w.ranged){
       // Mit Bogen oder Stab trotzdem Holz und Stein abbauen: steht ein Baum/Fels direkt vor dir und kein Gegner in der Nähe, wird zugeschlagen
       const nodes = mode === 'over' ? nodesNear(player.pos.x, player.pos.z, 2.6) : [];
-      if (nodes.length && !enemies.some(e => !e.dead && !e.neutralIdle && Math.hypot(e.pos.x-player.pos.x, e.pos.z-player.pos.z) < 7)){
+      if (nodes.length){
         let n0 = nodes[0], nd = 1e9; for (const o of nodes){ const d = Math.hypot(o.x-player.pos.x, o.z-player.pos.z); if (d < nd){ nd = d; n0 = o; } }
-        player.face.set(n0.x-player.pos.x, 0, n0.z-player.pos.z).normalize(); player.aim = 0.35; player.atk = 0.5/aspd();
-        swing(2.2, 120, false); harvestHit(2.6, 160); return;
+        if (baumGemeint(n0)){ player.face.set(n0.x-player.pos.x, 0, n0.z-player.pos.z).normalize(); player.aim = 0.35; player.atk = 0.5/aspd();
+        swing(2.2, 120, false); harvestHit(2.6, 160); return; }
       }
       if (rangedAttack(1)) player.atk = 0.55/aspd(); return;
     }
@@ -6729,7 +6750,7 @@ function questsFor(npc){
     {type:'hunt', kind:k3, n:5, title:`Großjagd: ${MON[k3].n}`, intro:`Für die Gilde zählt jeder Erfolg. Besiege 5 ${MON[k3].n}.`, gold:gold(lvl)*2, xp:60*lvl},
     {type:'visit', place:'cave:'+cave.id, title:`Gerücht: ${cave.name}`, intro:`Reisende erzählen von einer alten Anlage am Fuß der ${cave.R.name}: „${cave.name}“. Finde den Eingang!`, gold:gold(cave.lvl)*2, xp:80*Math.max(lvl, cave.lvl), reward:'krafttrank'},
   ];
-  if (t.id === 'gruenau') list.splice(0, 0, {type:'visit', place:'cave:'+CAVES[0].id, title:CAVES[0].name, intro:`Gut gemacht! Weit im ${dirWord(CAVES[0].x - t.x, CAVES[0].z - t.z)}, am Fuß des ${CAVES[0].R.name}, liegt ein Eingang der alten U-Bahn: ${CAVES[0].name}. Abenteurer werden dort stark. Ich habe sie dir auf der Karte markiert – geh sie dir ansehen!`, gold:50, xp:80, reward:'heiltrank'});
+  if (t.id === 'gruenau') list.splice(0, 0, {type:'visit', place:'cave:'+CAVES[0].id, title:CAVES[0].name, intro:`Gut gemacht! Weit im ${dirWord(CAVES[0].x - t.x, CAVES[0].z - t.z)}, am Fuß des ${CAVES[0].R.name}, liegt ein Eingang der alten U-Bahn: ${CAVES[0].name}. Abenteurer werden dort stark. Am Weg zu deiner Hütte zweigt gleich hinter dem Dorf ein Trampelpfad ab, der führt dorthin. Auf der Karte habe ich dir die Stelle markiert.`, gold:50, xp:80, reward:'heiltrank'});
   if (t.id === 'gruenau') list.unshift({type:'hunt', kind:'slime', n:3, title:'Erste Schritte', intro:'Willkommen in Morgenrot! Schleimlinge fressen unsere Felder kahl. Zeig mir, was du kannst: Besiege 3 Schleimlinge.', gold:30, xp:40, reward:'heiltrank'});
   return list.map((q,i) => Object.assign(q, {id:`${npc.id}_${i}`, giver:npc.name, town:t.id}));
 }
@@ -7222,9 +7243,11 @@ function updateFishing(dt){
     add(T1, s0[2], s0[3], Math.atan2(s1[3]-s1[1], s1[2]-s1[0]), `${T2.name}  ${ruf(L)} Ruf`, 0);
     add(T2, s2[0], s2[1], Math.atan2(s1[1]-s1[3], s1[0]-s1[2]), `${T1.name}  ${ruf(L)} Ruf`, 0);
   }
+  { const [x, z] = PFAD.haupt[1], b = PFAD.haupt[5]; posts.set('pfad', {T:TOWNS[0], gx:x, gz:z, out:Math.atan2(b[1] - z, b[0] - x), fest:true, boards:[{dir:Math.atan2(b[1] - z, b[0] - x), text:`${CAVES[0].name}  ${ruf(PFAD.len)} Ruf`, prio:0}]}); }
   // Sehenswertes in der Nähe: Höhlen, Hochwälder, Titanenwälder, Seen
   const pois = [...CAVES.map(c => ({x:c.x, z:c.z, n:c.name})), ...HOCH.map(h => ({x:h.x, z:h.z, n:h.name})), ...TITAN.map(h => ({x:h.x, z:h.z, n:h.name})), ...LAKES.filter(l => l.r > 25).map(l => ({x:l.x, z:l.z, n:'Zum See'}))];
   for (const P of posts.values()){
+    if (P.fest) continue;
     const near = pois.map(o => ({o, d:Math.hypot(o.x - P.gx, o.z - P.gz), a:Math.atan2(o.z - P.gz, o.x - P.gx)})).filter(q => q.d < 1400 && angDiff(q.a, P.out) < 0.9).sort((a,b) => a.d - b.d);
     for (const q of near.slice(0, 2)) P.boards.push({dir:q.a, text:`${q.o.n}  ${ruf(q.d)} Ruf`, prio:1});
   }
@@ -8944,7 +8967,9 @@ function folgePunkt(){ const q = folgeQ(); return q && questPoint(q, mode === 'i
 function folgeZiel(){
   const q = folgeQ(); if (!q){ if (G.folgt) delete G.folgt; return null; } if (mode === 'dun' || riding) return null; const p = folgePunkt(); if (!p) return null;
   const von = mode === 'int' ? inside.door : player.pos, d = Math.hypot(p.x - von.x, p.z - von.z), text = `<b>${esc(q.title)}</b>${questDone(q) ? `: zurück zu ${esc(q.giver)}` : ''} · ${d < 12 ? 'du bist da' : `noch ${ruf(d)} Ruf nach ${dirWord(p.x - von.x, p.z - von.z)}`}`;
-  if (mode === 'int'){ const ex = inside.spots.find(s => / verlassen$/.test(s.label)); return ex ? {x:ex.x, z:ex.z, text} : {text}; } return {x:p.x, z:p.z, text};
+  if (mode === 'int'){ const ex = inside.spots.find(s => / verlassen$/.test(s.label)); return ex ? {x:ex.x, z:ex.z, text} : {text}; }
+  if (p === CAVES[0] && d > 30){ const [ax, az] = PFAD.haupt[2], t = TOWNS[0]; if (Math.hypot(von.x - t.x, von.z - t.z) < t.r + 12 && !amPfad(von.x, von.z, 6)) return {x:ax, z:az, text:text + '<br>Hinter dem Dorf zweigt ein <b>Trampelpfad</b> ab. Er führt dich hin.'}; return {x:p.x, z:p.z, text:text + '<br>Folge dem <b>Trampelpfad</b>.', fern:true}; }
+  return {x:p.x, z:p.z, text};
 }
 // Aktueller Schritt: {x, z, text} oder null
 function tutStep(){
@@ -8987,11 +9012,18 @@ function tutStep(){
   G.tut = 99; tutEndPending = true; sfx('level'); saveGame(false);
   return null;
 }
+// In der Gilde zeigen die Pfeile zuerst zur Rezeption (anmelden, Belohnung abholen) und zum Aushängebrett, erst danach zur Tür
+function gildeZiel(){
+  if (mode !== 'int' || !inside || inside.kind !== 'guild' || inside.ruhe) return null; const spot = l => inside.spots.find(s => s.label.indexOf(l) === 0), zu = (l, text) => { const s = spot(l) || spot('Treppe nach unten'); return s ? {x:s.x, z:s.z, text} : null; };
+  if (G.rank === undefined) return zu('Rezeption', 'Sprich mit der <b>Rezeption</b> und lass dich als Abenteurer registrieren.');
+  if (Object.values(G.quests).some(q => q.giver === 'Rezeption' && questDone(q))) return zu('Rezeption', 'Auftrag erledigt! Hol dir an der <b>Rezeption</b> deine Belohnung.');
+  return G.tutBoard ? null : zu('Aushängebrett', 'Am <b>Aushängebrett</b> findest du Gildenaufträge. Nimm einen an!');
+}
 function updateTutorial(dt){
   tutT -= dt; tutPhase += dt;
   const el = $('tut');
   if (!started || player.dead){ el.style.display = 'none'; tutArrows.visible = tutBeam.visible = false; return; }
-  if (tutT <= 0){ tutT = 0.25; if (G.schrank && G.hutWoke && mode !== 'int' && !CUT.on) schrankNehmen(0); const s = folgeZiel() || tutStep() || aktZiel(true); updateTutorial.s = s;
+  if (tutT <= 0){ tutT = 0.25; if (G.schrank && G.hutWoke && mode !== 'int' && !CUT.on) schrankNehmen(0); const s = gildeZiel() || folgeZiel() || tutStep() || aktZiel(true); updateTutorial.s = s;
     if (s){ if (s.text !== tutLast){ $('tutT').innerHTML = s.text; tutLast = s.text; } el.style.display = 'flex'; } else el.style.display = 'none'; }
   if (tutEndPending && !overlay){ tutEndPending = false; tutEndWindow(); }
   const s = updateTutorial.s;
@@ -9013,7 +9045,7 @@ function updateTutorial(dt){
   tutBeam.visible = d > 7 && mode === 'over';
   if (tutBeam.visible){ tutBeam.position.set(s.x, terrH(s.x, s.z) + 15, s.z); tutBeam.material.opacity = 0.16 + Math.sin(tutPhase*3)*0.06; }
 }
-$('tutX').onclick = () => { if (folgeQ()){ delete G.folgt; tutT = 0; message('Der Weg wird nicht mehr angezeigt. Im Questbuch kannst du ihn wieder einschalten.', '#ffe0a0'); return; } if (G.tut >= 99){ G.akt.zu = G.akt.schritt; tutT = 0; message('Du findest die Geschichte im Questbuch (Status → Quests).', '#ffe0a0'); return; } G.tut = 99; $('tut').style.display = 'none'; tutArrows.visible = tutBeam.visible = false; message('Tutorial ausgeblendet.', '#ffe0a0'); };
+$('tutX').onclick = () => { if (gildeZiel()){ inside.ruhe = true; tutT = 0; return; } if (folgeQ()){ delete G.folgt; tutT = 0; message('Der Weg wird nicht mehr angezeigt. Im Questbuch kannst du ihn wieder einschalten.', '#ffe0a0'); return; } if (G.tut >= 99){ G.akt.zu = G.akt.schritt; tutT = 0; message('Du findest die Geschichte im Questbuch (Status → Quests).', '#ffe0a0'); return; } G.tut = 99; $('tut').style.display = 'none'; tutArrows.visible = tutBeam.visible = false; message('Tutorial ausgeblendet.', '#ffe0a0'); };
 
 // Steuerungshinweise beim Spielstart (Tasten, im Touch-Modus die Knöpfe): jede benutzte Taste wird abgehakt; weg, wenn alle benutzt sind oder nach 40 s Spielzeit
 const CTL_KEYS = {KeyW:'move', KeyA:'move', KeyS:'move', KeyD:'move', ArrowUp:'move', ArrowDown:'move', ArrowLeft:'move', ArrowRight:'move', KeyF:'act', Space:'roll', KeyX:'swap'};
@@ -9419,7 +9451,7 @@ function buildFilmErwachen(){ const h = buildHalle({besuch:1, nele:1}); h.schal.
 const FILME_AKT1 = [
   {id:'ankunft', n:'Ankunft in Morgenrot', d:'Das erste Dorf', wann:'wenn du Morgenrot zum ersten Mal betrittst', build:buildAnkunft, when:() => Math.hypot(player.pos.x - TOWNS[0].x, player.pos.z - TOWNS[0].z) < TOWNS[0].r - 3},
   {id:'schlafhalle', n:'Die Schlafhalle', d:'Bei Jona am Bett', wann:'Akt 1, Aufgabe 2: in der Schlafhalle zu Jona setzen', build:buildFilmHalle, innen:1},
-  {id:'somniden', n:'Die Somniden', d:'Was aus Tieren und Pflanzen wurde', wann:'Akt 1, Aufgabe 3: wenn drei Proben untersucht sind', build:() => buildFilmSomniden(), innen:1, when:() => G.akt && (G.akt.n > 1 || G.akt.schritt > 2)},
+  {id:'somniden', n:'Die Somniden', d:'Was aus Tieren und Pflanzen wurde', wann:'Akt 1, Ende von Aufgabe 2: wenn Mira in der Schlafhalle von den Proben erzählt hat', build:() => buildFilmSomniden(), innen:1, when:() => G.akt && (G.akt.n > 1 || G.akt.schritt > 1) && Math.hypot(player.pos.x - TOWNS[0].x, player.pos.z - TOWNS[0].z) < TOWNS[0].r - 3},
   {id:'atemzug', n:'Der erste Atemzug', d:'Die Linderung wirkt, Adda untersucht Jona', wann:'Akt 1, Aufgabe 4: Jona die Linderung bringen', build:buildFilmAtem, innen:1},
 ];
 const FILME_AKT3 = [{id:'funker', n:'Erinnerung des Funkers', d:'Ein Junge am Funkgerät', wann:'Akt 3, Aufgabe 1: mit Funker Emil in Stillwasser reden', build:() => buildFilmFunker(), innen:1}, {id:'funkspruch', n:'Der Funkspruch', d:'Die Stimme von Dr. Brandt', wann:'Akt 3, Aufgabe 4: oben im Fernsehturm das Antennenkabel anschließen', build:() => buildFilmFunkspruch(), innen:1}];
@@ -9650,7 +9682,7 @@ const akt1 = s => G.akt && G.akt.n === 1 && G.akt.schritt === s;
 const LIND = MEDS.find(m => m.id === 'linderung');
 const QUELLE = {wach:['sonnensau', 'Glimmkerne von <b>Glimmsäcken</b>'], klar:['schaf', 'Wolkenflaum von <b>Wolkenstelzern</b>'], stark:['kuh', 'rohes Fleisch von <b>Orgelrücken</b>']};
 // Was für die Linderung im Rucksack noch fehlt
-function aktFehlt(){ const o = {}; for (const [k, n] of Object.entries(G.items)){ const p = n > 0 && sampleProps(k); if (p) for (const w in p) o[w] = (o[w] || 0) + p[w]*n; } return Object.keys(LIND.need).filter(w => (o[w] || 0) < LIND.need[w]); }
+function aktFehlt(med = LIND){ const o = {}; for (const [k, n] of Object.entries(G.items)){ const p = n > 0 && sampleProps(k); if (p) for (const w in p) o[w] = (o[w] || 0) + p[w]*n; } return Object.keys(med.need).filter(w => QUELLE[w] && (o[w] || 0) < med.need[w]); }
 const aktProben = () => Math.min(3, Object.keys(lab().known).length);
 
 // ---------- Nele steht in Windherz am Dorfplatz, nicht weit von Müller Gerd
@@ -9776,7 +9808,18 @@ function aktSchritt2(s, N, npc){
     return {n:N, text:`Untersuche Proben und stelle im <b>Labor</b> das Weckmittel her: Wach ${MED2.need.wach}, Klar ${MED2.need.klar}, Stark ${MED2.need.stark} und ${MED2.gold} Gold.`}; }
   return have('weckmittel') ? {n:N, text:'Bring das <b>Weckmittel</b> zu Jona in die Schlafhalle von Morgenrot.', ziel:HALLE, bett:true} : {n:N, text:'Du hast kein Weckmittel mehr. Stelle im <b>Labor</b> noch eine Dosis her.'};
 }
-function aktPunkt(){ const s = aktSchritt(); return s && s.ziel && (G.akt.n > 1 || G.akt.schritt > 0) ? {x:s.ziel.x, z:s.ziel.z, q:{title:s.n}} : null; }
+function aktPunkt(){ const s = aktSchritt(); return s && s.ziel && (G.akt.n > 1 || G.akt.schritt > 0) ? {x:s.ziel.x, z:s.ziel.z, heil:true, q:{title:s.n}} : null; }
+// Orange Gebiete auf der Karte: je fehlender Wirkung das nächste Revier der Tiere, die das Material fallen lassen, mit allen Somniden, die dort leben
+let gebT = 0, gebL = [];
+function aktGebiete(){
+  const jetzt = performance.now(); if (jetzt < gebT) return gebL; gebT = jetzt + 1000; gebL = []; const A = G.akt; if (!A) return gebL;
+  const med = A.n === 1 && (A.schritt === 2 || A.schritt === 3) && have('linderung') < 1 ? LIND : A.n === 2 && A.schritt === 3 && A.m2 && !have('weckmittel') ? MED2 : null; if (!med || lab().slots.some(q => q.kind === 'exp' && q.med === med.id)) return gebL;
+  const P = mode === 'int' ? inside.door : player.pos;
+  for (const w of aktFehlt(med)){ const k = QUELLE[w][0], titel = w === 'stark' ? 'Rohes Fleisch' : ITEMS[MON[k].drop].n, mit = gebL.find(g => g.arten.includes(k)); if (mit){ mit.q.title += ' + ' + titel; continue; } let b = null, bd = 1e9; for (const c of camps) if (c.comp.includes(k)){ const d = Math.hypot(c.x - P.x, c.z - P.z); if (d < bd){ bd = d; b = c; } } if (!b) continue;
+    const R = 78, tiere = [k]; for (const c of camps) if (Math.hypot(c.x - b.x, c.z - b.z) < R) for (const m of c.comp) if (!tiere.includes(m)) tiere.push(m);
+    gebL.push({x:b.x, z:b.z, r:R, heil:true, w, arten:tiere, tiere:tiere.map(m => MON[m].n), q:{title:titel}}); }
+  return gebL;
+}
 // nurDanach: erst nach dem Tutorial zeigen. Pfeile am Boden nur in der Nähe des Ziels, sonst zeigt die kleine Karte die Richtung
 function aktZiel(nurDanach){
   const A = G.akt; if (!A || !AKT_N[A.n] || A.n === 1 && A.schritt === 0 || mode === 'dun' && aktRaus !== dun.cave || nurDanach && (G.tut < 99 || A.zu === A.schritt || tutEndPending || riding)) return null;
@@ -9803,7 +9846,7 @@ function aktTick(dt){
   { const w = neleWeg() || neleWacht(); if (!!NELE_NPC.off !== w){ NELE_NPC.off = w; NELE_NPC.g.visible = !w; updateMarks(); } } for (const f of FUNDE) f.int.off = !fundOffen(f); if (!AKT_N[G.akt.n]) return;
   if (akt1(0) && G.done.gruenau_0_0) aktWeiter();
   else if (G.akt.n === 2) aktTick2(); else if (G.akt.n === 3) aktTick3(); else if (G.akt.n === 4) aktTick4();
-  else if (akt1(2) && aktProben() >= 3){ aktWeiter(); if (!filmSeen('somniden')) playFilm('somniden'); setTimeout(() => sys('Mira gibt dir 80 Gold aus der Dorfkasse. Stelle damit im Labor die Linderung her.'), 900); }
+  else if (akt1(2) && aktProben() >= 3){ aktWeiter(); setTimeout(() => sys('Mira gibt dir 80 Gold aus der Dorfkasse. Stelle damit im Labor die Linderung her.'), 900); }
 }
 function aktTick2(){
   const A = G.akt, P = player.pos;
@@ -9958,7 +10001,7 @@ function aktJona(){
   const A = G.akt;
   if (A.n > 4) return aktRede('Jonas Bett', 'Schlafhalle', ['Die Decke ist zurückgeschlagen, das Kissen noch eingedrückt. Den roten Schal hat Jona mitgenommen.'], null, 'Aufstehen');
   if (akt4(4) && have('heilmittel')) return playFilm('morgen', () => { if (!akt4(4)) return; takeItems({heilmittel:1}); aktWeiter(); halleNeu(); aktRede('Jona', 'Schlafhalle', ['Du siehst schrecklich aus. Wie lange hast du nicht geschlafen?', ['Nele', 'Das fragst ausgerechnet du? … Hallo. Ich bin Nele. Ich habe dir tagelang von Brot erzählt.'], 'Dann kenne ich dich schon. Du hast eine Brezel verbrannt.', ['Dorfälteste Mira', 'Draußen stehen alle vor der Tür. Siebzehn Kinder und das halbe Dorf. Lass sie noch einen Moment warten.'], ['Dorfälteste Mira', 'In den Dörfern schlafen noch viele. Du kannst jetzt mehr davon herstellen. Aber heute … heute geh nach Hause und schlaf dich aus.']], () => sys('Du hast die Geschichte von Somnis geschafft. Das Spiel geht frei weiter: Bring das Heilmittel in alle Dörfer und Städte.'), 'Guten Morgen, Jona'); });
-  if (akt1(1)){ A.mira = 1; return playFilm('schlafhalle', () => aktRede('Dorfälteste Mira', 'Schlafhalle', ['Früher dachten wir, man müsste nur warten. Heute weiß ich: Die Brühe reicht nicht für immer. Aber wir sind nicht hilflos.', 'In den Tieren und Pflanzen da draußen steckt etwas, das der Krankheit widersteht. Sammle Proben und untersuche sie im <b>Labor</b>.', 'Drei verschiedene genügen für den Anfang. Nimm vor allem, was wach, klar und stark macht: <b>Glimmsäcke</b>, <b>Wolkenstelzer</b> und <b>Orgelrücken</b>.'], () => { aktWeiter(); halleNeu(); }, 'Ich fange an')); }
+  if (akt1(1)){ A.mira = 1; return playFilm('schlafhalle', () => aktRede('Dorfälteste Mira', 'Schlafhalle', ['Früher dachten wir, man müsste nur warten. Heute weiß ich: Die Brühe reicht nicht für immer. Aber wir sind nicht hilflos.', 'In den Tieren und Pflanzen da draußen steckt etwas, das der Krankheit widersteht. Sammle Proben und untersuche sie im <b>Labor</b>.', 'Drei verschiedene genügen für den Anfang. Nimm vor allem, was wach, klar und stark macht: <b>Glimmsäcke</b>, <b>Wolkenstelzer</b> und <b>Orgelrücken</b>.'], () => { aktWeiter(); halleNeu(); if (!filmSeen('somniden')) playFilm('somniden'); }, 'Ich fange an')); }
   if (akt1(3) && have('linderung')) return playFilm('atemzug', () => { takeItems({linderung:1}); aktWeiter(); halleNeu(); aktRede('Dorfälteste Mira', 'Schlafhalle', ['Hörst du das? Nein? Genau. So ruhig war es hier noch nie.', 'Eine Dosis ist noch übrig. In <b>Windherz</b> schläft die Frau von Müller Gerd. Bringst du sie ihm?'], null, 'Ich mache mich auf den Weg'); });
   if (!filmSeen('schlafhalle')) return playFilm('schlafhalle', () => { if (akt2(4) && have('weckmittel')) aktJona(); });
   if (akt2(4) && have('weckmittel')) return playFilm('erwachen', () => { takeItems({weckmittel:1}); A.wach = 1; halleNeu(); aktRede('Nele', 'Schlafhalle', ['Eine ganze Nacht und einen Tag? Dann ist das Brot im Ofen wohl hin.', 'Es war nicht dunkel. Da war ein Feld, so weit man sehen kann, voller violetter Blüten. Ich wollte gar nicht weg.', ['Dorfälteste Mira', 'Du hast jemanden zurückgeholt. Das hat seit achtzig Jahren niemand geschafft.'], ['Dorfälteste Mira', 'Aber Jona schläft schon zu lange, dafür reicht das Mittel nicht. Es muss ein stärkeres geben.'], 'Mein Urgroßvater in Stillwasser hat früher von einer Ärztin im Radio erzählt. Ich dachte immer, das wäre ein Märchen.'], () => { if (akt2(4)) aktWeiter(); }, 'Ich gebe nicht auf'); });
@@ -10387,7 +10430,7 @@ function redrawFog(){ fogCtx.clearRect(0,0,RV,RV); fogCtx.fillStyle = FOG; fogCt
 const kartenRose = (w, h) => [['N', w/2, 20], ['O', w - 20, h/2], ['S', w/2, h - 20], ['W', 20, h/2]];
 function drawIcons(c, toX, toY, big){
   // Namen erst sammeln, dann nach Wichtigkeit setzen: überlappt einer, rückt er nach oben oder unten
-  const dp = big ? Math.min(2, devicePixelRatio || 1) : 1, belegt = big ? [...questTargets().map(p => [toX(p.x, p.z), toY(p.z, p.x), 16, 12]), ...kartenRose(c.canvas.width/dp, c.canvas.height/dp).map(q => [q[1], q[2], 13, 13])] : [], texte = [], schrift = (t, x, y, font, farbe, rand, rang) => texte.push({t, x, y, font, farbe, rand, rang});
+  const dp = big ? Math.min(2, devicePixelRatio || 1) : 1, belegt = big ? [...questTargets().filter(p => !p.r).map(p => [toX(p.x, p.z), toY(p.z, p.x), 16, 12]), ...kartenRose(c.canvas.width/dp, c.canvas.height/dp).map(q => [q[1], q[2], 13, 13])] : [], texte = [], schrift = (t, x, y, font, farbe, rand, rang) => texte.push({t, x, y, font, farbe, rand, rang});
   if (G.ruinMark != null && RUINS[G.ruinMark]){ const R = RUINS[G.ruinMark]; if (!ruinChestReady(R)) G.ruinMark = null; else { const x = toX(R.x, R.z), y = toY(R.z, R.x), s = big ? 9 : 6; c.lineWidth = 3; c.strokeStyle = '#e8c56e'; c.beginPath(); c.moveTo(x - s, y - s); c.lineTo(x + s, y + s); c.moveTo(x + s, y - s); c.lineTo(x - s, y + s); c.stroke(); } }
   // Gebirge immer als Umriss
   c.strokeStyle = 'rgba(220,215,200,.55)'; c.fillStyle = 'rgba(160,150,130,.28)'; c.lineWidth = 1.5;
@@ -10424,11 +10467,17 @@ function drawIcons(c, toX, toY, big){
   }
   // Quest-Ziele
   const pulse = 0.5 + 0.5*Math.sin(performance.now()/260);
-  for (const p of questTargets()){
-    const x = toX(p.x, p.z), y = toY(p.z, p.x), r = big ? 8 : 6;
-    c.strokeStyle = 'rgba(255,216,74,' + (0.35 + pulse*0.5) + ')'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r + 5 + pulse*4, 0, Math.PI*2); c.stroke();
-    c.fillStyle = '#ffd84a'; c.strokeStyle = '#3a2a08'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); c.fill(); c.stroke();
-    if (big){ schrift(p.q.title, x, y - r - 12, '700 13px Inter', '#ffe9a8', 'rgba(20,12,4,.85)', 0); }
+  const ZL = questTargets();
+  if (ZL.some(p => p.x === CAVES[0].x && p.z === CAVES[0].z)){ c.save(); c.lineJoin = c.lineCap = 'round'; c.strokeStyle = '#d9bd86'; c.globalAlpha = 0.85; for (const L of [PFAD.haupt, ...PFAD.neben]){ c.lineWidth = L === PFAD.haupt ? (big ? 2.4 : 4) : (big ? 1.2 : 2); c.beginPath(); L.forEach(([wx, wz], i) => c[i ? 'lineTo' : 'moveTo'](toX(wx, wz), toY(wz, wx))); c.stroke(); } c.restore(); }   // der Trampelpfad ist auch im Unerforschten zu sehen
+  for (const p of ZL) if (p.r){   // Revier: unregelmäßiger Umriss, gestrichelt, leicht gefüllt
+    c.beginPath(); for (let i = 0; i <= 40; i++){ const a = i/40*Math.PI*2, r = p.r*(1 + 0.13*Math.sin(a*2 + p.x) + 0.08*Math.sin(a*3 + p.z)), wx = p.x + Math.cos(a)*r, wz = p.z + Math.sin(a)*r; c[i ? 'lineTo' : 'moveTo'](toX(wx, wz), toY(wz, wx)); } c.closePath();
+    c.fillStyle = 'rgba(255,138,60,.2)'; c.fill(); c.save(); c.setLineDash(big ? [9, 6] : [7, 5]); c.strokeStyle = '#ff8a3c'; c.lineWidth = big ? 2.5 : 3; c.stroke(); c.restore();
+    if (big){ const x = toX(p.x, p.z), y = toY(p.z, p.x); schrift(p.q.title, x, y - 3, '800 14px Inter, sans-serif', '#ffc79a', 'rgba(30,12,2,.9)', 0); if (Math.abs(toX(p.x + p.r, p.z) - x) > 26) schrift(p.tiere.slice(0, 3).join(' · '), x, y + 14, '600 11px Inter, sans-serif', '#f4e2cf', 'rgba(30,12,2,.85)', 1); } }
+  for (const p of ZL){ if (p.r) continue;
+    const x = toX(p.x, p.z), y = toY(p.z, p.x), r = big ? 8 : 6, F = zielFarbe(p);
+    c.strokeStyle = 'rgba(' + F.rgb + ',' + (0.35 + pulse*0.5) + ')'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r + 5 + pulse*4, 0, Math.PI*2); c.stroke();
+    c.fillStyle = F.f; c.strokeStyle = F.d; c.lineWidth = 2; c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); c.fill(); c.stroke();
+    if (big){ schrift(p.q.title, x, y - r - 12, '700 13px Inter', F.t, 'rgba(20,12,4,.85)', 0); }
   }
   c.save(); c.lineJoin = 'round'; c.textAlign = 'center'; c.lineWidth = 4;
   for (const q of texte.sort((a, b) => a.rang - b.rang)){
@@ -10465,7 +10514,7 @@ function drawMinimap(){
   drawArrow(mm, W/2, W/2, 13, D);
   // Pfeil am Rand zum nächsten Questziel
   const tg = questTarget();
-  if (tg){ const dx = tg.x-px, dz = tg.z-pz, d = Math.hypot(dx,dz); if (d > view/2){ const a = Math.atan2(dz, dx) + D, r = W/2 - 16; mm.save(); mm.translate(W/2 + Math.cos(a)*r, W/2 + Math.sin(a)*r); mm.rotate(a); mm.fillStyle = '#ffd84a'; mm.strokeStyle = '#3a2a00'; mm.lineWidth = 2; mm.beginPath(); mm.moveTo(12,0); mm.lineTo(-8,-9); mm.lineTo(-8,9); mm.closePath(); mm.fill(); mm.stroke(); mm.restore(); } }
+  if (tg){ const dx = tg.x-px, dz = tg.z-pz, d = Math.hypot(dx,dz); if (d > view/2){ const a = Math.atan2(dz, dx) + D, r = W/2 - 16; mm.save(); mm.translate(W/2 + Math.cos(a)*r, W/2 + Math.sin(a)*r); mm.rotate(a); mm.fillStyle = zielFarbe(tg).f; mm.strokeStyle = zielFarbe(tg).d; mm.lineWidth = 2; mm.beginPath(); mm.moveTo(12,0); mm.lineTo(-8,-9); mm.lineTo(-8,9); mm.closePath(); mm.fill(); mm.stroke(); mm.restore(); } }
   mm.restore(); compass();
 }
 // Ziel eines Auftrags in der Welt (Jagd/Sammeln: nächstes passendes Monsterlager)
@@ -10473,14 +10522,16 @@ function questPoint(q, from){
   let p = null;
   if (q.type === 'visit' && !q.reached){ const [kind, id] = q.place.split(':'); p = kind === 'town' ? townById(id) : CAVES.find(c => c.id === id); }
   else if (q.type === 'depth' && !questDone(q)) p = CAVES.find(c => c.id === q.cave);
-  else if (questDone(q)) p = q.giver === 'Rezeption' ? townById(q.town) || null : townById(q.town);
+  else if (questDone(q)) p = q.giver === 'Rezeption' && interact.find(n => n.type === 'enter' && n.kind === 'guild' && n.t && n.t.id === q.town) || townById(q.town) || null;
   else if (q.type === 'hunt' || q.type === 'fetch'){
     const kinds = q.type === 'hunt' ? [q.kind] : Object.keys(MON).filter(k => MON[k].drop === q.item);
     let bd = 1e9; for (const c of camps){ if (!c.comp.some(k => kinds.includes(k))) continue; const d = Math.hypot(c.x-from.x, c.z-from.z) + (c.tut ? -30 : 0); if (d < bd){ bd = d; p = c; } }
   }
   return p;
 }
-function questTargets(){ const from = mode === 'int' ? {x:inside.door.x, z:inside.door.z} : player.pos, out = []; for (const q of Object.values(G.quests)){ const p = questPoint(q, from); if (p) out.push({x:p.x, z:p.z, q}); } { const a = aktPunkt(); if (a) out.push(a); } return out; }
+function questTargets(){ const from = mode === 'int' ? {x:inside.door.x, z:inside.door.z} : player.pos, out = []; for (const q of Object.values(G.quests)){ const p = questPoint(q, from); if (p) out.push({x:p.x, z:p.z, q}); } { const L = aktGebiete(), a = !L.length && aktPunkt(); if (a) out.push(a); out.push(...L); } return out; }
+// Farben der Ziele: Orange = Geschichte und Material für das Heilmittel, Gelb = Aufträge aus Gilde und Dörfern
+const zielFarbe = p => p.heil ? {f:'#ff8a3c', rgb:'255,138,60', t:'#ffc79a', d:'#3a1604'} : {f:'#ffd84a', rgb:'255,216,74', t:'#ffe9a8', d:'#3a2a08'};
 function questTarget(){
   { const p = folgePunkt(); if (p) return p; }   // der verfolgten Quest zeigt der Pfeil immer nach
   let best = null, bd = 1e9;
@@ -10519,8 +10570,9 @@ function drawBigMap(){
   drawIcons(bc, toXd, toYd, true); { const pp = mode === 'int' ? inside.door : player.pos; drawArrow(bc, toXd(pp.x), toYd(pp.z), 12); }
   // Ziele außerhalb des Ausschnitts: Pfeil am Rand mit Namen und Entfernung
   { const w = W/dpr, h = H/dpr, pp = mode === 'int' ? inside.door : player.pos, da = [[w - 40, 120, 90], ...kartenRose(w, h).map(q => [q[1], q[2], 90])]; for (const p of questTargets()){ const x = toXd(p.x), y = toYd(p.z); if (x > 14 && x < w - 14 && y > 26 && y < h - 14) continue; const a = Math.atan2(y - h/2, x - w/2), m = Math.min((w/2 - 26)/Math.max(1e-6, Math.abs(Math.cos(a))), (h/2 - 30)/Math.max(1e-6, Math.abs(Math.sin(a)))), X = w/2 + Math.cos(a)*m; let Y = h/2 + Math.sin(a)*m; for (let i = 0; i < 6 && da.some(q => Math.abs(q[0] - X) < q[2] && Math.abs(q[1] - Y) < 26); i++) Y += Y < h/2 ? 28 : -28; da.push([X, Y, 150]);
-    bc.save(); bc.translate(X, Y); bc.rotate(a); bc.fillStyle = '#ffd84a'; bc.strokeStyle = '#3a2a00'; bc.lineWidth = 2; bc.beginPath(); bc.moveTo(14, 0); bc.lineTo(-8, -10); bc.lineTo(-8, 10); bc.closePath(); bc.fill(); bc.stroke(); bc.restore();
-    const t = `${p.q.title} · ${ruf(Math.hypot(p.x - pp.x, p.z - pp.z))} Ruf`, li = X > w/2; bc.font = '700 13px Inter, sans-serif'; bc.textAlign = Math.abs(X - w/2) < w*0.3 ? 'center' : li ? 'right' : 'left'; const tx = bc.textAlign === 'center' ? X : li ? X - 18 : X + 18, ty = bc.textAlign === 'center' ? Y + (Y < h/2 ? 28 : -18) : Y + 5; bc.lineWidth = 4; bc.strokeStyle = 'rgba(20,12,4,.9)'; bc.strokeText(t, tx, ty); bc.fillStyle = '#ffe9a8'; bc.fillText(t, tx, ty); } }
+    bc.save(); bc.translate(X, Y); bc.rotate(a); bc.fillStyle = zielFarbe(p).f; bc.strokeStyle = zielFarbe(p).d; bc.lineWidth = 2; bc.beginPath(); bc.moveTo(14, 0); bc.lineTo(-8, -10); bc.lineTo(-8, 10); bc.closePath(); bc.fill(); bc.stroke(); bc.restore();
+    const t = `${p.q.title} · ${ruf(Math.hypot(p.x - pp.x, p.z - pp.z))} Ruf`, li = X > w/2; bc.font = '700 13px Inter, sans-serif'; bc.textAlign = Math.abs(X - w/2) < w*0.3 ? 'center' : li ? 'right' : 'left'; const tx = bc.textAlign === 'center' ? X : li ? X - 18 : X + 18, ty = bc.textAlign === 'center' ? Y + (Y < h/2 ? 28 : -18) : Y + 5; bc.lineWidth = 4; bc.strokeStyle = 'rgba(20,12,4,.9)'; bc.strokeText(t, tx, ty); bc.fillStyle = zielFarbe(p).t; bc.fillText(t, tx, ty); } }
+  { const LG = [['#ff8a3c', 'Geschichte und Heilmittel'], ['#ffd84a', 'Aufträge']]; let x = 16; const y = 16; bc.font = '600 12px Inter, sans-serif'; bc.textAlign = 'left'; bc.textBaseline = 'middle'; const br = LG.reduce((s, l) => s + bc.measureText(l[1]).width + 36, 0); bc.fillStyle = 'rgba(32,40,43,.82)'; bc.fillRect(8, 5, br + 2, 23); for (const [f, t] of LG){ bc.fillStyle = f; bc.beginPath(); bc.arc(x + 4, y, 5, 0, 7); bc.fill(); bc.fillStyle = '#ece4cd'; bc.fillText(t, x + 14, y + 0.5); x += bc.measureText(t).width + 36; } bc.textBaseline = 'alphabetic'; }
   // Maßstab
   const Wd = W/dpr, Hd = H/dpr, kd = k/dpr, opts = [5,10,25,50,100,200], want = 120/kd/RUF, n = opts.find(o => o >= want) || 200, px = n*RUF*kd;
   bc.fillStyle = 'rgba(38,61,53,.88)'; bc.fillRect(10, Hd - 34, px + 20, 26); bc.strokeStyle = '#d8d0b9'; bc.lineWidth = 3; bc.beginPath(); bc.moveTo(20, Hd - 16); bc.lineTo(20 + px, Hd - 16); bc.moveTo(20, Hd - 22); bc.lineTo(20, Hd - 12); bc.moveTo(20 + px, Hd - 22); bc.lineTo(20 + px, Hd - 12); bc.stroke();
@@ -10761,6 +10813,13 @@ buildBody(); buildWeapon(); buildGearLook(); updateMarks(); buildStart();
 // Welt schon im Hintergrund vorladen, während der Startbildschirm offen ist
 { const s0 = readSave(); if (s0 && s0.pos && !s0.dun && (s0.wv || 1) >= WORLD_V) player.pos.set(s0.pos[0], 0, s0.pos[1]); else player.pos.set(START.x, 0, START.z);
   const pre = setInterval(() => { if (started){ clearInterval(pre); return; } streamChunks(1); if (chunks.size >= 25 && warmUp(12)) clearInterval(pre); }, 60); }
+
+// ---------- Tafeln über die Türen hängen (statt hoch über den Dächern)
+for (const s of ortTafeln){ let b = null, bd = 10; for (const n of interact){ if (n.type !== 'enter' || n.kind === 'home' && !n.inn && !n.st || n.tafel) continue; const d = Math.hypot(n.x - s.position.x, n.z - s.position.z); if (d < bd){ bd = d; b = n; } } if (b){ b.tafel = s; s.position.set(b.x, 4.2, b.z); } else s.position.y = Math.min(s.position.y, 5); }
+// ---------- Ortsname beim Betreten: erscheint groß im Bild und blendet wieder aus
+let ortZuletzt = '', ortWann = 0;
+function ortZeigen(t){ const el = $('ortName'), jetzt = performance.now(); if (ortZuletzt === t.id && jetzt - ortWann < 25000) return; ortZuletzt = t.id; ortWann = jetzt;
+  el.innerHTML = `<b>${esc(t.name)}</b><i>${t.city ? 'Stadt' : 'Dorf'} · sicherer Ort</i>`; el.classList.remove('an'); void el.offsetWidth; el.classList.add('an'); }
 // ============================================================ Müdigkeit in den Schlafzonen und Geräusche der Orte
 // Müdigkeit: Das rote Gen schützt vor dem Schlaf ohne Erwachen, nicht vor jeder Müdigkeit. Wo der Staub dicht liegt, muss der Körper dagegen ankämpfen. Nie Ohnmacht, nie Schaden
 const MUEDE_VOLL = 420, MUEDE_WEG = 75, MUEDE_LAGER = 25;   // Sekunden bis voll (mitten in der Stadt), bis erholt draußen, bis erholt am eigenen Lager
@@ -10954,7 +11013,7 @@ Object.assign(DEV_FILM, {
   funker:() => { devAkt(3, 0); const e = aktNpc('seewinkel', 'emil'); devHin(e.x, e.z + 2, 'Funker Emil'); },
   funkspruch:() => { devAkt(3, 3); if (!devHin(TURM.x, TURM.z + 5)) return; enterDungeon(TURM, TURM.tief); for (const e of [...enemies]) e.remove(); dun.bossDead = true; player.pos.set(dun.stairs.x, 0, dun.stairs.z + 1.6); message('Schließe das Antennenkabel an, dann startet der Film.', '#cfe8ff'); },
 });
-DEV_FILM.somniden = () => { devAkt(1, 2); const K = lab().known; for (const k of ['schleimgel', 'wurzel', 'kraut']) K[k] = 1; };   // drei Proben sind untersucht, der Film startet nach dem Schließen
+DEV_FILM.somniden = () => { devAkt(1, 2); devHin(HALLE.x, HALLE.z + 2, 'Morgenrot'); };   // läuft in Morgenrot nach, wenn man ihn nach dem Gespräch mit Mira verpasst hat
 Object.assign(DEV_FILM, {morgen:() => { devAkt(4, 4); G.film.schlafhalle = 1; devHalle(); }});
 function devHalle(){ if (!devHin(HALLE.x, HALLE.z + 2)) return; enterBuilding(HALLE); player.pos.set(0, 0, -1.4); player.face.set(0, 0, -1); message('Setz dich zu Jona, dann startet der Film.', '#cfe8ff'); }
 
@@ -11083,7 +11142,7 @@ function updateWorld(dt){
   if (mode === 'int'){ updateInterior(dt); return; }
   if (mode === 'dun'){ torch.position.set(player.pos.x, 3, player.pos.z); torch.intensity = 1.4 + Math.sin(worldT*11)*0.12; dunReveal(); return; }
   streamChunks(1);
-  for (const d of doorIcons){ const vis = Math.abs(d.s.position.x-player.pos.x) < 45 && Math.abs(d.s.position.z-player.pos.z) < 45; d.s.visible = vis; if (vis) d.s.position.y = d.y + Math.sin(worldT*2.5 + d.s.position.x)*0.15; }
+  for (const s of ortTafeln){ const d = Math.hypot(s.position.x - player.pos.x, s.position.z - player.pos.z), o = Math.max(0, Math.min(1, (30 - d)/9)); s.visible = o > 0; s.material.opacity = o; }
   for (const h of houses){
     if (Math.abs(h.x-player.pos.x) > 30 || Math.abs(h.z-player.pos.z) > 30){ if (h.cut) setCut(h, false); continue; }
     const cs = Math.cos(camView.yaw), sn = Math.sin(camView.yaw), ex = h.x - player.pos.x, ez = h.z - player.pos.z, al = ex*sn + ez*cs, sd = Math.abs(ex*cs - ez*sn);   // liegt das Haus zwischen Kamera und Figur? (auch bei gedrehter Kamera)
@@ -11097,7 +11156,6 @@ function updateWorld(dt){
     const dx = c.tx-c.g.position.x, dz = c.tz-c.g.position.z, d = Math.hypot(dx,dz);
     if (d > 0.2){ c.g.position.x += dx/d*c.sp*dt; c.g.position.z += dz/d*c.sp*dt; c.g.rotation.y = Math.atan2(-dx,-dz); c.g.position.y = Math.abs(Math.sin(worldT*10 + c.cx))*0.05; }
   }
-  for (const {t, s} of townLabels) s.visible = Math.hypot(t.x-player.pos.x, t.z-player.pos.z) < t.r + 60;
   for (const n of npcs){
     if (Math.abs(n.t.x-player.pos.x) > n.t.r + 70 || Math.abs(n.t.z-player.pos.z) > n.t.r + 70) continue;
     n.w -= dt;
@@ -11114,7 +11172,7 @@ function updateWorld(dt){
       if (!discovered.towns[t.id]){ discovered.towns[t.id] = true; sys(`Neuer Ort entdeckt: ${t.name}${t.city ? ' (Stadt)' : ''}. Labor, Händler und alle wichtigen Gebäude sind jetzt auf der Karte.`); }
       for (const I of INNS) if (I.t === t) markBuilding('inn', t, I.x, I.z, true);
       markTownAll(t);
-      message(`Du betrittst ${t.name}. Hier bist du sicher.`, '#d8ffd0');
+      ortZeigen(t);
       player.respawn = t.id; player.safe = t; for (const e of enemies) if (e.state === 'windup' || e.state === 'chase'){ e.clearTel(); e.state = 'return'; }
       playMusic('town'); questProgress(); saveGame(false);
     } else { message(`Du verlässt ${player.safe.name}.`, '#ffe0c0'); player.safe = null; playMusic('over'); }
@@ -11174,7 +11232,7 @@ function frame(now){
   mmT -= dt; if (mmT <= 0 || mmYaw !== camView.yaw && mmT < 0.066){ mmT = 0.1; mmYaw = camView.yaw; drawMinimap(); }   // beim Drehen der Kamera öfter
 }
 requestAnimationFrame(frame);
-window.__fb = {buch:{openBuch, buchTick, buchVoll, buchBonus, buchSchlaefer, buchFunde, HALTE, BUCH_SOM}, klima:{OLDC, LAGER, halle:() => enterBuilding(HALLE), muedeTick, muedeWert, muedeKraft, muedeTempo, umgOrt, UMG_ORT, get UMG(){ return UMG; }, get AC(){ return AC; }, get bus(){ return sfxBus; }}, drin:() => inside, som:{mobBild, SOM_ART, SOM_GRP, somOrt, somQuelle, labFuell, haltLesen, schrankNehmen, folgeZiel, questPoint, devFlug, labInfo:v => { labInfo = v; openLab(); }, WIRK, LAB_UP, sampleProps, needName, openLibrary}, a4:{SCHIFF, SIEDLER, JONA_NPC, heilFuer, aktKabine, aktBluete}, a3:{FUNDE, TURM, fundNehmen, aktSender, aktMarke, schutzFuer, aktNpc, dun:() => dun}, dev:{DEV, openDev, devHin, devLevel, devAkt, devFrei, devAlt, devZurueck, DEV_FILM}, camView, drawMinimap, weaponModel, limbs, body, dump:() => ({ITEMS, GEAR, WT, MEDS, POTION_RECIPES, STATIONS, ENCH, GRP, IC:Object.keys(IC), WT_ICON, SLOTS_EQ, INV_CATS}), LO:LOOK_OPTS, POST, RU, drawFrame, mus:() => ({cur:curTrack, vol:curNode && +curNode.g.gain.value.toFixed(2), mode:musicMode, h:+hourOf(G.clock).toFixed(1), ac:AC && AC.state}), chunks, folk:{FOLK, FOLK_T, AIR, FISCH, DUST}, makeHorse, houses, get cullN(){ return cullN; }, get rushV(){ return rushV; }, set rushV(v){ rushV = v; }, get mountMesh(){ return mountMesh; }, buildBody, buildWeapon, paintOps, hazards, castPattern, PATTERNS, get G(){ return G; }, setMounted: typeof setMounted === 'function' ? setMounted : null, grid, tgrid, bigObs, GRID, scene, renderer, ITEMS, POTION_RECIPES, STATIONS, roadPath, inLake, segDist, resolve, film:{FILME, playFilm, openFilmarchiv, csEnd}, kron:{KRON, LAGER, TIEFEN, openLager, lagerDa, lagerBau, altPlatz, redZone}, aktx:{AKT2, aktArchiv, NELE_NPC, halleNeu, aktLaden, aktSchritt, aktZiel, aktTick, aktRedet, aktJona, HALLE, AKT1, aktNpc}, get inside(){ return inside; }, labx:{lab, openLab, labTick, sampleProps, MEDS}, oldw:{OLDC, OLDB, DECKS, oldBlockAt, ABSEG, RIVERS, inWater, LAKES, inRiver, oldDeckAt}, RUINS, mapCanvas, HOME, HALF, TOWNS, LAKES, openRuinChest, camps, get musicHold(){ return musicHold; }, get musicMode(){ return musicMode; }, openClerk, openTrophies, openLibrary, rollDamage, xpNext, maxHp, get camera(){ return camera; }, CUT, caveGate, buildBody, openEnchant, shots, rangedAttack, GOPS, FENCE_OBS, get TUT_CAMP(){ return TUT_CAMP; }, tutStep, questsFor, setMounted, buildMount, Enemy, applyStart, playMusic, audioInit, get AC(){ return AC; }, get theme(){ return theme; }, get master(){ return master; }, player, enemies, camps, act, damagePlayer, openOverlay, closeOverlay, saveGame, readSave, TOWNS, CAVES, MOUNTAINS, discovered, interact, enterDungeon, leaveDungeon, get dun(){ return dun; }, addItem, openStation, talkTo, doInteract, get overlay(){ return overlay; }, get mode(){ return mode; }, MON, Enemy, COACH, openCoach, startRide, get riding(){ return riding; }, get bat(){ return bat; }, harvestHit, tgrid, terrH, groundH, chunks, gkey, GRID, camera, RANGES, LAKES, TITAN, HOCH, rentRoom, newDay, applySky, enterBuilding, leaveBuilding, openCivic, setMounted, get DOCKS(){ return DOCKS; }, buildInteriorFloor, doInteract, coachmanTalk, get dunChests(){ return dunChests; }, openChest, nightSpawns, isNight, get overlay(){ return overlay; }, inTown, inLake, buildBody, setPv:(r,z)=>{ pvRot=r; pvZoom=z; pvIdle=-999; }, econ:{have, canPay, takeItems, ITEMS, GEAR, MON, POTION_RECIPES}};
+window.__fb = {gebiete:() => aktGebiete(), PFAD, amPfad, gildeZiel, autoZiel, baumGemeint, ortTafeln, buch:{openBuch, buchTick, buchVoll, buchBonus, buchSchlaefer, buchFunde, HALTE, BUCH_SOM}, klima:{OLDC, LAGER, halle:() => enterBuilding(HALLE), muedeTick, muedeWert, muedeKraft, muedeTempo, umgOrt, UMG_ORT, get UMG(){ return UMG; }, get AC(){ return AC; }, get bus(){ return sfxBus; }}, drin:() => inside, som:{mobBild, SOM_ART, SOM_GRP, somOrt, somQuelle, labFuell, haltLesen, schrankNehmen, folgeZiel, questPoint, devFlug, labInfo:v => { labInfo = v; openLab(); }, WIRK, LAB_UP, sampleProps, needName, openLibrary}, a4:{SCHIFF, SIEDLER, JONA_NPC, heilFuer, aktKabine, aktBluete}, a3:{FUNDE, TURM, fundNehmen, aktSender, aktMarke, schutzFuer, aktNpc, dun:() => dun}, dev:{DEV, openDev, devHin, devLevel, devAkt, devFrei, devAlt, devZurueck, DEV_FILM}, camView, drawMinimap, weaponModel, limbs, body, dump:() => ({ITEMS, GEAR, WT, MEDS, POTION_RECIPES, STATIONS, ENCH, GRP, IC:Object.keys(IC), WT_ICON, SLOTS_EQ, INV_CATS}), LO:LOOK_OPTS, POST, RU, drawFrame, mus:() => ({cur:curTrack, vol:curNode && +curNode.g.gain.value.toFixed(2), mode:musicMode, h:+hourOf(G.clock).toFixed(1), ac:AC && AC.state}), chunks, folk:{FOLK, FOLK_T, AIR, FISCH, DUST}, makeHorse, houses, get cullN(){ return cullN; }, get rushV(){ return rushV; }, set rushV(v){ rushV = v; }, get mountMesh(){ return mountMesh; }, buildBody, buildWeapon, paintOps, hazards, castPattern, PATTERNS, get G(){ return G; }, setMounted: typeof setMounted === 'function' ? setMounted : null, grid, tgrid, bigObs, GRID, scene, renderer, ITEMS, POTION_RECIPES, STATIONS, roadPath, inLake, segDist, resolve, film:{FILME, playFilm, openFilmarchiv, csEnd}, kron:{KRON, LAGER, TIEFEN, openLager, lagerDa, lagerBau, altPlatz, redZone}, aktx:{AKT2, aktArchiv, NELE_NPC, halleNeu, aktLaden, aktSchritt, aktZiel, aktTick, aktRedet, aktJona, HALLE, AKT1, aktNpc}, get inside(){ return inside; }, labx:{lab, openLab, labTick, sampleProps, MEDS}, oldw:{OLDC, OLDB, DECKS, oldBlockAt, ABSEG, RIVERS, inWater, LAKES, inRiver, oldDeckAt}, RUINS, mapCanvas, HOME, HALF, TOWNS, LAKES, openRuinChest, camps, get musicHold(){ return musicHold; }, get musicMode(){ return musicMode; }, openClerk, openTrophies, openLibrary, rollDamage, xpNext, maxHp, get camera(){ return camera; }, CUT, caveGate, buildBody, openEnchant, shots, rangedAttack, GOPS, FENCE_OBS, get TUT_CAMP(){ return TUT_CAMP; }, tutStep, questsFor, setMounted, buildMount, Enemy, applyStart, playMusic, audioInit, get AC(){ return AC; }, get theme(){ return theme; }, get master(){ return master; }, player, enemies, camps, act, damagePlayer, openOverlay, closeOverlay, saveGame, readSave, TOWNS, CAVES, MOUNTAINS, discovered, interact, enterDungeon, leaveDungeon, get dun(){ return dun; }, addItem, openStation, talkTo, doInteract, get overlay(){ return overlay; }, get mode(){ return mode; }, MON, Enemy, COACH, openCoach, startRide, get riding(){ return riding; }, get bat(){ return bat; }, harvestHit, tgrid, terrH, groundH, chunks, gkey, GRID, camera, RANGES, LAKES, TITAN, HOCH, rentRoom, newDay, applySky, enterBuilding, leaveBuilding, openCivic, setMounted, get DOCKS(){ return DOCKS; }, buildInteriorFloor, doInteract, coachmanTalk, get dunChests(){ return dunChests; }, openChest, nightSpawns, isNight, get overlay(){ return overlay; }, inTown, inLake, buildBody, setPv:(r,z)=>{ pvRot=r; pvZoom=z; pvIdle=-999; }, econ:{have, canPay, takeItems, ITEMS, GEAR, MON, POTION_RECIPES}};
 // Prüfbogen: viele Figuren auf einmal (nur für Tests)
 window.__fb.sheet = (list, W = 1500, H = 1500, cols = 5) => { ensurePreview(); const sc = new THREE.Scene(); sc.background = new THREE.Color(0x6f8f78); sc.add(new THREE.HemisphereLight(0xcfe3ff, 0x4a5a3a, 0.58)); const d = new THREE.DirectionalLight(0xfff3df, 0.78); d.position.set(-2, 3, 3); sc.add(d); const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'), s = Math.floor(W/cols), cam = new THREE.PerspectiveCamera(24, 1, 0.1, 20); list = list || Array.from({length:cols*cols}, (_, i) => ({})); pvR.setPixelRatio(1); pvR.setSize(s, s, false); pvR._w = -1; list.forEach((o, i) => { const p = makeCharacter(Object.assign({}, LOOK_DEFAULT, o), o.eq || {}); p.root.rotation.y = Math.PI + (o.ry ?? 0.35); if (o.pose) o.pose(p); sc.add(p.root); const z = o.z || 0; cam.position.set(0, (o.cy ?? (z ? 1.75 : 0.98)) + 0.08, z || 5.2); cam.lookAt(0, o.cy ?? (z ? 1.75 : 0.98), 0); pvR.render(sc, cam); c.drawImage(pvR.domElement, (i % cols)*s, Math.floor(i/cols)*s); sc.remove(p.root); freeFig(p.root); }); pvR.setPixelRatio(Math.min(2, devicePixelRatio)); return cv.toDataURL(); };
 }

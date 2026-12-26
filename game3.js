@@ -50,11 +50,14 @@ const slashMat = new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, 
 const slash = new THREE.Mesh(fanGeo(2,90), slashMat); slash.position.y = 0.15; yaw.add(slash);
 
 function useSt(n){ if (player.st < n){ message('Nicht genug Ausdauer!', '#ffd84d'); return false; } player.st -= n; player.stDelay = 0.6; return true; }
+// Automatisches Ziel (Touch): immer ein Monster, nie ein Baum. Friedliche Tiere nur, wenn man zu ihnen schaut und kein angriffslustiges Monster in Reichweite ist
+const blickWinkel = o => { const dx = o.x - player.pos.x, dz = o.z - player.pos.z, d = Math.hypot(dx, dz) || 1; return Math.acos(Math.max(-1, Math.min(1, (dx*player.face.x + dz*player.face.z)/d))); };
+function autoZiel(){ const R = weaponType().ranged ? 20 : 5; let best = null, bd = 1e9; for (const e of enemies){ if (e.dead) continue; const d = Math.hypot(e.pos.x - player.pos.x, e.pos.z - player.pos.z); if (d > R || e.neutralIdle && (e.wild || d > R*0.7 || blickWinkel(e.pos) > 0.9)) continue; const s = d + (e.neutralIdle ? 100 : 0); if (s < bd){ bd = s; best = e; } } return best; }
+// Baum oder Fels direkt vor der Figur gemeint? Nicht, solange ein Monster angreift, nahe ist oder genauer in Blickrichtung steht
+function baumGemeint(n){ if (enemies.some(e => { if (e.dead || e.neutralIdle) return false; const d = Math.hypot(e.pos.x - player.pos.x, e.pos.z - player.pos.z); return d < 7 || d < 18 && e.state !== 'idle' && e.state !== 'return'; })) return false; const z = autoZiel(); return !z || blickWinkel(n) < Math.min(1.2, blickWinkel(z.pos)); }
 function aimDir(){
   if (settings.touch || !mouseSeen){
-    let best = null, bd = weaponType().ranged ? 20 : 5;
-    for (const e of enemies){ if (e.dead || e.neutralIdle) continue; const d = Math.hypot(e.pos.x-player.pos.x, e.pos.z-player.pos.z); if (d < bd){ bd = d; best = e; } }
-    if (best) return new THREE.Vector3(best.pos.x-player.pos.x, 0, best.pos.z-player.pos.z).normalize();
+    const best = autoZiel(); if (best) return new THREE.Vector3(best.pos.x-player.pos.x, 0, best.pos.z-player.pos.z).normalize();
     return player.face.clone();
   }
   const d = new THREE.Vector3(mouseGround.x-player.pos.x, 0, mouseGround.z-player.pos.z);
@@ -77,7 +80,7 @@ function hitEnemies(reach, deg, mult, knock, stun){
   }
   if (hits) sfx('hit');
   if (player.mounted) setMounted(false);
-  harvestHit(reach, deg);
+  if (!hits && !enemies.some(e => !e.dead && !e.neutralIdle && Math.hypot(e.pos.x-player.pos.x, e.pos.z-player.pos.z) < 5)) harvestHit(reach, deg);   // im Kampf trifft der Schlag Monster, keine Bäume
   return hits;
 }
 // Geschosse (Spieler und Gegner)
@@ -93,7 +96,7 @@ function updateShots(dt){
   for (let i=shots.length-1;i>=0;i--){
     const s = shots[i]; s.life -= dt;
     const nx = s.x + s.dx*s.spd*dt, nz = s.z + s.dz*s.spd*dt;
-    const probe = {x:nx, z:nz}; resolve(probe, 0.1, false);
+    const probe = {x:nx, z:nz}; resolve(probe, 0.1, false, s.player);
     let wallHit = Math.hypot(probe.x-nx, probe.z-nz) > 0.05;
     if (wallHit && s.bounce > 0){ // Abpraller: an der Wand spiegeln
       let n1 = probe.x - nx, n2 = probe.z - nz; const nl = Math.hypot(n1, n2) || 1; n1 /= nl; n2 /= nl; const dd = s.dx*n1 + s.dz*n2;
@@ -145,7 +148,7 @@ function updateZiel(){
   const p = player, an = weaponType().ranged === 'arrow' && G.items.pfeil && !p.dead && !p.safe && !p.mounted && !p.swim && !p.inCoach && !riding && !CUT.on && (mode === 'over' || mode === 'dun') && !(G.hide || {}).weapon;
   zielLinie.visible = !!an; if (!an){ zielRing.visible = false; return; }
   const d = aimDir(), P = zielG.attributes.position.array, C = zielG.attributes.color.array, y = (x, z) => (mode === 'over' ? terrH(x, z) : 0) + 0.14; let n = 0, ziel = null, wand = false, len = 0;
-  for (let i = 1; i <= ZIEL_N && !ziel && !wand; i++){ len = i*ZIEL_S; const x = p.pos.x + d.x*len, z = p.pos.z + d.z*len, q = {x, z}; resolve(q, 0.1, false); if (Math.hypot(q.x - x, q.z - z) > 0.05){ wand = true; break; } let bd = 1e9; for (const e of enemies){ if (e.dead) continue; const dl = Math.hypot(e.pos.x - x, e.pos.z - z); if (dl < e.r + 0.5 && dl < bd){ bd = dl; ziel = e; } } }
+  for (let i = 1; i <= ZIEL_N && !ziel && !wand; i++){ len = i*ZIEL_S; const x = p.pos.x + d.x*len, z = p.pos.z + d.z*len, q = {x, z}; resolve(q, 0.1, false, true); if (Math.hypot(q.x - x, q.z - z) > 0.05){ wand = true; break; } let bd = 1e9; for (const e of enemies){ if (e.dead) continue; const dl = Math.hypot(e.pos.x - x, e.pos.z - z); if (dl < e.r + 0.5 && dl < bd){ bd = dl; ziel = e; } } }
   for (let k = 0; k*0.75 + 1 < len; k++){ const a = k*0.75 + 1, b = Math.min(len, a + 0.45), w = ziel ? 0.075 : 0.06, sx = -d.z*w, sz = d.x*w, x0 = p.pos.x + d.x*a, z0 = p.pos.z + d.z*a, x1 = p.pos.x + d.x*b, z1 = p.pos.z + d.z*b, y0 = y(x0, z0), y1 = y(x1, z1), j = n*18;
     P.set([x0 - sx, y0, z0 - sz, x0 + sx, y0, z0 + sz, x1 + sx, y1, z1 + sz, x0 - sx, y0, z0 - sz, x1 + sx, y1, z1 + sz, x1 - sx, y1, z1 - sz], j); for (let v = 0; v < 6; v++) C.set(ziel ? [1, 0.45, 0.3] : [1, 0.92, 0.7], j + v*3); n++; }
   zielG.setDrawRange(0, n*6); zielG.attributes.position.needsUpdate = zielG.attributes.color.needsUpdate = true; zielM.opacity = ziel ? 0.9 : 0.5;
@@ -160,10 +163,10 @@ const act = {
     if (w.ranged){
       // Mit Bogen oder Stab trotzdem Holz und Stein abbauen: steht ein Baum/Fels direkt vor dir und kein Gegner in der Nähe, wird zugeschlagen
       const nodes = mode === 'over' ? nodesNear(player.pos.x, player.pos.z, 2.6) : [];
-      if (nodes.length && !enemies.some(e => !e.dead && !e.neutralIdle && Math.hypot(e.pos.x-player.pos.x, e.pos.z-player.pos.z) < 7)){
+      if (nodes.length){
         let n0 = nodes[0], nd = 1e9; for (const o of nodes){ const d = Math.hypot(o.x-player.pos.x, o.z-player.pos.z); if (d < nd){ nd = d; n0 = o; } }
-        player.face.set(n0.x-player.pos.x, 0, n0.z-player.pos.z).normalize(); player.aim = 0.35; player.atk = 0.5/aspd();
-        swing(2.2, 120, false); harvestHit(2.6, 160); return;
+        if (baumGemeint(n0)){ player.face.set(n0.x-player.pos.x, 0, n0.z-player.pos.z).normalize(); player.aim = 0.35; player.atk = 0.5/aspd();
+        swing(2.2, 120, false); harvestHit(2.6, 160); return; }
       }
       if (rangedAttack(1)) player.atk = 0.55/aspd(); return;
     }

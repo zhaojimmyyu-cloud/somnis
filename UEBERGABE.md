@@ -4,6 +4,14 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## v105: Wege, Karte, Schilder, Zielen
+- **Trampelpfad** (`pfad.js`, `PFAD`, `amPfad`): zweigt am Waldweg hinter Morgenrot ab, führt südlich um den Sonnengrat zum U-Bahnhof Waldrand (`CAVES[0]`), mit drei kleinen Lichtungen und einer Schleife. Bäume halten 2,5 m Abstand. Bei diesem Auftrag gibt es Pfeile nur bis zum Anfang des Pfads, danach Pfad und Punkt auf der Karte. So gewünscht.
+- **Karte**: Orange = Geschichte und Material, Gelb = Aufträge (`zielFarbe`). `aktGebiete()` (`akt.js`) liefert je fehlendem Material ein Revier mit den Tieren dort. Teilen sich zwei Materialien ein Revier, stehen beide Namen darin.
+- **Tafeln** über den Türen: `label()` (`town.js`) zeichnet sie, das Ende von `game4.js` hängt sie an die nächste Tür, `game5.js` blendet sie ab 21 bis 30 m aus. Ortsnamen schweben nicht mehr, `ortZeigen(t)` blendet sie beim Betreten ein.
+- **Zielen** (`game3.js`): `autoZiel()` nimmt nur Monster, friedliche Tiere nur in Blickrichtung. `baumGemeint(n)` entscheidet, ob ein Baum gefällt werden soll. Pfeile der Spielfigur fliegen an Stämmen vorbei (`resolve(..., ohneBaum)`), Felsen und Häuser halten sie auf.
+- **Gilde**: `gildeZiel()` (`tutorial.js`) hat drinnen Vorrang: Rezeption, dann Aushängebrett, erst danach die Tür.
+- **Film „Die Somniden“** startet jetzt direkt nach Miras Gespräch in der Schlafhalle (Ende von Aufgabe 2), nicht mehr nach drei Proben. Wer ihn verpasst hat, sieht ihn einmal in Morgenrot.
+
 ## v104: Müdigkeit, Geräusche der Orte, Tagebuch
 - **Müdigkeit** (`klima.js`): `G.muede` 0 bis 100, fehlt in alten Ständen = 0. Steigt nur draußen in den Schlafzonen (`redZone`, mitten in der Stadt 7 Minuten bis voll, mit Schutzmittel 14), fällt überall sonst in 75 s, am eigenen Lager in 25 s, Rasten und Schlafen setzen sie auf 0. Folgen: Bildrand unscharf (`mued` in render.js), schwere Lider (`#lid`, nie bei Gegnern in der Nähe), ab 60 langsamer, höchstens 28 %. Nie Ohnmacht, nie Schaden. Balken `#mub` nur, wenn man müde ist.
 - **Warum trotz Gen?** Das Gen ist ein Damm: Er schützt vor dem Schlaf ohne Erwachen, aber wo der Staub sehr dicht liegt, schwappt etwas darüber. Steht im Notizbuch (19. Juni 2050) und in der Storyline. Nicht ändern.

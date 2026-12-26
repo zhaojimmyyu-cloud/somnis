@@ -207,8 +207,8 @@ function buildChunk(ci, cj){
   gm.position.set(cx, 0, cz); if (!hilly) gm.layers.set(1); gm.receiveShadow = true; gm.renderOrder = 1; c.group.add(gm);   // Boden zuletzt: was unter Bäumen und Häusern liegt, wird gar nicht erst berechnet
   // Lokale Listen für schnelle Prüfungen
   const near = (o, r) => Math.abs(o.x-cx) < CH/2 + r && Math.abs(o.z-cz) < CH/2 + r;
-  const lt = TOWNS.filter(t => near(t, t.r + 14)), ll = LAKES.filter(l => near(l, l.r*1.4 + 6)), lm = [], lr = roadPath.filter(s => Math.min(s[0],s[2]) < x0+CH+6 && Math.max(s[0],s[2]) > x0-6 && Math.min(s[1],s[3]) < z0+CH+6 && Math.max(s[1],s[3]) > z0-6), lc = CAVES.filter(cv2 => near(cv2, 20));
-  const blk = (x,z) => lt.some(t => Math.hypot(x-t.x,z-t.z) < t.r+12) || ll.some(l => lakeNear(l, x, z, 4)) || lm.some(m => Math.hypot(x-m.x,z-m.z) < m.r+3) || lr.some(s => segDist(x,z,s) < 5) || lc.some(v => Math.hypot(x-v.x,z-v.z) < 16);
+  const lt = TOWNS.filter(t => near(t, t.r + 14)), ll = LAKES.filter(l => near(l, l.r*1.4 + 6)), lm = [], lr = roadPath.filter(s => Math.min(s[0],s[2]) < x0+CH+6 && Math.max(s[0],s[2]) > x0-6 && Math.min(s[1],s[3]) < z0+CH+6 && Math.max(s[1],s[3]) > z0-6), lc = CAVES.filter(cv2 => near(cv2, 20)), lp = PFAD.seg.filter(s => Math.abs(s[0]-cx) < CH/2 + 14 && Math.abs(s[1]-cz) < CH/2 + 14);
+  const blk = (x,z) => lt.some(t => Math.hypot(x-t.x,z-t.z) < t.r+12) || ll.some(l => lakeNear(l, x, z, 4)) || lm.some(m => Math.hypot(x-m.x,z-m.z) < m.r+3) || lr.some(s => segDist(x,z,s) < 5) || lp.some(s => segDist(x,z,s) < 2.5) || lc.some(v => Math.hypot(x-v.x,z-v.z) < 16);
   const inMt = (x,z,p) => lm.some(m => Math.hypot(x-m.x,z-m.z) < m.r+p), inTw = (x,z,p) => lt.some(t => Math.hypot(x-t.x,z-t.z) < t.r+p);
   const trees = [], rocks = [], flowers = [], bushes = [], tufts = [], mush = [], ferns = [], pebbles = [], tall = [], logs = [], stumps = [], berries = [], birches = [];
   const addT = (x, z, r, t, i, y, extra) => { const k = gkey(Math.floor(x/GRID), Math.floor(z/GRID)); let l = tgrid.get(k); if (!l){ tgrid.set(k, l = []); c.keys.push(k); } l.push({x,z,r,t,i,c,y,...extra}); };

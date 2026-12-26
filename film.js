@@ -345,7 +345,7 @@ function buildFilmErwachen(){ const h = buildHalle({besuch:1, nele:1}); h.schal.
 const FILME_AKT1 = [
   {id:'ankunft', n:'Ankunft in Morgenrot', d:'Das erste Dorf', wann:'wenn du Morgenrot zum ersten Mal betrittst', build:buildAnkunft, when:() => Math.hypot(player.pos.x - TOWNS[0].x, player.pos.z - TOWNS[0].z) < TOWNS[0].r - 3},
   {id:'schlafhalle', n:'Die Schlafhalle', d:'Bei Jona am Bett', wann:'Akt 1, Aufgabe 2: in der Schlafhalle zu Jona setzen', build:buildFilmHalle, innen:1},
-  {id:'somniden', n:'Die Somniden', d:'Was aus Tieren und Pflanzen wurde', wann:'Akt 1, Aufgabe 3: wenn drei Proben untersucht sind', build:() => buildFilmSomniden(), innen:1, when:() => G.akt && (G.akt.n > 1 || G.akt.schritt > 2)},
+  {id:'somniden', n:'Die Somniden', d:'Was aus Tieren und Pflanzen wurde', wann:'Akt 1, Ende von Aufgabe 2: wenn Mira in der Schlafhalle von den Proben erzählt hat', build:() => buildFilmSomniden(), innen:1, when:() => G.akt && (G.akt.n > 1 || G.akt.schritt > 1) && Math.hypot(player.pos.x - TOWNS[0].x, player.pos.z - TOWNS[0].z) < TOWNS[0].r - 3},
   {id:'atemzug', n:'Der erste Atemzug', d:'Die Linderung wirkt, Adda untersucht Jona', wann:'Akt 1, Aufgabe 4: Jona die Linderung bringen', build:buildFilmAtem, innen:1},
 ];
 const FILME_AKT3 = [{id:'funker', n:'Erinnerung des Funkers', d:'Ein Junge am Funkgerät', wann:'Akt 3, Aufgabe 1: mit Funker Emil in Stillwasser reden', build:() => buildFilmFunker(), innen:1}, {id:'funkspruch', n:'Der Funkspruch', d:'Die Stimme von Dr. Brandt', wann:'Akt 3, Aufgabe 4: oben im Fernsehturm das Antennenkabel anschließen', build:() => buildFilmFunkspruch(), innen:1}];

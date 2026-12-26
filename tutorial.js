@@ -68,7 +68,9 @@ function folgePunkt(){ const q = folgeQ(); return q && questPoint(q, mode === 'i
 function folgeZiel(){
   const q = folgeQ(); if (!q){ if (G.folgt) delete G.folgt; return null; } if (mode === 'dun' || riding) return null; const p = folgePunkt(); if (!p) return null;
   const von = mode === 'int' ? inside.door : player.pos, d = Math.hypot(p.x - von.x, p.z - von.z), text = `<b>${esc(q.title)}</b>${questDone(q) ? `: zurück zu ${esc(q.giver)}` : ''} · ${d < 12 ? 'du bist da' : `noch ${ruf(d)} Ruf nach ${dirWord(p.x - von.x, p.z - von.z)}`}`;
-  if (mode === 'int'){ const ex = inside.spots.find(s => / verlassen$/.test(s.label)); return ex ? {x:ex.x, z:ex.z, text} : {text}; } return {x:p.x, z:p.z, text};
+  if (mode === 'int'){ const ex = inside.spots.find(s => / verlassen$/.test(s.label)); return ex ? {x:ex.x, z:ex.z, text} : {text}; }
+  if (p === CAVES[0] && d > 30){ const [ax, az] = PFAD.haupt[2], t = TOWNS[0]; if (Math.hypot(von.x - t.x, von.z - t.z) < t.r + 12 && !amPfad(von.x, von.z, 6)) return {x:ax, z:az, text:text + '<br>Hinter dem Dorf zweigt ein <b>Trampelpfad</b> ab. Er führt dich hin.'}; return {x:p.x, z:p.z, text:text + '<br>Folge dem <b>Trampelpfad</b>.', fern:true}; }
+  return {x:p.x, z:p.z, text};
 }
 // Aktueller Schritt: {x, z, text} oder null
 function tutStep(){
@@ -111,11 +113,18 @@ function tutStep(){
   G.tut = 99; tutEndPending = true; sfx('level'); saveGame(false);
   return null;
 }
+// In der Gilde zeigen die Pfeile zuerst zur Rezeption (anmelden, Belohnung abholen) und zum Aushängebrett, erst danach zur Tür
+function gildeZiel(){
+  if (mode !== 'int' || !inside || inside.kind !== 'guild' || inside.ruhe) return null; const spot = l => inside.spots.find(s => s.label.indexOf(l) === 0), zu = (l, text) => { const s = spot(l) || spot('Treppe nach unten'); return s ? {x:s.x, z:s.z, text} : null; };
+  if (G.rank === undefined) return zu('Rezeption', 'Sprich mit der <b>Rezeption</b> und lass dich als Abenteurer registrieren.');
+  if (Object.values(G.quests).some(q => q.giver === 'Rezeption' && questDone(q))) return zu('Rezeption', 'Auftrag erledigt! Hol dir an der <b>Rezeption</b> deine Belohnung.');
+  return G.tutBoard ? null : zu('Aushängebrett', 'Am <b>Aushängebrett</b> findest du Gildenaufträge. Nimm einen an!');
+}
 function updateTutorial(dt){
   tutT -= dt; tutPhase += dt;
   const el = $('tut');
   if (!started || player.dead){ el.style.display = 'none'; tutArrows.visible = tutBeam.visible = false; return; }
-  if (tutT <= 0){ tutT = 0.25; if (G.schrank && G.hutWoke && mode !== 'int' && !CUT.on) schrankNehmen(0); const s = folgeZiel() || tutStep() || aktZiel(true); updateTutorial.s = s;
+  if (tutT <= 0){ tutT = 0.25; if (G.schrank && G.hutWoke && mode !== 'int' && !CUT.on) schrankNehmen(0); const s = gildeZiel() || folgeZiel() || tutStep() || aktZiel(true); updateTutorial.s = s;
     if (s){ if (s.text !== tutLast){ $('tutT').innerHTML = s.text; tutLast = s.text; } el.style.display = 'flex'; } else el.style.display = 'none'; }
   if (tutEndPending && !overlay){ tutEndPending = false; tutEndWindow(); }
   const s = updateTutorial.s;
@@ -137,7 +146,7 @@ function updateTutorial(dt){
   tutBeam.visible = d > 7 && mode === 'over';
   if (tutBeam.visible){ tutBeam.position.set(s.x, terrH(s.x, s.z) + 15, s.z); tutBeam.material.opacity = 0.16 + Math.sin(tutPhase*3)*0.06; }
 }
-$('tutX').onclick = () => { if (folgeQ()){ delete G.folgt; tutT = 0; message('Der Weg wird nicht mehr angezeigt. Im Questbuch kannst du ihn wieder einschalten.', '#ffe0a0'); return; } if (G.tut >= 99){ G.akt.zu = G.akt.schritt; tutT = 0; message('Du findest die Geschichte im Questbuch (Status → Quests).', '#ffe0a0'); return; } G.tut = 99; $('tut').style.display = 'none'; tutArrows.visible = tutBeam.visible = false; message('Tutorial ausgeblendet.', '#ffe0a0'); };
+$('tutX').onclick = () => { if (gildeZiel()){ inside.ruhe = true; tutT = 0; return; } if (folgeQ()){ delete G.folgt; tutT = 0; message('Der Weg wird nicht mehr angezeigt. Im Questbuch kannst du ihn wieder einschalten.', '#ffe0a0'); return; } if (G.tut >= 99){ G.akt.zu = G.akt.schritt; tutT = 0; message('Du findest die Geschichte im Questbuch (Status → Quests).', '#ffe0a0'); return; } G.tut = 99; $('tut').style.display = 'none'; tutArrows.visible = tutBeam.visible = false; message('Tutorial ausgeblendet.', '#ffe0a0'); };
 
 // Steuerungshinweise beim Spielstart (Tasten, im Touch-Modus die Knöpfe): jede benutzte Taste wird abgehakt; weg, wenn alle benutzt sind oder nach 40 s Spielzeit
 const CTL_KEYS = {KeyW:'move', KeyA:'move', KeyS:'move', KeyD:'move', ArrowUp:'move', ArrowDown:'move', ArrowLeft:'move', ArrowRight:'move', KeyF:'act', Space:'roll', KeyX:'swap'};
