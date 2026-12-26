@@ -311,7 +311,7 @@ for (const l of LAKES){
 }
 const mountMeshes = [];
 const crysMat = new THREE.MeshLambertMaterial({color:0xb266ff, emissive:0x5a1aa0, flatShading:true});
-for (const cv of CAVES){
+for (const cv of CAVES){ if (cv.art === 'ubahn') continue;   // U-Bahnhöfe stehen in den alten Städten (pfad.js, unten.js)
   const {x, z} = cv;
   // ---- Eingang in 3D: Felshügel und dunkler Tunnel (das Portal baut unten.js)
   const gy = terrH(x, z), rockM = Object.assign(new THREE.MeshLambertMaterial({color:0x6e675e, flatShading:true}), {defines:{STEIN:1}}), rockD = Object.assign(new THREE.MeshLambertMaterial({color:0x6a635a, flatShading:true}), {defines:{STEIN:1}});

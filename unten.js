@@ -97,4 +97,32 @@ function tiefPortal(cv){
   const g = B.done(cv.x, cv.z, 0, terrH(cv.x, cv.z) - 0.05), loch = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 3.0), new THREE.MeshBasicMaterial({color:0x0b0c0c})); loch.position.set(0, 1.5, 1.4); g.add(loch);
   const sch = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 0.81), new THREE.MeshLambertMaterial({map:tiefSchild(a, cv.name, TIEF_N[a])})); sch.position.set(0, 3.45, 2.48); g.add(sch);
 }
-for (const cv of CAVES) tiefPortal(cv);
+// U-Bahnhof: eingestürztes Haus in der alten Stadt, vorn führt eine Treppe unter die Straße
+function bahnhofHaus(cv){
+  const {x, z} = cv, y = terrH(x, z), B = bauer(cv.lvl*11 + 5), bet = 0x9a968a, ziegel = 0xa89a86, R = B.r; opPoly([[x - 9.5, z - 9], [x + 9.5, z - 9.4], [x + 9.8, z + 6.4], [x - 9.2, z + 6.8]], '#8b877d'); for (let i = 0; i < 16; i++) opCircle(x + R(-9, 9), z + R(-8, 6.5), R(0.4, 1.3), ['#7d7a70', '#6f7a58', '#959085'][i % 3]);
+  // Treppenschacht: niedrige Mauern, Handläufe, alte Eisentür
+  for (const s of [-1, 1]){ B.box('stein', s*2.05, 0.45, 1.1, 0.42, 0.9, 5.0, bauTon(bet, 0.95)); B.box('stein', s*2.05, 0.95, 1.1, 0.56, 0.12, 5.1, bauTon(bet, 1.08)); B.cyl('blech', s*2.05, 1.42, 1.1, 0.045, 4.8, 0x4c6a5c, Math.PI/2, 0, 0, 7); for (const q of [-1.1, 0.4, 1.9, 3.4]) B.cyl('blech', s*2.05, 1.2, q, 0.035, 0.46, 0x4c6a5c, 0, 0, 0, 6); }
+  B.box('blech', -2.0, 1.5, -0.55, 1.75, 2.8, 0.1, 0x46604f, 0, 1.15); B.box('blech', 1.55, 1.38, -0.42, 1.75, 2.8, 0.1, 0x3f5848, 0, -0.7, 0.16); for (const h of [0.6, 1.5, 2.4]) B.box('blech', -1.93, h, -0.5, 1.6, 0.1, 0.16, 0x32463a, 0, 1.15);
+  // Haus: links stehen noch zwei Stockwerke, rechts ist es eingestürzt
+  const f1 = [[1.3, 4.9, 1.1, 1.7, 1], [1.3, 1.7, 1.1, 1.9, 1]];
+  B.wand(-6.4, -1.7, -2.5, -1.7, 7.6, {c:ziegel, bruch:0.35, holes:f1, seed:cv.lvl + 1}); B.wand(-6.4, -8.4, -6.4, -1.7, 7.2, {c:ziegel, bruch:0.55, holes:[[2.2, 4.9, 1.1, 1.7, 1], [4.6, 1.7, 1.1, 1.9, 1]], seed:cv.lvl + 2});
+  B.wand(2.5, -1.7, 6.4, -1.7, 4.6, {c:ziegel, bruch:0.9, holes:[[2.0, 1.7, 1.1, 1.9, 1]], seed:cv.lvl + 3}); B.wand(6.4, -1.7, 6.4, -8.4, 3.4, {c:ziegel, bruch:0.95, seed:cv.lvl + 4}); B.wand(-6.4, -8.4, 6.4, -8.4, 6.4, {c:ziegel, bruch:0.85, holes:[[3.2, 4.4, 1.1, 1.7, 1], [6.4, 1.7, 1.1, 1.7, 1]], seed:cv.lvl + 5});
+  B.wand(-2.5, -1.7, 2.5, -1.7, 2.6, {c:ziegel, bruch:0.7, y0:4.0, seed:cv.lvl + 6}); B.box('stein', 0, 3.55, -1.55, 5.6, 0.95, 0.9, bet); for (const s of [-1, 1]) B.box('stein', s*2.35, 1.6, -1.55, 0.7, 3.2, 0.9, bauTon(bet, 0.92));
+  // Schutt: abgerutschte Decke, Balken, Brocken
+  B.box('stein', 2.6, 2.0, -5.0, 6.6, 0.32, 5.6, bauTon(bet, 0.8), 0.12, 0.1, -0.52); B.box('stein', -4.6, 3.35, -5.1, 3.4, 0.3, 6.2, bauTon(bet, 0.86), 0, 0, 0.05); for (let i = 0; i < 26; i++){ const a = R(0, 6.28), d = R(0, 3.4); B.rock('stein', 3.6 + Math.cos(a)*d, 0.15 + Math.max(0, 1.3 - d*0.4), -4.8 + Math.sin(a)*d, R(0.35, 0.95), [0x8f8a7e, 0x9a6350, 0x85817a, 0x7a4a3c][i % 4], 0.7); }
+  for (let i = 0; i < 13; i++) B.rock('stein', 7.4 + R(-0.8, 1.6), 0.1, R(-6, 0.6), R(0.2, 0.6), [0x8f8a7e, 0x9a6350, 0x85817a][i % 3], 0.7); for (let i = 0; i < 6; i++) B.rock('stein', -7.4 + R(-1, 0.4), 0.08, R(-7, 0), R(0.16, 0.42), 0x9a6350, 0.7);
+  for (const [a, b, c, l, r1, r2] of [[4.4, 1.6, -3.0, 4.2, 1.1, 0.4], [6.9, 0.7, -2.6, 3.4, 1.25, 1.4], [-3.9, 5.2, -4.6, 4.6, 1.45, 0.1]]) B.box('holz', a, b, c, 0.2, l, 0.24, 0x4a3628, r1, r2);
+  // Rest vom Nachbarhaus, Bank, Laterne, U-Schild
+  B.wand(-10.4, -4.2, -8.0, -4.2, 4.4, {c:0x9c8e80, bruch:0.9, seed:cv.lvl + 8}); B.wand(-10.4, -8.6, -10.4, -4.2, 5.0, {c:0x9c8e80, bruch:0.8, holes:[[2.1, 1.7, 1.1, 1.8, 1]], seed:cv.lvl + 9});
+  for (const s of [-0.7, 0.7]) B.box('stein', -5.6 + s, 0.22, 2.6, 0.16, 0.44, 0.42, 0x85817a); for (const q of [-0.14, 0.04, 0.22]) B.box('holz', -5.6, 0.47, 2.6 + q - 0.04, 1.9, 0.06, 0.14, 0x6a4a30);
+  B.cyl('blech', 4.3, 2.1, 4.0, 0.07, 4.2, 0x6a7074, 0, 0, 0.05, 8); B.box('blech', 4.2, 4.4, 4.0, 1.3, 1.3, 0.16, 0x27476a, 0, 0, 0.05); for (const e of [0.1, -0.1]){ for (const s of [-1, 1]) B.box('putz', 4.2 + s*0.28, 4.48, 4.0 + e, 0.18, 0.68, 0.04, 0xe6e2d2, 0, 0, 0.05); B.box('putz', 4.2, 4.12, 4.0 + e, 0.66, 0.18, 0.04, 0xe6e2d2, 0, 0, 0.05); }
+  B.ivy(-6.5, -1.4, -2.6, -1.4, 5.2, 34); B.ivy(-6.7, -8, -6.7, -1.8, 5.4, 34); B.ivy(2.7, -1.4, 6.4, -1.4, 2.6, 18); B.ivy(-10.5, -4, -8, -4, 2.8, 14); B.ivy(2.4, 0, 2.4, 3.5, 0.9, 8); for (let i = 0; i < 12; i++) B.leaf(3.4 + R(-3, 3.4), R(0.9, 1.7), -4.6 + R(-3, 3), R(0.3, 0.6), [0x4f7038, 0x5f8242, 0x456632][i % 3]);
+  const g = B.done(x, z, 0, y - 0.05);
+  const stufen = canvasTex(256, 384, (c, W, H) => { const n = 11; for (let i = 0; i < n; i++){ const k = i/(n - 1), y0 = H - H*(i + 1)/n, hh = H/n + 1, l = Math.pow(1 - k, 1.5), f = (v, m) => Math.round(v*l*m + 6); c.fillStyle = `rgb(${f(150, 1)},${f(146, 1)},${f(134, 1)})`; c.fillRect(0, y0, W, hh); c.fillStyle = `rgb(${f(78, 1)},${f(76, 1)},${f(70, 1)})`; c.fillRect(0, y0, W, hh*0.42); c.fillStyle = `rgb(${f(196, 1)},${f(188, 1)},${f(160, 1)})`; c.fillRect(0, y0 + hh*0.42, W, 3); } for (const s of [0, 1]){ const q = c.createLinearGradient(s ? W : 0, 0, s ? W - 60 : 60, 0); q.addColorStop(0, 'rgba(0,0,0,.6)'); q.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = q; c.fillRect(0, 0, W, H); } for (let i = 0; i < 40; i++){ c.fillStyle = `rgba(${70 + i},${84 + i},40,${0.35 - i*0.004})`; c.beginPath(); c.arc((i*97) % W, H - ((i*53) % (H*0.55)), 3 + (i % 5)*2, 0, 7); c.fill(); } });
+  const tr = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 5.0), new THREE.MeshLambertMaterial({map:stufen})); tr.rotation.x = -Math.PI/2; tr.position.set(0, 0.13, 1.15); tr.receiveShadow = true; g.add(tr);
+  const loch = new THREE.Mesh(new THREE.PlaneGeometry(4.1, 3.2), new THREE.MeshBasicMaterial({color:0x060707})); loch.position.set(0, 1.6, -1.42); g.add(loch);
+  const sch = new THREE.Mesh(new THREE.PlaneGeometry(4.3, 0.94), new THREE.MeshLambertMaterial({map:tiefSchild('ubahn', cv.name, TIEF_N.ubahn)})); sch.position.set(0, 3.58, -1.08); g.add(sch);
+  addBox(x, z - 5.0, 6.7, 3.6, 0); addBox(x, z + 0.9, 2.3, 2.35, 0); addBox(x - 9.4, z - 6.2, 1.3, 2.4, 0); addOb(x + 7.9, z - 2.4, 1.2); addOb(x + 7.9, z - 5.4, 1.2); addOb(x - 5.6, z + 2.6, 0.8); addOb(x + 4.3, z + 4.0, 0.3);
+  cv.label = label(`${cv.name}\nab Lv ${cv.lvl}${waechterAb(cv, ' · Wächter Lv ')}`, '#d8d0b9', x, y + 5.5, z, 4.5); cv.label.visible = false;
+}
+for (const cv of CAVES) cv.art === 'ubahn' ? bahnhofHaus(cv) : tiefPortal(cv);

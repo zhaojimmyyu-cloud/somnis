@@ -255,7 +255,9 @@ class Enemy {
     B.y += ((v > 0.05 ? 1 : 0) - B.y)*Math.min(1, dt*7); B.x += dt*Math.min(15, v/weit);
     const ziel = holt ? 1 : st === 'recover' && this.schwung > 0 ? -0.4 : st === 'dash' || st === 'leap' ? 0.8 : 0; if (holt) this.schwung = 0.28; else this.schwung = Math.max(0, (this.schwung || 0) - dt);
     B.z += (ziel - B.z)*Math.min(1, dt*(ziel > 0.5 ? 5 : 16));
-    if (!this.fly){ this.hold.rotation.x = B.z*0.1; this.hold.rotation.z = Math.sin(B.x)*0.035*B.y; this.hold.scale.y = this.hold.scale.x*(1 + Math.sin(B.w*1.9)*0.012); }
+    const sch = holt && this.kind === 'wildschwein'; this.scharrt = Math.max(0, Math.min(1, (this.scharrt || 0) + (sch ? dt*5 : -dt*6)));   // Vorwarnung: Kopf runter, mit den Hufen scharren, Staub
+    if (sch && !(this.steps && this.state === 'cast' && v > 1)){ this.scharrT = (this.scharrT || 0) - dt; if (this.scharrT <= 0){ this.scharrT = 0.13; const a = this.v.rotation.y, fx = -Math.sin(a), fz = -Math.cos(a), s = Math.random() < 0.5 ? -0.25 : 0.25; for (let k = 0; k < 2; k++) DUST.puff(this.pos.x - fx*0.5 + fz*s, this.pos.y + 0.12, this.pos.z - fz*0.5 - fx*s, -fx*2.4 + rand(-0.5, 0.5), -fz*2.4 + rand(-0.5, 0.5), rand(0.26, 0.46), 0xa58f68); } }
+    if (!this.fly){ this.hold.rotation.x = B.z*0.1 + this.scharrt*(0.2 + Math.sin(B.w*17)*0.05); this.hold.rotation.z = Math.sin(B.x)*0.035*B.y; this.hold.scale.y = this.hold.scale.x*(1 + Math.sin(B.w*1.9)*0.012); }
   }
   windup(a, nx, nz){
     this.lastA = a; a = Object.assign({}, a, {wind:a.wind*(1 - Math.min(0.22, this.lvl*0.006))}); this.state = 'windup'; this.cur = a; this.t = a.wind; this.tdx = nx; this.tdz = nz;

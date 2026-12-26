@@ -1,5 +1,7 @@
 // ============================================================ Inventar, Handwerk, Quests
+// Reihenfolge des Erhaltens: Ausrüstung hat ihre laufende Nummer (uid), Gegenstände merken sich in G.itemT, zwischen welchen Nummern sie zuletzt dazukamen
 function addItem(id, n=1, quiet){
+  G.itemN = (G.itemN || 0) + 1; (G.itemT = G.itemT || {})[id] = (G.nextUid || 1) - 1 + Math.min(0.999, G.itemN*1e-6);
   G.items[id] = (G.items[id]||0) + n;
   if (!quiet){ message(`Erhalten: ${ITEMS[id].n}${n > 1 ? ' ×'+n : ''}`, ITEMS[id].c); sfx('pickup'); }
   questProgress(); refreshInv();
@@ -39,6 +41,7 @@ const gearLine = g => (Object.entries(gearStats(g)).filter(([k,v]) => v).map(([k
 const isEquipped = g => Object.values(G.equip).includes(g.uid) || g.uid === G.altW;
 
 // ---------- Inventar-Fenster (Ausrüstung + Taschen in einem Bild)
+const INV_SORT = [['', 'nach Art'], ['neu', 'neueste zuerst'], ['alt', 'älteste zuerst'], ['viel', 'meiste zuerst'], ['wenig', 'wenigste zuerst']];
 let invTab = 'inv', sel = null, invCat = 'all';
 // Inventar-Kategorien
 const INV_CATS = [['all','Alle'],['waffe','Waffen'],['ruest','Rüstung'],['kleid','Kleidung'],['werk','Werkzeug'],['essen','Essen & Tränke'],['mat','Material']];
@@ -89,8 +92,11 @@ function renderInv(){
     const cats = `<div class="icats">${INV_CATS.map(([k, n]) => `<button class="tab icat${k === invCat ? ' on' : ''}" data-icat="${k}">${n} <span class="dim">${cnt[k] || 0}</span></button>`).join('')}</div>`;
     const gearCells = gearAll.filter(g => invCat === 'all' || gearCat(g) === invCat).sort((a,b) => b.r - a.r).map(g => `<button class="cell r${g.r}${sel && sel.uid === g.uid ? ' sel' : ''}" data-gear="${g.uid}" title="${esc(GEAR[g.t].n)}">${gearIcon(g.t)}</button>`);
     const itemCells = itemAll.filter(k => invCat === 'all' || itemCat(k) === invCat).sort((a,b) => (ITEMS[b].use ? 1 : 0) - (ITEMS[a].use ? 1 : 0)).map(k => `<button class="cell${sel && sel.id === k ? ' sel' : ''}" data-item="${k}" title="${esc(ITEMS[k].n)}">${itemIcon(k)}<b>${G.items[k]}</b></button>`);
-    const cells = gearCells.concat(itemCells), empty = Math.max(0, 24 - cells.length);
-    body = `<div class="invwrap"><div class="left">${doll}</div><div class="right"><div class="gold">${pic('ui_gold') || svgWrap('<circle cx="16" cy="16" r="10" fill="#ffd84a" stroke="#7a5a00" stroke-width="1.6"/><path d="M13 12h6M13 16h6M13 20h6" stroke="#7a5a00" stroke-width="1.6"/>')}<b>${G.gold}</b> Gold</div>${cats}<div class="grid">${cells.join('')}${'<div class="cell empty"></div>'.repeat(empty)}</div><div class="dim iphint">Tippe auf einen Gegenstand für alle Infos.</div></div></div>`;
+    const so = G.invSort || '', gL = gearAll.filter(g => invCat === 'all' || gearCat(g) === invCat).sort((a,b) => b.r - a.r), iL = itemAll.filter(k => invCat === 'all' || itemCat(k) === invCat).sort((a,b) => (ITEMS[b].use ? 1 : 0) - (ITEMS[a].use ? 1 : 0));
+    const alle = Object.keys(G.items), wann = k => (G.itemT || {})[k] ?? -1 + alle.indexOf(k)*1e-4, L2 = gL.map((g, i) => ({h:gearCells[i], n:1, t:g.uid})).concat(iL.map((k, i) => ({h:itemCells[i], n:G.items[k], t:wann(k)})));   // alte Spielstände: Reihenfolge im Beutel
+    if (so) L2.sort(so === 'neu' ? (a, b) => b.t - a.t : so === 'alt' ? (a, b) => a.t - b.t : so === 'viel' ? (a, b) => b.n - a.n : (a, b) => a.n - b.n);
+    const cells = L2.map(q => q.h), empty = Math.max(0, 24 - cells.length);
+    body = `<div class="invwrap"><div class="left">${doll}</div><div class="right"><div class="gold">${pic('ui_gold') || svgWrap('<circle cx="16" cy="16" r="10" fill="#ffd84a" stroke="#7a5a00" stroke-width="1.6"/><path d="M13 12h6M13 16h6M13 20h6" stroke="#7a5a00" stroke-width="1.6"/>')}<b>${G.gold}</b> Gold<button class="btn small isort" data-isort>Sortieren: ${INV_SORT.find(q => q[0] === so)[1]}</button></div>${cats}<div class="grid">${cells.join('')}${'<div class="cell empty"></div>'.repeat(empty)}</div><div class="dim iphint">Tippe auf einen Gegenstand für alle Infos.</div></div></div>`;
   } else if (invTab === 'stats'){
     body = `<div>Level ${G.level} · XP ${G.xp} / ${xpNext()}</div><div style="color:#ffd36b;font-weight:600">Freie Statuspunkte: ${G.pts}</div><hr>` +
       Object.keys(STAT_NAMES).map(k => `<div class="row"><span>${STAT_NAMES[k]} (${k})</span><span style="color:#fff3b0;font-weight:700">${G.stats[k]}</span><button class="btn" data-stat="${k}" ${G.pts<=0?'disabled':''}>+</button></div>`).join('') +
@@ -130,6 +136,7 @@ invEl.addEventListener('click', e => {
   if (b.dataset.tab){ invTab = b.dataset.tab; sel = null; sfx('click'); return renderInv(); }
   if (b.dataset.qkarte){ const p = questPoint(G.quests[b.dataset.qkarte], player.pos); if (p){ mapZu = p; openOverlay('map'); } return; }
   if (b.dataset.qweg){ const id = b.dataset.qweg; if (G.folgt === id) delete G.folgt; else { G.folgt = id; message('Folge den gelben Pfeilen am Boden.', '#ffe9a8'); } tutT = 0; sfx('click'); return renderInv(); }
+  if (b.dataset.isort !== undefined){ G.invSort = INV_SORT[(INV_SORT.findIndex(q => q[0] === (G.invSort || '')) + 1) % INV_SORT.length][0]; sel = null; sfx('click'); return renderInv(); }
   if (b.dataset.icat){ invCat = b.dataset.icat; sel = null; sfx('click'); return renderInv(); }
   if (b.dataset.look !== undefined){ openOverlay('look'); return; }
   if (b.dataset.gear){ const uid = +b.dataset.gear; if (dbl('g'+uid)) return equip(uid); sel = {kind:'gear', uid}; sfx('click'); return renderInv(); }
@@ -267,9 +274,9 @@ function questsFor(npc){
     {type:'craft', n:1, title:'Werde Handwerker', intro:'Ein Abenteurer ohne eigene Ausrüstung lebt nicht lange. Stell an einer Werkstatt irgendetwas her!', gold:30, xp:40*lvl},
     {type:'visit', place:'town:'+otherTown.id, title:`Botengang nach ${otherTown.name}`, intro:`Bring diese Nachricht nach ${otherTown.name}. Der Weg führt über die Straße.`, gold:gold(lvl), xp:40*lvl},
     {type:'hunt', kind:k3, n:5, title:`Großjagd: ${MON[k3].n}`, intro:`Für die Gilde zählt jeder Erfolg. Besiege 5 ${MON[k3].n}.`, gold:gold(lvl)*2, xp:60*lvl},
-    {type:'visit', place:'cave:'+cave.id, title:`Gerücht: ${cave.name}`, intro:`Reisende erzählen von einer alten Anlage am Fuß der ${cave.R.name}: „${cave.name}“. Finde den Eingang!`, gold:gold(cave.lvl)*2, xp:80*Math.max(lvl, cave.lvl), reward:'krafttrank'},
+    {type:'visit', place:'cave:'+cave.id, title:`Gerücht: ${cave.name}`, intro:`Reisende erzählen von einer alten Anlage ${caveOrt(cave)}: „${cave.name}“. Finde den Eingang!`, gold:gold(cave.lvl)*2, xp:80*Math.max(lvl, cave.lvl), reward:'krafttrank'},
   ];
-  if (t.id === 'gruenau') list.splice(0, 0, {type:'visit', place:'cave:'+CAVES[0].id, title:CAVES[0].name, intro:`Gut gemacht! Weit im ${dirWord(CAVES[0].x - t.x, CAVES[0].z - t.z)}, am Fuß des ${CAVES[0].R.name}, liegt ein Eingang der alten U-Bahn: ${CAVES[0].name}. Abenteurer werden dort stark. Am Weg zu deiner Hütte zweigt gleich hinter dem Dorf ein Trampelpfad ab, der führt dorthin. Auf der Karte habe ich dir die Stelle markiert.`, gold:50, xp:80, reward:'heiltrank'});
+  if (t.id === 'gruenau') list.splice(0, 0, {type:'visit', place:'cave:'+CAVES[0].id, title:CAVES[0].name, intro:`Gut gemacht! Weit im ${dirWord(CAVES[0].x - t.x, CAVES[0].z - t.z)}, am Rand der Ruinenstadt ${CAVES[0].stadt.name}, führt in einem eingestürzten Haus eine Treppe hinunter zur alten U-Bahn: ${CAVES[0].name}. Abenteurer werden dort stark. Am Weg zu deiner Hütte zweigt gleich hinter dem Dorf ein Trampelpfad ab, der führt dorthin. Auf der Karte habe ich dir die Stelle markiert.`, gold:50, xp:80, reward:'heiltrank'});
   if (t.id === 'gruenau') list.unshift({type:'hunt', kind:'slime', n:3, title:'Erste Schritte', intro:'Willkommen in Morgenrot! Schleimlinge fressen unsere Felder kahl. Zeig mir, was du kannst: Besiege 3 Schleimlinge.', gold:30, xp:40, reward:'heiltrank'});
   return list.map((q,i) => Object.assign(q, {id:`${npc.id}_${i}`, giver:npc.name, town:t.id}));
 }

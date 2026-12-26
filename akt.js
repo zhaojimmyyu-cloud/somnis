@@ -309,7 +309,7 @@ function halleBetten(){   // Betten und Schläfer einmal bauen und wiederverwend
   const jd = schlafBett(g, 0, -4.2, wool[0], jw); if (!jw) schlafLieg(g, figs, 0, -4.2, jonaLook(G.akt.n), 0.28); if (!jw) decken.push([jd, G.akt.n > 1 || G.akt.schritt > 3 ? 1.25 : 3.2]);
   HALLE_BETT.forEach(([x, z], i) => { const m = schlafBett(g, x, z, wool[(i + 1) % 3], i >= n && !(i === 5 && nl)); if (i === 5) g.userData.neleDecke = m; if (i < n){ schlafLieg(g, figs, x, z, SCHLAEFER[i], -0.1); decken.push([m, 1.3 + i*0.13]); } });
   { const [x, z] = HALLE_BETT[5]; if (nl){ schlafLieg(g, figs, x, z, NELE_LOOK, 0.12); decken.push([g.userData.neleDecke, 1.4]); } }
-  if (da && !jw) schalLegen(g, 0, -3.5);   // Jonas Schal
+  if (!jw) schalLegen(g, 0, -3.5);   // Jonas Schal liegt immer hier bei ihr, nie in der Hütte
   return halleCache = {sig, g, figs, decken};
 }
 const A2wach = () => !!G.akt.wach;
@@ -351,10 +351,9 @@ function aktJona(){
 function halleNeu(){ if (!inside || inside.kind !== 'schlaf') return; const p = player.pos.clone(), f = player.face.clone(); buildInteriorFloor(1); player.pos.copy(p); player.face.copy(f); }
 function halleTick(){ if (mode === 'int' && inside && inside.decken) for (const [m, v] of inside.decken) m.scale.z = 1 + Math.sin(worldT*v + m.position.x)*(v > 2 ? 0.016 : 0.035); }
 
-// ---------- Die Hütte: Jonas leeres Bett mit dem roten Schal
+// ---------- Die Hütte: Jonas leeres Bett
 function jonasBett(){
   const x = -3.6, z = 0.9, leer = G.akt.n > 1 ? !G.akt.alt : G.akt.schritt > 1; ib(new THREE.BoxGeometry(2.0, 0.5, 1.2), 0x6a4426, x, 0.25, z); ib(new THREE.BoxGeometry(1.8, 0.16, 1.1), 0x87977b, x + 0.1, 0.55, z); ib(new THREE.BoxGeometry(0.5, 0.18, 0.9), 0xe8e0cc, x - 0.65, 0.62, z);
-  if (!leer){ ib(new THREE.BoxGeometry(0.22, 0.05, 1.0), 0x9a3a2e, x + 0.35, 0.655, z, 0.12); ib(new THREE.BoxGeometry(0.2, 0.045, 0.5), 0x8a3228, x + 0.52, 0.65, z + 0.3, 0.7); }
   inside.obs.push({x, z, r:0, box:true, hw:1.1, hd:0.7, c:1, s:0});
-  inside.spots.push({x:x + 1.5, z:z + 0.4, label:G.akt.n > 4 ? 'Jonas Bett' : 'Jonas leeres Bett', fn:() => aktRede('Jonas Bett', 'Deine Hütte', [G.akt.n > 4 ? 'Das Kissen ist zerdrückt, Krümel liegen auf der Decke. Jona wohnt wieder hier.' : leer ? 'Das Bett ist gemacht. Der Schal liegt jetzt in der Schlafhalle, bei Jona.' : 'Jonas roter Schal liegt noch auf der Decke. Seit drei Wochen hat ihn niemand angefasst. An dem Abend hatte sie nur gesagt: „Ich lege mich kurz hin.“'], null, 'Weiter')});
+  inside.spots.push({x:x + 1.5, z:z + 0.4, label:G.akt.n > 4 ? 'Jonas Bett' : 'Jonas leeres Bett', fn:() => aktRede('Jonas Bett', 'Deine Hütte', [G.akt.n > 4 ? 'Das Kissen ist zerdrückt, Krümel liegen auf der Decke. Jona wohnt wieder hier.' : leer ? 'Das Bett ist gemacht. Jona liegt in der Schlafhalle, ihren roten Schal hat sie bei sich.' : 'Das Bett ist kalt. An dem Abend hatte Jona nur gesagt: „Ich lege mich kurz hin.“ Das war vor drei Wochen. Seitdem liegt sie in der Schlafhalle.'], null, 'Weiter')});
 }
