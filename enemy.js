@@ -423,7 +423,7 @@ function biomeAt(x,z){
   const g0 = TOWNS[0], cg = new Map(), CG = 60, ck = (x,z) => Math.floor(x/CG)*100003 + Math.floor(z/CG);
   for (let tries=0; camps.length < 3600 && tries < 70000; tries++){
     const x = srand(-HALF+45, HALF-45), z = srand(-HALF+45, HALF-45);
-    if (forest(x,z)[0] === 2 || (typeof oldSolidAt === 'function' && oldSolidAt(x, z)) || inRiver(x, z, 10) || inTown(x,z,48) || inLake(x,z,6) || inMount(x,z,6) || nearCave(x,z,25)) continue;
+    if (forest(x,z)[0] === 2 || (typeof oldSolidAt === 'function' && oldSolidAt(x, z)) || inRiver(x, z, 10) || inTown(x,z,48) || inLake(x,z,6) || inMount(x,z,6) || CAVES.some(c => !c.stadt && Math.hypot(x-c.x, z-c.z) < 25) || BAHN_ALT.some(c => Math.hypot(x-c.x, z-c.z) < 25)) continue;
     let close = false; const gi = Math.floor(x/CG), gj = Math.floor(z/CG);
     for (let i=gi-1;i<=gi+1 && !close;i++) for (let j=gj-1;j<=gj+1 && !close;j++){ const l = cg.get(i*100003+j); if (l) for (const c of l) if (Math.hypot(c.x-x,c.z-z) < 56){ close = true; break; } }
     if (close) continue;

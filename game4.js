@@ -196,6 +196,7 @@ function drawIcons(c, toX, toY, big){
     if (!symMal(c, 'zone_sicher', x, y, big ? 24 : 17)){ c.fillStyle = '#b08a5c'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - s, y + s*0.8); c.lineTo(x - s, y - s*0.1); c.lineTo(x, y - s); c.lineTo(x + s, y - s*0.1); c.lineTo(x + s, y + s*0.8); c.closePath(); c.fill(); c.stroke(); }
     if (big){ schrift('Deine Hütte', x, y - 17, '700 13px Inter, sans-serif', '#ffe0b0', 'rgba(0,0,0,.8)', 1); } }
   for (const l of LAGER) if (lagerDa(l)){ const x = toX(l.x, l.z), y = toY(l.z, l.x), q = big ? 8 : 6; c.fillStyle = '#747a5e'; c.strokeStyle = '#20282b'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y - q); c.lineTo(x + q, y + q*0.8); c.lineTo(x - q, y + q*0.8); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#20282b'; c.beginPath(); c.moveTo(x, y - q*0.2); c.lineTo(x + q*0.35, y + q*0.8); c.lineTo(x - q*0.35, y + q*0.8); c.fill(); if (big){ schrift('Dein Lager', x, y + 22, '700 12px Inter, sans-serif', '#e6dcc0', 'rgba(0,0,0,.8)', 4); } }
+  if (big) tunnelKarte(c, toX, toY);
   for (const cv of TIEFEN){
     const known = discovered.caves[cv.id];
     if (!known && !big) continue;
@@ -359,7 +360,7 @@ function guardOverwrite(newData){
 }
 function saveData(){
   let bits = ''; for (let k=0;k<RV*RV;k+=6){ let v = 0; for (let b=0;b<6;b++) v = v*2 + (revealed[k+b] ? 1 : 0); bits += String.fromCharCode(48+v); }
-  const pos = mode === 'dun' ? [dun.cave.x, dun.cave.z + 5] : mode === 'int' ? [inside.door.x, inside.door.z] : [player.pos.x, player.pos.z];
+  const pos = mode === 'dun' ? vorCave(dun.cave, 5) : mode === 'int' ? [inside.door.x, inside.door.z] : [player.pos.x, player.pos.z];
   return {v:3, wv:WORLD_V, dorf:90, G, pos, hp:player.hp, respawn:player.respawn, discovered, fog:bits, at:Date.now()};
 }
 let lastSaveOk = 0;

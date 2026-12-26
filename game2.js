@@ -185,21 +185,22 @@ const VEG = {
 };
 const DARK = [0x2a5240,0x315b44,0x264838], LIGHT = [0x4c7d4c,0x5b8c55,0x6b9962,0x477549], FLOW = [0xe2cf7a,0xd8a08c,0x8fa9c4,0xf0ead8];
 function mulberry(a){ return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const chunkFlach = (x0, z0) => { for (let i = 0; i <= 16; i++) for (let j = 0; j <= 16; j++) if (Math.abs(terrH(x0 + i*CH/16, z0 + j*CH/16)) > 0.004) return false; return true; };
 function buildChunk(ci, cj){
   const x0 = -HALF + ci*CH, z0 = -HALF + cj*CH, cx = x0 + CH/2, cz = z0 + CH/2, R = (a,b) => a + rnd()*(b-a), rnd = mulberry(ci*7919 + cj*104729 + 13);
   const c = {ci, cj, cx, cz, group:new THREE.Group(), keys:[]};
   // Boden mit eigener Textur
-  const hillyC = RANGES.some(R2 => Math.abs(cx-R2.x) < R2.rx + CH && Math.abs(cz-R2.z) < R2.rz + CH);
+  const amBerg = RANGES.some(R2 => Math.abs(cx-R2.x) < R2.rx + CH && Math.abs(cz-R2.z) < R2.rz + CH), hillyC = amBerg && !chunkFlach(x0, z0);   // am Fuß der Berge ist vieles eben: dort scharfe Beläge wie überall
   const cv = document.createElement('canvas'); const CS2 = hillyC && opsIn(x0, z0, x0 + CH, z0 + CH).length ? 1024 : 256; cv.width = cv.height = CS2; const g = cv.getContext('2d'); g.scale(CS2/256, CS2/256);
   const N = 20, sm = document.createElement('canvas'); sm.width = sm.height = N; const sg = sm.getContext('2d'), img = sg.createImageData(N,N);
   for (let j=0;j<N;j++) for (let i=0;i<N;i++){ const [r,gg,b] = baseColor(x0 + (i+0.5)/N*CH, z0 + (j+0.5)/N*CH), o = (j*N+i)*4; img.data[o] = r; img.data[o+1] = gg; img.data[o+2] = b; img.data[o+3] = 255; }
   sg.putImageData(img,0,0); g.imageSmoothingEnabled = true; g.drawImage(sm, -256/N/2, -256/N/2, 256 + 256/N, 256 + 256/N);
   for (let k=0;k<70;k++){ const bx = rnd()*256, bz = rnd()*256; if (groundH(x0 + bx/256*CH, z0 + bz/256*CH) > 2) continue; const cl = `${rnd()<0.5?40:150},${rnd()<0.5?90:170},30,`, al = 0.04 + rnd()*0.05, cr = (4 + rnd()*14)*1.35, gd = g.createRadialGradient(bx, bz, 0, bx, bz, cr); gd.addColorStop(0, `rgba(${cl}${al*1.3})`); gd.addColorStop(0.5, `rgba(${cl}${al*0.8})`); gd.addColorStop(1, `rgba(${cl}0)`); g.fillStyle = gd; g.fillRect(bx - cr, bz - cr, cr*2, cr*2); }
-  if (hillyC) for (let k=0;k<160;k++){ const bx = rnd()*256, bz = rnd()*256; g.fillStyle = `rgba(${rnd()<0.5?60:230},${rnd()<0.5?60:230},${rnd()<0.5?60:235},${0.05 + rnd()*0.07})`; g.fillRect(bx, bz, 2 + rnd()*6, 1 + rnd()*3); }
-  if (hillyC) paintOps(g, x0, z0, CH, 256); else { const dm = groundDecals(x0, z0, CH); if (dm) c.group.add(dm); }
+  if (amBerg) for (let k=0;k<160;k++){ const bx = rnd()*256, bz = rnd()*256; g.fillStyle = `rgba(${rnd()<0.5?60:230},${rnd()<0.5?60:230},${rnd()<0.5?60:235},${0.05 + rnd()*0.07})`; const bw = 2 + rnd()*6, bh = 1 + rnd()*3; if (hillyC) g.fillRect(bx, bz, bw, bh); }   // Zufallszahlen immer ziehen, damit Bäume und Steine stehen bleiben
+  if (hillyC) paintOps(g, x0, z0, CH, 256); { const dm = groundDecals(x0, z0, CH); if (dm) c.group.add(dm); }   // am Hang verschwinden die ebenen Flächen im Boden, dort zeigt das Bild die Wege
   const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
   c.tex = tex;
-  const hilly = RANGES.some(R2 => Math.abs(cx-R2.x) < R2.rx + CH && Math.abs(cz-R2.z) < R2.rz + CH);
+  const hilly = hillyC;
   const pg = new THREE.PlaneGeometry(CH, CH, hilly ? 32 : 1, hilly ? 32 : 1); pg.rotateX(-Math.PI/2);
   if (hilly){ const pa = pg.attributes.position; for (let i=0;i<pa.count;i++) pa.setY(i, terrH(cx + pa.getX(i), cz + pa.getZ(i))); pg.computeVertexNormals(); }
   const gm = new THREE.Mesh(pg, grassShade(new THREE.MeshLambertMaterial({map:tex, color:0xb4b4b4})));

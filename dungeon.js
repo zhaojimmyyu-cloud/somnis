@@ -57,7 +57,7 @@ function spawnDungeonFoes(){
     if (B === BOSSES[5]) b.hp = b.maxHp = Math.round(b.maxHp*2/3);   // der Steinwächter hielt dreimal so lange durch wie die Wächter der Geschichte
     for (let k=0;k<2;k++) new Enemy(pool[Math.floor(Math.random()*pool.length)], lvl, cellC(r.x+2+k*10), cellC(r.z+r.h-3), camp);
   } else {
-    dun.rooms.slice(1).forEach(r => {
+    (dun.foes || dun.rooms.slice(1)).forEach(r => {
       const k = pool[Math.floor(Math.random()*pool.length)], [g1,g2] = MON[k].grp, n = Math.min(5, g1 + Math.floor(Math.random()*(g2-g1+1)) + (dun.floor > 3 ? 1 : 0));
       for (let i=0;i<n;i++) new Enemy(k, lvl, cellC(r.x + Math.floor(Math.random()*r.w)), cellC(r.z + Math.floor(Math.random()*r.h)), {x:cellC(r.x + (r.w>>1)), z:cellC(r.z + (r.h>>1)), leash:40, list:camp.list, tier});
     });
@@ -70,23 +70,23 @@ function enterDungeon(cave, floor=1){
   if (floor === 1 && G.level < cave.lvl - 2){ message(`${cave.name} ist gefährlich (empfohlen ab Level ${cave.lvl}). Du gehst trotzdem hinein …`, '#ffb08a'); }
   clearEnemies();
   const boss = !!tiefBoss(cave, floor);
-  dun = Object.assign(genDungeon(floor, boss), {cave, floor, boss, bossDead:false});
+  dun = Object.assign(cave.tunnel ? genTunnel(cave.tunnel.L) : genDungeon(floor, boss), {cave, floor, boss, bossDead:false});
   buildDungeon(); spawnDungeonFoes();
   mode = 'dun'; world.visible = false; dunGroup.visible = true;
   scene.background.setHex(0x0a0b0b); scene.fog.color.setHex(0x0a0b0b); scene.fog.near = 16; scene.fog.far = 48;
   hemi.intensity = 0.34; sun.intensity = 0.14; torch.intensity = 1.5;
   player.pos.set(dun.exit.x + 2, 0, dun.exit.z + 2); player.safe = null; camSnap = true;
-  G.depth = G.depth || {}; G.depth[cave.id] = Math.max(G.depth[cave.id] || 0, floor);
+  if (!cave.tunnel){ G.depth = G.depth || {}; G.depth[cave.id] = Math.max(G.depth[cave.id] || 0, floor); }
   sys(`${cave.name} · ${ebText(cave, floor)}${boss ? ' · Ein mächtiger Wächter erwartet dich!' : ''}`);
-  { const b = naechsterBoss(cave, floor); if (b && (floor === 1 || G.level < b.lvl && b.f - floor < 2)) message(b.f === floor ? `Der Wächter hier ist etwa ab Level ${b.lvl} zu schaffen. Du hast Level ${G.level}.` : `Nächster Wächter: ${ebText(cave, b.f)}, etwa ab Level ${b.lvl}.`, G.level < b.lvl ? '#ffb08a' : '#d8d0b9'); }
+  { const b = cave.tunnel ? null : naechsterBoss(cave, floor); if (b && (floor === 1 || G.level < b.lvl && b.f - floor < 2)) message(b.f === floor ? `Der Wächter hier ist etwa ab Level ${b.lvl} zu schaffen. Du hast Level ${G.level}.` : `Nächster Wächter: ${ebText(cave, b.f)}, etwa ab Level ${b.lvl}.`, G.level < b.lvl ? '#ffb08a' : '#d8d0b9'); }
   playMusic('dun'); sfx('stairs');
 }
-function leaveDungeon(){
-  const cave = dun.cave; clearEnemies(); dunGroup.clear(); dun = null;
+function leaveDungeon(tot, ziel){   // ziel: anderer Bahnhof am Ende eines Tunnels
+  const cave = ziel || dun.cave; clearEnemies(); dunGroup.clear(); dun = null;
   mode = 'over'; world.visible = true; dunGroup.visible = false;
   scene.background.setHex(SKY); scene.fog.color.setHex(SKY); scene.fog.near = 46; scene.fog.far = 96;
   hemi.intensity = 0.58; sun.intensity = 0.78; torch.intensity = 0;
-  player.pos.set(cave.x, 0, cave.z + 5); camSnap = true; message(`Du verlässt ${cave.name}.`, '#cfe8ff'); playMusic('over'); saveGame(false);
+  { const [vx, vz] = vorCave(cave, 5); player.pos.set(vx, 0, vz); } camSnap = true; message(ziel ? `Du steigst die Treppe hinauf und stehst in den Ruinen von ${tunnelOrt(ziel)}.` : `Du verlässt ${cave.name}.`, '#cfe8ff'); playMusic('over'); saveGame(false);
 }
 function onBossKilled(e){
   if (mode !== 'dun' || !dun) return;
@@ -99,6 +99,7 @@ function onBossKilled(e){
 function dunNear(){
   if (!dun) return null;
   for (const c of dunChests) if (!c.open && Math.hypot(player.pos.x-c.x, player.pos.z-c.z) < 1.9) return {label:'Vorratskiste öffnen', fn:() => openChest(c)};
+  if (dun.cave.tunnel) return tunnelNah();
   if (Math.hypot(player.pos.x-dun.exit.x, player.pos.z-dun.exit.z) < 2.2) return {label:dun.cave.hoch ? 'Hinunter und hinaus' : 'Nach oben', fn:() => leaveDungeon()};
   if (dun.kabine && Math.hypot(player.pos.x - dun.kabine.x, player.pos.z - dun.kabine.z) < 2.1) return {label:'Brandts Schreibtisch ansehen', fn:aktKabine};
   if (Math.hypot(player.pos.x-dun.stairs.x, player.pos.z-dun.stairs.z) < 2.2){
@@ -125,6 +126,7 @@ function drawDunMap(c, W, local){
   }
   const dot = (x,z,col,r) => { c.fillStyle = col; c.beginPath(); c.arc((x-ox)*k, (z-oz)*k, r, 0, Math.PI*2); c.fill(); };
   if (dun.seen[Math.floor(dun.stairs.z/CS+DW/2)*DW + Math.floor(dun.stairs.x/CS+DW/2)]) dot(dun.stairs.x, dun.stairs.z, '#d8b060', 6);
+  if (dun.kurbeln && !tunnelAuf(dun.cave.id)){ dot(dun.tor.x, dun.tor.z, '#b5653a', 6); for (const q of dun.kurbeln) if (dun.seen[Math.floor(q.z/CS+DW/2)*DW + Math.floor(q.x/CS+DW/2)]) dot(q.x, q.z, '#ffd84a', 6); }
   if (dun.kabine) dot(dun.kabine.x, dun.kabine.z, '#ffd84a', 6); dot(dun.exit.x, dun.exit.z, '#cfe0da', 5);
   for (const e of enemies) if (!e.dead && dun.seen[Math.floor(e.pos.z/CS+DW/2)*DW + Math.floor(e.pos.x/CS+DW/2)]) { if (!(e.boss && symMal(c, 'ort_boss', (e.pos.x-ox)*k, (e.pos.z-oz)*k, local ? 20 : 26))) dot(e.pos.x, e.pos.z, '#ff4a3a', e.boss ? 8 : 4); }
   return [x => (x-ox)*k, z => (z-oz)*k];
@@ -133,11 +135,12 @@ function drawDunMap(c, W, local){
 // ---------- Schacht: nach jedem besiegten Wächter kann man direkt zur Ebene dahinter springen
 function caveWarps(cave){ const d = (G.depth || {})[cave.id] || 0; if (cave.schiff) return [[2, 'Brandts Kabine'], [3, 'Laderaum']].filter(q => d >= q[0]).map(([floor, text]) => ({floor, text})); if (cave.tief) return d >= cave.tief ? [{floor:cave.tief, text:cave.hoch ? 'Sender' : 'Archiv'}] : []; return Object.keys(BOSSES).map(Number).filter(f => d > f).map(f => ({floor:f + 1, boss:BOSSES[f].n})); }
 function caveGate(cave){
-  const W = caveWarps(cave);
-  if (!W.length) return enterDungeon(cave);
+  const W = caveWarps(cave), linien = tunnelKnoepfe(cave);
+  if (!W.length && !linien) return enterDungeon(cave);
   openOverlay('talk'); talkNpc = null; delete talkEl.dataset.npc;
-  talkEl.innerHTML = `<div class="who">${cave.schiff ? 'Niedergang' : cave.hoch ? 'Treppenhaus' : 'Alter Schacht'} <span class="dim">· ${esc(cave.name)}</span></div>
-    <p>${cave.hoch ? 'Den Weg nach oben kennst du schon. Wie weit willst du hinauf?' : cave.schiff ? 'Eine steile Leiter verbindet die Decks. Wie weit willst du hinab?' : 'Neben der Treppe führt ein Schacht mit Seil in die Tiefe. Wie weit willst du hinab?'}${cave.tief ? '' : ' Jeder besiegte Wächter macht den Weg zur Ebene dahinter frei.'}</p>
-    <div class="menu row" style="flex-wrap:wrap"><button class="btn" data-warp="1">Eingang · ${ebText(cave, 1)}</button>${W.map(w => `<button class="btn" data-warp="${w.floor}">${ebText(cave, w.floor)} <small style="opacity:.75">(${esc(w.text || 'nach ' + w.boss)})</small></button>`).join('')}<button class="btn ghost" data-bye>Abbrechen</button></div>`;
+  talkEl.innerHTML = `<div class="who">${linien ? 'Treppe zum Bahnsteig' : cave.schiff ? 'Niedergang' : cave.hoch ? 'Treppenhaus' : 'Alter Schacht'} <span class="dim">· ${esc(cave.name)}</span></div>
+    <p>${linien ? `Hinter der Sperre führen die Gleise in den Tunnel. Dort fährt seit achtzig Jahren nichts mehr, aber man kann laufen.${W.length ? ' Neben der Treppe hängt ein Seil im Schacht.' : ''}` : cave.hoch ? 'Den Weg nach oben kennst du schon. Wie weit willst du hinauf?' : cave.schiff ? 'Eine steile Leiter verbindet die Decks. Wie weit willst du hinab?' : 'Neben der Treppe führt ein Schacht mit Seil in die Tiefe. Wie weit willst du hinab?'}${cave.tief || !W.length ? '' : ' Jeder besiegte Wächter macht den Weg zur Ebene dahinter frei.'}</p>
+    <div class="menu row" style="flex-wrap:wrap"><button class="btn" data-warp="1">Eingang · ${ebText(cave, 1)}</button>${W.map(w => `<button class="btn" data-warp="${w.floor}">${ebText(cave, w.floor)} <small style="opacity:.75">(${esc(w.text || 'nach ' + w.boss)})</small></button>`).join('')}${linien}<button class="btn ghost" data-bye>Abbrechen</button></div>`;
+  talkEl.querySelectorAll('[data-linie]').forEach(b => b.onclick = e => { e.stopPropagation(); closeOverlay(); enterTunnel(LINIEN.find(l => l.id === b.dataset.linie), cave); });
   talkEl.querySelectorAll('[data-warp]').forEach(b => b.onclick = e => { e.stopPropagation(); const f = +b.dataset.warp; closeOverlay(); if (f > 1){ sfx('stairs'); message(cave.hoch ? `Du steigst bis zum ${f}. Stock hinauf.` : cave.schiff ? `Du kletterst bis Deck ${f} hinunter.` : `Du seilst dich bis Ebene ${f} ab.`, '#d8d0b9'); } enterDungeon(cave, f); });
 }
