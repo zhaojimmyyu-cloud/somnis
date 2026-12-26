@@ -4,6 +4,9 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 
 
 
+## Neu in Version 113
+- **Filmarchiv mit zwei Seiten:** Seite 1 ist das Album: gesehene Filme offen, der Rest als gesperrter Platz ohne Namen, dazu „n von 11 gesehen“. Ein Pfeil führt zu Seite 2 mit allen Filmen. **Seite 2 ist nur für die Entwicklung: vor der fertigen Fassung `ARCHIV_ALLE = false` in `film.js` setzen**, dann verschwinden Pfeil und Seite 2. `ARCHIV_OFFEN` gibt es nicht mehr.
+
 ## Neu in Version 112
 - Emil im Film „Als das Licht ausging“ klingt jünger (rund 276 statt 216 Hz, etwas schneller) und wie durch ein Funkgerät (schmales Band 330–3400 Hz, leichtes Rauschen), passend zum Funkrauschen im schwarzen Bild. `STIMME.ausfall` angepasst.
 
