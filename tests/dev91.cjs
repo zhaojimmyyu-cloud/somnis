@@ -1,0 +1,19 @@
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path');const S=process.env.AUS||require("os").tmpdir(),root=process.argv[2];const three=fs.readFileSync(process.env.THREE_JS);
+const hit={};const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURI(q.url.split('?')[0])),(e,d)=>{hit[q.url]=e?404:200;r.writeHead(e?404:200,{'content-type':/html/.test(q.url)?'text/html':/mp3/.test(q.url)?'audio/mpeg':/webp/.test(q.url)?'image/webp':'text/plain'});r.end(d||'')})).listen(0,async()=>{
+ const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']}),c=await b.newContext({viewport:{width:640,height:440},hasTouch:true});
+ // alter Spielstand ohne die neuen Felder
+ await c.addInitScript(()=>{if(!localStorage.forgebound_save_v6)localStorage.setItem('forgebound_save_v6',JSON.stringify({v:3,G:{gid:'alt',level:12,xp:5,pts:0,stats:{STR:3,DEX:1,INT:1,VIT:1,LUK:1},statV:2,cls:'frei',gold:777,items:{pfeil:30},gear:[],equip:{},nextUid:3,quests:{},done:{},killsBy:{},titles:[],homes:{},look:{name:'Alt'},tut:99,day:2,clock:500,ep:20},pos:[0,0],hp:90,respawn:'gruenau',discovered:{towns:{},caves:{},bld:{}},fog:'',at:Date.now()}))});
+ await c.addInitScript(()=>{localStorage.setItem('forgebound_settings','{"gfx":"mittel"}');const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)}});const p=await c.newPage();const se={};p.on('console',m=>{const t=m.text();if(/ERROR: 0/.test(t))for(const l of t.match(/ERROR: 0.*/g))se[l.replace(/0:\d+/,'')]=(se[l.replace(/0:\d+/,'')]||0)+1});const err={};p.on('pageerror',e=>err[e.message]=(err[e.message]||0)+1);await p.route('https://**/*',r=>r.request().url().includes('three.min')?r.fulfill({body:three,contentType:'application/javascript'}):r.abort());
+ await p.goto(`http://127.0.0.1:${srv.address().port}/index.html`);await p.waitForSelector('#sCont',{timeout:40000});await p.waitForTimeout(1500);
+
+ const T='2',w=t=>p.waitForTimeout(t),ev=(f,a)=>p.evaluate(f,a),log=(...a)=>console.log(...a.map(x=>typeof x==='string'?x:JSON.stringify(x)));
+ await ev(()=>document.querySelector('#sCont').click());await w(3500);
+ const akt=()=>ev(()=>{const A=__fb.G.akt,q=__fb.aktx.aktSchritt();return [A.n,A.schritt,q&&q.text.replace(/<[^>]*>/g,''),q&&q.ziel&&[Math.round(q.ziel.x),Math.round(q.ziel.z)]]});
+ const klick=async()=>{for(let i=0;i<60;i++){const r=await ev(()=>{const f=__fb;if(f.CUT.on){if(f.CUT.t>0.6)document.querySelector('#csSkip,#cut button').click();return 'film '+f.CUT.scene?.id}const t=document.querySelector('#talkc');const b=t.querySelector('[data-akt]');if(f.overlay==='talk'&&b){t.click();b.click();return 'ok'}return ''});if(!r){await w(250);if(!await ev(()=>__fb.CUT.on||__fb.overlay==='talk'))return}else await w(r[0]==='f'?300:40)}};
+ const zu=async(id)=>{await ev(id=>{const f=__fb,n=f.interact.find(q=>q.id===id);f.dev.devHin(n.x,n.z+1.3)},id);await w(700);const l=await ev(()=>document.querySelector('#bInt')?.textContent||'');await ev(()=>__fb.doInteract());await w(300);const wer=await ev(()=>document.querySelector('#talkc .who')?.textContent);await klick();return [l,wer]};
+
+
+
+  await ev(()=>{__fb.dev.DEV_FILM.morgen()});await w(1500);log(await akt(),await ev(()=>__fb.mode));await ev(()=>{__fb.player.pos.set(0,0,-2.4)});await w(300);await ev(()=>__fb.doInteract());await w(1500);log('Film',await ev(()=>__fb.CUT.on&&__fb.CUT.scene.id));await klick();await w(400);
+  for(let q=0;q<5;q++){await ev(q=>__fb.dev.devAkt(4,q),q);await w(300);log(await akt(),await ev(()=>[__fb.G.items.bluete,__fb.G.items.heilmittel]))}
+ for(const e of Object.keys(err))console.log('FEHLER',e);console.log('fertig');await b.close();srv.close()});

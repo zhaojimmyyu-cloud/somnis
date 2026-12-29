@@ -1,0 +1,29 @@
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path');const S=process.env.AUS||require("os").tmpdir(),root=process.argv[2],times=process.argv[3].split(',').map(Number),pre=process.argv[4],[W,H]=(process.argv[5]||'960x600').split('x').map(Number);const three=fs.readFileSync(process.env.THREE_JS);
+const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURI(q.url.split('?')[0])),(e,d)=>{r.writeHead(e?404:200,{'content-type':/html/.test(q.url)?'text/html':'application/octet-stream'});r.end(d||'')})).listen(0,async()=>{
+ const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']}),c=await b.newContext({viewport:{width:W,height:H},hasTouch:true});
+ await c.addInitScript(()=>{if(!localStorage.forgebound_save_v6)localStorage.setItem('forgebound_save_v6',JSON.stringify({v:3,G:{gid:'alt',level:10,xp:5,pts:0,stats:{STR:3,DEX:1,INT:1,VIT:1,LUK:1},statV:2,cls:'frei',gold:777,items:{pfeil:30},gear:[],equip:{},nextUid:3,quests:{},done:{gruenau_0_0:true},killsBy:{},titles:[],homes:{},look:{name:'Alt'},tut:99,day:2,clock:500,ep:20},pos:[0,0],hp:90,respawn:'gruenau',discovered:{towns:{},caves:{},bld:{}},fog:'',at:Date.now()}))});
+ const p=await c.newPage();const err={};p.on('pageerror',e=>err[e.message]=(err[e.message]||0)+1);p.on('console',m=>{if(m.type()==='error'&&!/ERR_|404/.test(m.text()))err[m.text().slice(0,300)]=1});await p.route('https://**/*',r=>r.request().url().includes('three.min')?r.fulfill({body:three,contentType:'application/javascript'}):r.abort());
+ await p.goto(`http://127.0.0.1:${srv.address().port}/index.html`);await p.waitForSelector('#sCont',{timeout:40000});await p.evaluate(()=>document.querySelector('#sCont').click());await p.waitForTimeout(4000);
+
+ const w=t=>p.waitForTimeout(t),ev=(f,a)=>p.evaluate(f,a),st=async n=>console.log(n,JSON.stringify(await ev(()=>{const s=__fb.aktx.aktSchritt();return{akt:__fb.G.akt,film:__fb.G.film,txt:s&&s.text.replace(/<[^>]*>/g,''),ziel:s&&s.ziel&&[Math.round(s.ziel.x),Math.round(s.ziel.z)],gold:__fb.G.gold,lvl:__fb.G.level,ov:__fb.overlay,mode:__fb.mode,lind:__fb.G.items.linderung||0,buch:__fb.G.items.notizbuch||0,tut:document.querySelector('#tut').style.display}})));
+ const bis=n=>p.waitForFunction(n=>__fb.G.akt.schritt>=n,n,{timeout:20000}).catch(()=>console.log('  !! Schritt',n,'nicht erreicht'));
+ const rede=async()=>{for(let i=0;i<30;i++){await w(300);const t=await ev(()=>{const k=document.querySelector('#talkc');if(__fb.overlay==='talk'&&k.classList.contains('typing')){k.click();return ''}const b=document.querySelector('#talkc [data-akt]');if(__fb.overlay!=='talk'||!b)return null;const t=document.querySelector('#talkc p').textContent.slice(0,60);b.click();return t});if(t===null)break;if(t)console.log('   ·',t)}};
+ const npc=async id=>{await ev(id=>{const n=__fb.interact.find(n=>n.id===id);console.log(n.mark.visible);window.__m=n.mark.visible;__fb.talkTo(n)},id);console.log(' Marke',await ev(()=>window.__m));await rede()};
+ const skip=async()=>{await p.waitForFunction(()=>__fb.CUT.on,null,{timeout:20000});await w(1200);console.log('  Film',await ev(()=>__fb.CUT.scene&&__fb.CUT.scene.id));await ev(()=>document.querySelector('#csSkipB').click());await w(500)};
+ const bett=async()=>{await ev(()=>{if(__fb.mode!=='int')__fb.enterBuilding(__fb.aktx.HALLE);__fb.player.pos.set(0,0,-2.4);__fb.doInteract()})};
+
+ const warte=(f,a,n='')=>p.waitForFunction(f,a,{timeout:25000}).catch(()=>console.log('  !! nicht erreicht',n));
+ await ev(()=>{__fb.G.akt={n:2,schritt:0,wahl:null};__fb.G.film={somnis:1,ankunft:1,schlafhalle:1,atemzug:1,somniden:1};__fb.G.lab=null;__fb.labx.lab().done={linderung:true};Object.assign(__fb.G.items,{holz:5,stein:4});__fb.G.gold=2000;setInterval(()=>{for(const e of[...__fb.enemies])e.remove()},300)});
+ const klick=async q=>{for(let i=0;i<25;i++){await w(300);if(await ev(q=>{const k=document.querySelector('#talkc');if(k.classList.contains('typing')){k.click();return false}const b=document.querySelector(q);if(!b)return false;b.click();return true},q))return}console.log('  !! kein',q)};
+ await st('Start');await ev(()=>{const L=__fb.kron.LAGER.find(l=>l.n==='Lunavelle');__fb.player.pos.set(L.x+1,0,L.z+2.9)});await skip();
+ await warte(()=>__fb.overlay==='talk',null,'Rede Lunavelle');await rede();await st('Schritt 1');
+ await ev(()=>__fb.doInteract());await w(300);await p.screenshot({path:S+'/a86_platz.png'});await klick('[data-bau]');await warte(()=>__fb.G.akt.schritt===2,null,'Lager');await w(500);await p.screenshot({path:S+'/a86_lager.png'});
+ await st('Lager steht');console.log(' Bett',await ev(()=>JSON.stringify(__fb.G.bed)));
+ await ev(()=>{__fb.player.hp=10;__fb.doInteract()});await w(200);await klick('[data-rast]');console.log(' HP nach Rast',await ev(()=>__fb.player.hp+'/'+__fb.maxHp()));
+ await ev(()=>{const K=__fb.kron.KRON;__fb.player.pos.set(K.x,0,K.z+5.5)});await w(5000);await p.screenshot({path:S+'/a86_kron.png'});
+ console.log(' Eingang',await ev(()=>{__fb.doInteract();return __fb.mode+' '+(__fb.dun&&__fb.dun.floor)}));
+ await ev(()=>__fb.enterDungeon(__fb.kron.KRON,2));await ev(()=>__fb.enterDungeon(__fb.kron.KRON,3));console.log(' Boss',await ev(()=>__fb.enemies.map(e=>e.name+' '+e.lvl+' '+Math.round(e.maxHp)).join(', ')));
+ await ev(()=>{const d=__fb.dun;__fb.player.pos.set(d.stairs.x,0,d.stairs.z+1.9);__fb.doInteract()});await w(200);console.log(' vor dem Sieg',await ev(()=>__fb.overlay));
+ await ev(()=>{const d=__fb.dun;d.bossDead=true;__fb.G.depth.kronfall=4});await w(1500);await p.screenshot({path:S+'/a86_archiv.png'});
+ await ev(()=>__fb.doInteract());await rede();await st('Archiv gelesen');await ev(()=>__fb.leaveDungeon());await w(400);
+ console.log('Fehler',JSON.stringify(err));await b.close();srv.close()});

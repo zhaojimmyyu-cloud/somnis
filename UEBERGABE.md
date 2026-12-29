@@ -1,8 +1,25 @@
-# Somnis (früher Forgebound) – Übergabe (Stand 25.12.2026, Version 96)
+# Somnis (früher Forgebound) – Übergabe (Version 116)
 
 Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spielstand-Schlüssel: `forgebound_save_v6`.
 
+## Inhalt
+- `index.html` – fertig gebautes Spiel (im Browser öffnen)
+- `music/` – Soundtrack (14 MP3), muss neben `index.html` liegen; über `file://` lädt der Browser sie nicht, dafür einen kleinen Webserver nutzen
+- `VERSION` – Versionsnummer für Startbildschirm und Menü
+- `*.js`, `head.html` – Quelldateien, direkt im Hauptordner
+- `build.sh` – baut daraus `index.html` und prüft die Syntax (braucht Node.js)
+- `tests/alles.sh` – Regression aus 23 Läufen; `tests/probe.cjs <Ordner> <Skript> <BxH>` führt ein einzelnes Prüfskript aus `tests/pr/` aus
+- `bots/` – Laufbots, Funde in `bots/FUNDE.md`
+- `bot.py`, `world.py`, `migr.py`, `schnitt.py` – ältere Playwright-Tests. Ihre Pfade zeigen noch auf die alte Arbeitsumgebung (`/home/claude/...`), alte Spielstände prüft jetzt `tests/alt82.cjs`.
 
+## Regeln
+1. Spielstand nie löschen, Schlüssel nie ändern; alte Spielstände müssen laden (Migration in `game4.js`).
+2. Realismus: keine Bäume auf Straßen/in Häusern, keine Seen in Städten, nichts Festes im Wasser; Straßen enden am Fluss mit Sperre oder Brücke.
+3. Dezent dekorieren (kein Strom, wenig Licht; z. B. 3 Briefkästen pro Stadt).
+4. Kamera nur drehen, kein Zoom, kein Kippen. Maus: rechts ziehen. Handy: tippen = Angriff, doppelt tippen und ziehen = drehen.
+5. `build.sh` hängt die Dateien in fester Reihenfolge in einen Block – Konstanten erst ab ihrer Zeile nutzbar.
+6. Vor jeder Version `tests/alles.sh` und die passenden Laufbots; nur bei 0 Problemen veröffentlichen.
+7. Kommunikation: Deutsch, kurz, mit Bild, direkte Empfehlungen.
 
 ## Neu in Version 113
 - **Filmarchiv mit zwei Seiten:** Seite 1 ist das Album: gesehene Filme offen, der Rest als gesperrter Platz ohne Namen, dazu „n von 11 gesehen“. Ein Pfeil führt zu Seite 2 mit allen Filmen. **Seite 2 ist nur für die Entwicklung: vor der fertigen Fassung `ARCHIV_ALLE = false` in `film.js` setzen**, dann verschwinden Pfeil und Seite 2. `ARCHIV_OFFEN` gibt es nicht mehr.
@@ -250,23 +267,6 @@ Deutsches Low-Poly-Browser-RPG, Three.js r149 (per CDN), eine HTML-Datei. Spiels
 - `pic(key)` liefert das Bild oder leer; `itemIcon`/`gearIcon` fallen dann auf das alte SVG zurück. `data-pic="ui_…"` füllt sich nach dem Laden selbst.
 - Die Datei `icons/items.webp` muss beim Ausliefern mit (neben `music/`).
 - Vorhanden 186 von 229. Es fehlen Kristalle (Bogen 15), 8 von 12 Essen/Fisch (Bogen 07), Fähigkeiten, Orte und Wirkstoffe (Bogen 24 bis 26).
-
-## Inhalt
-- `index.html` – fertig gebautes Spiel (im Browser öffnen)
-- `music/` – Soundtrack (14 MP3), muss neben `index.html` liegen; über `file://` lädt der Browser sie nicht, dafür einen kleinen Webserver nutzen
-- `VERSION` – Versionsnummer für Startbildschirm und Menü
-- `src/` – Quelldateien (`head.html` + JS-Dateien)
-- `build.sh` – baut `index.html` aus `src/` und prüft die Syntax (braucht Node.js)
-- `tests/` – Playwright-Tests: `bot.py hud|world|play|all`, `migr.py` (alter Spielstand), `world.py` (neues Spiel). Die Pfade darin zeigen noch auf die alte Arbeitsumgebung (`/home/claude/...`) und müssen angepasst werden.
-
-## Regeln
-1. Spielstand nie löschen, Schlüssel nie ändern; alte Spielstände müssen laden (Migration in `game4.js`).
-2. Realismus: keine Bäume auf Straßen/in Häusern, keine Seen in Städten, nichts Festes im Wasser; Straßen enden am Fluss mit Sperre oder Brücke.
-3. Dezent dekorieren (kein Strom, wenig Licht; z. B. 3 Briefkästen pro Stadt).
-4. Kamera nur drehen, kein Zoom, kein Kippen. Maus: rechts ziehen. Handy: tippen = Angriff, doppelt tippen und ziehen = drehen.
-5. `build.sh` hängt die Dateien in fester Reihenfolge in einen Block – Konstanten erst ab ihrer Zeile nutzbar.
-6. Vor jeder Version alle Bot-Teile und `migr.py`; nur bei 0 Problemen veröffentlichen.
-7. Kommunikation: Deutsch, kurz, mit Bild, direkte Empfehlungen.
 
 ## Offene Punkte
 - Die Geschichte ist mit Version 91 komplett. Seit Version 94 sind alle zehn Filme vertont
