@@ -1,0 +1,22 @@
+// neues Spiel: Editor -> Opening -> überspringen -> Hütte; danach Abbruch mitten im Film und Neuladen
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path');const S=process.env.AUS||require("os").tmpdir(),root=process.argv[2],art=process.argv[3];const three=fs.readFileSync(process.env.THREE_JS);
+const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURI(q.url.split('?')[0])),(e,d)=>{r.writeHead(e?404:200,{'content-type':/html/.test(q.url)?'text/html':'application/octet-stream'});r.end(d||'')})).listen(0,async()=>{
+ const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']}),c=await b.newContext({viewport:{width:900,height:560},hasTouch:true});
+ const p=await c.newPage();const err={};p.on('pageerror',e=>err[e.message]=(err[e.message]||0)+1);p.on('console',m=>{if(m.type()==='error'&&!/ERR_|404/.test(m.text()))err[m.text().slice(0,300)]=1});await p.route('https://**/*',r=>r.request().url().includes('three.min')?r.fulfill({body:three,contentType:'application/javascript'}):r.abort());
+ const url=`http://127.0.0.1:${srv.address().port}/index.html`,st=()=>p.evaluate(()=>({cut:__fb.CUT.on,t:+__fb.CUT.t.toFixed(1),lvl:__fb.G.level,hut:__fb.G.hutWoke,film:__fb.G.film,spot:__fb.camera.position.toArray().map(v=>Math.round(v)),ver:document.querySelector('.vnum').textContent,leben:__fb.scene.children.length}));
+ await p.goto(url);await p.waitForSelector('#sNew',{timeout:40000});await p.evaluate(()=>document.querySelector('#sNew').click());await p.waitForSelector('#lDone',{timeout:20000});await p.waitForTimeout(1500);
+ await p.evaluate(()=>{const n=document.querySelector('#lName');if(n){n.value='Test';n.dispatchEvent(new Event('input',{bubbles:true}))}document.querySelector('#lDone').click()});await p.waitForTimeout(3000);console.log('nach Editor',JSON.stringify(await st()));
+ if(art==='reload'){await p.reload();await p.waitForSelector('#sCont',{timeout:40000});await p.evaluate(()=>document.querySelector('#sCont').click());await p.waitForTimeout(3000);console.log('nach Neuladen',JSON.stringify(await st()))}
+ if(art==='ende'){await p.evaluate(()=>{__fb.CUT.t=73.5});await p.waitForTimeout(4000)}else await p.locator('#csSkipB').click();
+ await p.waitForFunction(()=>__fb.CUT.on&&__fb.CUT.scene.id==='ausfall',null,{timeout:15000}).catch(()=>console.log('!! Film ausfall startet nicht'));console.log('zweiter Film',await p.evaluate(()=>__fb.CUT.scene&&__fb.CUT.scene.id));await p.waitForTimeout(1200);await p.locator('#csSkipB').click();
+ await p.waitForTimeout(3500);console.log('nach Film',JSON.stringify(await st()));await p.screenshot({path:`${S}/neu_${art}.png`});
+
+ const T=()=>p.evaluate(()=>{const s=__fb.tutStep();return s&&s.text.replace(/<[^>]*>/g,'')});
+ console.log('Hütte:',await T(),JSON.stringify(await p.evaluate(()=>__fb.G.akt)));const G=()=>p.evaluate(()=>JSON.stringify({s:__fb.G.schrank,g:__fb.G.gear.map(g=>g.t),e:__fb.G.equip.weapon,alt:__fb.G.altW,i:__fb.G.items}));console.log(await G());
+ await p.evaluate(()=>{__fb.player.pos.set(2.2,0,0.6);__fb.player.face.set(1,0,0)});await p.waitForTimeout(700);await p.screenshot({path:S+'/hut1.png'});
+ await p.evaluate(()=>{__fb.drin().spots.find(s=>/verlassen/.test(s.label)).fn()});await p.waitForTimeout(500);await p.screenshot({path:S+'/hut2.png'});await p.evaluate(()=>document.querySelector('[data-nimm="1"]').click());await p.waitForTimeout(900);console.log(await G(),await T());await p.screenshot({path:S+'/hut3.png'});await p.evaluate(()=>{__fb.leaveBuilding();const t=__fb.TOWNS[0];__fb.player.pos.set(t.x+30,0,t.z-20)});
+ await p.waitForFunction(()=>__fb.CUT.on,null,{timeout:25000}).catch(()=>console.log('!! Film 2 startet nicht'));console.log('Film',await p.evaluate(()=>__fb.CUT.scene&&__fb.CUT.scene.id));
+ await p.evaluate(()=>{__fb.CUT.t=6});await p.waitForTimeout(1500);await p.screenshot({path:S+'/f2_6.png'});await p.evaluate(()=>{__fb.CUT.t=9.8});await p.waitForFunction(()=>!__fb.CUT.on,null,{timeout:20000});
+ console.log('Dorf:',await T());await p.evaluate(()=>{__fb.G.done.gruenau_0_0=true});await p.waitForFunction(()=>__fb.G.akt.schritt===1,null,{timeout:20000});console.log('nach Quest 1:',await T());
+ await p.evaluate(()=>{__fb.G.akt.mira=1});console.log('nach Mira:',await T());await p.evaluate(()=>{__fb.G.akt.schritt=2});console.log('nach Jona:',await T());
+ console.log('Fehler',JSON.stringify(err));await b.close();srv.close()});

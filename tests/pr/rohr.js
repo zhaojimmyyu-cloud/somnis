@@ -1,0 +1,1 @@
+module.exports=async(p,ev,w,S)=>{ await ev(()=>{const q=__fb.STADTBAU.rohre[6];__fb.G.film={schlafzone:1};__fb.G.tut=99;__fb.dev.devHin(q.x+1.4,q.z+1.2,'')}); await w(6000); await p.screenshot({path:S+'/rohr.png'}); await p.keyboard.press('KeyF'); await w(2500); console.log('nach F', await ev(()=>__fb.CUT.on)); };
